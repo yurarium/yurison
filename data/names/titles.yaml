@@ -17951,20 +17951,26 @@ names:
     verified: true
   しょーと、れい:
     basis: translated
-    en: Short, Rei
-    en_at: '2026-08-06'
-    en_reviewed: '2026-08-06'
+    en: Shō and Rei
+    en_at: '2026-11-28'
+    en_conflicts:
+    - basis: translated
+      source: yurarium
+      value: Short, Rei
+    en_reviewed: '2026-11-28'
     en_source: yurarium
     en_source_kind: derived
-    note: The comma is the work's own, and ショート is written with a long vowel mark in hiragana, which is
-      a styling.
-    reading: ショート、レイ
-    reading_at: '2026-08-12'
-    reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
-    verified: true
+    note: The characters Shō and Rei, joined by と (and). The comma after と is the work's own styling and
+      has no place in the English. This read Short, Rei until 2026-11-28, taking しょーと for ショート.
+    reading: ショー ト 、 レイ
+    reading_at: '2026-11-28'
+    reading_basis: researched
+    reading_note: Two names joined by と, しょー and れい, as the project owner pointed out on 2026-11-28. The
+      analyser had read しょーと as one word, ショート.
+    reading_reviewed: '2026-11-28'
+    reading_source: yurarium
+    reading_source_kind: derived
+    verified: false
   じゃあ私より背の高い女が来たらどうする:
     basis: translated
     en: So What If a Taller Woman Comes Along

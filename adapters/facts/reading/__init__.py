@@ -184,7 +184,7 @@ def _checks():
 #: The submodules, which `__getattr__` must never forward: `from . import vocabulary` reaches the
 #: hook before the submodule is bound on the package, so forwarding it calls the import that called
 #: the hook. `facts/division` records the same trap.
-_SUBMODULES = ("checks", "vocabulary", "misread")
+_SUBMODULES = ("checks", "vocabulary", "misread", "counters")
 
 
 def __getattr__(name):
@@ -197,10 +197,12 @@ def __getattr__(name):
     if name in _SUBMODULES or name.startswith("__"):
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
     import importlib
-    # BOTH SUBMODULES, in the order they were added. `misread` answers what a word is read where an
+    # EVERY SUBMODULE, in the order they were added. `misread` answers what a word is read where an
     # analyser reads it wrongly, which is a different question from `vocabulary`'s and belongs to
     # the same fact: what may be believed about how a name is read.
-    for sub in (".vocabulary", ".misread"):
+    # `counters` answers how a counter is read after the number in front of it, which is the
+    # same question again for the one place the analyser ignores context it was given.
+    for sub in (".vocabulary", ".misread", ".counters"):
         mod = importlib.import_module(sub, __name__)
         if hasattr(mod, name):
             return getattr(mod, name)

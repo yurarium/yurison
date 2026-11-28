@@ -348,9 +348,13 @@ def latin_reading(surface):
     of `jk ス プラッ シュ！`. A reading carries the letters a title actually contains, and the case
     is the title's rather than the analyser's. Full-width letters fold to the same letters, which is
     why `2人はS×S` was always right: its `S` was already half-width and never went through this.
+
+    FULL-WIDTH DIGITS LIKEWISE. A half-width number passes through as itself, and its full-width
+    twin went to the analyser, which reads digits one at a time: ４５分間の魔法使い was stored as
+    `ヨンゴ フンカン`, "four five", beside `45` for the same title spelled half-width.
     """
     folded = unicodedata.normalize("NFKC", surface or "")
-    return folded if folded.isascii() and any(c.isalpha() for c in folded) else None
+    return folded if folded.isascii() and any(c.isalnum() for c in folded) else None
 
 
 def _reading_kind(c, r):
@@ -426,12 +430,18 @@ def analyse(tokenizer, s, mode=None, want_flag=False, prefer_kun=False):
             items.append(text)                      # a bare str marks a compound
         else:
             items.extend(tokenizer.tokenize(text, mode))
+    last = None
     for m in items:
         if isinstance(m, str):
             out.append(("\x00" if (out and out[-1].endswith("\x02")) else "") + COMPOUND_READING[m])
+            last = None
             continue
         surf = m.surface()
         r = m.reading_form()
+        # A COUNTER IS READ AFTER THE NUMBER IN FRONT OF IT, which the analyser does not do: it read
+        # 19日 as カ and 15話 as ハナシ. `facts/reading/counters` has the sound changes.
+        r = _counters().counted(_counters().number(last), surf, r)
+        last = surf
         # A っ DOUBLES THE CONSONANT THAT FOLLOWS IT, so a token ending in one cannot be the end of
         # a word: whatever it doubles is in the next token. Sudachi cuts まっぴるま into まっ and
         # ぴるま and the romaniser wrote what it was handed, `Shiranaima Ppiruma`, a word beginning
@@ -1239,11 +1249,23 @@ def overruled(tokenizer, s, reading, mode=None):
     for key, want in COMPOUND_READING.items():
         if key in str(s or "") and want not in held:
             return True
+    last = None
     for m in tokenizer.tokenize(s, mode):
         want = READING_OVERRIDE.get(m.surface())
         got = kata(m.reading_form() or "")
         if want and got and got != want and got in held:
             return True
+        # THE NUMBER RULES ARE OURS TOO, and a reading written before them holds the analyser's
+        # answer beside the digits it belongs to: `101 カカン`, or `ヨンゴ` where ４５ stands. Matched
+        # with the number in front, because カ alone is in half the readings in the store.
+        n = _counters().number(last)
+        fixed = _counters().counted(n, m.surface(), got)
+        if n is not None and fixed != got and any(f"{n}{g}{got}" in held for g in ("", " ")):
+            return True
+        if (_counters().number(m.surface()) is not None and not m.surface().isascii()
+                and got and got in held):
+            return True
+        last = m.surface()
     return False
 
 
@@ -1300,7 +1322,8 @@ def fill_missing(strings, kind, quiet=False, refresh=False, ruled=None):
              # either side of it. The pre-filter keeps the tokeniser off the whole store; it
              # decides nothing.
              and (any(w in s for w in READING_OVERRIDE)
-                  or any(w in s for w in COMPOUND_READING))
+                  or any(w in s for w in COMPOUND_READING)
+                  or re.search(r"[0-9０-９]", s))
              and (names.get(s) or {}).get("reading_basis") in OVERRULABLE
              and overruled(tok, s, (names.get(s) or {}).get("reading"), modes[0])]
     todo += stale
@@ -1404,6 +1427,13 @@ def latinise(text):
 def _misread():
     """`facts.reading.misread`, imported late for the reason `_roles` is: this module is imported
     by passes that do not have `adapters` on the path until they add it."""
+    from facts import reading
+    return reading
+
+
+def _counters():
+    """`facts.reading`, for how a counter reads after its number. Imported late for the reason
+    `_misread` is."""
     from facts import reading
     return reading
 

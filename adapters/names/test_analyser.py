@@ -165,6 +165,22 @@ def main(s):
                 "and one already carrying いんキャ is not")
         s.check(not p4.overruled(_tk, "光と陰", "ヒカリ ト カゲ", SplitMode.C),
                 "a title the table says nothing about is never stale")
+
+        # A COUNTER IS READ AFTER ITS NUMBER, which the analyser does not do on its own.
+        for src, want in (("おまけの15話", "オマケ ノ 15 ワ"),
+                          ("2016年8月19日発売", "2016 ネン 8 ガツ 19ニチ ハツバイ"),
+                          ("3本目", "3ボンメ"),
+                          ("本当の話", "ホントウ ノ ハナシ")):
+            s.eq(p4.analyse(_tk, src, SplitMode.C), want, f"{src} reads {want}")
+        # AND A FULL-WIDTH NUMBER IS THE NUMBER, not its digits read one at a time.
+        s.eq(p4.analyse(_tk, "４５分間の魔法使い", SplitMode.C), "45 フンカン ノ マホウ ツカイ",
+             "４５ reads as 45")
+        s.check(p4.overruled(_tk, "百合に恋した101日間", "ユリ ニ コイ シタ 101 カカン", SplitMode.C),
+                "a stored reading with the counter misread is stale")
+        s.check(p4.overruled(_tk, "４５分間の魔法使い", "ヨンゴ フンカン ノ マホウ ツカイ", SplitMode.C),
+                "and so is one reading full-width digits one at a time")
+        s.check(not p4.overruled(_tk, "15才", "15サイ", SplitMode.C),
+                "a counter read right is not")
     except ImportError:
         s.skip("sudachipy absent")
 

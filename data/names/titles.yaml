@@ -462,20 +462,19 @@ names:
     en_reviewed: '2026-08-05'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - '12'
-      - null
-    - - 分
-      - ぶん
-    - - のエチュード
-      - null
     note: エチュード is the French étude, a study written to be practised, and 12分 is how long it runs.
-    reading: 12ブン ノ エチュード
+    reading: 12フン ノ エチュード
     reading_at: '2026-08-05'
-    reading_basis: analyser
-    reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading_basis: researched
+    reading_conflicts:
+    - basis: analyser
+      source: sudachi
+      value: 12ブン ノ エチュード
+    reading_note: 12分 is twelve minutes, じゅうにふん, which the analyser read as the 分 of a share, ブン. Corrected
+      on 2026-11-28.
+    reading_reviewed: '2026-08-05'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: false
   14gの逃避行:
     basis: translated
@@ -18069,17 +18068,16 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - すいんぐ!!
-      - null
     note: English written in hiragana.
-    reading: スイン グ ! !
+    reading: スイング!!
     reading_at: '2026-08-06'
-    reading_basis: analyser
-    reading_ordinary: true
+    reading_basis: researched
+    reading_note: すいんぐ is one word, swing, which the analyser parted as スイン グ, and it read the two exclamation
+      marks three times. Corrected on 2026-11-28.
     reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: false
   すいんぐ‼:
     basis: official-jp
@@ -18089,19 +18087,19 @@ names:
     en_source: series-art
     en_source_kind: platform
     en_url: https://deliver.cdn.nicomanga.jp/ogp-images/comics/43052
-    furigana_spans:
-    - - すいんぐ‼
-      - null
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: スイン グ ‼ !
-    reading_at: '2026-08-07'
-    reading_basis: analyser
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading: スイング!!
+    reading_at: '2026-11-11'
+    reading_basis: researched
+    reading_conflicts:
+    - basis: analyser
+      source: sudachi
+      value: スイン グ ‼ !
+    reading_note: すいんぐ is one word, swing, which the analyser parted as スイン グ, and it read the double
+      exclamation mark three times. Corrected on 2026-11-28.
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_refused: The kana spell the English word swing, which the artwork prints as Swing!!, so
       our rendering would be the same word again.
     verified: false
@@ -22676,16 +22674,18 @@ names:
     note: The English phrase spelled out in hiragana, which softens it and slows it down. The card game's
       four of a kind is what it says. The 2 was the volume's number and not the work's, so the English
       no longer carries it either.
-    reading: フォーオブアカインド
+    reading: フォー オブ ア カインド!
     reading_at: '2026-08-10'
     reading_basis: researched
     reading_conflicts:
     - basis: surface
       source: surface
       value: フォーオブアカインド！
-    reading_note: The title is the English phrase four of a kind spelled in hiragana, so the reading is
-      the katakana the same phrase takes. Renaming the work off its volume number made this key new and
-      the analyser read it from scratch, which is what a hiragana spelling of English defeats.
+    - basis: researched
+      source: yurarium
+      value: フォーオブアカインド
+    reading_note: Four of a kind, written in hiragana and read as its four English words. The reading
+      had them as one word, so the romanisation read Fōobuakaindo. Corrected on 2026-11-28.
     reading_reviewed: '2026-08-10'
     reading_source: yurarium
     reading_source_kind: derived
@@ -27644,38 +27644,17 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - アイドル
-      - null
-    - - 総選挙
-      - そうせんきょ
-    - - '4'
-      - null
-    - - 位
-      - い
-    - - だった
-      - null
-    - - 私
-      - わたし
-    - - が
-      - null
-    - - 魔王
-      - まおう
-    - - を
-      - null
-    - - 倒
-      - たお
-    - - すんですか?
-      - null
     note: 総選挙 is a general election and it is what a Japanese idol group calls its fan vote, which is
       the joke.
-    reading: アイドル ソウセンキョ 4イダッタ ワタシ ガ マオウ ヲ タオス ンデス カ ?
-    reading_at: '2026-08-05'
-    reading_basis: analyser
-    reading_ordinary: true
+    reading: アイドル ソウセンキョ 4イ ダッタ ワタシ ガ マオウ ヲ タオスンデス カ?
+    reading_at: '2026-08-06'
+    reading_basis: researched
+    reading_note: ん belongs to the word before it, and the analyser split it off as a word of its own,
+      and it closed 4位 up against だった. Corrected on 2026-11-28.
     reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: false
   アイドル総選挙4位だった私が魔王を倒すんですか？:
     basis: romaji
@@ -33687,27 +33666,17 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - サキュバス
-      - null
-    - - 卒業
-      - そつぎょう
-    - - 試験
-      - しけん
-    - - が
-      - null
-    - - 難関
-      - なんかん
-    - - すぎるんだが!?
-      - null
     note: 難関 is the barrier that is hard to get past, used of entrance examinations. んだが trails off in
       complaint, which the English question and exclamation together carry.
-    reading: サキュバス ソツギョウ シケン ガ ナンカン スギル ンダガ ! ?
+    reading: サキュバス ソツギョウ シケン ガ ナンカン スギルンダガ!?
     reading_at: '2026-08-06'
-    reading_basis: analyser
+    reading_basis: researched
+    reading_note: ん belongs to the word before it, and the analyser split it off as a word of its own.
+      Corrected on 2026-11-28.
     reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: false
   サクラ*ナデシコ:
     basis: translated
@@ -52091,27 +52060,20 @@ names:
     en_reviewed: '2026-10-17'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 先輩
-      - せんぱい
-    - - 付
-      - つ
-    - - き
-      - null
-    - - 合
-      - あ
-    - - ってるんですか？
-      - null
     note: The title is the newspaper club's question about whether the drama club's prince and princess
       are dating. The BOOK☆WALKER page gives no English title, so this is a direct translation.
-    reading: センパイ ツキアッテル ンデス カ？
-    reading_at: '2026-10-15'
-    reading_basis: analyser
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
-    reading_source_kind: analyser
+    reading: センパイ ツキアッテルンデス カ?
+    reading_at: '2026-10-17'
+    reading_basis: researched
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: センパイ ツキアッテル ンデス カ？
+    reading_note: ん belongs to the word before it, and the analyser split it off as a word of its own.
+      Corrected on 2026-11-28.
+    reading_reviewed: '2026-10-17'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: false
   光の魔法菓子と婚約破棄～少女の魔法菓子が令嬢を魅了する～:
     basis: translated
@@ -52475,7 +52437,8 @@ names:
       them outright, and the synopsis supports the scheming reading: Cecilia marries the demon lord to
       stop humanity being wiped out and finds the demon lord has a secret. 切り札 is the trump card, kept
       as a card so the gamble survives.'
-    reading: コウシャク レイジョウ ノ ロウラク ミッション
+    reading: コウシャク レイジョウ ノ ロウラク ミッション ～ マオウ ト ノ セイリャク ケッコン ガ、 ジンルイ サイゴ ノ キリフダ デス!… ッテ、 マオウ ガ オンナノコ ノ バアイ
+      ワ ドウスレバ イイ ノ デスカ!? ～
     reading_at: '2026-08-04'
     reading_basis: researched
     reading_conflicts:
@@ -52483,9 +52446,12 @@ names:
       source: sudachi
       value: コウシャク レイジョウ ノ ロウラク ミッション ～ マオウ ト ノ セイリャク ケッコン ガ、 ジンルイ サイゴ ノ キリフダデス！…．． ッテ、 マオウ ガ オンナノコ ノ
         バアイ ワ ドウ スレバ イイ ノデス カ！？ ～
-    reading_note: 公爵令嬢 is the duke's daughter, コウシャク レイジョウ, and 籠絡 is ロウラク, winning somebody over. Both
-      are ordinary compounds with one reading each, and what the analyser could not do is say so with
-      anything behind it.
+    - basis: researched
+      source: yurarium
+      value: コウシャク レイジョウ ノ ロウラク ミッション
+    reading_note: The whole title. The reading written on 2026-08-04 covered only 公爵令嬢の籠絡ミッション, and the
+      subtitle romanised as nothing. 公爵令嬢 is the duke's daughter, コウシャク レイジョウ, and 籠絡 is ロウラク, winning
+      somebody over. Corrected on 2026-11-28.
     reading_reviewed: '2026-08-04'
     reading_source: yurarium
     reading_source_kind: derived
@@ -53028,23 +52994,15 @@ names:
     en_reviewed: '2026-08-05'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 凛
-      - りん
-    - - としてカレンな
-      - null
-    - - 花
-      - はな
-    - - のように
-      - null
     note: カレン is 可憐, delicate and lovely, written in katakana so that it reads as the name Karen too.
-    reading: リント シテ カレ ンナ ハナ ノ ヨウニ
+    reading: リン ト シテ カレンナ ハナ ノ ヨウニ
     reading_at: '2026-08-05'
-    reading_basis: analyser
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading_basis: researched
+    reading_note: 凛として is リン ト シテ and カレンな is one word, which the analyser parted as カレ ンナ. Corrected
+      on 2026-11-28.
+    reading_reviewed: '2026-08-05'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: false
   凪の果てにて:
     basis: translated
@@ -53447,33 +53405,17 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 剣士
-      - けんし
-    - - を
-      - null
-    - - 目指
-      - めざ
-    - - して
-      - null
-    - - 入学
-      - にゅうがく
-    - - したのに
-      - null
-    - - 魔法
-      - まほう
-    - - 適性
-      - てきせい
-    - - 9999なんですけど!?
-      - null
     note: なんですけど!? is the complaint of somebody whose plan has gone sideways in a way nobody will acknowledge,
       which the English carries with but and the question mark.
-    reading: ケンシ ヲ メザシテ ニュウガク シタ ノ ニ マホウ テキセイ 9999ナ ンデスケド ! ?
+    reading: ケンシ ヲ メザシテ ニュウガク シタノニ マホウ テキセイ 9999 ナンデスケド!?
     reading_at: '2026-08-06'
-    reading_basis: analyser
+    reading_basis: researched
+    reading_note: 'ん belongs to the word before it, and the analyser split it off as a word of its own:
+      `9999ナ ンデスケド`. Corrected on 2026-11-28.'
     reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: false
   剣道娘は異世界でも斬り結ぶ【タテスク】:
     basis: translated
@@ -56002,27 +55944,19 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 君
-      - きみ
-    - - と
-      - null
-    - - 過
-      - す
-    - - ごす365
-      - null
-    - - 日
-      - か
-    - - を
-      - null
     note: 過ごす is spending time, so the days are lived through rather than counted. The trailing を leaves
       the sentence open, which English cannot mark, so the phrase stands as a noun.
-    reading: キミ ト スゴス 365カ ヲ
+    reading: キミ ト スゴス 365ニチ ヲ
     reading_at: '2026-08-06'
-    reading_basis: analyser
-    reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading_basis: researched
+    reading_conflicts:
+    - basis: analyser
+      source: sudachi
+      value: キミ ト スゴス 365カ ヲ
+    reading_note: 365日 is days counted, にち, which the analyser read as the カ of 三日. Corrected on 2026-11-28.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: false
   君と青と春の欠片:
     basis: translated
@@ -56248,26 +56182,16 @@ names:
     en_source: series-art
     en_source_kind: platform
     en_url: https://cdn-img.ichicomi.com/public/series-thumbnail/2551460909791966658-dd2c5edde911af07e6505e235e281e49?1780365117
-    furigana_spans:
-    - - 君
-      - きみ
-    - - のせいなんだから、
-      - null
-    - - 責任
-      - せきにん
-    - - とってよね。
-      - null
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: キミ ノ セイナ ンダカラ、 セキニン トッテ ヨ ネ。
-    reading_at: '2026-08-05'
-    reading_basis: analyser
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_ordinary: true
+    reading: キミ ノ セイナンダカラ、 セキニン トッテ ヨ ネ。
+    reading_at: '2026-11-11'
+    reading_basis: researched
+    reading_note: ん belongs to the word before it, and the analyser split it off as a word of its own.
+      Corrected on 2026-11-28.
     reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_note: Our own rendering, which stood here until the series art was read.
     verified: false
   君のためのカーテンコール:
@@ -62382,29 +62306,20 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 実
-      - じつ
-    - - は
-      - null
-    - - 私
-      - わたし
-    - - 男
-      - おとこ
-    - - の
-      - null
-    - - 子
-      - こ
-    - - なんだ！
-      - null
     note: 実は opens a confession, the word used to introduce what has been held back. なんだ is the explanatory
       ending said to somebody owed the explanation.
-    reading: ジツ ワ ワタシ オトコノコナ ンダ！
+    reading: ジツ ワ ワタシ オトコノコナンダ!
     reading_at: '2026-08-06'
-    reading_basis: analyser
-    reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading_basis: researched
+    reading_conflicts:
+    - basis: analyser
+      source: sudachi
+      value: ジツ ワ ワタシ オトコノコナ ンダ！
+    reading_note: ん belongs to the word before it, and the analyser split it off as a word of its own.
+      Corrected on 2026-11-28.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: false
   実乃莉ちゃんのカメラ:
     basis: translated
@@ -68797,20 +68712,16 @@ names:
     en_source: mediaarts-db
     en_source_kind: bibliography
     en_url: https://mediaarts-db.artmuseums.go.jp/id/C451817
-    furigana_spans:
-    - - 愛
-      - あい
-    - - されてもいいんだよ
-      - null
     note: The parallel title MADB records after ' = ', which ISBD transcribes from the book's own title
       page. The publisher printed this English name; the bibliography copied it.
-    reading: アイサレテ モ イイ ンダ ヨ
-    reading_at: '2026-08-05'
-    reading_basis: analyser
-    reading_ordinary: true
+    reading: アイサレテ モ イインダ ヨ
+    reading_at: '2026-08-07'
+    reading_basis: researched
+    reading_note: ん belongs to the word before it, and the analyser split it off as a word of its own.
+      Corrected on 2026-11-28.
     reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-07'
+    reading_source_kind: derived
     translation_note: Our own rendering, kept beside the attested one because EN_ORDER is the reader's
       to set and a reader who moves the work's own English down is asking for exactly this form. It was
       a second entry under the same key until 2026-08-10, one quoted and one bare, so YAML kept whichever
@@ -76266,42 +76177,21 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 殺
-      - ころ
-    - - し
-      - null
-    - - 殺
-      - ころ
-    - - され
-      - null
-    - - 三角
-      - さんかく
-    - - 関係
-      - かんけい
-    - - に
-      - null
-    - - 私
-      - わたし
-    - - が
-      - null
-    - - 今
-      - いま
-    - - から
-      - null
-    - - 入
-      - はい
-    - - るんですか？
-      - null
     note: 'The synopsis backs the title''s alarm precisely: a girl missing the first month of high school
       to a hospital stay works up the courage to approach the only three-person friend group left, which
       turns out to be a viciously contested, partly non-human yuri love triangle.'
-    reading: コロシ コロサレ サンカク カンケイ ニ ワタシ ガ イマ カラ ハイル ンデス カ？
-    reading_at: '2026-08-05'
-    reading_basis: analyser
-    reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading: コロシ コロサレ サンカク カンケイ ニ ワタシ ガ イマ カラ ハイルンデス カ?
+    reading_at: '2026-08-04'
+    reading_basis: researched
+    reading_conflicts:
+    - basis: analyser
+      source: sudachi
+      value: コロシ コロサレ サンカク カンケイ ニ ワタシ ガ イマ カラ ハイル ンデス カ？
+    reading_note: ん belongs to the word before it, and the analyser split it off as a word of its own.
+      Corrected on 2026-11-28.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: false
   毎月庭つき大家つき:
     basis: official-jp
@@ -83803,41 +83693,16 @@ names:
     en_source: series-art
     en_source_kind: platform
     en_url: https://cdn.comic-walker.com/integration/cdpf/resources/001401/5eb591fc-883c-4dc8-9490-3ef8b5d4abbe.jpg
-    furigana_spans:
-    - - 百合華
-      - ゆりか
-    - - のスパイ
-      - null
-    - - 学校
-      - がっこう
-    - - 　
-      - null
-    - - 入学
-      - にゅうがく
-    - - したら
-      - null
-    - - 快楽
-      - かいらく
-    - - 拷問
-      - ごうもん
-    - - に
-      - null
-    - - 耐
-      - た
-    - - える
-      - null
-    - - 訓練
-      - くんれん
-    - - ばかりなんですが!?
-      - null
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: ユリカ ノ スパイ ガッコウ 　 ニュウガク シタラ カイラク ゴウモン ニ タエル クンレン バカリナ ンデスガ ! ?
-    reading_at: '2026-08-05'
-    reading_basis: analyser
+    reading: ユリカ ノ スパイ ガッコウ ニュウガク シタラ カイラク ゴウモン ニ タエル クンレン バカリナンデスガ!?
+    reading_at: '2026-11-11'
+    reading_basis: researched
+    reading_note: ん belongs to the word before it, and the analyser split it off as a word of its own.
+      Corrected on 2026-11-28.
     reading_pass: 4
-    reading_source: sudachi
-    reading_source_kind: analyser
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_note: Our own rendering, which stood here until the series art was read. 百合華 is stated
       in the platform's own furigana as ユリカ, Yurika, the coined name of the spy academy itself, kept as
       a name; the rest of this long, explanatory-style title translates plainly, backed by the synopsis's
@@ -92717,26 +92582,21 @@ names:
     en_reviewed: '2026-11-21'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 血
-      - ち
-    - - も
-      - null
-    - - 涙
-      - なみだ
-    - - もある‼︎
-      - null
     note: The title turns the set phrase 血も涙もない (heartless, literally having neither blood nor tears)
       into its positive form, so the speaker is claiming to be warm and compassionate. The となりのヤングジャンプ
       episode page gives no English title or synopsis, so the rendering rests on the phrase itself.
-    reading: チ モ ナミダ モ アル ‼!︎
+    reading: チ モ ナミダ モ アル!!
     reading_at: '2026-11-21'
-    reading_basis: analyser
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
-    reading_source_kind: analyser
+    reading_basis: researched
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: チ モ ナミダ モ アル ‼!︎
+    reading_note: ‼ is two exclamation marks. The analyser read it twice over, `‼!`, and kept an invisible
+      variation mark after it. Corrected on 2026-11-28.
+    reading_reviewed: '2026-11-21'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: false
   行進子犬に恋文を:
     basis: translated
@@ -93813,17 +93673,21 @@ names:
     en_source_kind: derived
     note: 攻略 is winning somebody round, the word a dating game uses for a route. 豹藤 is a surname and the
       row showed it glued into Hyōdōsanhaotoshitai, which is the analyser reading no boundaries.
-    reading: ヒョウドウサンハオトシタイ
+    reading: ヒョウドウ サン ワ オトシタイ
     reading_at: '2026-08-10'
     reading_basis: stated
     reading_conflicts:
     - basis: stated
       source: title-furigana
       value: ヒョウ フジサン ワ オト シタイ
+    - basis: stated
+      value: ヒョウドウサンハオトシタイ
     reading_note: BOOK☆WALKER's own page for this work carries the reading in its keywords field, beside
       the title. The shop is the publisher's retail arm and the string is the yomi registered for the
       edition. The publisher's blurb on the same page glosses 豹藤（ひょうどう） in running text, which is the
       same reading written a second way. It replaces 'ヒョウ フジサン ワ コウリャク シタイ', which no source had stated.
+      The shop writes it closed up, ヒョウドウサンハオトシタイ, and the division into words and the particle は read
+      ワ are ours, made on 2026-11-28 so the romanisation does not run it together.
     reading_reviewed: '2026-08-10'
     reading_source_kind: platform
     reading_url: https://bookwalker.jp/de640f54a8-0664-4c88-8643-7379f85af56d/

@@ -133,6 +133,24 @@ def as_written(s):
     s.eq(r.romanise("ミヤハラ ミヤコ", kind=r.PERSON, surface="宮原都!"), "Miyahara Miyako",
          "and a personal name takes none")
 
+    # A NUMBER AND ITS COUNTER ARE ONE WORD, glued in the reading or spaced.
+    s.eq(r.romanise("15サイ", surface="15才"), "15-sai", "an age")
+    s.eq(r.romanise("2016 ネン 9 ガツ ゴウ", surface="2016年9月号"), "2016-nen 9-gatsu Gō",
+         "a spaced reading joins the same way")
+    s.eq(r.romanise("ソノ コ ノ 2ツ ウエ", surface="その子の2つ上"), "Sono Ko no 2-tsu Ue",
+         "つ is a counter")
+    s.eq(r.romanise("エイティエイト ヲ 2 デ ワッテ", surface="エイティエイトを2で割って"),
+         "Eitieito o 2 de Watte", "a particle after a number is not a counter")
+    s.eq(r.romanise("キョウ ノ 10 ページ", surface="今日の10ページ"), "Kyō no 10 Pēji",
+         "nor is a katakana word")
+    s.eq(r.romanise("10 ページ ノ 3 フン", surface="10ページの3分"), "10 Pēji no 3-fun",
+         "each number is judged where it stands")
+    s.eq(r.romanise("（2016 ネン 8 ガツ）", surface="(2016年8月)"), "(2016-nen 8-gatsu)",
+         "a bracket the reading glues to the number")
+    s.eq(r.romanise("40 ハラ", surface="40原"), "40 Hara", "a kanji that is not a counter stays apart")
+    s.eq(r.romanise("2 オコル アネ", surface="2怒る姉"), "2 Okoru Ane", "and so does a verb")
+    s.eq(r.romanise("15サイ"), "15Sai", "and with no surface nothing says it is a counter")
+
 
 if __name__ == "__main__":
     raise SystemExit(testkit.run(main, pathlib.Path(__file__).name))

@@ -105,6 +105,67 @@ def _as_written(reading, cased, surface=None):
     return " ".join(got)
 
 
+#: The counters a title writes after a number, by their first character. A LIST AND NOT A SCRIPT
+#: TEST, because any kanji let 2222楠 and 40原 (names) and 2怒る (a verb) through as counters.
+#: A counter missing here prints as it did before, spaced or glued; add it when one is seen.
+_COUNTER = re.compile(
+    "[才歳年月日週時分秒回話巻章幕部期号人名枚本冊杯匹頭個件階位番倍円度点歩夜皿服滴食輪限集"
+    "頁代周曲作編発組通票色泊着戦勝敗試問局区丁席面段層羽台機隻軒粒錠袋箱足体首"
+    "つヶケ]")
+_KANA_START = re.compile(r"^[\u3040-\u30ff]")
+
+
+def _counted(reading, cased, surface=None):
+    """`cased` with each number joined to its counter, `15-sai` and `2016-nen 9-gatsu`.
+
+    A NUMBER AND ITS COUNTER ARE ONE WORD, and the romanisation printed them two ways and neither
+    readable: `15Sai` where the reading glued them and `2016 Nen` where it spaced them. The
+    counter takes a hyphen and no capital, as Hepburn writes an age or a date.
+
+    ONLY THE SURFACE SAYS WHICH KANA FOLLOWING A NUMBER IS A COUNTER. A reading spells 2で割って
+    and 15才 the same way, digits and then kana, and `de` is a particle. A counter is one of
+    `_COUNTER` directly after the digits; hiragana words (1いいね), katakana words (10ページ) and
+    other kanji (40原) stay as they are. Matched word for word, as `_as_written` is.
+    """
+    if not surface:
+        return cased
+    words, out = reading.split(), cased.split(" ")
+    if len(words) != len(out):
+        return cased
+    flat = unicodedata.normalize("NFKC", surface)
+
+    # READ FORWARD THROUGH THE SURFACE, so a number written twice is judged at each place.
+    at, got, i = 0, [], 0
+    while i < len(words):
+        w, o = words[i], out[i]
+        # A BRACKET MAY OPEN ON THE NUMBER, `(2016 ネン` and `【4 ガツ`, and it is kept as it came.
+        m = re.match(r"^[^\w\s]*(\d+)(.*)$", w)
+        body = o.lstrip(_OPENS + "（【「『［〔")
+        pre = o[:len(o) - len(body)]
+        if not m or not body.startswith(m.group(1)):
+            got.append(o)
+            i += 1
+            continue
+        num, rest = m.groups()
+        o = body
+        hit = re.compile(rf"(?<!\d){num}(?!\d)").search(flat, at)
+        counted = bool(hit) and _COUNTER.match(flat, hit.end()) is not None
+        if hit:
+            at = hit.end()
+        if counted and rest and _KANA_START.match(rest) and o.startswith(num):
+            tail = o[len(num):]
+            got.append(f"{pre}{num}-{tail[:1].lower()}{tail[1:]}")
+        elif (counted and not rest and i + 1 < len(words) and _KANA_START.match(words[i + 1])
+              and o == num):
+            nxt = out[i + 1]
+            got.append(f"{pre}{num}-{nxt[:1].lower()}{nxt[1:]}")
+            i += 1
+        else:
+            got.append(pre + o)
+        i += 1
+    return " ".join(got)
+
+
 def _closed_up(text, surface=None):
     """`text` with punctuation sitting against its word, the way English prints it.
 
@@ -162,6 +223,7 @@ def romanise(reading, style="macron", kind=TITLE, surface=None):
         return reading
     spelled = _kana.romanise(reading, style)
     cased = _as_written(reading, _kana.title_case(spelled, particles=(kind == TITLE)), surface)
+    cased = _counted(reading, cased, surface)
     return _ends_as_written(_closed_up(normalise(cased), surface), surface, kind)
 
 

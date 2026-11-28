@@ -1051,7 +1051,7 @@ def _load_all(db, source, put, counts, refused):
             if r.get("reading"):
                 for _style, _value in _romanmod.styles(
                         r["reading"], _romanmod.PERSON if surface_kind[f] == "author"
-                        else _romanmod.TITLE).items():
+                        else _romanmod.TITLE, name).items():
                     if _value and _style in ("plain", "macron", "double"):
                         put("INSERT OR IGNORE INTO romanisation (surface, record, style, value)"
                             " VALUES (?,(SELECT id FROM name_record WHERE kind = ? AND"

@@ -25,6 +25,9 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "names"))
 
+import re                                                               # noqa: E402
+import unicodedata                                                      # noqa: E402
+
 import kana as _kana                                                    # noqa: E402
 
 STYLES = ("macron", "double", "plain")
@@ -58,11 +61,77 @@ def normalise(text):
     return _p4.latinise(text)
 
 
-def romanise(reading, style="macron", kind=TITLE):
+#: Script a reading writes as kana or kanji. A word with none of it was never romanised.
+_JAPANESE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uff66-\uff9f]")
+
+#: Punctuation that closes on the word before it, and that opens on the word after it.
+_CLOSES = r",.!?:;)\]}…”’"
+_OPENS = r"(\[{“‘"
+
+
+def _as_written(reading, cased, surface=None):
+    """`cased` with every word the title writes in Latin letters spelled as the title writes it.
+
+    A TITLE'S OWN ENGLISH IS NOT OURS TO CAPITALISE. SRG!! My sister is a reincarnated elf from a
+    game!? romanised as `My Sister Is A Reincarnated Elf From A Game!?`, and Avalon's `Towards the
+    happiness, with you.` as `Towards The Happiness , With You .`. Those words were never kana, so
+    the casing rule has nothing to say about them.
+
+    THE CASE COMES FROM THE SURFACE AND NOT THE READING, because an analyser's reading lower-cases
+    Latin: MURCIÉLAGO is held as `murciélago`. A word the surface does not hold, or a call with no
+    surface, keeps the cased form. Matched word for word, which holds because the kana step keeps
+    the reading's spacing; where the counts differ the cased string is returned as it was.
+    """
+    if not surface:
+        return cased
+    words, out = reading.split(), cased.split(" ")
+    if len(words) != len(out):
+        return cased
+    flat = unicodedata.normalize("NFKC", surface)
+    low = flat.lower()
+    got = []
+    for w, o in zip(words, out):
+        if any(c.isalpha() for c in w) and not _JAPANESE.search(w):
+            n = unicodedata.normalize("NFKC", w)
+            at = low.find(n.lower())
+            if at >= 0:
+                got.append(flat[at:at + len(n)])
+                continue
+        got.append(o)
+    return " ".join(got)
+
+
+def _closed_up(text, surface=None):
+    """`text` with punctuation sitting against its word, the way English prints it.
+
+    A READING IS DIVIDED AT EVERY SYMBOL, so the romanisation printed `Shō to , Rei`, `Curse . :`
+    and `( Watashi ni )`. Closing punctuation takes no space before it and an opening bracket none
+    after. A full stop, an apostrophe or a hyphen between two words closes up on both sides only
+    where the title itself writes them joined, `SSSS.GRIDMAN`, `Girl's` and `AND-ONE!!`, which only
+    the surface can say: a reading divides `T.T` and `Rabāzu. Next` the same way, and a hyphen
+    standing between a title's two halves is printed spaced.
+    """
+    if not text:
+        return text
+    t = re.sub(rf"\s+([{_CLOSES}])", r"\1", text)
+    t = re.sub(rf"([{_OPENS}])\s+", r"\1", t)
+    if surface:
+        flat = unicodedata.normalize("NFKC", surface).lower()
+
+        def join(m):
+            a, p, b = m.group(1), m.group(2), m.group(3)
+            return f"{a}{p}{b}" if f"{a}{p}{b}".lower() in flat else m.group(0)
+        t = re.sub(r"(?<![A-Za-z0-9])([A-Za-z0-9]+)(\.) ([A-Za-z0-9]+)", join, t)
+        t = re.sub(r"(?<![A-Za-z0-9])([A-Za-z0-9]+) ?(['’-]) ?([A-Za-z0-9]+)", join, t)
+    return t
+
+
+def romanise(reading, style="macron", kind=TITLE, surface=None):
     """A kana reading as Latin script, in one style, capitalised for what it names.
 
     `style` is one of STYLES and decides only how a long vowel is written (NAMES-PLAN section 8.1).
     `kind` is PERSON or TITLE and decides only whether a particle may be lower-cased.
+    `surface` is the name as written, which only says where a full stop joins two words.
     """
     if style not in STYLES:
         raise ValueError(f"style must be one of {STYLES}, not {style!r}")
@@ -71,17 +140,17 @@ def romanise(reading, style="macron", kind=TITLE):
     if not reading:
         return reading
     spelled = _kana.romanise(reading, style)
-    cased = _kana.title_case(spelled, particles=(kind == TITLE))
-    return normalise(cased)
+    cased = _as_written(reading, _kana.title_case(spelled, particles=(kind == TITLE)), surface)
+    return _closed_up(normalise(cased), surface)
 
 
-def styles(reading, kind=TITLE):
+def styles(reading, kind=TITLE, surface=None):
     """All three styles of one reading, which is the shape the build ships to the browser.
 
     The browser holds all three because the style is the reader's choice and none of the three is
     derivable from the others: Yūri, Yuuri and Yuri all come from the kana and none from each other.
     """
-    return {s: romanise(reading, s, kind) for s in STYLES}
+    return {s: romanise(reading, s, kind, surface) for s in STYLES}
 
 
 def _checks():

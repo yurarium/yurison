@@ -17,6 +17,7 @@ from facts import romanisation as r                                     # noqa: 
 
 
 def main(s):
+    as_written(s)
     # THE THREE STYLES DISAGREE ABOUT ONE THING, which is how a long vowel is written. Anything
     # else differing between them is a fault, and this is the shape the browser ships.
     s.eq(r.romanise("ユウリ", "macron"), "Yūri", "macron writes a long vowel with a macron")
@@ -85,6 +86,39 @@ def main(s):
     for kind in ("titles", "authors", "publishers", "credit_parts", "phrases"):
         ctx = {"names_shipped": {kind: {"x": {"romaji": {"macron": "ミ"}}}}}
         s.eq(c.kana_left_in_a_romanisation(ctx), 1, f"{kind} is looked at")
+
+
+def as_written(s):
+    # A TITLE'S OWN ENGLISH KEEPS ITS CASE, taken from the surface because a reading may lower-case it.
+    rd = "SRG!!   My   sister   is   a   game!? ～ ゲーム カラ テンセイ ～"
+    sf = "SRG!! My sister is a game!?～ゲームから転生～"
+    s.eq(r.romanise(rd, surface=sf), "SRG!! My sister is a game!? ~ Gēmu kara Tensei ~",
+         "the English half reads as the title writes it")
+    s.eq(r.romanise(rd), "SRG!! My Sister Is A Game!? ~ Gēmu kara Tensei ~",
+         "and with no surface nothing says how it is written, so it is cased as before")
+    s.eq(r.romanise("murciélago - ムルシエラゴ -", surface="MURCIÉLAGO-ムルシエラゴ-"),
+         "MURCIÉLAGO - Murushierago -", "a reading that lower-cased the Latin takes the surface's case")
+    s.eq(r.romanise("murciélago", surface="何か別の"), "Murciélago",
+         "a word the surface does not hold is cased by the rule")
+
+    # PUNCTUATION SITS AGAINST ITS WORD.
+    s.eq(r.romanise("ショー ト 、 レイ", surface="しょーと、れい"), "Shō to, Rei", "no space before a comma")
+    s.eq(r.romanise("カレシ ノ オンナトモダチ ( ワタシ ニ )"), "Kareshi no Onnatomodachi (Watashi ni)",
+         "none inside a bracket, and the surface is not needed for that")
+    s.eq(r.romanise("Avalon : Towards the happiness , with you . : コウフク",
+                    surface="Avalon:Towards the happiness, with you.:幸福"),
+         "Avalon: Towards the happiness, with you.: Kōfuku", "nor before a colon or a full stop")
+
+    # A FULL STOP, APOSTROPHE OR HYPHEN JOINS TWO WORDS ONLY WHERE THE TITLE JOINS THEM.
+    s.eq(r.romanise("SSSS . GRIDMAN コミック", surface="SSSS.GRIDMANコミック"), "SSSS.GRIDMAN Komikku",
+         "SSSS.GRIDMAN is one word")
+    s.eq(r.romanise("T . T ラバーズ 。", surface="T.Tラバーズ。"), "T.T Rabāzu.", "and so is T.T")
+    s.eq(r.romanise("Girl ' s Best Time .", surface="Girl's Best Time."), "Girl's Best Time.",
+         "an apostrophe the title writes inside a word")
+    s.eq(r.romanise("AND - ONE !!", surface="AND-ONE!!"), "AND-ONE!!", "a hyphen likewise")
+    s.eq(r.romanise("Long way to go - メイド", surface="Long way to go-メイド"), "Long way to go - Meido",
+         "a hyphen between a title's two halves stays spaced")
+    s.eq(r.romanise("T . ラバーズ", surface="T. ラバーズ"), "T. Rabāzu", "and a full stop the title spaces stays spaced")
 
 
 if __name__ == "__main__":

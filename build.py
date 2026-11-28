@@ -2789,7 +2789,7 @@ def load_names():
             # whose reading romanised cleanly could still ship its Japanese punctuation — ｜ in
             # コミックオギャー)｜… survived every pass because this one output skipped the step.
             out["romaji"] = _romanisation.styles(
-                rd, _romanisation.PERSON if is_person else _romanisation.TITLE)
+                rd, _romanisation.PERSON if is_person else _romanisation.TITLE, k_ja)
             # A NAME ROMANISED AS ONE WORD BECAUSE NOTHING SAYS WHERE IT DIVIDES. 太陽まりい is
             # filed タイヨウマリイ by the media-arts catalogue, which is correct and closed up, so
             # the romanisation came out `Taiyōmarii` and the person is 太陽 まりい.

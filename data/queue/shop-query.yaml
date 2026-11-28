@@ -37,14 +37,14 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-11-28
+retrieved: 2026-11-29
 key: work_url
 counts:
-  hits_agreeing_on_a_creator: 271
+  hits_agreeing_on_a_creator: 272
   hits_on_the_title_alone: 116
-  hits_stating_a_print_edition_date: 222
-  works_asked: 972
-  works_with_a_hit: 292
+  hits_stating_a_print_edition_date: 223
+  works_asked: 973
+  works_with_a_hit: 293
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
     id: "w03552"
@@ -3662,6 +3662,22 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query answered nothing"
+  - work_url: "https://comic-walker.com/detail/KC_008561_S"
+    id: "w03569"
+    work: "保健室とふたり"
+    author: "織田樹"
+    platform: "カドコミ"
+    query: "author"
+    retrieved: "2026-11-29"
+    hits:
+      - series_url: null
+        title_listed: "保健室とふたり 1"
+        shop_author: "織田樹"
+        imprint: "MFC キューンシリーズ"
+        publisher: "KADOKAWA"
+        printed: "2026/8/27"
+        agreement: "creator"
+        completed_marker: false
   - work_url: "https://comic-walker.com/detail/KC_008577_S"
     id: "w00324"
     work: "ベリアル"

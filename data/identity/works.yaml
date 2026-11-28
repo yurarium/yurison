@@ -23353,18 +23353,6 @@ works:
       - anchor: "web:https://tonarinoyj.jp/series/12207421984544055916/first_episode"
         basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984544056494 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984544055916, so the platform places this chapter in series 12207421984544055916, and the og:title there names the work: [テーマ読切：おねえさん] ♡劇薬お姉さん♡ - 間瀬もえ | となりのヤングジャンプ. https://tonarinoyj.jp/series/12207421984544055916/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
         retrieved: 2026-11-26
-
-# Related works. A relation and not a merge: whether a one-shot beside a
-# serialisation is a distinct work, an instalment the run absorbed, or a story a
-# later chapter retells differs case by case, and relating them says what the
-# evidence supports. Continuations belong here too, citrus and citrus+ among them.
-#
-# `precedes` is optional and is set by hand. It is NOT derived from the dates we
-# hold, because those carry import stamps in exactly the cases where order matters:
-# 超深宇宙より愛をこめて's 読み切り版 has one date, 2025-08-08, which is the day
-# 一迅プラス imported its catalogue, while the serialisation's real start of
-# 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
-# one-shot after the run it came before.
   - id: w03565
     title: "不倫男殺す同盟"
     anchors:
@@ -23395,6 +23383,23 @@ works:
     title: "保健室とふたり"
     anchors:
       - "web:https://comic-walker.com/detail/KC_008561_S"
+      - "madb:madb-t-dc852b753d59"
+    attached:
+      - anchor: "madb:madb-t-dc852b753d59"
+        basis: "保健室とふたり lists no collected volume on its own platform page, and bookwalker.jp answers the author query with , whose credit shares a person with the credit this database holds. The bibliography's record for that title agrees on a person as well, so the serialisation and the book run are one work."
+        retrieved: 2026-11-21
+
+# Related works. A relation and not a merge: whether a one-shot beside a
+# serialisation is a distinct work, an instalment the run absorbed, or a story a
+# later chapter retells differs case by case, and relating them says what the
+# evidence supports. Continuations belong here too, citrus and citrus+ among them.
+#
+# `precedes` is optional and is set by hand. It is NOT derived from the dates we
+# hold, because those carry import stamps in exactly the cases where order matters:
+# 超深宇宙より愛をこめて's 読み切り版 has one date, 2025-08-08, which is the day
+# 一迅プラス imported its catalogue, while the serialisation's real start of
+# 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
+# one-shot after the run it came before.
 related:
   - a: w00156
     b: w00486

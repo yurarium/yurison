@@ -15,7 +15,7 @@ source: shop-query
 role: print-edition-join
 retrieved: 2026-11-21
 record_type: shop_query_join
-joins_total: 169
+joins_total: 170
 joins:
   - anchor: "madb:madb-t-6c54cd5e15dc"
     id: "w00697"
@@ -455,6 +455,12 @@ joins:
     retrieved: 2026-11-21
     basis: >-
       らぶぶいっ！ lists no collected volume on its own platform page, and bookwalker.jp answers the author query with , whose credit shares a person with the credit this database holds. The bibliography's record for that title agrees on a person as well, so the serialisation and the book run are one work.
+  - anchor: "madb:madb-t-dc852b753d59"
+    id: "w03569"
+    work: "保健室とふたり"
+    retrieved: 2026-11-21
+    basis: >-
+      保健室とふたり lists no collected volume on its own platform page, and bookwalker.jp answers the author query with , whose credit shares a person with the credit this database holds. The bibliography's record for that title agrees on a person as well, so the serialisation and the book run are one work.
   - anchor: "madb:madb-t-30f59d9b87d3"
     id: "w00053"
     work: "あきらかに年齢を詐称している女子高生VTuber"

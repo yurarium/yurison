@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-11-28
+retrieved: 2026-11-29
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -21,15 +21,15 @@ platforms_missing:
     works: 3
   - platform: "COMICリュウライブ"
     works: 3
-  - platform: "COMIC ポルタ"
-    works: 2
   - platform: "マンガPark"
+    works: 2
+  - platform: "COMIC ポルタ"
     works: 2
   - platform: "comicブースト"
     works: 2
-  - platform: "ゴラクエッグ"
-    works: 1
   - platform: "pixivコミックマガジン"
+    works: 1
+  - platform: "ゴラクエッグ"
     works: 1
   - platform: "きら星ポータル"
     works: 1
@@ -280,7 +280,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_009359_S"
     antenna_id: "208406"
-    tags: ["百合", "恋愛"]
+    tags: ["最近のコメント数"]
   - title: "人妻教師が教え子の女子高生にドはまりする話"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006978_S"
@@ -295,7 +295,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_002798_S"
     antenna_id: "113349"
-    tags: ["最近のコメント数"]
+    tags: ["料理・グルメ", "百合", "実写化", "ぽっちゃり"]
   - title: "ニニンがシノブ伝ぷらす"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_003297_S"
@@ -340,7 +340,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006725_S"
     antenna_id: "190110"
-    tags: ["最近のコメント数"]
+    tags: ["女子高生", "青春", "転生", "百合"]
   - title: "拝啓、在りし日に咲く花たちへ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006092_S"
@@ -616,6 +616,11 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_019946_S"
     antenna_id: "213569"
     tags: ["百合", "読み切り"]
+  - title: "裏世界ピクニック"
+    platform: "ガンガンONLINE"
+    url: "https://www.ganganonline.com/title/38"
+    antenna_id: "77857"
+    tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
   - title: "香り屋さんの纏さん"
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/2286"
@@ -631,11 +636,6 @@ works_missing:
     url: "https://www.ganganonline.com/title/2349"
     antenna_id: "194497"
     tags: ["百合", "ヤンデレ"]
-  - title: "裏世界ピクニック"
-    platform: "ガンガンONLINE"
-    url: "https://www.ganganonline.com/title/38"
-    antenna_id: "77857"
-    tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
   - title: "新米錬金術師の店舗経営"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/3e22b763a1c0f"
@@ -966,16 +966,16 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/03301"
     antenna_id: "213683"
     tags: ["百合", "読み切り"]
-  - title: "私のブルーガーネット"
-    platform: "マンガPark"
-    url: "https://manga-park.com/title/98459"
-    antenna_id: "197977"
-    tags: ["百合", "エロ"]
   - title: "ロックは淑女の嗜みでして"
     platform: "マンガPark"
     url: "https://manga-park.com/title/67724"
     antenna_id: "148272"
     tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
+  - title: "私のブルーガーネット"
+    platform: "マンガPark"
+    url: "https://manga-park.com/title/98459"
+    antenna_id: "197977"
+    tags: ["百合", "エロ"]
   - title: "女にはそれぞれ裏がある"
     platform: "マンガよもんが"
     url: "https://www.yomonga.com/titles/2571/"
@@ -1085,7 +1085,7 @@ works_missing:
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/edb5080d3a3a1"
     antenna_id: "201879"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "糖度高め"]
   - title: "百合神さまの言うとおり!"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/5b8e11d2274cc"

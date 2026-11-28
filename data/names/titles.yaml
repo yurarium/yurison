@@ -4526,40 +4526,31 @@ names:
     en_conflicts:
     - basis: translated
       source: yurarium
-      value: My Sister Is an Elf Reincarnated from a Game!?
+      value: SRG!! My Sister Is an Elf Reincarnated from a Game!?
     en_reviewed: '2026-11-27'
     en_source: Comic Walker
     en_source_kind: platform
     en_url: https://comic-walker.com/detail/KC_021620_S
-    furigana_spans:
-    - - SRG!! My sister is a reincarnated elf from a game!?～ゲームから
-      - null
-    - - 転生
-      - てんしょう
-    - - してきたエルフが
-      - null
-    - - 私
-      - わたし
-    - - のお
-      - null
-    - - 姉
-      - ねえ
-    - - ちゃん!?～
-      - null
     note: 'The Comic Walker page gives the English title "SRG!! My sister is a reincarnated elf from a
       game!?" for this one-shot. The Japanese subtitle says the same thing: an elf reincarnated from a
       game is the narrator''s older sister. The English comes from the platform page, with the Japanese
       subtitle dropped from the name.'
-    reading: SRG!!   My   sister   is   a   reincarnated   elf   from   a   game!? ～ ゲーム カラ テンショウ シテ キタ
-      エルフ ガ ワタシ ノ オネエチャン!? ～
+    reading: SRG!! My sister is a reincarnated elf from a game!? ～ ゲーム カラ テンセイ シテ キタ エルフ ガ ワタシ ノ オネエチャン!?
+      ～
     reading_at: '2026-11-27'
-    reading_basis: analyser
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
-    reading_source_kind: analyser
-    translation_note: Rendered from the Japanese subtitle ゲームから転生してきたエルフが私のお姉ちゃん!?.
+    reading_basis: researched
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: SRG!!   My   sister   is   a   reincarnated   elf   from   a   game!? ～ ゲーム カラ テンショウ シテ キタ
+        エルフ ガ ワタシ ノ オネエチャン!? ～
+    reading_note: 転生 is てんせい, reincarnation, which the analyser read てんしょう. The English half is read as
+      written.
+    reading_reviewed: '2026-11-27'
+    reading_source_kind: derived
+    translation_note: 'Rendered from the Japanese subtitle ゲームから転生してきたエルフが私のお姉ちゃん!?. SRG!! stays as it
+      is: the letters appear to be the initials of Sister, Reincarnated and Game in the work''s own English,
+      so they are part of the title and not a word to translate, as the project owner pointed out on 2026-11-28.'
     verified: false
   SSSS.GRIDMAN コミックアンソロジー:
     basis: translated

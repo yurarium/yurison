@@ -98,6 +98,8 @@ def as_written(s):
          "and with no surface nothing says how it is written, so it is cased as before")
     s.eq(r.romanise("murciélago - ムルシエラゴ -", surface="MURCIÉLAGO-ムルシエラゴ-"),
          "MURCIÉLAGO - Murushierago -", "a reading that lower-cased the Latin takes the surface's case")
+    s.eq(r.romanise("The Town at Three in the Morning ゴゼン", surface="The Town at Three in the Morning 午前"),
+         "The Town at Three in the Morning Gozen", "a word written twice in two cases keeps each its own")
     s.eq(r.romanise("murciélago", surface="何か別の"), "Murciélago",
          "a word the surface does not hold is cased by the rule")
 
@@ -119,6 +121,17 @@ def as_written(s):
     s.eq(r.romanise("Long way to go - メイド", surface="Long way to go-メイド"), "Long way to go - Meido",
          "a hyphen between a title's two halves stays spaced")
     s.eq(r.romanise("T . ラバーズ", surface="T. ラバーズ"), "T. Rabāzu", "and a full stop the title spaces stays spaced")
+
+    # A TITLE'S CLOSING ! AND ? ARE ITS OWN, where a source's reading left them out.
+    s.eq(r.romanise("アイドル ビー バック", surface="アイドルビーバック!"), "Aidoru Bī Bakku!",
+         "a dropped exclamation mark comes back from the title")
+    s.eq(r.romanise("カクノ ウサギ ワ ユメ", surface="角野兎は夢?"), "Kakuno Usagi wa Yume?", "and a question mark")
+    s.eq(r.romanise("チ モ ナミダ モ アル!!", surface="血も涙もある‼\ufe0e"), "Chi mo Namida mo Aru!!",
+         "a reading that ends in the marks already keeps its own")
+    s.eq(r.romanise("アイドル ビー バック", surface="アイドルビーバック"), "Aidoru Bī Bakku",
+         "a title with no closing mark gains none")
+    s.eq(r.romanise("ミヤハラ ミヤコ", kind=r.PERSON, surface="宮原都!"), "Miyahara Miyako",
+         "and a personal name takes none")
 
 
 if __name__ == "__main__":

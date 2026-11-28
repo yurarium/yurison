@@ -1441,7 +1441,8 @@ def romanise_ja(tok, modes, text):
     r, _unc = analyse_best(tok, text, modes)
     if not r:
         return latinise(text)       # nothing readable; at least fix the punctuation
-    return colon_as_written(text, latinise(_romanisation_facts().romanise(r, "macron")))
+    return colon_as_written(text, latinise(_romanisation_facts().romanise(
+        r, "macron", surface=text)))
 
 
 def colon_as_written(source, en):
@@ -1492,6 +1493,10 @@ def renderer_fingerprint():
             parts.append(inspect.getsource(fn))
         except (OSError, TypeError):
             parts.append(repr(fn))
+    # AND THE ROMANISER BOTH OF THEM ASK, which was left out the same way: `facts/romanisation`
+    # learned to print punctuation against its word on 2026-11-28 and every title took it while
+    # the phrase map went on serving `SSSS. GRIDMAN` and `My Sister Is A Reincarnated Elf`.
+    parts.append(inspect.getsource(_romanisation_facts()))
     # THE MISREAD TABLE IS DATA `romanise_ja` READS, the same as `CLOSES`, and was left out: a row
     # added for 燕 changed how `[特別読切] 燕のあやかし画帳` renders and the file would have gone on
     # serving `En no Ayakashi Gachō`.
@@ -1546,7 +1551,7 @@ def said_phrases(records):
             r = (rec or {}).get("reading") or ""
             if (rec.get("reading_basis") in bases and " " in r.strip() and has_japanese(name)
                     and _kana.align(name, r) is not None):
-                en = tighten(_rom.romanise(r, "macron", style))
+                en = tighten(_rom.romanise(r, "macron", style, name))
                 # AND ONE THAT KEEPS THE TITLE'S OWN MARKS. 陰キャギャルでもイキがりたい！ holds a
                 # reading without its ！, and the phrase would have lost it.
                 marks = lambda t: sorted(c for c in unicodedata.normalize("NFKC", t) if c in "!?")

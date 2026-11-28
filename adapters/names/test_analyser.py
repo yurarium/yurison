@@ -301,9 +301,15 @@ def main(s):
         "遠山えま百合集 センセイとの時間。": {"reading": "トオヤマ エマ ユリシュウ センセイ トノ ジカン。",
                                        "reading_basis": "stated"}}})
     s.eq(said, {}, "a reading of part of the string is not taken, nor a catalogue's for a title")
+    # A READING THAT DROPS THE TITLE'S OWN EXCLAMATION MARK GETS IT BACK FROM THE TITLE, which
+    # `facts/romanisation` does since 2026-11-28; until then this phrase was refused for losing it.
     s.eq(p4.said_phrases({"titles": {"陰キャギャルでもイキがりたい！": {
-        "reading": "インキャ ギャル デモ イキガリタイ", "reading_basis": "researched"}}}), {},
-         "and a reading that drops the title's own exclamation mark is not taken either")
+        "reading": "インキャ ギャル デモ イキガリタイ", "reading_basis": "researched"}}}),
+         {"陰キャギャルでもイキがりたい！": "Inkya Gyaru Demo Ikigaritai!"},
+         "a reading that drops the title's own exclamation mark is taken with the mark restored")
+    s.eq(p4.said_phrases({"titles": {"陰キャギャルでもイキがりたい！": {
+        "reading": "インキャ ギャル デモ イキガリタイ ?", "reading_basis": "researched"}}}), {},
+         "and one ending in a different mark from the title's is still refused")
 
     # THE SAME LABEL, WRAPPED. A bracket around a chapter label is punctuation, and CHAPTER_PAT
     # anchors at the start, so a wrapper made it miss and the whole thing was romanised. 186

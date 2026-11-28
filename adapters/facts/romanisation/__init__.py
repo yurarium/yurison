@@ -89,13 +89,17 @@ def _as_written(reading, cased, surface=None):
         return cased
     flat = unicodedata.normalize("NFKC", surface)
     low = flat.lower()
-    got = []
+    # READ FORWARD THROUGH THE SURFACE, because a word may occur twice in two cases: `The Town at
+    # Three in the Morning` gave its second `the` the first one's capital when each word was looked
+    # up from the start.
+    got, at = [], 0
     for w, o in zip(words, out):
         if any(c.isalpha() for c in w) and not _JAPANESE.search(w):
             n = unicodedata.normalize("NFKC", w)
-            at = low.find(n.lower())
-            if at >= 0:
-                got.append(flat[at:at + len(n)])
+            i = low.find(n.lower(), at)
+            if i >= 0:
+                got.append(flat[i:i + len(n)])
+                at = i + len(n)
                 continue
         got.append(o)
     return " ".join(got)
@@ -126,6 +130,23 @@ def _closed_up(text, surface=None):
     return t
 
 
+def _ends_as_written(text, surface, kind):
+    """`text` ending in the title's own ! and ?, where the reading dropped them.
+
+    A SOURCE'S READING LEAVES PUNCTUATION OUT, so アイドルビーバック! romanised as `Aidoru Bī Bakku`
+    off a reading that is right in every kana. The marks belong to the title, and only the surface
+    has them. A romanisation already ending in either mark is the reading's own answer and is left
+    alone; a personal name has none to take.
+    """
+    if not text or not surface or kind != TITLE:
+        return text
+    flat = unicodedata.normalize("NFKC", surface).replace("\ufe0e", "").replace("\ufe0f", "")
+    tail = re.search(r"[!?]+$", flat.rstrip())
+    if not tail or re.search(r"[!?]$", text.rstrip()):
+        return text
+    return text.rstrip() + tail.group(0)
+
+
 def romanise(reading, style="macron", kind=TITLE, surface=None):
     """A kana reading as Latin script, in one style, capitalised for what it names.
 
@@ -141,7 +162,7 @@ def romanise(reading, style="macron", kind=TITLE, surface=None):
         return reading
     spelled = _kana.romanise(reading, style)
     cased = _as_written(reading, _kana.title_case(spelled, particles=(kind == TITLE)), surface)
-    return _closed_up(normalise(cased), surface)
+    return _ends_as_written(_closed_up(normalise(cased), surface), surface, kind)
 
 
 def styles(reading, kind=TITLE, surface=None):

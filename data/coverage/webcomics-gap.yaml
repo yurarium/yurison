@@ -36,11 +36,6 @@ platforms_missing:
   - platform: "ドリコミ+"
     works: 1
 works_missing:
-  - title: "しゅがー・みーつ・がーる!"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3108"
-    antenna_id: "166358"
-    tags: ["百合", "学園", "料理・グルメ", "女子高生"]
   - title: "君が一等星に光るまで"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/4133"
@@ -51,6 +46,16 @@ works_missing:
     url: "https://comic-fuz.com/manga/3776"
     antenna_id: "209939"
     tags: ["百合", "サキュバス", "お色気・微エロ", "ギャグ・コメディ"]
+  - title: "百合SMでふたりの気持ちはつながりますか?"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/2391"
+    antenna_id: "102691"
+    tags: ["百合", "フェチ・性癖"]
+  - title: "しゅがー・みーつ・がーる!"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3108"
+    antenna_id: "166358"
+    tags: ["百合", "学園", "料理・グルメ", "女子高生"]
   - title: "うさぎはかく語りき"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3572"
@@ -66,11 +71,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/3140"
     antenna_id: "138856"
     tags: ["百合", "アイドル"]
-  - title: "百合SMでふたりの気持ちはつながりますか?"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/2391"
-    antenna_id: "102691"
-    tags: ["百合", "フェチ・性癖"]
   - title: "好都合セミフレンド"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3397"
@@ -176,6 +176,11 @@ works_missing:
     url: "https://comic-boost.com/content/01780001"
     antenna_id: "216014"
     tags: ["百合", "読み切り"]
+  - title: "百合のはじまりは奴隷から"
+    platform: "pixivコミック"
+    url: "https://comic.pixiv.net/works/13537"
+    antenna_id: "213216"
+    tags: ["百合"]
   - title: "怨霊日和"
     platform: "pixivコミック"
     url: "https://comic.pixiv.net/works/13946"
@@ -211,11 +216,6 @@ works_missing:
     url: "https://comic.pixiv.net/works/7182"
     antenna_id: "113830"
     tags: ["百合", "料理・グルメ"]
-  - title: "百合のはじまりは奴隷から"
-    platform: "pixivコミック"
-    url: "https://comic.pixiv.net/works/13537"
-    antenna_id: "213216"
-    tags: ["百合"]
   - title: "ふたりべや"
     platform: "pixivコミック"
     url: "https://comic.pixiv.net/works/5364"
@@ -280,7 +280,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_009359_S"
     antenna_id: "208406"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "恋愛"]
   - title: "人妻教師が教え子の女子高生にドはまりする話"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006978_S"

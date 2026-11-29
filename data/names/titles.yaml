@@ -1,4 +1,4 @@
-generated: '2026-11-28'
+generated: '2026-11-29'
 names:
   '#うちらが最強 ～陰キャ除霊師とギャルJK～':
     basis: translated
@@ -1064,17 +1064,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - '3'
-      - null
-    - - 分
-      - ふん
-    - - 待
-      - ま
-    - - って むぎ
-      - null
-    - - 先輩
-      - せんぱい
     note: 先輩 is the older pupil, which English has no word for, so it is kept. Three minutes is what instant
       noodles take.
     reading: 3 プン マッテ   ムギ センパイ
@@ -11034,14 +11023,15 @@ names:
     note: とうとし is the classical form of 尊い, precious or noble, the same word fan slang shortens to tōtoi
       for a pairing too wholesome to bear; いと doubles as 糸, thread, and as an intensifier, very. Kept
       the archaic form rather than modernizing it, since the title is reaching for that register on purpose.
-    reading: イト トウトシ
-    reading_at: '2026-08-04'
-    reading_basis: researched
+    reading: イトトウトシ
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_note: 糸 and 尊し. The long vowel in トウトシ is real; the join before it was not marked.
+    reading_pass: 1
     reading_reviewed: '2026-08-04'
-    reading_source: yurarium
+    reading_source: surface
     reading_source_kind: derived
-    verified: false
+    verified: true
   いなりの結婚:
     basis: translated
     en: Inari's Marriage
@@ -11415,18 +11405,19 @@ names:
       reached the list as うどみょん１ because BOOK☆WALKER stocks one volume of it and the volume number was
       only stripped from works with more than one, which this could never be.
     reading: ウドミョン
-    reading_at: '2026-08-10'
-    reading_basis: researched
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_note: 'The title is written in kana throughout, so the reading is the surface transcribed.
       The analyser divided it ウド ミ ョ ン, which splits ょ and ん off as words of their own: neither can stand
       alone, and no reading of the title has a boundary there.'
+    reading_pass: 1
     reading_reviewed: '2026-08-10'
-    reading_source: derived
+    reading_source: surface
     reading_source_kind: derived
     translation_refused: 'A pairing name, which the publisher''s listing settles: 2008年からの東方同人誌, a Touhou
       collection, so うど and みょん are the two characters it pairs in the shape こい☆フラ takes. Nothing is under
       it to render and our rendering spells the kana. Checked 2026-09-04.'
-    verified: false
+    verified: true
   うどみょん１:
     basis: romaji
     reading: ウドミョン 1
@@ -11462,16 +11453,17 @@ names:
       it on sight; Unausa hands an English reader nothing the Japanese does not give freely. The creature
       is named rather than described, so the English is hyphenated as a name would be.
     reading: ウナウサ
-    reading_at: '2026-09-04'
-    reading_basis: researched
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_corroborated:
     - https://bookwalker.jp/de692a528e-f035-408a-a9a8-62ac9785851d/
     reading_note: Four kana written straight through. The row showed Unau Sa, which cuts after the third
       and leaves サ standing alone, and no reading of the title has a boundary there.
+    reading_pass: 1
     reading_reviewed: '2026-09-04'
-    reading_source: https://bookwalker.jp/de692a528e-f035-408a-a9a8-62ac9785851d/
+    reading_source: surface
     reading_source_kind: derived
-    verified: false
+    verified: true
   うまいものだけ食べて生きます。:
     basis: translated
     en: I'll Live Eating Only Good Things
@@ -14730,22 +14722,23 @@ names:
     en_url: https://cdn.comic-walker.com/integration/cdpf/resources/008653/df499056-25b8-486f-a91e-09a05f45d88b.jpg
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title. Recorded as printed.
-    reading: キョウ ワ ナニ シヨウ？
-    reading_at: '2026-11-11'
-    reading_basis: researched
+    reading: キョウハナニシヨウ？
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_conflicts:
-    - basis: surface
-      source: surface
-      value: キョウハナニシヨウ？
+    - basis: researched
+      source: yurarium
+      value: キョウ ワ ナニ シヨウ？
     reading_corroborated:
     - series-art
     reading_note: は is the topic particle and is said ワ, which an unsegmented surface reading cannot show.
       キョウ and シヨウ are both genuine long vowels.
+    reading_pass: 1
     reading_reviewed: '2026-11-11'
-    reading_source: yurarium
+    reading_source: surface
     reading_source_kind: derived
     translation_note: Our own rendering, which stood here until the series art was read.
-    verified: false
+    verified: true
   きょうもバレずに過ごせた！:
     basis: translated
     en: Got Through Today Without Being Found Out!
@@ -17521,18 +17514,19 @@ names:
     note: The heroine is サロメ and the ending is invented, so nothing here is a word English holds. A romanisation
       is the finished name.
     reading: サロメリック
-    reading_at: '2026-08-10'
-    reading_basis: researched
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_note: Six kana written straight through, reaching a reader as Saro Meri Kku, which strands
       っく as a word. 新書館's ひらり、 listing gives the protagonist's name as サロメ, so the title is a coinage
       built on hers and the whole of it is one word.
+    reading_pass: 1
     reading_reviewed: '2026-08-10'
-    reading_source: derived
+    reading_source: surface
     reading_source_kind: derived
     translation_refused: 'さろめ is the girl herself, which the publisher''s synopsis settles: 転校生のさろめには秘密が
       あった, a transfer student who can work magic. So the title is her name against a suffix, and our rendering
       spells the kana as the romanisation does. Checked 2026-09-04.'
-    verified: false
+    verified: true
   さわるから、さわって:
     basis: translated
     en: I'll Touch You, So Touch Me
@@ -17954,15 +17948,16 @@ names:
     en_source_kind: derived
     note: The characters Shō and Rei, joined by と (and). The comma after と is the work's own styling and
       has no place in the English. This read Short, Rei until 2026-11-28, taking しょーと for ショート.
-    reading: ショー ト、 レイ
-    reading_at: '2026-11-28'
-    reading_basis: researched
+    reading: ショート、レイ
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_note: Two names joined by と, しょー and れい, as the project owner pointed out on 2026-11-28. The
       analyser had read しょーと as one word, ショート.
+    reading_pass: 1
     reading_reviewed: '2026-11-28'
-    reading_source: yurarium
+    reading_source: surface
     reading_source_kind: derived
-    verified: false
+    verified: true
   じゃあ私より背の高い女が来たらどうする:
     basis: translated
     en: So What If a Taller Woman Comes Along
@@ -20128,14 +20123,15 @@ names:
     note: 透明, transparent, kept literal rather than smoothed to invisible; the synopsis is a horror-comedy
       set in a haunted house, where see-through reads as more ambiguous, and possibly more literal, than
       simply unseen.
-    reading: トウメイ ナ オトウサン
-    reading_at: '2026-08-04'
-    reading_basis: researched
+    reading: トウメイナオトウサン
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_note: 透明な父さん. Both long vowels are real; only the joins were missing.
+    reading_pass: 1
     reading_reviewed: '2026-08-04'
-    reading_source: yurarium
+    reading_source: surface
     reading_source_kind: derived
-    verified: false
+    verified: true
   ときときチャンネル:
     basis: official-jp
     en: TOKITOKI CHANNEL
@@ -22676,22 +22672,23 @@ names:
     note: The English phrase spelled out in hiragana, which softens it and slows it down. The card game's
       four of a kind is what it says. The 2 was the volume's number and not the work's, so the English
       no longer carries it either.
-    reading: フォー オブ ア カインド!
-    reading_at: '2026-08-10'
-    reading_basis: researched
+    reading: フォーオブアカインド！
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_conflicts:
     - basis: researched
       source: yurarium
       value: フォーオブアカインド
-    - basis: surface
-      source: surface
-      value: フォーオブアカインド！
+    - basis: researched
+      source: yurarium
+      value: フォー オブ ア カインド!
     reading_note: Four of a kind, written in hiragana and read as its four English words. The reading
       had them as one word, so the romanisation read Fōobuakaindo. Corrected on 2026-11-28.
+    reading_pass: 1
     reading_reviewed: '2026-08-10'
-    reading_source: yurarium
+    reading_source: surface
     reading_source_kind: derived
-    verified: false
+    verified: true
   ふぉーおぶあかいんど！2:
     basis: translated
     en: Four of a Kind! 2
@@ -25432,12 +25429,13 @@ names:
       settled the reading and left the English with the analyser''s own note about pen names beside it,
       which argued nothing about the name.'
     reading: ユズセン
-    reading_at: '2026-08-12'
-    reading_basis: researched
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_note: Written straight through in kana with no division stated, and the row showed Yuzu Sen.
       The shop's own volume title is おまとめゆずせん！, which sets the same four kana as one word again.
+    reading_pass: 1
     reading_reviewed: '2026-08-12'
-    reading_source: derived
+    reading_source: surface
     reading_source_kind: derived
     translation_refused: 'NOT A COINAGE, which this said until 2026-09-04. It is a clipping of ゆずのせんぱい
       and the circle prints the expansion itself: the collection lists 「ゆずと先輩」 and 「ゆず『の』せんぱい！」 among
@@ -25445,7 +25443,7 @@ names:
       and expanding it is still not a translation: ゆず is her name and せんぱい is a word English yuri publishing
       keeps, so ours would be Yuzu''s Senpai, a name beside a loanword. That is the reasoning 花子さんと花子ちゃん
       was refused on, and it holds here.'
-    verified: false
+    verified: true
   ゆたさんはままならない!:
     basis: translated
     en: Yuta-san Never Gets Her Way!
@@ -26566,18 +26564,19 @@ names:
     en_source_kind: derived
     note: The work carries its maker's name and a romanisation is the whole of it.
     reading: ヨヌリメ
-    reading_at: '2026-08-10'
-    reading_basis: researched
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_note: Four kana written straight through, stating no division, and the row showed Yo Nurime.
       The space is the analyser's. よぬりめ is also the name the book is published under and the name this
       artist is credited by on 一迅社's アルコール百合アンソロジー, so it is a person and not a phrase.
+    reading_pass: 1
     reading_reviewed: '2026-08-10'
-    reading_source: derived
+    reading_source: surface
     reading_source_kind: derived
     translation_refused: 'The circle''s own name, which the listing settles: サークルよぬりめの2010年～2011年頃の同人誌
       総集編, a collection of その circle''s Touhou books. A label is a proper noun with nothing under it,
       so our rendering spells the kana as the romanisation does. Checked 2026-09-04.'
-    verified: false
+    verified: true
   よめとり!:
     basis: translated
     en: Taking a Bride!
@@ -26893,16 +26892,17 @@ names:
     note: Two characters joined by と, so the English is the same two names joined by and. The publisher's
       blurb gives the second lead by surname only, which is why the division had to come from the given
       name behind it.
-    reading: ワク ト コマコ
-    reading_at: '2026-08-10'
-    reading_basis: researched
+    reading: ワクトコマコ
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_note: Both halves are the leads' names. 小学館's own page names こまこ as the heroine and gives
       the classmate she draws as 小野寺さん; her given name is わく, so the title is 小野寺わく and こまこ joined by
       と. The row showed Wakuto Komako, cutting one kana early and making one name of two.
+    reading_pass: 1
     reading_reviewed: '2026-08-10'
-    reading_source: yurarium
+    reading_source: surface
     reading_source_kind: derived
-    verified: false
+    verified: true
   わすれさくら:
     basis: translated
     en: Forgotten Cherry
@@ -29075,14 +29075,15 @@ names:
     note: のっぺらぼう is the specific yokai with no face, not a generic word for facelessness; kept its usual
       English gloss, faceless ghost, rather than the loanword, since the synopsis wasn't reachable to
       tell whether the folklore creature itself is meant literally.
-    reading: ウチラ ノッペラボウ
-    reading_at: '2026-08-04'
-    reading_basis: researched
+    reading: ウチラノッペラボウ
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_note: のっぺらぼう is the faceless yokai and carries its own long vowel; ウチラ is separate.
+    reading_pass: 1
     reading_reviewed: '2026-08-04'
-    reading_source: yurarium
+    reading_source: surface
     reading_source_kind: derived
-    verified: false
+    verified: true
   エイティエイトを2でわって:
     basis: romaji
     furigana_spans:
@@ -29104,13 +29105,6 @@ names:
     en_reviewed: '2026-08-03'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - エイティエイトを
-      - null
-    - - ２
-      - に
-    - - でわって
-      - null
     note: A piano has eighty-eight keys and the story is about a duet, so the arithmetic is the premise.
     reading: エイティエイト ヲ 2 デ ワッテ
     reading_at: '2026-11-28'
@@ -29732,19 +29726,20 @@ names:
     en_source_kind: derived
     note: おかわり is a second helping, and いただけただろうか is the narration of a television ghost-footage segment.
       No synopsis is cached, so the food reading is taken and the parody left.
-    reading: オカワリ イタダケタ ダロウカ？
-    reading_at: '2026-08-04'
-    reading_basis: researched
+    reading: オカワリイタダケタダロウカ?
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_conflicts:
-    - basis: surface
-      source: surface
-      value: オカワリイタダケタダロウカ?
+    - basis: researched
+      source: yurarium
+      value: オカワリ イタダケタ ダロウカ？
     reading_note: おかわり, いただけた and だろうか are three words, and running them together produced one unreadable
       string. ロウ in だろうか is a real long vowel.
+    reading_pass: 1
     reading_reviewed: '2026-08-04'
-    reading_source: yurarium
+    reading_source: surface
     reading_source_kind: derived
-    verified: false
+    verified: true
   オカ研とエスパーと:
     basis: translated
     en: The Occult Club and an Esper
@@ -31483,31 +31478,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - キミと
-      - null
-    - - 過
-      - す
-    - - ごす
-      - null
-    - - 明日
-      - あす
-    - - 。
-      - null
-    - - 水曜日
-      - すいようび
-    - - の
-      - null
-    - - 百合
-      - ゆり
-    - - 。
-      - null
-    - - 短
-      - たん
-    - - 編集
-      - へんしゅう
-    - - ２
-      - に
     note: The first sentence is the story's title and the second is the series it belongs to, both closed
       with the full stops the work sets. 過ごす is spending time rather than counting it.
     reading: キミ ト スゴス アス。 スイヨウビ ノ ユリ。 タン ヘンシュウ 2
@@ -34182,25 +34152,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - サークル「ユーリカ」
-      - null
-    - - 百合
-      - ゆり
-    - - アンソロジー
-      - null
-    - - ２
-      - に
-    - - 　
-      - null
-    - - 告白
-      - こくはく
-    - - のすきまで×
-      - null
-    - - 木枯
-      - こが
-    - - らしのルーチェ
-      - null
     note: 木枯らし is the cold wind that strips the leaves in late autumn, a named season word. ルーチェ is Italian
       luce, light, borrowed without translation, so it stays. The × joins the two stories the volume pairs.
     reading: サークル 「ユーリカ」 ユリ アンソロジー 2 　 コクハク ノ スキ マデ × コガラシ ノ ルーチェ
@@ -34219,31 +34170,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - サークル「ユーリカ」
-      - null
-    - - 百合
-      - ゆり
-    - - アンソロジー
-      - null
-    - - ３
-      - さん
-    - - 　
-      - null
-    - - 不埒
-      - ふらち
-    - - な
-      - null
-    - - 契約
-      - けいやく
-    - - ×
-      - null
-    - - 君
-      - くん
-    - - 色
-      - いろ
-    - - ステラリウム
-      - null
     note: 不埒 is behaviour past the bounds, a word with a legal edge to it. ステラリウム is Latin by way of English
       for a place of stars. The × joins the two stories the volume pairs.
     reading: サークル 「ユーリカ」 ユリ アンソロジー 3 　 フラチナ ケイヤク ×クン イロ ステラリウム
@@ -34263,21 +34189,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - サークル「ユーリカ」
-      - null
-    - - 百合
-      - ゆり
-    - - アンソロジー
-      - null
-    - - ４
-      - よん
-    - - 　あなたは
-      - null
-    - - 私
-      - わたし
-    - - のインモラル×GLOW-UP!!
-      - null
     note: インモラル is borrowed English used as a noun, which is the oddity the title wants, so the English
       leaves it a noun. The Latin half is the work's own.
     reading: サークル 「ユーリカ」 ユリ アンソロジー 4 　 アナタ ワ ワタシ ノ インモラル × GLOW - UP!!
@@ -34296,29 +34207,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - サークル「ユーリカ」
-      - null
-    - - 百合
-      - ゆり
-    - - アンソロジー
-      - null
-    - - ５
-      - ご
-    - - 　
-      - null
-    - - 君
-      - きみ
-    - - に
-      - null
-    - - 宛
-      - あ
-    - - てた
-      - null
-    - - 栞
-      - しおり
-    - - ×ユウリとミヤビ
-      - null
     note: 宛てる is addressing a thing to a person, the verb used of letters. 栞 is the bookmark, and the
       second half is two given names.
     reading: サークル 「ユーリカ」 ユリ アンソロジー 5 　 キミ ニ アテタ シオリ × ユウリ ト ミヤビ
@@ -34337,25 +34225,6 @@ names:
     en_reviewed: '2026-10-17'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - サークル「ユーリカ」
-      - null
-    - - 百合
-      - ゆり
-    - - アンソロジー
-      - null
-    - - ６
-      - ろく
-    - - 　アクターズ・ラブ×
-      - null
-    - - 君
-      - くん
-    - - に
-      - null
-    - - 出逢
-      - であ
-    - - えたら
-      - null
     note: This follows the naming of the earlier volumes in the same anthology series. The BOOK☆WALKER
       page lists two stories, tsuke's drama-club tale Actors' Love and racco's 君に出逢えたら, rendered as If
       I Could Meet You.
@@ -38980,13 +38849,14 @@ names:
     note: シリーズ is the English word series and is rendered as that word. What it labels is a coinage with
       no meaning stated anywhere, so the rest stands as it is read.
     reading: ハクセツシリーズ
-    reading_at: '2026-08-10'
-    reading_basis: researched
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_note: ハクせつ is one word set half in katakana and half in hiragana, which is the same play the
       volume title わたシノ愛シノお姫サマ runs on the same page. The row showed Haku Setsu Shirīzu, dividing at the
       change of script, and a change of script is not a word boundary.
+    reading_pass: 1
     reading_reviewed: '2026-08-10'
-    reading_source: derived
+    reading_source: surface
     reading_source_kind: derived
     translation_refused: 'ハク and せつ are the two leads, and the publisher''s own synopsis spells them:
       留学生のハク（Hak） meets セッカ（Sekka） at a university entrance ceremony. So the title is a pairing name in
@@ -38994,7 +38864,7 @@ names:
       broken in the middle. There is nothing under it to render, so ours is Hakusetsu Series, which is
       what the romanisation says. Checked against ナンバーナイン''s listing on 2026-09-04; the earlier refusal
       reached the same answer from the shape of the title alone.'
-    verified: false
+    verified: true
   ハクメイとミコチ:
     basis: licensed
     en: Hakumei & Mikochi
@@ -42642,15 +42512,16 @@ names:
     en_source_kind: derived
     note: 繭の唄 written in katakana. ノ is the genitive particle and ウタ is 唄, so there is no long vowel in
       the title at all; the reading is segmented to say so.
-    reading: マユ ノ ウタ
-    reading_at: '2026-08-04'
-    reading_basis: researched
+    reading: マユノウタ
+    reading_at: '2026-11-29'
+    reading_basis: surface
     reading_note: 繭の唄 written in katakana. ノ is the genitive particle and ウタ is 唄, so there is no long
       vowel in the title at all; the reading is segmented to say so.
+    reading_pass: 1
     reading_reviewed: '2026-08-04'
-    reading_source: yurarium
+    reading_source: surface
     reading_source_kind: derived
-    verified: false
+    verified: true
   マユミの肉:
     basis: translated
     en: Mayumi's Flesh
@@ -47298,13 +47169,6 @@ names:
     verified: false
   不器用ビンボーダンス ２:
     basis: romaji
-    furigana_spans:
-    - - 不器用
-      - ぶきよう
-    - - 'ビンボーダンス '
-      - null
-    - - ２
-      - に
     reading: ブキヨウ ビンボー ダンス   2
     reading_at: '2026-11-28'
     reading_basis: analyser
@@ -47335,13 +47199,6 @@ names:
     verified: false
   不器用ビンボーダンス　３:
     basis: romaji
-    furigana_spans:
-    - - 不器用
-      - ぶきよう
-    - - ビンボーダンス　
-      - null
-    - - ３
-      - さん
     reading: ブキヨウ ビンボー ダンス 　 3
     reading_at: '2026-11-28'
     reading_basis: analyser
@@ -64969,19 +64826,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 彼女
-      - かのじょ
-    - - がお
-      - null
-    - - 兄
-      - にい
-    - - ちゃんになったらしたい
-      - null
-    - - １０
-      - いちれい
-    - - のこと
-      - null
     note: お兄ちゃん is the child's word for an older brother. The number is written in full-width digits,
       which is the shop's styling.
     reading: カノジョ ガ オニイチャン ニ ナッタラ シタイ 10 ノ コト
@@ -67122,7 +66966,7 @@ names:
     note: The comma after しか is the work's own. 創作 marks the pieces as the artist's own invention rather
       than drawn on somebody else's characters.
     reading: コイ ノ ハナシ シカ、 シタク ナイ。   アマノシュ ニンタ ソウサク ユリ サイロクシュウ 2
-    reading_at: '2026-11-28'
+    reading_at: '2026-11-29'
     reading_basis: analyser
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
@@ -71508,17 +71352,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 日曜日
-      - にちようび
-    - - 、
-      - null
-    - - 午後
-      - ごご
-    - - １
-      - いち
-    - - 時
-      - じ
     note: 午後１時 is the hour on the clock, and the comma after the day is the title's own.
     reading: ニチヨウビ、 ゴゴ 1 ジ
     reading_at: '2026-11-28'
@@ -80443,15 +80276,6 @@ names:
     verified: false
   田所さん（２）:
     basis: romaji
-    furigana_spans:
-    - - 田所
-      - たどころ
-    - - さん（
-      - null
-    - - ２
-      - に
-    - - ）
-      - null
     reading: タドコロサン （2）
     reading_at: '2026-11-28'
     reading_basis: analyser
@@ -82452,17 +82276,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 百合
-      - ゆり
-    - - に
-      - null
-    - - 恋
-      - こい
-    - - した101
-      - null
-    - - 日間
-      - かかん
     note: 百合 stands for the genre here and the number of days is the frame the title counts in. 恋した is
       the completed act of falling, so the English uses the past.
     reading: ユリ ニ コイ シタ 101 ニチカン
@@ -82662,25 +82475,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 百合
-      - ゆり
-    - - もよう　～
-      - null
-    - - 咲
-      - さき
-    - - 宮
-      - ぐう
-    - - ４
-      - よん
-    - - 姉妹
-      - しまい
-    - - の
-      - null
-    - - 恋
-      - こい
-    - - ～
-      - null
     note: 模様 is the pattern in a fabric, and 恋模様 is the shape a romance takes as it goes.
     reading: ユリ モ ヨウ 　 ～ サキグウ 4 シマイ ノ コイ ～
     reading_at: '2026-11-28'
@@ -99536,19 +99330,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - ４５
-      - よんご
-    - - 分間
-      - ふんかん
-    - - の
-      - null
-    - - 魔法
-      - まほう
-    - - 使
-      - つか
-    - - い
-      - null
     note: Forty-five minutes is the length of a Japanese school lesson, which is what makes the limit
       specific.
     reading: 45 フンカン ノ マホウ ツカイ

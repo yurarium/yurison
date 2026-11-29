@@ -16,59 +16,6 @@ identification_mode: discovery-candidate
 date_basis: rendered
 date_confidence: reported
 works:
-  - work_title: "ぜんぶ壊して地獄で愛して"
-    author: "くわばらたもつ"
-    url: "https://pocket.shonenmagazine.com/title/02367"
-    stated_schedule:
-      cadence: "毎週土曜"
-      next_update: "2026-12-26"
-    chapter_count: 10
-    chapters:
-      - title: "【第34話】嘘(3)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第34話】嘘(2)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第34話】嘘(1)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第33話】朱くて空っぽ(3)"
-        updated: 2026-09-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第33話】朱くて空っぽ(2)"
-        updated: 2026-09-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第2話(1)】逃げ場なんてない"
-        updated: 2023-10-06
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第1話(4)】悪い子だね"
-        updated: 2023-10-06
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(3)】悪い子だね"
-        updated: 2023-10-06
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(2)】悪い子だね"
-        updated: 2023-10-06
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(1)】悪い子だね"
-        updated: 2023-10-06
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "オカルトタイムズ"
     author: "いどんち"
     url: "https://pocket.shonenmagazine.com/title/03282"
@@ -1156,6 +1103,59 @@ works:
         date_basis: rendered
       - title: "【第1話】悪役令嬢の身体を手に入れたぞ"
         updated: 2023-10-20
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "ぜんぶ壊して地獄で愛して"
+    author: "くわばらたもつ"
+    url: "https://pocket.shonenmagazine.com/title/02367"
+    stated_schedule:
+      cadence: "毎週土曜"
+      next_update: "2026-12-26"
+    chapter_count: 10
+    chapters:
+      - title: "【第34話】嘘(3)"
+        updated: 2026-10-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第34話】嘘(2)"
+        updated: 2026-10-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第34話】嘘(1)"
+        updated: 2026-10-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第33話】朱くて空っぽ(3)"
+        updated: 2026-09-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第33話】朱くて空っぽ(2)"
+        updated: 2026-09-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第2話(1)】逃げ場なんてない"
+        updated: 2023-10-06
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第1話(4)】悪い子だね"
+        updated: 2023-10-06
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(3)】悪い子だね"
+        updated: 2023-10-06
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(2)】悪い子だね"
+        updated: 2023-10-06
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(1)】悪い子だね"
+        updated: 2023-10-06
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "最果てのセレナード"

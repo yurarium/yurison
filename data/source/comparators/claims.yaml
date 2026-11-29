@@ -8,11 +8,23 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-11-29
+retrieved: 2026-11-30
 record_type: update_claims
 window_days: 60
-claims: 446
+claims: 447
 updates:
+  - work: "紅魔館の女たち risui"
+    platform: "カドコミ"
+    date: 2026-11-30
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "忍者と殺し屋のふたりぐらし ハンバーガー"
+    platform: "カドコミ"
+    date: 2026-11-30
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "裏世界ピクニック 宮澤伊織/水野英多"
     platform: "ガンガンONLINE"
     date: 2026-11-29
@@ -25,14 +37,14 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://www.ganganonline.com/title/38"
-    listing_tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
-  - work: "英雄少女と呪われの銀姫"
-    platform: "ヤンジャン+"
+    listing_tags: ["最近のコメント数"]
+  - work: "私のブルーガーネット"
+    platform: "マンガPark"
     date: 2026-11-29
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://ynjn.jp/title/27600"
-    listing_tags: ["百合", "ファンタジー"]
+    url: "https://manga-park.com/title/98459"
+    listing_tags: ["百合", "エロ"]
   - work: "百合のはじまりは奴隷から"
     platform: "pixivコミック"
     date: 2026-11-29
@@ -61,6 +73,13 @@ updates:
     provenance: claimed
     url: "https://comic-fuz.com/manga/4133"
     listing_tags: ["百合"]
+  - work: "ワインガールズ"
+    platform: "キミコミ"
+    date: 2026-11-29
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://kimicomi.com/series/f42014b3e7df6"
+    listing_tags: ["百合", "擬人化"]
   - work: "ロックは淑女の嗜みでして"
     platform: "マンガPark"
     date: 2026-11-29
@@ -68,13 +87,20 @@ updates:
     provenance: claimed
     url: "https://manga-park.com/title/67724"
     listing_tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
-  - work: "ゆりひめ@ピクシブ"
-    platform: "pixivコミックマガジン"
+  - work: "ココロメイクコスメティカ"
+    platform: "カドコミ"
     date: 2026-11-29
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://comic.pixiv.net/magazines/206"
+    url: "https://comic-walker.com/detail/KC_009488_S"
     listing_tags: ["百合"]
+  - work: "英雄少女と呪われの銀姫"
+    platform: "ヤンジャン+"
+    date: 2026-11-28
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ynjn.jp/title/27600"
+    listing_tags: ["百合", "ファンタジー"]
   - work: "私を喰べたい、ひとでなし"
     platform: "ニコニコ漫画"
     date: 2026-11-28
@@ -171,6 +197,13 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "ゆりひめ@ピクシブ"
+    platform: "pixivコミックマガジン"
+    date: 2026-11-28
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic.pixiv.net/magazines/206"
+    listing_tags: ["百合"]
   - work: "ひなちゃんが生きてるなら"
     platform: "pixivコミック"
     date: 2026-11-28
@@ -867,13 +900,6 @@ updates:
     provenance: claimed
     url: "https://hanayume.com/series/ca4ef0eb47ea3"
     listing_tags: ["百合"]
-  - work: "私のブルーガーネット"
-    platform: "マンガPark"
-    date: 2026-11-23
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga-park.com/title/98459"
-    listing_tags: ["百合", "エロ"]
   - work: "優等生がアダルトグッズを買いに来た"
     platform: "コミックガルド"
     date: 2026-11-23
@@ -881,13 +907,6 @@ updates:
     provenance: claimed
     url: "https://comic-gardo.com/episode/12207421984094260425"
     listing_tags: ["百合"]
-  - work: "ワインガールズ"
-    platform: "キミコミ"
-    date: 2026-11-23
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://kimicomi.com/series/f42014b3e7df6"
-    listing_tags: ["百合", "擬人化"]
   - work: "ベイビー車中ハッカーズ"
     platform: "ヤンジャン+"
     date: 2026-11-23
@@ -1573,13 +1592,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_006666_S"
     listing_tags: ["百合", "学園", "お色気・微エロ", "ラブコメ"]
-  - work: "ココロメイク コスメティカ"
-    platform: "カドコミ"
-    date: 2026-11-14
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_009488_S"
-    listing_tags: ["百合"]
   - work: "アイ・ヘイ・チュー 長門知大"
     platform: "マガポケ"
     date: 2026-11-14
@@ -2960,7 +2972,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/02328"
-    listing_tags: ["転生", "百合", "猫", "学園", "バトル", "無自覚チート", "ギャグ・コメディ", "悪役令嬢", "乙女ゲーム", "聖女"]
+    listing_tags: ["最近のコメント数"]
   - work: "仕事のあとは同じ教室で"
     platform: "カドコミ"
     date: 2026-10-02
@@ -3003,10 +3015,3 @@ updates:
     provenance: claimed
     url: "https://comic-earthstar.com/episode/12207421984241521945"
     listing_tags: ["百合", "読み切り"]
-  - work: "推しが武道館いってくれたら死ぬ"
-    platform: "COMICリュウライブ"
-    date: 2026-09-30
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-ryu.jp/series/326efc41c1767"
-    listing_tags: ["アイドル", "百合", "アニメ化", "オタク", "完結"]

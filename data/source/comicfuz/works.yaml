@@ -2,7 +2,7 @@
 # FUZ applies NO 百合 tag, so nothing here establishes marketing_label (DEFINITIONS §4).
 # No synopsis and no image URLs are stored (REQUIREMENTS §2).
 source: comicfuz
-retrieved: 2026-11-29
+retrieved: 2026-11-30
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
@@ -292,9 +292,6 @@ works:
         title: "第38話(1)"
         updated: 2026-11-29
         access_modes: ["free"]
-        access_changed: "purchase -> free"
-        access_changed_on: "2026-11-29"
-        became_free: true
       - chapter_id: 80698
         title: "第37話"
         updated: 2026-11-01
@@ -311,8 +308,6 @@ works:
         title: "第36話(2)"
         updated: 2026-08-30
         access_modes: ["free-timed"]
-        access_changed: "free -> free-timed"
-        access_changed_on: "2026-11-29"
         access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
       - chapter_id: 78716
         title: "第36話(1)"

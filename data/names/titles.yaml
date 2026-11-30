@@ -1,4 +1,4 @@
-generated: '2026-11-29'
+generated: '2026-11-30'
 names:
   '#うちらが最強 ～陰キャ除霊師とギャルJK～':
     basis: translated
@@ -66966,7 +66966,7 @@ names:
     note: The comma after しか is the work's own. 創作 marks the pieces as the artist's own invention rather
       than drawn on somebody else's characters.
     reading: コイ ノ ハナシ シカ、 シタク ナイ。   アマノシュ ニンタ ソウサク ユリ サイロクシュウ 2
-    reading_at: '2026-11-29'
+    reading_at: '2026-11-30'
     reading_basis: analyser
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
@@ -97431,6 +97431,32 @@ names:
     reading_reviewed: '2026-08-12'
     reading_source: yurarium
     reading_source_kind: derived
+    verified: false
+  高嶺の花たれ 秘河白蓮:
+    basis: romaji
+    furigana_spans:
+    - - 高嶺
+      - たかね
+    - - の
+      - null
+    - - 花
+      - はな
+    - - 'たれ '
+      - null
+    - - 秘
+      - ひ
+    - - 河
+      - が
+    - - 白蓮
+      - びゃくれん
+    reading: タカネノハナ タレ  ヒ ガ ビャクレン
+    reading_at: '2026-11-30'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   高嶺の花とふつうの子:
     basis: translated

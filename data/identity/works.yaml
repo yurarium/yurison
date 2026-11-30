@@ -23400,6 +23400,10 @@ works:
 # 一迅プラス imported its catalogue, while the serialisation's real start of
 # 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
 # one-shot after the run it came before.
+  - id: w03570
+    title: "高嶺の花たれ 秘河白蓮"
+    anchors:
+      - "web:https://ynjn.jp/title/41457"
 related:
   - a: w00156
     b: w00486

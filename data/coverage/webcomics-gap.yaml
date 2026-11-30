@@ -10,15 +10,15 @@ pages_sampled: 8
 record_type: coverage_gap
 listings: 400
 distinct_works: 315
-works_on_watched_platform: 288
-platforms_total: 51
-platforms_watched: 39
+works_on_watched_platform: 287
+platforms_total: 52
+platforms_watched: 40
 # ranked by works reachable on NO watched platform
 platforms_missing:
   - platform: "マガポケ"
     works: 11
   - platform: "ヤンジャン+"
-    works: 3
+    works: 4
   - platform: "COMICリュウライブ"
     works: 3
   - platform: "マンガPark"
@@ -266,6 +266,11 @@ works_missing:
     url: "https://kirapo.jp/ambre/titles/kimimeku"
     antenna_id: "192477"
     tags: ["百合", "不良・ヤンキー"]
+  - title: "獄門撫子此処ニ在リ"
+    platform: "てれびくんヒーローコミックス"
+    url: "https://televikun-super-hero-comics.com/rensai/gokumonnadeshiko/"
+    antenna_id: "181056"
+    tags: ["最近のコメント数"]
   - title: "百音と四季"
     platform: "となりのヤングジャンプ"
     url: "https://tonarinoyj.jp/episode/12207421984537962117"
@@ -276,6 +281,11 @@ works_missing:
     url: "https://tonarinoyj.jp/episode/12207421984537962123"
     antenna_id: "218502"
     tags: ["百合", "読み切り"]
+  - title: "堕天使そぷらのちゃんの復讐"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_006778_S"
+    antenna_id: "190226"
+    tags: ["百合", "女子高生", "学園"]
   - title: "ココロメイクコスメティカ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_009488_S"
@@ -325,7 +335,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_008613_S"
     antenna_id: "210824"
-    tags: ["百合", "ギャグ・コメディ", "お色気・微エロ"]
+    tags: ["最近のコメント数"]
   - title: "あたし達って付き合ってるよね!?"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_011928_S"
@@ -421,11 +431,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_006662_S"
     antenna_id: "188908"
     tags: ["百合", "おねロリ", "女子高生", "女子小学生", "年の差"]
-  - title: "堕天使そぷらのちゃんの復讐"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_006778_S"
-    antenna_id: "190226"
-    tags: ["百合", "女子高生", "学園"]
   - title: "ケイヤクシマイ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_001277_S"
@@ -611,11 +616,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_005941_S"
     antenna_id: "176462"
     tags: ["百合"]
-  - title: "こいのおわりをねがうとき"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_019946_S"
-    antenna_id: "213569"
-    tags: ["百合", "読み切り"]
   - title: "裏世界ピクニック"
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/38"
@@ -716,6 +716,11 @@ works_missing:
     url: "https://drecomi-plus.jp/series/CD00038"
     antenna_id: "186551"
     tags: ["百合", "剣士", "ヒーラー・神官", "ファンタジー"]
+  - title: "タイムトラベル少女 ～ミライのサキ～"
+    platform: "ニコニコ漫画"
+    url: "https://manga.nicovideo.jp/comic/77287"
+    antenna_id: "204961"
+    tags: ["百合"]
   - title: "私を喰べたい、ひとでなし"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/49677"
@@ -836,11 +841,6 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/56284"
     antenna_id: "128039"
     tags: ["百合", "アニメ化"]
-  - title: "タイムトラベル少女 ～ミライのサキ～"
-    platform: "ニコニコ漫画"
-    url: "https://manga.nicovideo.jp/comic/77287"
-    antenna_id: "204961"
-    tags: ["百合"]
   - title: "人妻とJK"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/51899"
@@ -1021,6 +1021,11 @@ works_missing:
     url: "https://younganimal.com/series/060a6130e55b2"
     antenna_id: "212464"
     tags: ["オカルト", "女子高生", "百合"]
+  - title: "高嶺の花たれ 秘河白蓮"
+    platform: "ヤンジャン+"
+    url: "https://ynjn.jp/title/41457"
+    antenna_id: "218994"
+    tags: ["百合", "読み切り"]
   - title: "ベイビー車中ハッカーズ"
     platform: "ヤンジャン+"
     url: "https://ynjn.jp/title/16787"
@@ -1166,21 +1171,16 @@ works_missing:
     url: "https://takecomic.jp/series/ae1cf555c8b01"
     antenna_id: "189230"
     tags: ["百合", "エロ", "女子高生", "教師", "先生と生徒・師弟", "完結"]
-  - title: "私だけが宮地美雪を愛している"
-    platform: "竹コミ‎‏‎"
-    url: "https://takecomic.jp/series/e060f5eef826c"
-    antenna_id: "165592"
-    tags: ["百合"]
-  - title: "運命は役に立たない"
-    platform: "花とゆめ+"
-    url: "https://hanayume.com/series/ca4ef0eb47ea3"
-    antenna_id: "206126"
-    tags: ["百合"]
   - title: "フレンドガールフレンド"
     platform: "花とゆめ+"
     url: "https://hanayume.com/series/f3ce082d639de"
     antenna_id: "206108"
     tags: ["百合", "女子高生", "うぶ恋・ピュア恋"]
+  - title: "運命は役に立たない"
+    platform: "花とゆめ+"
+    url: "https://hanayume.com/series/ca4ef0eb47ea3"
+    antenna_id: "206126"
+    tags: ["百合"]
   - title: "りのちゃんの好きなこと"
     platform: "花とゆめ+"
     url: "https://hanayume.com/series/e8423800e9e02"

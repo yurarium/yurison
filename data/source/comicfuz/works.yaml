@@ -29,8 +29,11 @@ works:
       - chapter_id: 81025
         title: "episode10（2）"
         updated: 2026-11-29
-        access_modes: ["purchase"]
-        access_note: "pointConsumption type=None amount=30 badge=1 — coin"
+        access_modes: ["free-timed"]
+        access_changed: "purchase -> free-timed"
+        access_changed_on: "2026-11-30"
+        became_free: true
+        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
       - chapter_id: 81022
         title: "episode10（1）"
         updated: 2026-11-22
@@ -141,8 +144,11 @@ works:
       - chapter_id: 81901
         title: "第２５話"
         updated: 2026-11-29
-        access_modes: ["purchase"]
-        access_note: "pointConsumption type=None amount=30 badge=1 — coin"
+        access_modes: ["free-timed"]
+        access_changed: "purchase -> free-timed"
+        access_changed_on: "2026-11-30"
+        became_free: true
+        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
       - chapter_id: 78641
         title: "２巻 第２４話"
         updated: 2026-11-22
@@ -4941,7 +4947,7 @@ works:
   - work_title: "星屑テレパス"
     yomi: "ほしくずてれぱす"
     url: "https://comic-fuz.com/manga/2062"
-    latest_updated: "2026-11-23"
+    latest_updated: "2026-11-30"
     authors: ["大熊らすこ"]
     tags: ["月曜日", "男性向け", "４コマ", "SF・ファンタジー", "メディア化", "まんがタイムきらら", "まんがタイムKRコミックス"]
     chapter_count: 73
@@ -5008,10 +5014,9 @@ works:
         access_note: "pointConsumption type=1 amount=60 badge=2 — 先行, free from its stated date"
       - chapter_id: 64809
         title: "５巻 第５４話「青空リフトオフ」"
-        advance_paid: true   # published and paid; free from free_from
-        free_from: 2026-11-30
+        updated: 2026-11-30
         access_modes: ["purchase"]
-        access_note: "pointConsumption type=1 amount=60 badge=2 — 先行, free from its stated date"
+        access_note: "pointConsumption type=None amount=30 badge=1 — coin"
       - chapter_id: 64806
         title: "５巻 第５３話「決心イグニッション」"
         updated: 2026-11-23
@@ -11424,8 +11429,11 @@ works:
       - chapter_id: 48199
         title: "３巻 第９話"
         updated: 2026-11-29
-        access_modes: ["purchase"]
-        access_note: "pointConsumption type=None amount=30 badge=1 — coin"
+        access_modes: ["free-timed"]
+        access_changed: "purchase -> free-timed"
+        access_changed_on: "2026-11-30"
+        became_free: true
+        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
       - chapter_id: 48196
         title: "３巻 第８話"
         updated: 2026-11-22

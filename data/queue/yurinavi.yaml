@@ -6,7 +6,7 @@
 # and require a human content_tier call — that is the whole reason the queue exists.
 source: yurinavi
 role: discovery-only
-retrieved: 2026-11-30
+retrieved: 2026-12-01
 record_type: discovery_queue
 candidates:
   - work_title: "りのちゃんの好きなこと"
@@ -43,6 +43,15 @@ candidates:
     platform_code: "KC_021172_S"
     work_url: "https://comic-walker.com/detail/KC_021172_S"
     headline: "行く当てのない少女と女性料理人の師弟関係を描く中華百合グルメ漫画「弟子入り厨娘ごはん日記」WEBで連載中"
+    status: unconfirmed
+  - work_title: "血も涙もある‼︎"
+    signal: "oneshot"
+    announced: "Mon, 30 Nov 2026 11:03:40 +0000"
+    url: "https://yurinavi.com/2026/11/30/timonamidamo-yomikiri/"
+    platform: "tonarinoyj"
+    platform_code: "12207421984537962123"
+    work_url: "https://tonarinoyj.jp/episode/12207421984537962123"
+    headline: "血を飲むのが怖い吸血鬼と血を飲ませたいお姉さんの読み切り百合漫画「血も涙もある‼︎」WEBで公開"
     status: unconfirmed
   - work_title: "回って避ける"
     signal: "oneshot"

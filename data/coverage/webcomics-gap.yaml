@@ -5,13 +5,13 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-11-30
+retrieved: 2026-12-01
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
 distinct_works: 315
 works_on_watched_platform: 287
-platforms_total: 52
+platforms_total: 51
 platforms_watched: 40
 # ranked by works reachable on NO watched platform
 platforms_missing:
@@ -36,6 +36,11 @@ platforms_missing:
   - platform: "ドリコミ+"
     works: 1
 works_missing:
+  - title: "このままモブじゃ終われない!"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3700"
+    antenna_id: "203870"
+    tags: ["百合", "サキュバス"]
   - title: "君が一等星に光るまで"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/4133"
@@ -76,11 +81,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/3397"
     antenna_id: "159994"
     tags: ["百合", "女子高生", "4コマ"]
-  - title: "このままモブじゃ終われない!"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3700"
-    antenna_id: "203870"
-    tags: ["百合", "サキュバス"]
   - title: "6億年の博物旅"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3818"
@@ -285,7 +285,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006778_S"
     antenna_id: "190226"
-    tags: ["百合", "女子高生", "学園"]
+    tags: ["最近のコメント数"]
   - title: "ココロメイクコスメティカ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_009488_S"
@@ -335,7 +335,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_008613_S"
     antenna_id: "210824"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "ギャグ・コメディ", "お色気・微エロ"]
   - title: "あたし達って付き合ってるよね!?"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_011928_S"
@@ -620,7 +620,7 @@ works_missing:
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/38"
     antenna_id: "77857"
-    tags: ["最近のコメント数"]
+    tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
   - title: "香り屋さんの纏さん"
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/2286"
@@ -681,6 +681,11 @@ works_missing:
     url: "https://comic-gardo.com/episode/2550912966011803878"
     antenna_id: "191960"
     tags: ["異世界", "転生", "無自覚チート", "学園", "百合"]
+  - title: "獄門撫子此処ニ在リ"
+    platform: "コロコロオンライン"
+    url: "https://www.corocoro.jp/title/773"
+    antenna_id: "182492"
+    tags: ["妖怪", "オカルト", "百合"]
   - title: "DOUBLE HELIX BLOSSOM"
     platform: "コロコロオンライン"
     url: "https://www.corocoro.jp/title/65"
@@ -691,11 +696,6 @@ works_missing:
     url: "https://gorakuweb.com/episode/4632579990158199795"
     antenna_id: "189767"
     tags: ["アニメ化", "百合", "格闘技"]
-  - title: "さざめとりお"
-    platform: "ダ・ヴィンチニュース"
-    url: "https://ddnavi.com/sazametorio/"
-    antenna_id: "213473"
-    tags: ["百合"]
   - title: "上伊那ぼたん、酔へる姿は百合の花"
     platform: "チャンピオンクロス"
     url: "https://championcross.jp/series/ae4257e66bab5"
@@ -950,7 +950,7 @@ works_missing:
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/02328"
     antenna_id: "159062"
-    tags: ["最近のコメント数"]
+    tags: ["転生", "百合", "猫", "学園", "バトル", "無自覚チート", "ギャグ・コメディ", "悪役令嬢", "乙女ゲーム", "聖女"]
   - title: "世が夜なら!"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/01147"
@@ -1021,11 +1021,6 @@ works_missing:
     url: "https://younganimal.com/series/060a6130e55b2"
     antenna_id: "212464"
     tags: ["オカルト", "女子高生", "百合"]
-  - title: "高嶺の花たれ 秘河白蓮"
-    platform: "ヤンジャン+"
-    url: "https://ynjn.jp/title/41457"
-    antenna_id: "218994"
-    tags: ["百合", "読み切り"]
   - title: "ベイビー車中ハッカーズ"
     platform: "ヤンジャン+"
     url: "https://ynjn.jp/title/16787"

@@ -23404,6 +23404,15 @@ works:
     title: "高嶺の花たれ 秘河白蓮"
     anchors:
       - "web:https://ynjn.jp/title/41457"
+  - id: w03571
+    title: "高嶺の花たれ 秘河白蓮"
+    anchors:
+      - "web:https://tonarinoyj.jp/episode/12207421984454510603"
+      - "web:https://tonarinoyj.jp/atom/series/12207421984454507527"
+    attached:
+      - anchor: "web:https://tonarinoyj.jp/atom/series/12207421984454507527"
+        basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984454510603 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984454507527, so the platform places this chapter in series 12207421984454507527"
+        retrieved: 2026-11-30
 related:
   - a: w00156
     b: w00486

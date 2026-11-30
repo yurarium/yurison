@@ -4,27 +4,30 @@
 # criterion. `raw` holds title+author unsplit; separating them needs the platform page.
 source: yurinavi-webyuri
 role: coverage-yardstick
-retrieved: 2026-11-30
+retrieved: 2026-12-01
 record_type: coverage_gap
-works_listed: 139
-platforms_total: 25
-platforms_watched: 17
-works_on_watched_platforms: 100
+works_listed: 131
+platforms_total: 24
+platforms_watched: 16
+works_on_watched_platforms: 92
 platforms:
   - platform: "カドコミ"
-    works: 54
+    works: 53
     watched: true
   - platform: "きららベース"
     works: 25
     watched: false
   - platform: "一迅プラス"
-    works: 14
-    watched: true
-  - platform: "竹コミ！"
-    works: 6
+    works: 12
     watched: true
   - platform: "ガンガンONLINE"
     works: 5
+    watched: true
+  - platform: "サンデーうぇぶり"
+    works: 3
+    watched: false
+  - platform: "竹コミ！"
+    works: 3
     watched: true
   - platform: "マガポケ"
     works: 3
@@ -32,21 +35,9 @@ platforms:
   - platform: "コミックDAYS"
     works: 3
     watched: true
-  - platform: "サンデーうぇぶり"
-    works: 3
-    watched: false
   - platform: "一迅社プラス"
     works: 3
     watched: false
-  - platform: "花とゆめ＋"
-    works: 2
-    watched: true
-  - platform: "マグコミ"
-    works: 2
-    watched: false
-  - platform: "Gコミ"
-    works: 2
-    watched: true
   - platform: "ニコニコ静画"
     works: 2
     watched: true
@@ -59,25 +50,28 @@ platforms:
   - platform: "チャンピオンクロス"
     works: 2
     watched: true
-  - platform: "となりのヤングジャンプ"
-    works: 1
+  - platform: "花とゆめ＋"
+    works: 2
     watched: true
-  - platform: "ジャンプ+"
-    works: 1
+  - platform: "マグコミ"
+    works: 2
     watched: false
-  - platform: "週刊コロコロ"
-    works: 1
-    watched: false
-  - platform: "コミックガルド"
-    works: 1
-    watched: true
   - platform: "コミプレ"
     works: 1
     watched: false
   - platform: "ビビビコミック"
     works: 1
     watched: true
+  - platform: "ジャンプ+"
+    works: 1
+    watched: false
   - platform: "pixivコミック"
+    works: 1
+    watched: true
+  - platform: "となりのヤングジャンプ"
+    works: 1
+    watched: true
+  - platform: "コミックガルド"
     works: 1
     watched: true
   - platform: "くらげバンチ"
@@ -86,6 +80,9 @@ platforms:
   - platform: "COMIC OGYAAA!!"
     works: 1
     watched: true
+  - platform: "週刊コロコロ"
+    works: 1
+    watched: false
 works:
   - raw: "壊していいよ、すいかちゃん 虫歯"
     platform: "COMIC OGYAAA!!"
@@ -93,18 +90,6 @@ works:
     watched_platform: true
     title: "壊していいよ、すいかちゃん"
     url: "https://comic-ogyaaa.com/episode/12207421983608495081"
-  - raw: "きっと、彼女が好きだから ヒロアキ"
-    platform: "Gコミ"
-    last_update_seen: 11-04
-    watched_platform: true
-    title: "きっと、彼女が好きだから"
-    url: "https://g-comi.jp/series/74403f9e30641"
-  - raw: "クズ女子が本気の恋に落ちるまで 櫻井亜矢子"
-    platform: "Gコミ"
-    last_update_seen: 11-04
-    watched_platform: true
-    title: "クズ女子が本気の恋に落ちるまで"
-    url: "https://g-comi.jp/episodes/de67c6535ad59"
   - raw: "今夜、エーテルで待ちあわせ ヨン"
     platform: "Seasons"
     last_update_seen: 12-11
@@ -281,7 +266,7 @@ works:
     url: "https://kuragebunch.com/episode/12207421984447442950"
   - raw: "英雄少女と呪われの銀姫 アルト/絵本奈央"
     platform: "となりのヤングジャンプ"
-    last_update_seen: 11-03
+    last_update_seen: 11-17
     watched_platform: true
     title: "英雄少女と呪われの銀姫"
     url: "https://tonarinoyj.jp/episode/2551460910044575820"
@@ -303,12 +288,6 @@ works:
     watched_platform: true
     title: "お姉さまと巨人 ～お嬢さまが異世界転生～"
     url: "https://comic-walker.com/detail/KC_003240_S"
-  - raw: "お菊さんはいちゃ憑きたい 結野ちり"
-    platform: "カドコミ"
-    last_update_seen: 11-06
-    watched_platform: true
-    title: "お菊さんはいちゃ憑きたい"
-    url: "https://comic-walker.com/detail/KC_002468_S"
   - raw: "きょうはなにしよう？ サスケ"
     platform: "カドコミ"
     last_update_seen: 11-23
@@ -323,7 +302,7 @@ works:
     url: "https://comic-walker.com/detail/KC_008367_S"
   - raw: "さざめとりお 服部雀"
     platform: "カドコミ"
-    last_update_seen: 11-06
+    last_update_seen: 11-13
     watched_platform: true
     title: "さざめとりお"
     url: "https://comic-walker.com/detail/KC_019937_S"
@@ -335,7 +314,7 @@ works:
     url: "https://comic-walker.com/detail/KC_007121_S"
   - raw: "どれが恋かがわからない 奥たまむし"
     platform: "カドコミ"
-    last_update_seen: 11-09
+    last_update_seen: 01-11
     watched_platform: true
     title: "どれが恋かがわからない"
     url: "https://comic-walker.com/detail/KC_001190_S"
@@ -347,7 +326,7 @@ works:
     url: "https://comic-walker.com/detail/KC_008372_S"
   - raw: "わたしのために脱ぎなさいっ！ 九郎"
     platform: "カドコミ"
-    last_update_seen: 11-09
+    last_update_seen: 12-14
     watched_platform: true
     title: "わたしのために脱ぎなさいっ！"
     url: "https://comic-walker.com/detail/KC_000188_S"
@@ -359,7 +338,7 @@ works:
     url: "https://comic-walker.com/detail/KC_007220_S"
   - raw: "イジめてイジられて 千田大輔"
     platform: "カドコミ"
-    last_update_seen: 11-06
+    last_update_seen: 11-13
     watched_platform: true
     title: "イジめてイジられて"
     url: "https://comic-walker.com/detail/KC_019052_S"
@@ -395,19 +374,19 @@ works:
     url: "https://comic-walker.com/detail/KC_006725_S"
   - raw: "リコリス・リコイル 備前やすのり"
     platform: "カドコミ"
-    last_update_seen: 11-05
+    last_update_seen: 12-05
     watched_platform: true
     title: "リコリス・リコイル"
     url: "https://comic-walker.com/detail/KC_003821_S"
   - raw: "リリィズコンプレックス 館山けーた"
     platform: "カドコミ"
-    last_update_seen: 11-01
+    last_update_seen: 12-01
     watched_platform: true
     title: "リリィズコンプレックス"
     url: "https://comic-walker.com/detail/KC_005531_S"
   - raw: "世界一可愛い私の幼馴染が隠れてVTuberをしているらしい 岡野く仔 / 不和二亜"
     platform: "カドコミ"
-    last_update_seen: 11-06
+    last_update_seen: 12-10
     watched_platform: true
     title: "世界一可愛い私の幼馴染が隠れてVTuberをしているらしい"
     url: "https://comic-walker.com/detail/KC_016982_S"
@@ -419,7 +398,7 @@ works:
     url: "https://comic-walker.com/detail/KC_006978_S"
   - raw: "令嬢VTuberはメイドの夜食に蹂躙される～禁断ご飯で食レポ生配信～ 砂泉文"
     platform: "カドコミ"
-    last_update_seen: 11-06
+    last_update_seen: 11-20
     watched_platform: true
     title: "令嬢VTuberはメイドの夜食に蹂躙される～禁断ご飯で食レポ生配信～"
     url: "https://comic-walker.com/detail/KC_008429_S"
@@ -443,19 +422,19 @@ works:
     url: "https://comic-walker.com/detail/KC_007138_S"
   - raw: "君になれたら ろここ"
     platform: "カドコミ"
-    last_update_seen: 11-05
+    last_update_seen: 12-05
     watched_platform: true
     title: "君になれたら"
     url: "https://comic-walker.com/detail/KC_008317_S"
   - raw: "咲きそめコンプレックス んみ"
     platform: "カドコミ"
-    last_update_seen: 11-04
+    last_update_seen: 11-18
     watched_platform: true
     title: "咲きそめコンプレックス"
     url: "https://comic-walker.com/detail/KC_006662_S"
   - raw: "堕天使そぷらのちゃんの復讐 藤本セツナ"
     platform: "カドコミ"
-    last_update_seen: 11-02
+    last_update_seen: 11-16
     watched_platform: true
     title: "堕天使そぷらのちゃんの復讐"
     url: "https://comic-walker.com/detail/KC_006778_S"
@@ -479,7 +458,7 @@ works:
     url: "https://comic-walker.com/detail/KC_002994_S"
   - raw: "彗星、ロック・ユー 晴瀬ひろき"
     platform: "カドコミ"
-    last_update_seen: 11-02
+    last_update_seen: 11-16
     watched_platform: true
     title: "彗星、ロック・ユー"
     url: "https://comic-walker.com/detail/KC_009491_S"
@@ -503,7 +482,7 @@ works:
     url: "https://comic-walker.com/detail/KC_004464_S"
   - raw: "志乃と恋 千種みのり"
     platform: "カドコミ"
-    last_update_seen: 11-03
+    last_update_seen: 11-10
     watched_platform: true
     title: "志乃と恋"
     url: "https://comic-walker.com/detail/KC_000076_S"
@@ -563,7 +542,7 @@ works:
     url: "https://comic-walker.com/detail/KC_006798_S"
   - raw: "王子はさけて通れない！ ひのえだみやこ"
     platform: "カドコミ"
-    last_update_seen: 11-06
+    last_update_seen: 11-20
     watched_platform: true
     title: "王子はさけて通れない！"
     url: "https://comic-walker.com/detail/KC_021486_S"
@@ -581,7 +560,7 @@ works:
     url: "https://comic-walker.com/detail/KC_021614_S"
   - raw: "私を喰べたい、ひとでなし 苗川采"
     platform: "カドコミ"
-    last_update_seen: 11-07
+    last_update_seen: 11-14
     watched_platform: true
     title: "私を喰べたい、ひとでなし"
     url: "https://comic-walker.com/detail/KC_003258_S"
@@ -635,16 +614,16 @@ works:
     url: "http://www.ganganonline.com/contents/urasekai/"
   - raw: "香り屋さんの纏さん 森柾みどり"
     platform: "ガンガンONLINE"
-    last_update_seen: 11-06
+    last_update_seen: 11-20
     watched_platform: true
     title: "香り屋さんの纏さん"
     url: "https://www.ganganonline.com/title/2286"
   - raw: "新刊100億冊ください 破賀ミチル"
     platform: "コミックDAYS"
-    last_update_seen: 11-05
+    last_update_seen: 11-19
     watched_platform: true
     title: "新刊100億冊ください"
-    url: "https://comic-days.com/episode/12207421983484134451"
+    url: "https://comic-days.com/episode/12207421983484134468"
   - raw: "笑顔のたえない職場です。 くずしろ"
     platform: "コミックDAYS"
     last_update_seen: 11-21
@@ -671,10 +650,10 @@ works:
     url: "https://comic-ogyaaa.com/episode/4856001361171643976"
   - raw: "優等生がアダルトグッズを買いに来た コナタエル/4kaえんぴつ/千種みのり"
     platform: "コミックガルド"
-    last_update_seen: 11-09
+    last_update_seen: 11-23
     watched_platform: true
     title: "優等生がアダルトグッズを買いに来た"
-    url: "https://comic-gardo.com/episode/12207421984350401548"
+    url: "https://comic-gardo.com/episode/12207421984415789581"
   - raw: "魔女とくゅらす 柴田康平"
     platform: "コミプレ"
     last_update_seen: 11-11
@@ -689,7 +668,7 @@ works:
     url: "https://www.sunday-webry.com/episode/2550912965814192510"
   - raw: "てくのぱにっくゆにばーす 伏見ダイキ"
     platform: "サンデーうぇぶり"
-    last_update_seen: 11-06
+    last_update_seen: 11-13
     watched_platform: false
     title: "てくのぱにっくゆにばーす"
     url: "https://www.sunday-webry.com/episode/2551460909679507683"
@@ -701,7 +680,7 @@ works:
     url: "https://www.sunday-webry.com/episode/12207421983745504350"
   - raw: "春雷卓球 平方昌宏"
     platform: "ジャンプ+"
-    last_update_seen: 11-06
+    last_update_seen: 11-13
     watched_platform: false
     title: "春雷卓球"
     url: "https://shonenjumpplus.com/episode/17107094912913096422"
@@ -725,7 +704,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/69846"
   - raw: "負けませんからと言い張る顔のいい女の子を、全力で屈服させる百合のお話 倉崎もろこ/みかみてれん"
     platform: "ニコニコ静画"
-    last_update_seen: 11-04
+    last_update_seen: 12-25
     watched_platform: true
     title: "負けませんからと言い張る顔のいい女の子を、全力で屈服させる百合のお話"
     url: "https://manga.nicovideo.jp/comic/73060"
@@ -737,10 +716,10 @@ works:
     url: "https://bibibi-comic.com/series/41de76fc8df5f"
   - raw: "ぎるてぃらいぶらり 閉伊川広輔"
     platform: "マガポケ"
-    last_update_seen: 11-05
+    last_update_seen: 11-12
     watched_platform: false
     title: "ぎるてぃらいぶらり"
-    url: "https://pocket.shonenmagazine.com/title/03349/episode/445741"
+    url: "https://pocket.shonenmagazine.com/title/03349/episode/446085"
   - raw: "アイ・ヘイ・チュー 長門知大"
     platform: "マガポケ"
     last_update_seen: 11-14
@@ -749,7 +728,7 @@ works:
     url: "https://pocket.shonenmagazine.com/title/03273/episode/439299"
   - raw: "怨霊日和 イマイ悠"
     platform: "マガポケ"
-    last_update_seen: 11-04
+    last_update_seen: 11-18
     watched_platform: false
     title: "怨霊日和"
     url: "https://pocket.shonenmagazine.com/title/03338/episode/443763"
@@ -761,10 +740,10 @@ works:
     url: "https://magcomi.com/episode/12207421984406812442"
   - raw: "東京つけものがたり ぜろわん / あずやちとせ"
     platform: "マグコミ"
-    last_update_seen: 11-03
+    last_update_seen: 12-01
     watched_platform: false
     title: "東京つけものがたり"
-    url: "https://magcomi.com/episode/12207421984174948885"
+    url: "https://magcomi.com/episode/12207421984304225733"
   - raw: "ささやくように恋を唄う 竹嶋えく"
     platform: "一迅プラス"
     last_update_seen: 12-10
@@ -791,10 +770,10 @@ works:
     url: "https://ichicomi.com/episode/12207421984374441760"
   - raw: "キミが吠えるための歌を、 樫風"
     platform: "一迅プラス"
-    last_update_seen: 11-05
+    last_update_seen: 12-03
     watched_platform: true
     title: "キミが吠えるための歌を、"
-    url: "https://ichicomi.com/episode/12207421984222532942"
+    url: "https://ichicomi.com/episode/12207421984374441842"
   - raw: "バリキャリJKモネ先輩 椋木ななつ"
     platform: "一迅プラス"
     last_update_seen: 11-19
@@ -813,18 +792,6 @@ works:
     watched_platform: true
     title: "君のせいなんだから、責任とってよね。"
     url: "https://ichicomi.com/episode/12207421984374441754"
-  - raw: "平良深姉妹はどっちもヤんでる 金子ある"
-    platform: "一迅プラス"
-    last_update_seen: 11-05
-    watched_platform: true
-    title: "平良深姉妹はどっちもヤんでる"
-    url: "https://ichicomi.com/episode/12207421984039246741"
-  - raw: "現実世界でも幸せにしてくださいね？ しぼりかすこ"
-    platform: "一迅プラス"
-    last_update_seen: 11-05
-    watched_platform: true
-    title: "現実世界でも幸せにしてくださいね？"
-    url: "https://ichicomi.com/episode/12207421984222532954"
   - raw: "神は私を撮りたいって言ってます！ 散葉ちんみ"
     platform: "一迅プラス"
     last_update_seen: 11-19
@@ -867,12 +834,6 @@ works:
     watched_platform: false
     title: "聖なる姫のかくしごと"
     url: "https://ichicomi.com/episode/12207421984374441709"
-  - raw: "30まで独りだったら一緒に暮らそうって言ったよね？ くずしろ"
-    platform: "竹コミ！"
-    last_update_seen: 11-06
-    watched_platform: true
-    title: "30まで独りだったら一緒に暮らそうって言ったよね？"
-    url: "https://takecomic.jp/series/4ad31024142fd"
   - raw: "ウは宇宙ヤバイのウ！ 宮澤伊織/ぴよぴよ丸"
     platform: "竹コミ！"
     last_update_seen: 11-12
@@ -885,18 +846,6 @@ works:
     watched_platform: true
     title: "夢でフラれてはじまる百合"
     url: "https://takecomic.jp/series/8e32550d65684"
-  - raw: "百合神さまの言うとおり！ 橘まなり"
-    platform: "竹コミ！"
-    last_update_seen: 11-06
-    watched_platform: true
-    title: "百合神さまの言うとおり！"
-    url: "https://takecomic.jp/series/5b8e11d2274cc"
-  - raw: "銀輪ボイス もくふう"
-    platform: "竹コミ！"
-    last_update_seen: 11-06
-    watched_platform: true
-    title: "銀輪ボイス"
-    url: "https://takecomic.jp/series/de0a74a9b5715"
   - raw: "魔法少女にあこがれて 小野中彰大"
     platform: "竹コミ！"
     last_update_seen: 11-20
@@ -905,19 +854,19 @@ works:
     url: "https://takecomic.jp/series/0d7dee548d547"
   - raw: "フレンドガールフレンド 瑠夏子"
     platform: "花とゆめ＋"
-    last_update_seen: 11-02
+    last_update_seen: 11-16
     watched_platform: true
     title: "フレンドガールフレンド"
     url: "https://hanayume.com/series/f3ce082d639de"
   - raw: "運命は役に立たない まめ魚"
     platform: "花とゆめ＋"
-    last_update_seen: 11-08
+    last_update_seen: 11-22
     watched_platform: true
     title: "運命は役に立たない"
     url: "https://hanayume.com/series/ca4ef0eb47ea3"
   - raw: "DOUBLE HELIX BLOSSOM アサウラ/西馬ごめゆき"
     platform: "週刊コロコロ"
-    last_update_seen: 11-07
+    last_update_seen: 12-05
     watched_platform: false
     title: "DOUBLE HELIX BLOSSOM"
     url: "https://www.corocoro.jp/title/65"

@@ -7,13 +7,13 @@
 # this is neither. Results are embedded in the page, so the disallowed API is not called.
 source: kadokomi
 role: attesting
-retrieved: 2026-11-30
+retrieved: 2026-12-01
 record_type: platform_yuri_catalogue
 tags_enumerated:
-  - { name: 百合, uuid: 018b8a02-f3d9-7a59-969d-288cb905f0fc, listed: 374 }
+  - { name: 百合, uuid: 018b8a02-f3d9-7a59-969d-288cb905f0fc, listed: 373 }
   - { name: GL, uuid: 018b8a02-f448-7b77-b194-cafcc706ed85, listed: 8 }
-total_reported: 382
-works_enumerated: 376
+total_reported: 381
+works_enumerated: 375
 works:
   - code: "KC_000031_S"
     title: "もし、恋が見えたなら"
@@ -1217,11 +1217,6 @@ works:
     marketing_label: yuri
   - code: "KC_005967_S"
     title: "だから勝手に勇者とか覇王に認定すんのやめろよ！～エルフ族も国王様もひれ伏すほど俺は偉大な役割らしい～"
-    status: "finished"
-    tag: "百合"
-    marketing_label: yuri
-  - code: "KC_005974_S"
-    title: "音盤紀行"
     status: "finished"
     tag: "百合"
     marketing_label: yuri

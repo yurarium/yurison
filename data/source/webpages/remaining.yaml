@@ -8,7 +8,7 @@
 source: webpages
 platform: remaining
 platform_name: ""
-retrieved: 2026-11-30
+retrieved: 2026-12-01
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
@@ -132,6 +132,15 @@ works:
         updated: 2026-06-17
         author: "深水たろー"
         date_basis: heuristic
+  - work_title: "バトル・ウィッチーズ"
+    url: "http://neetsha.jp/inside/comic.php?id=24919"
+    platform_name: "新都社"
+    route: "rendered"
+    chapter_count: 1
+    chapters:
+      - title: "第17話"
+        updated: 2026-08-13
+        date_basis: rendered
   - work_title: "パワハラ魔王様と社畜魔女ちゃん"
     author: "カモトタツヤ"
     url: "https://kirapo.jp/meteor/titles/pawahara"
@@ -491,15 +500,6 @@ works:
         updated: 2025-08-08
         author: "コダマナオコ"
         access_modes: ["free"]
-  - work_title: "宙-CHUU-"
-    url: "https://urasunday.com/title/2087"
-    platform_name: "裏サンデー"
-    route: "rendered"
-    chapter_count: 1
-    chapters:
-      - title: "第91話 マンガワンからの お知らせ"
-        updated: 2026-11-01
-        date_basis: rendered
   - work_title: "戻らない季節。"
     url: "https://flowercomics.jp/title/3311"
     platform_name: "フラコミlike!"
@@ -885,20 +885,6 @@ works:
         updated: 2024-03-27
         author: "べいりーず"
         date_basis: heuristic
-  - work_title: "高嶺の花たれ 秘河白蓮"
-    url: "https://ynjn.jp/title/41457"
-    platform_name: "ヤンジャン+"
-    route: "ynjn"
-    chapter_count: 2
-    chapters:
-      - title: "第一話 少女、偶像たれ"
-        updated: 2026-11-30
-        access_modes: ["free"]
-        date_basis: read
-      - title: "第二話 準備、万全たれ"
-        updated: 2026-11-30
-        access_modes: ["free"]
-        date_basis: read
   - work_title: "魔女はシスターに甘えたい"
     author: "ねこ末端"
     url: "https://kirapo.jp/meteor/titles/majyosis"
@@ -910,13 +896,13 @@ works:
         updated: 2023-12-27
         author: "ねこ末端"
         date_basis: heuristic
-  - work_title: "バトル・ウィッチーズ"
-    url: "http://neetsha.jp/inside/comic.php?id=24919"
-    platform_name: "新都社"
+  - work_title: "宙-CHUU-"
+    url: "https://urasunday.com/title/2087"
+    platform_name: "裏サンデー"
     route: "rendered"
     read: "2026-11-30"
     chapter_count: 1
     chapters:
-      - title: "第17話"
-        updated: 2026-08-13
+      - title: "第91話 マンガワンからの お知らせ"
+        updated: 2026-11-01
         date_basis: rendered

@@ -81,7 +81,11 @@ import os, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "adapters"))
 import testkit
 def main(s):
-    s.eq(os.environ.get("GIT_DIR"), None, "no GIT_DIR reaches the suite")
+    import subprocess
+    listed = subprocess.run(["git", "rev-parse", "--local-env-vars"], capture_output=True,
+                            text=True, check=True, cwd="/").stdout.split()
+    s.eq(sorted(k for k in listed if k in os.environ), [],
+         "none of git's repository variables reaches the suite")
 sys.exit(testkit.run(main, "git-free"))
 '''
 
@@ -90,16 +94,20 @@ def main(s):
     # A HOOK'S GIT_DIR DOES NOT REACH A SUITE: from a worktree's pre-push it aimed the suites' git
     # calls at the real clone.
     import os
-    before = os.environ.get("GIT_DIR")
-    os.environ["GIT_DIR"] = "/nonexistent/.git"
+    listed = subprocess.run(["git", "rev-parse", "--local-env-vars"], capture_output=True,
+                            text=True, check=True, cwd="/").stdout.split()
+    s.check("GIT_CONFIG_PARAMETERS" in listed, "git's own list covers the config variables too")
+    before = {k: os.environ.get(k) for k in listed}
+    os.environ.update({k: "/nonexistent" for k in listed})
     try:
         rc, out = _run(GIT_FREE)
     finally:
-        if before is None:
-            os.environ.pop("GIT_DIR", None)
-        else:
-            os.environ["GIT_DIR"] = before
-    s.eq(rc, 0, "a suite runs without the GIT_DIR of the process that started it")
+        for k, v in before.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    s.eq(rc, 0, "a suite runs without any repository variable of the process that started it")
 
     # The guard must stop a real outbound request, and say why.
     rc, out = _run(NET)

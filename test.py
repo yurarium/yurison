@@ -212,15 +212,23 @@ A FIXTURE IS PART OF THE SUBJECT. A parser test is a claim about a page somebody
     return got
 
 
-#: What git exports to a hook about the repository it runs in. A suite run under them aims every
-#: git call at that repository: from a worktree's pre-push, test_review.py's throwaway commits and
-#: config went into the real clone and left its hooks path pointing at a deleted directory.
-GIT_REPO_VARS = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
-                 "GIT_OBJECT_DIRECTORY", "GIT_PREFIX")
+def git_local_vars():
+    """What git exports to a hook about the repository it runs in, as git itself lists them. A
+    suite run under them aims every git call at that repository: from a worktree's pre-push,
+    test_review.py's throwaway commits and config went into the real clone and left its hooks path
+    pointing at a deleted directory. ASKED OF GIT: three hand-typed copies had already drifted and
+    all missed the config variables. Raises when git cannot answer."""
+    out = subprocess.run(["git", "rev-parse", "--local-env-vars"], capture_output=True, text=True,
+                         check=True, cwd="/")
+    names = out.stdout.split()
+    if "GIT_DIR" not in names:
+        raise RuntimeError(f"git rev-parse --local-env-vars did not name GIT_DIR: {names}")
+    return names
 
 
 def run_one(label, argv, canary, timeout=300):
-    env = {k: v for k, v in os.environ.items() if k not in GIT_REPO_VARS}
+    drop = set(git_local_vars())
+    env = {k: v for k, v in os.environ.items() if k not in drop}
     env["PYTHONSTARTUP"] = ""
     if canary:
         env["YURA_CANARY"] = "1"

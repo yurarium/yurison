@@ -6,7 +6,8 @@ set -uo pipefail
 # NOTHING BELOW INHERITS THE HOOK'S REPOSITORY VARIABLES. From a linked worktree git exports GIT_DIR,
 # and the suites the cycle runs then aimed their throwaway git calls at the real clone. Hooks run at
 # the top of the work tree, so git finds the repository from there.
-unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_PREFIX
+# git names them itself, so no hand-kept list drifts from its own.
+unset $(git rev-parse --local-env-vars)
 DIR="$(git rev-parse --show-toplevel)/.githooks"
 [ -f "$DIR/leak-deny.local" ] && export LEAK_DENY="$(cat "$DIR/leak-deny.local")"
 GUARD="$DIR/leak-guard.sh"

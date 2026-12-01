@@ -216,7 +216,8 @@ for the published `review.py` and fell back to the pipeline's working copy.
 test each with `GIT_DIR` set to another repository.
 *Also shipped:* the pipeline's pre-push ran the test suites with the worktree's `GIT_DIR`, and
 `test_review.py` wrote its throwaway config into the real clone. `test.py` and pre-push now drop
-the variables.
+every variable `git rev-parse --local-env-vars` names. Where git can list them, ask it: three
+hand-typed lists had drifted, and all missed the config variables.
 
 ## Objects
 

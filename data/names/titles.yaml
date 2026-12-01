@@ -32159,7 +32159,15 @@ names:
     reading_source_kind: analyser
     verified: false
   ギャルとオタクはわかりあえない。:
-    basis: romaji
+    basis: translated
+    en: Gyaru and Otaku Can't Understand Each Other.
+    en_at: '2026-12-01'
+    en_reviewed: '2026-12-01'
+    en_source: yurarium
+    en_source_kind: derived
+    note: The title says a gyaru (fashionable gal) and an otaku cannot come to understand each other.
+      The BOOK☆WALKER series page shows no English title, so this is a direct rendering. Gyaru and otaku
+      are kept as the loanwords English readers know.
     reading: ギャルトオタクハワカリアエナイ。
     reading_at: '2026-12-01'
     reading_basis: surface
@@ -75169,7 +75177,12 @@ names:
     reading_source_kind: analyser
     verified: false
   機動戦士ガンダム EXVS. ガールズonエクストリーム:
-    basis: romaji
+    basis: translated
+    en: MOBILE SUIT GUNDAM EXVS. GIRLS ON EXTREME
+    en_at: '2026-12-01'
+    en_reviewed: '2026-12-01'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - 機動
       - きどう
@@ -75177,6 +75190,10 @@ names:
       - せんし
     - - ガンダム EXVS. ガールズonエクストリーム
       - null
+    note: The title is the Gundam franchise name followed by EXVS. (the arcade game Extreme Vs.) and ガールズonエクストリーム,
+      which is katakana English for "Girls on Extreme". The Comic Walker page gives no English title,
+      so it is spelled out from the English the katakana borrows. The franchise part follows the related
+      Witch from Mercury title's capitalised style.
     reading: キドウ センシ ガンダム   EXVS.   ガールズ on エクストリーム
     reading_at: '2026-12-01'
     reading_basis: analyser

@@ -16,7 +16,9 @@ set -uo pipefail
 # `git -C "$PIPE"`, and the site's push then asked the site for review.py and fell back to the
 # working copy. git names the variables itself; GIT_NO_REPLACE_OBJECTS is among them, so it is set
 # after.
-unset $(git rev-parse --local-env-vars)
+VARS="$(git rev-parse --local-env-vars)"
+[ -n "$VARS" ] || { echo "pre-push: git named no repository variables to clear (§8a); not pushing" >&2; exit 1; }
+unset $VARS
 # OBJECTS AS PUSH SENDS THEM: with replace refs honoured, `git show "$MAIN:review.py"` could read a
 # substitute for the published commit.
 export GIT_NO_REPLACE_OBJECTS=1

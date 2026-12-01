@@ -7,7 +7,9 @@ set -uo pipefail
 # and the suites the cycle runs then aimed their throwaway git calls at the real clone. Hooks run at
 # the top of the work tree, so git finds the repository from there.
 # git names them itself, so no hand-kept list drifts from its own.
-unset $(git rev-parse --local-env-vars)
+VARS="$(git rev-parse --local-env-vars)"
+[ -n "$VARS" ] || { echo "pre-push: git named no repository variables to clear (§8a); not pushing" >&2; exit 1; }
+unset $VARS
 DIR="$(git rev-parse --show-toplevel)/.githooks"
 [ -f "$DIR/leak-deny.local" ] && export LEAK_DENY="$(cat "$DIR/leak-deny.local")"
 GUARD="$DIR/leak-guard.sh"

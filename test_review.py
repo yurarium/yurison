@@ -327,6 +327,18 @@ def main(s):
                                env=dict(os.environ, GIT_DIR=str(site / ".git")),
                                capture_output=True, text=True).returncode != 0,
                 "and a GIT_DIR from the hook that called it does not point it at another repository")
+        # A -c SETTING FROM THE PUSH ITSELF does not reach the step: one naming another origin made
+        # it ask a copy where the unreviewed commit was already "published".
+        decoy = pathlib.Path(d) / "decoy.git"
+        subprocess.run(["git", "clone", "-q", "--bare", str(pathlib.Path(d) / "yurarium" / "yurison.git"),
+                        str(decoy)], check=True)
+        _git(repo, "push", "-q", str(decoy), f"{bad}:refs/heads/main")
+        s.check(subprocess.run([str(script), str(repo), "origin"], input=line, cwd=str(repo),
+                               env=dict(os.environ,
+                                        GIT_CONFIG_PARAMETERS=f"'url.{decoy}.insteadof'="
+                                                              f"'{pathlib.Path(d) / 'yurarium' / 'yurison.git'}'"),
+                               capture_output=True, text=True).returncode != 0,
+                "and a config setting passed to the push does not point it at another remote")
         s.check(push_check(bad) != 0,
                 "and an edited working copy of review.py does not change the verdict")
         _git(repo, "remote", "set-url", "origin", str(pathlib.Path(d) / "nowhere.git"))

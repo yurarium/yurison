@@ -8,8 +8,9 @@ route to their chapters, so a chapter there waited up to a week. Between Septemb
 30 of their chapters reached Updates two days or more after they were published, in a weekly
 pattern that was the rotation and not the platforms.
 
-WHAT A PAGE IS DUE ON, strongest evidence first, the order `adapters/schedule.py` sets out for the
-feed routes:
+WHAT A PAGE IS DUE ON, strongest evidence first. This is the one scheduler: `adapters/schedule.py`
+set out the same order for the feed routes, was never called by the pipeline, and was removed on
+2026-12-01 so the two could not come to disagree.
 
   announced   the page states its next update (`次回更新`), and that day has come
   stated      the page states its rhythm (`毎月第3金曜`), and the rhythm puts an update here

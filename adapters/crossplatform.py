@@ -35,13 +35,45 @@ def norm(s):
     return re.sub(r"[\s\-.=、。･・！!？?　]", "", unicodedata.normalize("NFKC", s or "").lower())
 
 
+#: A number written as a part of a chapter: ① to ⑳. Read before NFKC, which turns ① into 1.
+_CIRCLED = {chr(0x2460 + i): i + 1 for i in range(20)}
+#: The chapter number in a numbering form, with a part written inside it (第50-1話, 7-2) taken too.
+_NUMBERED = re.compile(
+    r"(?:第|#|その|ep(?:isode)?\.?|ch(?:apter)?\.?)\s*(\d+)(?:\s*[-‐−–－]\s*(\d+))?"
+    r"(?:\s*(?:話|回|章))?|(\d+)(?:\s*[-‐−–－]\s*(\d+))?\s*(?:話|回|章)", re.I)
+#: A part written after the chapter's number: 第5話-2, 第5話(2), 第5話 前編.
+_PART_AFTER = re.compile(r"^\s*(?:[-‐−–－]\s*(\d+)|[（(]\s*(\d+)\s*[)）]|(前編|中編|後編))")
+
+
 def episode_key(title):
-    """Platforms number chapters differently — 第7話 / 7話 / #7 / その7. Reduce to the number when
+    """Platforms number chapters differently: 第7話 / 7話 / #7 / その7. Reduce to the number when
     one is present, so the same chapter matches across platforms. Titled episodes fall back to the
-    normalised title, which only matches within a platform's own naming."""
-    t = unicodedata.normalize("NFKC", title or "")
-    m = re.search(r"(?:第|#|その)?\s*(\d+)\s*(?:話|回|章)?", t)
-    return f"n{int(m.group(1))}" if m else f"t{norm(t)}"
+    normalised title, which only matches within a platform's own naming.
+
+    A NUMBER COUNTS ONLY IN A NUMBERING FORM, AND A PART IS PART OF THE KEY. This took the first
+    digit run anywhere, so 第5話① and 第5話② keyed alike and 2人の夜 keyed as chapter 2, and
+    merge_releases kept one platform's row of each pair: the other platform's different chapter
+    was dropped from the feed as a duplicate.
+    """
+    raw, part = title or "", ""
+    for c, n in _CIRCLED.items():
+        if c in raw:
+            part, raw = f"p{n}", raw.replace(c, " ")
+            break
+    t = unicodedata.normalize("NFKC", raw)
+    m = _NUMBERED.search(t)
+    if m:
+        n, sub, rest = m.group(1) or m.group(3), m.group(2) or m.group(4), t[m.end():]
+    elif re.fullmatch(r"\s*(\d+)\s*", t):
+        n, sub, rest = t.strip(), None, ""
+    else:
+        return f"t{norm(t)}"
+    if not part:
+        after = _PART_AFTER.match(rest)
+        sub = sub or (after and (after.group(1) or after.group(2)))
+        part = (f"p{int(sub)}" if sub
+                else f"p{'前中後'.index(after.group(3)[0]) + 1}" if after and after.group(3) else "")
+    return f"n{int(n)}{part}"
 
 
 def _d(v):
@@ -111,7 +143,8 @@ def carriage(rows):
         k = episode_key(r["episode"])
         if not k.startswith("n"):
             continue
-        n = int(k[1:])
+        # THE CHAPTER'S NUMBER, without a part: `n61p3` is part 3 of chapter 61.
+        n = int(k[1:].split("p")[0])
         key = (norm(r["work"]), r["platform"])
         if n > latest.get(key, -1):
             latest[key] = n

@@ -197,8 +197,8 @@ anything, and carries a note above the list saying it is inferred, in the same s
 generated readings. Its rows carry 更新予定 / Expected rather than 新話, because reusing the chapter
 badge would assert that a chapter exists, which is the claim the note disclaims.
 
-Its horizon runs forward only, and that is where it parts from `adapters/schedule.py`. That module
-tolerates a prediction three intervals late, because being overdue is a reason to go and
+Its horizon runs forward only, and that is where it parts from `adapters/render/due.py`. That
+module tolerates a prediction three intervals late, because being overdue is a reason to go and
 look. It is not a reason to tell a reader something is coming. The first version reused that rule
 and offered dates nine months in the past.
 

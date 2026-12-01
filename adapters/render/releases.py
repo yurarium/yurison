@@ -591,8 +591,8 @@ def main():
                     row["stated_schedule"] = sched
                 rows.append(row)
                 # A SUCCESSFUL READ IS THE THING WORTH RECORDING, and only failures were. The
-                # ledger holds `last_checked`, `schedule.py` sorts by how long ago that was, and a
-                # work with no row at all returns None, which sorts FIRST as most overdue. So every
+                # ledger holds `last_checked`, the scheduler of the day sorted by how long ago that
+                # was, and a work with no row at all returned None, which sorted FIRST. So every
                 # work we read cleanly looked maximally stale and every work that failed looked
                 # freshly seen. アイ・ヘイ・チュー published on 2026-08-07, was read without trouble,
                 # and was still listed overdue on the 8th because success left no trace.

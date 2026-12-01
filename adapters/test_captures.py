@@ -15,6 +15,7 @@ COVERS = ["adapters/captures.py"]
 
 
 def main(s):
+    one_shape_and_a_copy(s)
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
         cap, root = d / "cap.yaml", d / "cache"
@@ -50,7 +51,15 @@ def main(s):
         # budgets and status.py asked for the same file in one deploy.
         captures._MEMO.clear()
         first = captures.load(cap, root)
-        s.check(captures.load(cap, root) is first, "one parse per file per process")
+        import yaml as _yaml
+        parse = _yaml.safe_load
+        try:
+            _yaml.safe_load = lambda *a, **k: (_ for _ in ()).throw(AssertionError("parsed again"))
+            again = captures.load(cap, root)
+        finally:
+            _yaml.safe_load = parse
+        s.check(again == first and again is not first,
+                "one parse per file per process, and each caller gets its own copy")
 
         # A truncated sidecar is a miss, not an error. The source is still on disk.
         side = next(root.glob("*.json"))
@@ -66,6 +75,23 @@ def main(s):
         captures._MEMO.clear()
         s.eq(captures.load(cap, d / "nowhere" / "deep" / "cache")["works"][0]["title"], "X",
              "and a cache directory that cannot be written still returns the right answer")
+
+
+def one_shape_and_a_copy(s):
+    """A date is the same type from YAML and from the sidecar, and a caller's edit stays its own."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / "c.yaml"
+        f.write_text("retrieved: 2026-11-30\nworks: []\n")
+        side = pathlib.Path(d) / "side"
+        captures._MEMO.clear()
+        cold = captures.load(f, root=side)
+        captures._MEMO.clear()
+        warm = captures.load(f, root=side)
+        s.eq((type(cold["retrieved"]), type(warm["retrieved"])), (str, str),
+             "a cold and a warm cache give the same type")
+        cold["works"].append("edited")
+        s.eq(captures.load(f, root=side)["works"], [], "and editing one result changes no other")
 
 
 if __name__ == "__main__":

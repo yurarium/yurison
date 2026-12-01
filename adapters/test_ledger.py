@@ -28,7 +28,7 @@ def main(s):
     # result, so the file still holds the last good capture and `retrieved` does not advance.
     # Reporting that would be an alarm about the world, not about us.
     stale = dict(BEFORE, magapoke={"files": 4, "works": 37, "rows": 1952, "retrieved": "2026-08-04"})
-    s.eq(ledger.compare(stale, BEFORE), [], "a source that was not re-fetched is not compared")
+    s.eq(ledger.compare(stale, BEFORE), [], "a source that was not re-fetched holds what it held")
 
     # AND THE DANGEROUS SHAPE OF THE SAME FAILURE: an adapter with no floor that wrote what a
     # broken host gave it. The date advanced, so the good data is already gone, and it is reported.
@@ -49,8 +49,21 @@ def main(s):
     s.eq(ledger.compare(few, BEFORE), [], "a handful of withdrawn chapters is not a broken capture")
 
     s.eq(ledger.compare(BEFORE, None), [], "with no previous run, nothing is claimed")
-    s.eq(ledger.compare({"new": {"rows": 5, "retrieved": "2026-08-05"}}, BEFORE), [],
+    s.eq(ledger.compare(dict(BEFORE, new={"rows": 5, "retrieved": "2026-08-05"}), BEFORE), [],
          "and a source seen for the first time is not a drop")
+
+    # A SECOND RUN IN ONE JAPAN DAY. `retrieved` is a date and did not advance, and the rows fell
+    # by half: that was skipped as "not re-fetched", and the next day compared against the half.
+    same_day = dict(BEFORE, magapoke={"files": 4, "works": 37, "rows": 900,
+                                      "retrieved": "2026-08-04"})
+    s.eq([x["source"] for x in ledger.compare(same_day, BEFORE)], ["magapoke"],
+         "a drop is reported though the date did not move")
+
+    # A SOURCE THAT VANISHED: every file unparseable, or the directory emptied.
+    gone = {k: v for k, v in BEFORE.items() if k != "gigaviewer"}
+    d = ledger.compare(gone, BEFORE)
+    s.eq([(x["source"], x["now"]) for x in d], [("gigaviewer", 0)],
+         "a source missing from this run is a drop to nothing")
 
     runs = ledger.append([], BEFORE, at="2026-08-04T00:00:00+00:00")
     s.eq(len(runs), 1, "the first run is recorded")

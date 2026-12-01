@@ -126,8 +126,13 @@ def load(path=FILE):
 def verdicts(path=FILE):
     """{work: entry} for entries that decide something. `unsettled` decides nothing and is
     deliberately absent, so a caller cannot accidentally treat looking as a finding."""
+    # ONLY WHAT `problems` WOULD APPLY. This handed the build every deciding entry whether or not
+    # it carried a basis or a date, and nothing on the build or gate path asked `check`, so a
+    # hand-added `oneshot` with no evidence reached readers. A refused entry is named by the
+    # invariant `completion verdicts can be applied` rather than dropped in silence.
     return {w: e for w, e in (load(path).get("works") or {}).items()
-            if isinstance(e, dict) and e.get("verdict") in ENDED + ("continuing", SERIALISED)}
+            if isinstance(e, dict) and e.get("verdict") in ENDED + ("continuing", SERIALISED)
+            and not problems(w, e)}
 
 
 def main(argv=None):

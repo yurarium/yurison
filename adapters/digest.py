@@ -47,15 +47,18 @@ def over(db_path):
     is printed in a run log nobody opens. The store keeps what every run measured, so the digest
     reads it and a count left over its ceiling is in front of somebody once a week.
     """
+    # NONE WHERE THE STORE COULD NOT BE READ, which is not the same as nothing being over. Both
+    # returned [], so a digest built with no store (the workflow downloads it with `|| true`)
+    # printed a Budgets section a reader could not tell from a clean week.
     if not db_path or not pathlib.Path(db_path).exists():
-        return []
+        return None
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
     import relational
     try:
         rows = relational.open_db(db_path).execute(
             "SELECT name, value, budget, measure FROM check_result WHERE kind = 'budget'").fetchall()
     except Exception:                                                       # noqa: BLE001
-        return []
+        return None
     return rows
 
 
@@ -73,7 +76,8 @@ def exceeding(rows, measures=("regression", "source", None)):
     return sorted([tuple(r[:3]) for r in rows], key=lambda r: (-(r[1] - r[2]), r[0]))
 
 
-def compose(since, until, runs, health, moves, usage, above=(), grown=(), accepted=()):
+def compose(since, until, runs, health, moves, usage, above=(), grown=(), accepted=(),
+            store_read=True):
     """The digest's markdown."""
     sources = (health or {}).get("sources") or {}
     down = {k: v for k, v in sources.items() if int(v.get("consecutive") or 0) > 0}
@@ -101,6 +105,9 @@ def compose(since, until, runs, health, moves, usage, above=(), grown=(), accept
             L.append(f"- and {len(moves) - 30} more")
     else:
         L.append("No budget moved.")
+    if not store_read:
+        L += ["", "The latest store could not be read, so this digest cannot say which budgets "
+              "are over their recorded value."]
     if above:
         L += ["", "Over their recorded value in the latest store, so somebody should look at why "
               "and accept or fix each:"]
@@ -156,7 +163,7 @@ def main(argv=None):
                 x = json.loads(line)
                 if str(x.get("date") or "") >= a.since:
                     accepted.append(x)
-    rows = over(a.store) if a.store else []
+    rows = over(a.store) if a.store else None
     usage = []
     if USAGE.exists():
         for line in USAGE.read_text(encoding="utf-8").splitlines():
@@ -166,7 +173,8 @@ def main(argv=None):
                     usage.append(u)
     sys.stdout.write(compose(a.since, today.isoformat(), runs, health,
                              budget_moves(before, after), usage,
-                             exceeding(rows), exceeding(rows, ("arrival",)), accepted))
+                             exceeding(rows or []), exceeding(rows or [], ("arrival",)), accepted,
+                             store_read=rows is not None))
     return 0
 
 

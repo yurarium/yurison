@@ -79,20 +79,22 @@ def snapshot(root):
 
 
 def compare(now, before):
-    """[{source, was, now, lost, share}] for sources re-fetched into materially less.
+    """[{source, was, now, lost, share}] for sources that came back with materially less.
 
     `before` absent, or a source absent from it, yields nothing: a first sighting is not a drop.
-    A source whose `retrieved` has not advanced was not re-fetched, so whatever is on disk is the
-    last good capture and there is nothing to report. That is what makes this quiet when a host is
-    down rather than noisy.
+
+    ROWS ARE COMPARED EVERY RUN. This skipped a source whose `retrieved` had not advanced, as the
+    sign it was not re-fetched, but `retrieved` is a date and the update runs several times a Japan
+    day, so a drop landing in the day's second run was skipped and the next day compared against
+    the shrunk capture. An untouched file has the same rows, so it stays quiet without the test.
+
+    AND A SOURCE THAT VANISHED IS A DROP TO ZERO. Only this run's sources were walked, so a
+    directory emptied or every file unparseable reported nothing and came back later as new.
     """
     out = []
-    for name, cur in (now or {}).items():
-        old = (before or {}).get(name)
-        if not old:
-            continue
-        if str(cur.get("retrieved") or "") <= str(old.get("retrieved") or ""):
-            continue                                  # not re-fetched; the file is untouched
+    now = now or {}
+    for name, old in (before or {}).items():
+        cur = now.get(name) or {"rows": 0}
         was, is_ = old.get("rows") or 0, cur.get("rows") or 0
         lost = was - is_
         if lost <= 0 or was < DROP_FLOOR:

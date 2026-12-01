@@ -99,12 +99,18 @@ def main(s):
     s.eq(sighting.carried(LEDGER, {"work": "べつの作品", "ep": "第2話", "plat_name": "どこか"}), None,
          "a different chapter is a different sighting")
 
-    # A WORK WHOSE TITLE IS A PREFIX OF ANOTHER'S IS NOT THAT WORK'S CHAPTER, and this is the cost
-    # of matching on prefixes: the two are told apart by the episode alone, so the rule holds only
-    # while a shared episode label means the same instalment. Named here rather than left implicit.
-    s.eq(sighting.carried({"あ|第1話|P": "2026-01-01"},
-                          {"work": "あるある", "ep": "第1話", "plat_name": "Q"}), "2026-01-01",
-         "a title that extends another matches it, which is what a lengthened capture looks like")
+    # A WORK WHOSE TITLE IS A PREFIX OF ANOTHER'S IS NOT THAT WORK. Any prefix used to match, which
+    # this test pinned as a cost: 半熟女子2 took 半熟女子's dates and its chapters were filed months
+    # back. A prefix now counts only where the shorter is long enough to have been cut by a capture.
+    s.eq(sighting.carried({"半熟女子|第1話|P": "2026-08-02"},
+                          {"work": "半熟女子2", "ep": "第1話", "plat_name": "Q"}), None,
+         "a sequel whose title extends the first work's does not take its dates")
+    long_ = "公爵令嬢の籠絡ミッション魔王との政略結婚が人類最後の切り札ですって魔王が女の子の場合はどう"
+    s.eq(sighting.carried({f"{long_}|第1話|P": "2026-01-01"},
+                          {"work": long_ + "すればいいのですか", "ep": "第1話", "plat_name": "Q"}),
+         "2026-01-01", "while a title a capture cut short still matches its full spelling")
+    s.eq(sighting.carried({"あ|第1話|P": "2026-01-01"}, {"work": "", "ep": "第1話", "plat_name": "Q"}),
+         None, "and an empty work matches nothing")
 
     # ── THE INDEX IS THE SAME ANSWER, PRECOMPUTED ─────────────────────────────────────────────
     index = sighting.by_episode(LEDGER)

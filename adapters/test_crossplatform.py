@@ -38,6 +38,17 @@ check("第7話 == 7話", episode_key("第7話"), episode_key("7話"))
 check("第7話 == #7", episode_key("第7話"), episode_key("#7"))
 check("full-width digits", episode_key("第７話"), episode_key("第7話"))
 check("chapter 7 != chapter 8", episode_key("第7話") != episode_key("第8話"), True)
+# A PART IS PART OF THE CHAPTER, and a digit in a title is not a chapter number. Both used to key
+# alike, and merge_releases dropped the other platform's different chapter as a duplicate.
+check("第5話① != 第5話②", episode_key("第5話①") != episode_key("第5話②"), True)
+check("第50-1話 != 第50-2話", episode_key("第５０−１話") != episode_key("第５０−２話"), True)
+check("前編 != 後編", episode_key("第5話 前編") != episode_key("第5話 後編"), True)
+check("a part written two ways is one part", episode_key("第5話-2"), episode_key("第5話(2)"))
+check("2人の夜 is not chapter 2", episode_key("2人の夜") != episode_key("第2話"), True)
+check("a subtitle does not change the chapter", episode_key("第7話 夜の海"), episode_key("#7"))
+check("a split chapter is read for carriage by its number",
+      carriage([{"work": "W", "episode": "第61話③", "platform": "A", "date": "2026-11-01"}]) is not None,
+      True)
 check("titled episodes fall back to the title",
       episode_key("スズラン手帖") == episode_key("スズラン手帖"), True)
 

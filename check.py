@@ -2084,8 +2084,22 @@ def inv_no_machine_tells_in_reader_text(ctx, paths=None):
     bad += [l.strip() for l in out.stdout.splitlines() if l.startswith("STRUCTURE:")]
     return bad
 
+
+def inv_completion_verdicts_can_be_applied(ctx, path=None):
+    """Every reviewed completion verdict carries what `completion.problems` asks of it.
+
+    THE CONTROL EXISTED AND NOTHING ASKED IT. `completion.check` was run by one naming pass over
+    entries it wrote itself, and a hand edit went straight to the build. The build now applies only
+    entries that pass, and this is where the ones it leaves out are named.
+    """
+    sys.path.insert(0, str(ROOT / "adapters"))
+    import completion as _completion
+    doc = _completion.load(path or _completion.FILE)
+    return _completion.check(doc)
+
 INVARIANTS = [
     ("no machine tells in reader text", inv_no_machine_tells_in_reader_text),
+    ("completion verdicts can be applied", inv_completion_verdicts_can_be_applied),
     ("ruby covers its surface", inv_ruby_covers_its_surface),
     ("a kana name's reading spells it", inv_kana_reading_spells_its_name),
     ("a division cites its source", inv_a_division_cites_its_source),
@@ -6166,9 +6180,17 @@ def self_test():
         print("  self-test FAILED — 'no machine tells in reader text':")
         print("   ", sub.stdout.strip().replace("\n", "\n    "))
         ok = False
+    # A COMPLETION VERDICT WITH NO BASIS, written to a scratch file, must be named.
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as _d:
+        _bad = pathlib.Path(_d) / "completion.yaml"
+        _bad.write_text("works:\n  X:\n    verdict: oneshot\n    reviewed: 2026-12-01\n")
+        if not inv_completion_verdicts_can_be_applied(ctx, _bad):
+            print("  self-test FAILED: 'completion verdicts can be applied' passed a verdict with "
+                  "no basis")
+            ok = False
     # AND THE INVARIANT ITSELF, on a file holding one tell, so a parse of the lint's output that
     # stopped matching would show here rather than as a clean README.
-    import tempfile as _tf
     with _tf.TemporaryDirectory() as _d:
         _bad = pathlib.Path(_d) / "README.md"
         _bad.write_text("The pipeline reads sources \u2014 and writes the store.\n")

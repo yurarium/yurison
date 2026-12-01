@@ -12,6 +12,7 @@ import runhealth as rh                                                  # noqa: 
 
 
 def main(s):
+    a_missing_report_is_a_failure(s)
     down = {"id": "comicboost", "ok": False, "error": "HTTP 503", "stage": "stage-a"}
     up = {"id": "comicboost", "ok": True, "stage": "stage-a"}
     other = {"id": "kadokomi", "ok": True, "stage": "stage-a"}
@@ -58,6 +59,17 @@ def main(s):
     s.eq(rh._parse_outcome("fieldaudit=fail:2 findings"),
          {"id": "fieldaudit", "ok": False, "error": "2 findings", "stage": "checks"},
          "a check reports its outcome in one argument")
+
+
+def a_missing_report_is_a_failure(s):
+    """A stage that never wrote its report failed; it was read as "not run this time"."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        good = pathlib.Path(d) / "a.json"
+        good.write_text('[{"id": "x", "ok": true}]')
+        got = rh.read_reports([good, pathlib.Path(d) / "stage-b.json"])
+        s.eq([(o["id"], o["ok"]) for o in got], [("x", True), ("report:stage-b", False)],
+             "a report that is not there becomes a failed outcome")
 
 
 if __name__ == "__main__":

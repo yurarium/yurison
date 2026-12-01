@@ -138,24 +138,36 @@ def main():
 
     t0 = time.time()
     rows, outcomes = [], []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        futs = {pool.submit(run_one, c, subs, a.dry_run): c for c in cmds}
-        for f in concurrent.futures.as_completed(futs):
-            cid, rc, secs, out, err = f.result()
-            rows.append((cid, rc, secs))
-            outcomes.append(outcome(cid, rc, secs, err or out,
-                                    next(x for x in cmds if x["id"] == cid)))
-            print(f"  {'ok  ' if rc == 0 else 'FAIL'} {cid:26} {secs:5}s", flush=True)
-            # Output is printed WHOLE and unfiltered. Piping build output through grep has swallowed
-            # a traceback three times in this project (STANDING-INSTRUCTIONS §1).
-            if out.strip():
-                print("\n".join(f"       | {l}" for l in out.strip().splitlines()), flush=True)
-            # To STDOUT, not stderr. A CI log, a background capture or a pipe routinely keeps
-            # one stream and drops the other, and the whole point of this driver is that a failing
-            # adapter is visible rather than swallowed. Writing the reason somewhere it can be
-            # separated from its own heading is the same mistake in a new place.
-            if rc != 0 and err.strip():
-                print("\n".join(f"       ! {l}" for l in err.strip().splitlines()), flush=True)
+    # THE REPORT IS WRITTEN HOWEVER THIS ENDS. It was written at the very end, so a stage that
+    # raised part-way left no report, and runhealth read every source in it as "not run this time":
+    # no count moved and no issue opened. A command that never finished is a failure here.
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            futs = {pool.submit(run_one, c, subs, a.dry_run): c for c in cmds}
+            for f in concurrent.futures.as_completed(futs):
+                cid, rc, secs, out, err = f.result()
+                rows.append((cid, rc, secs))
+                outcomes.append(outcome(cid, rc, secs, err or out,
+                                        next(x for x in cmds if x["id"] == cid)))
+                print(f"  {'ok  ' if rc == 0 else 'FAIL'} {cid:26} {secs:5}s", flush=True)
+                # Output is printed WHOLE and unfiltered. Piping build output through grep has swallowed
+                # a traceback three times in this project (STANDING-INSTRUCTIONS §1).
+                if out.strip():
+                    print("\n".join(f"       | {l}" for l in out.strip().splitlines()), flush=True)
+                # To STDOUT, not stderr. A CI log, a background capture or a pipe routinely keeps
+                # one stream and drops the other, and the whole point of this driver is that a failing
+                # adapter is visible rather than swallowed. Writing the reason somewhere it can be
+                # separated from its own heading is the same mistake in a new place.
+                if rc != 0 and err.strip():
+                    print("\n".join(f"       ! {l}" for l in err.strip().splitlines()), flush=True)
+    finally:
+        if a.report:
+            done = {o["id"] for o in outcomes}
+            unfinished = [dict(outcome(c["id"], None, 0,
+                                       "the stage stopped before this command finished", c),
+                               ok=False)
+                          for c in cmds if c["id"] not in done]
+            write_report(a.report, pathlib.Path(a.manifest).stem, outcomes + unfinished)
 
     total = max(round(time.time() - t0), 1)
     serial = sum(s for _, _, s in rows)
@@ -180,8 +192,6 @@ def main():
     # and nothing could ever return 1.
     if required_failed:
         print(f"REQUIRED command(s) failed: {', '.join(required_failed)}")
-    if a.report:
-        write_report(a.report, pathlib.Path(a.manifest).stem, outcomes)
     # AN OPTIONAL COMMAND FAILING IS A RECORDED OUTCOME, NOT A FAILED STEP, ruled by the owner on
     # 2026-10-15: a run should succeed whenever it could do its work, and a source that is down is
     # collected by `runhealth.py` and raised as an issue when it stays down. Only a required command

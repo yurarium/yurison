@@ -77,9 +77,30 @@ def carried(ledger, row, index=None):
     the ledger has no address for it.
     """
     work, ep, _plat = legacy_key(row).split("|", 2)
+    if not work:
+        # AN EMPTY WORK IS NOT A SPELLING OF EVERY WORK. It matched each legacy entry for the episode.
+        return None
     seen = (index if index is not None else by_episode(ledger)).get(ep, ())
-    got = [v for w, v in seen if w and (w.startswith(work) or work.startswith(w))]
+    got = [v for w, v in seen if w and _same_work(w, work)]
     return min(got) if got else None
+
+
+#: How long a title must be before a capture could have cut it short. The two truncations the
+#: legacy ledger holds are 44 and 45 characters, folded.
+TRUNCATED_AT_LEAST = 30
+
+
+def _same_work(a, b):
+    """Whether two folded work spellings are one work: equal, or one a truncation of the other.
+
+    A PREFIX IS A TRUNCATION ONLY WHEN THE SHORTER IS LONG ENOUGH TO HAVE BEEN CUT. Any prefix
+    counted, so a new work whose title begins with an old one's, 半熟女子2 after 半熟女子, took
+    the old work's sighting dates for its 第1話 and 第2話 and was filed months back, never as news.
+    """
+    if a == b:
+        return True
+    short, long_ = sorted((a, b), key=len)
+    return len(short) >= TRUNCATED_AT_LEAST and long_.startswith(short)
 
 
 def by_address(ledger):

@@ -59,6 +59,8 @@ def main(s):
     held = net.Result("<html>", 200, "u", None, False, None, "h")
     s.eq(net.outcome(held), net.ANSWERED, "a body is an answer")
     s.eq(net.outcome(gone), net.ABSENT, "404 is the host saying there is nothing here")
+    s.eq(net.outcome(net.Result(None, 200, "u", None, False, None, "h", raw=b"\x89PNG")), net.ANSWERED,
+         "an image delivered as bytes is an answer, not a refusal")
     s.eq(net.outcome(flaky), net.REFUSED, "503 is the host declining to say")
     s.eq(net.outcome(net.Result(None, None, "u", None, False, "network: timed out", "h")),
          net.REFUSED, "a timeout is a refusal, not an absence")

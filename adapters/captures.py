@@ -56,22 +56,29 @@ def load(path, root=None):
     p = pathlib.Path(path)
     if not p.exists():
         return {}
+    import copy
     k = key(p)
+    # A COPY EACH TIME, as yamlfast gives. The memo handed every caller one shared object, so a
+    # caller that edited what it was given edited every later caller's capture.
     if k in _MEMO:
-        return _MEMO[k]
+        return copy.deepcopy(_MEMO[k])
 
     side = pathlib.Path(root or cache_root()) / f"{k}.json"
     if side.exists():
         try:
             doc = json.loads(side.read_text())
             _MEMO[k] = doc
-            return doc
+            return copy.deepcopy(doc)
         except ValueError:
             # A truncated sidecar is a cache miss, never an error: the source is still on disk.
             pass
 
     import yaml
-    doc = yaml.safe_load(p.read_text()) or {}
+    # ONE SHAPE WHICHEVER PATH ANSWERS. The sidecar is JSON, where a date is a string, so the YAML
+    # parse is passed through the same encoding: a cold cache gave `datetime.date` and a warm one
+    # `str` for the same field, and a caller could work on one and fail on the other.
+    doc = json.loads(json.dumps(yaml.safe_load(p.read_text()) or {}, ensure_ascii=False,
+                                default=str))
     _MEMO[k] = doc
     try:
         side.parent.mkdir(parents=True, exist_ok=True)
@@ -82,7 +89,7 @@ def load(path, root=None):
     except OSError:
         # An unwritable cache directory costs speed and nothing else.
         pass
-    return doc
+    return copy.deepcopy(doc)
 
 
 def sweep(root=None, keep=40):

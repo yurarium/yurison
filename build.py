@@ -6001,10 +6001,10 @@ def main():
     # opened, the tie went to the other, the backlog removed it, and the work left August's archive.
     for r in sorted(releases, key=lambda r: (r["pub"], r.get("basis") == "heuristic",
                                              r.get("late_via") == "oneshot")):
-        # The FULL episode title, not episode_key. episode_key reduces to a chapter number, so
-        # 第５０−１話 and 第５０−２話 both key as n50 — using it here silently deleted every second
-        # part of a split chapter. That is right for deciding "same chapter, two platforms" and
-        # exactly wrong for deciding "same row twice".
+        # The FULL episode title, not episode_key. episode_key reduced to a chapter number, so
+        # 第５０−１話 and 第５０−２話 both keyed as n50 and using it here silently deleted every
+        # second part of a split chapter. It keeps the part now, and it was as wrong for "same
+        # chapter, two platforms" as for this; but a row is still identified by its whole title.
         # An empty episode is not an identity: work-level rows (ニコニコ) and comparator claims
         # would all collapse into one per platform. Those are deduped by date instead.
         # `chapter_keys` says why a chapter's address is a second key.

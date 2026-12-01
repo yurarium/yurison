@@ -258,7 +258,10 @@ def outcome(result):
     evidence about the thing asked for, and writing a REFUSED down as an absence is how a
     rate-limited sweep teaches a catalogue to hold nothing.
     """
-    if result.text is not None:
+    # A BINARY FETCH ANSWERS IN `.raw` and leaves `.text` None, so a delivered image read as a
+    # refusal: `body` raised, and `fetch` never forgave the host's penalty, which went on rising
+    # through a whole covers run.
+    if result.text is not None or getattr(result, "raw", None) is not None:
         return ANSWERED
     if result.status in PERMANENT:
         return ABSENT

@@ -34,7 +34,11 @@ def main(s):
     # A BUDGET LEFT OVER ITS VALUE is listed from the store, largest excess first.
     rows = [("a", 10, 6), ("b", 3, 3), ("c", 9, 8), ("e", None, 4)]
     s.eq(dg.exceeding(rows), [("a", 10, 6), ("c", 9, 8)], "budgets over their value, largest first")
-    s.eq(dg.over("/nonexistent/store.sqlite"), [], "no store is no list, not a crash")
+    s.eq(dg.over("/nonexistent/store.sqlite"), None,
+         "no store is no answer, not a crash and not an empty list")
+    s.check("could not be read" in dg.compose("2026-11-24", "2026-12-01", [], {}, [], [],
+                                              store_read=False),
+            "and the digest says so rather than printing a clean Budgets section")
     kinds = [("r", 10, 6, "regression"), ("q", 90, 80, "arrival"), ("p", 5, 1, "report")]
     s.eq(dg.exceeding(kinds), [("r", 10, 6)], "only a regression over its value asks a person")
     s.eq(dg.exceeding(kinds, ("arrival",)), [("q", 90, 80)],

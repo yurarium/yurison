@@ -79,6 +79,16 @@ def stale(entries, today, root=ROOT):
     return out
 
 
+def measured(entries, root=ROOT):
+    """The `run` producers whose age can be told: a limit set, and at least one file to read."""
+    out = set()
+    for f in files(root):
+        e = entry(f, entries)
+        if e and e.get("status") == "run" and e.get("max_age_days") and e.get("producer"):
+            out.add(e["producer"])
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--today", required=True)
@@ -92,12 +102,21 @@ def main(argv=None):
     outcomes = [{"id": f"stale:{p}", "ok": False, "stage": "freshness",
                  "error": f"{len(fs)} file(s) past their age, e.g. {fs[0][0]} dated {fs[0][1] or 'nothing'}"}
                 for p, fs in sorted(by.items())]
-    fresh = {e.get("producer") for e in load() if e.get("status") == "run"} - set(by) - {None}
+    # CURRENT MEANS MEASURED AND YOUNG ENOUGH. Every `run` producer not found stale was reported
+    # `ok`, including the ten with no `max_age_days`, which are never measured, and any whose paths
+    # match no file. runhealth then closed their issues: render-targets.yaml, four months old,
+    # read as current. Those are named as unmeasured and given no outcome, so their record stands.
+    entries = load()
+    seen = measured(entries)
+    every = {e.get("producer") for e in entries if e.get("status") == "run"} - {None}
+    fresh = seen - set(by)
+    unmeasured = sorted(every - seen - set(by))
     outcomes += [{"id": f"stale:{p}", "ok": True, "stage": "freshness"} for p in sorted(fresh)]
     for o in outcomes:
         if not o["ok"]:
             print(f"  stale {o['id'][6:]}: {o['error']}")
-    print(f"{len(by)} producer(s) with stale output, {len(fresh)} current")
+    print(f"{len(by)} producer(s) with stale output, {len(fresh)} current, "
+          f"{len(unmeasured)} not measured (no age limit, or no file): {', '.join(unmeasured)}")
     if a.report:
         rp = pathlib.Path(a.report)
         prior = json.loads(rp.read_text()) if rp.exists() else []

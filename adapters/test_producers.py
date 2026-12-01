@@ -110,6 +110,14 @@ def main(s):
         s.eq(got, ["old.yaml", "silent.yaml"],
              "a run file older than its limit, or stating no date, is stale; a hand file never is")
 
+        # MEASURED IS NOT THE SAME AS RUN. A producer with no limit, or whose paths match nothing,
+        # was reported current and closed its own issue.
+        reg2 = reg + [{"paths": ["data/source/x/new.yaml"], "status": "run", "producer": "nolimit"},
+                      {"paths": ["data/source/none/*.yaml"], "status": "run", "producer": "nofile",
+                       "max_age_days": 3}]
+        s.eq(pr.measured(reg2, root), {"p"},
+             "only a producer with a limit and a file to read is measured")
+
 
 if __name__ == "__main__":
     sys.exit(testkit.run(main, "producers"))

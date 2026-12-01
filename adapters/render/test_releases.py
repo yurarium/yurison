@@ -237,9 +237,9 @@ def renders_rendered_together_do_not_expire_together(s):
 def a_clean_read_is_recorded(s):
     """Only failures reached the ledger, so success looked like never having looked.
 
-    `checkstate.record` was called on `blocked` and on `empty` and nowhere else. `schedule.py` sorts
-    by `overdue_days`, which returns None for a work with no row, and None sorts first as most
-    overdue. So a work read cleanly every run was permanently the most overdue thing in the list:
+    `checkstate.record` was called on `blocked` and on `empty` and nowhere else. The scheduler of the
+    day sorted by `overdue_days`, which returned None for a work with no row, and None sorted first
+    as most overdue. So a work read cleanly every run was permanently the most overdue thing in the list:
     アイ・ヘイ・チュー published on 2026-08-07, was read without trouble, and was listed overdue on
     the 8th.
     """

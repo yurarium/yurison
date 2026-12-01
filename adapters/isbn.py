@@ -65,7 +65,9 @@ def isbn13(raw):
     d = re.sub(r"[^0-9Xx]", "", str(raw or "")).upper()
     if len(d) == 13 and d.isdigit():
         return d
-    if len(d) != 10:
+    # AN X IS A CHECK DIGIT AND NOTHING ELSE. `4X91287557` raised ValueError from inside check13
+    # and took shopjoin's whole join down with it, against this function's own promise of None.
+    if len(d) != 10 or not d[:9].isdigit():
         return None
     core = "978" + d[:9]
     return core + check13(core)

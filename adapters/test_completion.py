@@ -50,14 +50,21 @@ def main(s):
 
     with tempfile.TemporaryDirectory() as d:
         f = pathlib.Path(d) / "c.yaml"
-        f.write_text("works:\n  A:\n    verdict: completed\n  B:\n    verdict: unsettled\n"
-                     "  C:\n    verdict: continuing\n  D:\n    verdict: oneshot\n"
-                     "  E:\n    verdict: serialised\n")
+        full = ("    reviewed: 2026-08-04\n    basis: read on the page\n"
+                "    basis_en: read on the page\n    source_kind: derived\n")
+        f.write_text("works:\n  A:\n    verdict: completed\n" + full
+                     + "  B:\n    verdict: unsettled\n" + full
+                     + "  C:\n    verdict: continuing\n" + full
+                     + "  D:\n    verdict: oneshot\n" + full
+                     + "  E:\n    verdict: serialised\n" + full
+                     + "  F:\n    verdict: oneshot\n    reviewed: 2026-08-04\n")
         got = comp.verdicts(f)
         s.eq(sorted(got), ["A", "C", "D", "E"], "unsettled decides nothing and is not returned")
         s.check(got["E"]["verdict"] not in comp.ENDED,
                 "and a serialisation answers the one-shot question without saying it has ended")
         s.check("D" in got, "a oneshot verdict decides something and is")
+        s.check("F" not in got,
+                "but one that `problems` refuses is not applied: it has no basis and no source")
         s.eq(comp.verdicts(pathlib.Path(d) / "absent.yaml"), {},
              "no file is no verdicts, not a crash")
 

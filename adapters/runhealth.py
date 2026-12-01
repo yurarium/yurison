@@ -164,6 +164,24 @@ def _store(ledger):
         print(f"runhealth: the store was not updated ({why.__class__.__name__}: {why})")
 
 
+def read_reports(paths):
+    """The outcomes in each named report, and a failure for each report that is not there.
+
+    A REPORT THAT WAS NEVER WRITTEN IS A STAGE THAT DID NOT FINISH. It was skipped, so a run_stage
+    that died before `write_report` left every source in it "not run this time": their counts
+    stood, no issue opened, and status.html showed them healthy."""
+    out = []
+    for f in paths:
+        p = pathlib.Path(f)
+        try:
+            out += json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            out.append({"id": f"report:{p.stem}", "ok": False, "stage": "report",
+                        "error": f"the stage's report could not be read ({type(e).__name__}); "
+                                 "it did not finish"})
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -178,10 +196,7 @@ def main(argv=None):
 
     if a.cmd == "record":
         outcomes = []
-        for f in a.report:
-            p = pathlib.Path(f)
-            if p.exists():
-                outcomes += json.loads(p.read_text(encoding="utf-8"))
+        outcomes += read_reports(a.report)
         outcomes += [_parse_outcome(x) for x in a.outcome]
         led = record(load(), outcomes, a.date, a.run)
         LEDGER.parent.mkdir(parents=True, exist_ok=True)

@@ -15,6 +15,8 @@ def main(s):
     s.eq(isbn.isbn13("9784758074803"), "9784758074803", "a thirteen is already one")
     s.eq(isbn.isbn13("4091287557"), "9784091287557", "and a ten becomes one")
     s.eq(isbn.isbn13("4-09-128755-7"), "9784091287557", "hyphens and all")
+    s.eq(isbn.isbn13("4X91287557"), None, "an X before the check digit is not an ISBN, and not a crash")
+    s.eq(isbn.isbn13("x 123456789"), None, "nor is free text that happens to hold ten characters")
     s.eq(isbn.isbn13("978-4-09-128755-7"), "9784091287557", "either way round")
 
     # THE TWO THAT PAID FOR THIS MODULE. Both are コミックシーモア ISBNs filed under

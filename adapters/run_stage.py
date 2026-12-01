@@ -40,12 +40,27 @@ def expand(argv, subs):
     return out
 
 
+#: How long one command may run before it is stopped and recorded as failed. Long enough for the
+#: slowest adapter on a good night (render-releases, about 25 minutes), short of a step's limit.
+DEFAULT_TIMEOUT_MINUTES = 40
+
+
 def run_one(cmd, subs, dry=False):
     argv = [sys.executable] + expand(cmd["argv"], subs)
     if dry:
         return cmd["id"], 0, 0, " ".join(argv[1:]), ""
     t0 = time.time()
-    r = subprocess.run(argv, capture_output=True, text=True, cwd=ROOT)
+    # A COMMAND THAT HANGS IS ONE COMMAND'S FAILURE. With no limit here, a browser adapter stuck
+    # on a page ran into the workflow step's own timeout, which killed the step, stopped the job
+    # before the compile, and published nothing that night. `timeout_minutes` on a command sets
+    # its limit, and a timed-out command is recorded as failed like any other.
+    limit = float(cmd.get("timeout_minutes") or DEFAULT_TIMEOUT_MINUTES) * 60
+    try:
+        r = subprocess.run(argv, capture_output=True, text=True, cwd=ROOT, timeout=limit)
+    except subprocess.TimeoutExpired as e:
+        out = e.stdout.decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        return (cmd["id"], 124, round(time.time() - t0), _both_ends(out),
+                f"stopped after {limit / 60:g} minute(s): the command did not finish")
     return (cmd["id"], r.returncode, round(time.time() - t0),
             _both_ends(r.stdout), _both_ends(r.stderr))
 

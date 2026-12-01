@@ -150,8 +150,31 @@ def stamp(db, at=None):
     if at:
         db.execute("INSERT INTO store_stamp (key, value) VALUES ('generated', ?)"
                    " ON CONFLICT(key) DO UPDATE SET value = excluded.value", (str(at),))
+    # AND THE COMMIT WHOSE CODE COMPILED IT, so the site can read this store with the emitters and
+    # rules that made it. The site cloned this repository's default branch at whatever it was when
+    # the site built, so a push that changed an emitter reshaped yesterday's store with code that
+    # never produced it. Unstated where git cannot say, and then the site falls back and says so.
+    sha = _commit()
+    if sha:
+        db.execute("INSERT INTO store_stamp (key, value) VALUES ('commit', ?)"
+                   " ON CONFLICT(key) DO UPDATE SET value = excluded.value", (sha,))
     db.execute(f"PRAGMA user_version = {int(digest[:7], 16)}")
     return digest[:16]
+
+
+def _commit():
+    """The commit this checkout's code is at: CI's GITHUB_SHA, else git's HEAD, else None."""
+    import os
+    import subprocess
+    sha = os.environ.get("GITHUB_SHA")
+    if sha:
+        return sha
+    try:
+        out = subprocess.run(["git", "rev-parse", "HEAD"], cwd=str(ROOT), capture_output=True,
+                             text=True, timeout=30)
+        return out.stdout.strip() if out.returncode == 0 and out.stdout.strip() else None
+    except Exception:                                                   # noqa: BLE001
+        return None
 
 
 def load_rulings(db):

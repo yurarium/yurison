@@ -13,6 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 def main(s):
+    a_hanging_command_is_one_failure(s)
     # Substitution is what lets CI and a person run the same command with different roots.
     got = run_stage.expand(["a", "{CACHE}/giga", "--retrieved", "{R}"],
                            {"CACHE": "/c", "R": "2026-08-03"})
@@ -76,6 +77,14 @@ def outcomes(s):
         cmds = [{"id": x, "every_days": 7} for x in ("recent", "stale", "never")] + [{"id": "each"}]
         s.eq([c["id"] for c in run_stage.due(cmds, "2026-10-15", str(led))],
              ["stale", "never", "each"], "a weekly command waits until it is due")
+
+
+def a_hanging_command_is_one_failure(s):
+    """A command that runs past its limit is stopped and recorded as failed, not left to hang."""
+    cmd = {"id": "sleeper", "argv": ["-c", "import time; time.sleep(5)"], "timeout_minutes": 0.01}
+    cid, rc, _secs, _out, err = run_stage.run_one(cmd, {})
+    s.eq((cid, rc), ("sleeper", 124), "a command past its limit is stopped with a failure code")
+    s.check("did not finish" in err, "and the reason says so")
 
 
 if __name__ == "__main__":

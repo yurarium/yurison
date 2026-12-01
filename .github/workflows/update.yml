@@ -287,8 +287,13 @@ jobs:
         run: python3 adapters/fixtures.py recheck
 
       # ── Stage C — browser. Slow, flaky by nature, must not cost the run. ──────────────────────
+      # IT MUST NOT COST THE RUN, AND A TIMEOUT DID. The step's limit killed it when a browser
+      # adapter hung, the job stopped before Compile, and nothing was published. Every command here
+      # is optional, so this changes no status the step reports; each command also has its own
+      # limit in run_stage.py, and the report is written however the step ends.
       - name: Stage C — browser adapters
         if: ${{ steps.browser.outputs.present == 'yes' && !inputs.skip_browser }}
+        continue-on-error: true
         timeout-minutes: 50
         run: |
           python3 adapters/run_stage.py adapters/stage-c.yaml \
@@ -398,7 +403,9 @@ jobs:
               print("the passes named nothing new; this build already carries every name we hold")
               raise SystemExit(0)
           print(f"{len(moved)} line(s) of names moved; compiling again")
-          raise SystemExit(subprocess.run([sys.executable, "build.py"]).returncode)
+          # UNATTENDED, AS THE OTHER COMPILES IN THIS JOB ARE. Without it the quarantine is off, and
+          # a row the schema refused would fail this compile rather than be set aside and counted.
+          raise SystemExit(subprocess.run([sys.executable, "build.py", "--unattended"]).returncode)
           PY
 
       # The hooks in .githooks are per-clone local config — a fresh checkout has none, which is

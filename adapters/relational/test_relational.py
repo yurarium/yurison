@@ -42,6 +42,7 @@ def _refuses(s, db, sql, args, why):
 
 
 def main(s):
+    the_store_names_its_commit(s)
     a_shared_title_is_not_guessed(s)
     a_changed_definition_is_not_migrated_past(s)
     db = _fresh()
@@ -965,6 +966,24 @@ def a_shared_title_is_not_guessed(s):
     s.eq(got["r1"], "w90002", "a platform that separates two works with one title decides")
     s.eq(got["r2"], None, "where nothing separates them the release gets no work, not the first")
     s.eq(got["r3"], "w90003", "and a title only one work holds still finds it")
+
+
+def the_store_names_its_commit(s):
+    """The stamp carries the commit whose code compiled the store, for the site to check out."""
+    import os
+    db = relational.create(":memory:")
+    held = os.environ.get("GITHUB_SHA")
+    os.environ["GITHUB_SHA"] = "0123456789abcdef0123456789abcdef01234567"
+    try:
+        relational.stamp(db, "2026-12-01")
+    finally:
+        if held is None:
+            os.environ.pop("GITHUB_SHA", None)
+        else:
+            os.environ["GITHUB_SHA"] = held
+    got = dict(db.execute("SELECT key, value FROM store_stamp"))
+    s.eq(got.get("commit"), "0123456789abcdef0123456789abcdef01234567",
+         "the store states the commit that compiled it")
 
 
 if __name__ == "__main__":

@@ -1407,10 +1407,6 @@ def fill_missing(strings, kind, quiet=False, refresh=False, ruled=None):
                   + f", {skipped_spelling} refused for not spelling their own name")
     return added
 
-if __name__ == "__main__":
-    main()
-
-
 # Full-width punctuation is Japanese typography, not content: 【】！？　・ read as Japanese on an
 # English page even when every letter around them is Latin. NFKC handles most, but not the marks it
 # considers distinct characters rather than compatibility forms.
@@ -1718,3 +1714,7 @@ def credit_line_phrase(_s):
     re-rendered rather than quietly kept.
     """
     return False
+
+
+if __name__ == "__main__":
+    main()

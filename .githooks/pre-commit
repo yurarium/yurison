@@ -10,6 +10,10 @@ DIR="$(git rev-parse --show-toplevel)/.githooks"
 # AND NOTHING COMPILED. .gitignore says nothing about a file git already tracks, so the rule is
 # asked of the index rather than assumed. See no-caches.sh.
 "$DIR/no-caches.sh"                  || exit $?
+# AND A CODE CHANGE HAS A RECORDED REVIEW OF THIS EXACT TREE, STANDING-INSTRUCTIONS §8a. Here and
+# not in a shell-command hook, because inside pre-commit the index is the commit's whatever command
+# asked for it. See review.py.
+python3 "$(git rev-parse --show-toplevel)/review.py" precommit || exit $?
 
 # Fast subset only. The full data gate runs at pre-push, which is the exposure moment; making every
 # commit wait on it would train everyone to pass --no-verify, and a gate that is routinely bypassed

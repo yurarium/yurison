@@ -110,6 +110,50 @@ fix them.
 **Every shipped bug adds an invariant or tightens a budget, in the same commit as the fix.** That
 is what converts a history of corrections into a floor that cannot be lost.
 
+## 8a. Every code change is reviewed independently, against the rubric
+
+Before a code change is committed, in this repository or in `yurarium.github.io`, a reviewer who
+did not write it reviews it against [the review rubric](REVIEW-RUBRIC.md). Code is anything
+`review.py` calls code: Python, JavaScript, shell, SQL, the site's own HTML and CSS, workflows and
+hooks. The site's generated pages are data, and a data-only commit needs no review.
+
+1. **Write the brief.** `./review.py brief --repo <dir> --out <file>` writes the rubric and the
+   staged diff. The brief is the reviewer's whole input. The author's reasoning and the commit
+   message are left out, as is any summary of what the change is meant to do. A reviewer handed
+   the author's conclusion tends to return it confirmed.
+2. **Review.** A fresh reviewer (a new agent with no part in the change) reads the brief and the
+   repository and returns findings in the rubric's shape. Its output is kept as it came.
+3. **Answer every finding.** A fix is the usual answer; where there is none, the answered copy says
+   why (`not-a-fault` or `deferred`). A record names one change and a fix makes another, so the
+   fixed change goes back to step 1 for its own brief and review.
+4. **Record it.** `./review.py record --repo <dir> --raw <reviewer's output> --report <answered>`
+   refuses a finding left unanswered or dropped, and a review of any change but the staged one.
+5. **Maintain the rubric.** A fault the review found that no rubric item covers is added to the
+   rubric in the same commit, as §8 adds an invariant for a shipped bug.
+
+A review is keyed on the code change, a patch-id of the code files' diff against the commit's
+parent. A rebase keeps it wherever the diff comes out the same, and a diff that changes on the new
+parent (other context lines, a resolved conflict) is a new change that needs its own review.
+
+**Where it is enforced.** `.githooks/pre-commit` refuses a commit whose staged code change has no
+record; inside git's hook the index is the commit's, however the commit was asked for.
+`.githooks/pre-push` refuses to publish any commit that changes code without one, however that
+commit was made. It runs the `review.py` published on the pipeline's main, so a change cannot
+switch off its own check. A Claude Code hook refuses the common spellings of skipping git's hooks
+and file-tool edits to `.git/config` and `.git/hooks`. The briefs and records live in
+`.git/review/` and are not committed.
+
+**What is out of reach, said plainly.** The Claude Code hook reads command text, and a command can
+always be spelled so it cannot read it: a `git push --no-verify` through a variable or a script, a
+hooks-path change it does not parse, an edit to `.githooks/pre-push` by a route it does not watch,
+or a remote URL pointed elsewhere. Pre-commit runs the working copy of `review.py`, so a change to
+it can pass its own commit; pre-push is what catches that. The pre-push hook and the
+`.githooks/review-push.sh` it runs are files in the working tree. This holds a cooperative author to the process and is not a defence against one
+determined to evade it.
+
+An amend, a cherry-pick or a merge makes a commit whose change was never briefed as such; pre-push
+names it, and `review.py brief --commit <rev>` and `record --commit <rev>` review it as a commit.
+
 ## 9. Licences are checked, not assumed
 
 Read the project's own declaration before depending on it. Copyleft **data** is avoided where

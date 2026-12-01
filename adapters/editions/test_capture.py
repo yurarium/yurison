@@ -24,6 +24,7 @@ COVERS = ["adapters/editions/capture.py", "adapters/editions/engines.py"]
 
 
 def main(s):
+    a_refusal_is_not_silence(s)
     # ── which works the run is for ───────────────────────────────────────────────────────────
     doc = {"series": [
         {"id": "w1", "work": "held in print", "author": "A",
@@ -136,6 +137,30 @@ def main(s):
     # A note is rendered as a LIST. It used to be repeated `note:` keys, which YAML collapses to
     # the last one, so every reason but one disappeared on the way back in.
     s.check(isinstance(back["works"][1]["notes"], list), "notes survive as a list, not a last-wins key")
+
+
+def a_refusal_is_not_silence(s):
+    """A page that did not answer is recorded as not fetched, so `due()` asks again tomorrow."""
+    real_fetch, real_items = capture.fetch, capture.P.comici_store_items
+    try:
+        capture.fetch = lambda url, cache, headers=None: "<html>series</html>" if url.endswith("/s") else None
+        capture.P.comici_store_items = lambda html: {"items": [], "all_url": "/all", "stated": 3}
+        books, notes = capture.from_comici("https://comic.example/s", "/tmp")
+        s.eq((books, notes), ([], ["volume list not fetched"]),
+             "a refused volume list is not the platform listing no volume")
+        import datetime
+        s.check(capture.due({"u": {"volumes": [], "notes": notes, "retrieved": "2026-12-01"}},
+                            "u", datetime.date(2026, 12, 2)),
+                "and the work is asked again the next day")
+        s.eq(capture._publisher_book("https://pub.example/b", "/tmp"),
+             "publisher page https://pub.example/b not fetched",
+             "a publisher page that did not answer is not one stating no ISBN")
+    finally:
+        capture.fetch, capture.P.comici_store_items = real_fetch, real_items
+    s.eq(capture.answered([{"volumes": [], "notes": ["page not fetched"]},
+                           {"volumes": [], "notes": ["no 単行本情報 block; the platform lists no volume"]},
+                           {"volumes": [{"isbn": "x"}], "notes": []}]), 2,
+         "a run where a page was not fetched does not count it as answered")
 
 
 if __name__ == "__main__":

@@ -129,6 +129,24 @@ def write_joins(path, works, retrieved):
     pathlib.Path(path).write_text("\n".join(L))
 
 
+def without_clashes(works, held):
+    """`(works, clash)`: the joins with every address another work already answers to taken out,
+    and those addresses as `(wanted_by, url, held_by)`.
+
+    LEFT OUT OF WHAT IS WRITTEN, not only printed. The joins file is the record the registry derives
+    from, and a join `identity.attach` will always refuse was written into it and reported again as
+    a refusal on every attachments run."""
+    clash = [(wid, r["url"], held[r["url"]]) for wid, rs in works.items() for r in rs
+             if held.get(r["url"]) and held[r["url"]] != wid]
+    taken = {(wid, url) for wid, url, _other in clash}
+    kept = {}
+    for wid, rs in works.items():
+        rs = [r for r in rs if (wid, r["url"]) not in taken]
+        if rs:
+            kept[wid] = rs
+    return kept, clash
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--confirmed", default="data/queue/serialisation-confirmed.yaml")
@@ -150,8 +168,7 @@ def main(argv=None):
         for u in [row.get("url")] + [s.get("url") for s in (row.get("sources") or [])]:
             if u:
                 held[u] = row.get("id")
-    clash = [(wid, r["url"], held[r["url"]]) for wid, rs in works.items() for r in rs
-             if held.get(r["url"]) and held[r["url"]] != wid]
+    works, clash = without_clashes(works, held)
 
     flat = [r for rs in works.values() for r in rs]
     by_host = collections.Counter(urllib.parse.urlparse(r["url"]).netloc for r in flat)

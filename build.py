@@ -8723,7 +8723,13 @@ def main():
     # store is upstream of the map. `relational.renderings` is that seam, and the alternative was
     # for the loader to read `feed/names.json` off the disk, which on any run is the LAST run's
     # renderings and on a fresh checkout is nothing at all. §6, three times bitten.
-    _rel.renderings(_store_db, _names_doc)
+    # ITS REFUSALS ARE THE STORE'S REFUSALS, counted into `store_refused` with the compile's.
+    _rendering_counts, _rendering_refused = _rel.renderings(
+        _store_db, _names_doc, quarantine=ARGS.unattended, at=str(_today))
+    _store_refused = list(_store_refused) + list(_rendering_refused)
+    if _rendering_refused:
+        print(f"store refused {len(_rendering_refused)} rendering row(s): "
+              f"{_rendering_refused[0][0]}: {_rendering_refused[0][1]}")
 
     # ── AND THE STORE IS UPDATED RATHER THAN REPLACED, §7 ─────────────────────────────────────
     #
@@ -8742,6 +8748,8 @@ def main():
     # compile, the checks and the publish with it. A store that cannot be updated can always be
     # rebuilt: that is what makes it derived. So a refusal here is reported loudly and the file is
     # rebuilt from the rows this run already compiled, and the run goes on.
+    _store_rebuilt_after_refusal = 0
+    _store_refused_now = []
     if _rel.DB.exists():
         try:
             _live = _rel.open_db()
@@ -8756,8 +8764,19 @@ def main():
             # FROM THE SCRATCH THIS RUN ALREADY COMPILED, and not from `_store_source` again.
             # `_store_source` is the compiler's rows and the renderings are not in it, so the
             # second compile came out without a single floor surface. See `relational.save`.
+            # THE QUARANTINE IS CARRIED INTO THE REPLACEMENT, which §5g says survives a rebuild and
+            # `save` would otherwise have unlinked with the old file. The derivations are
+            # recomputed and the run's report is written after this, so neither is lost.
+            try:
+                _carried = _rel.carry_quarantine(_live, _store_db)
+                print(f"                : {_carried} quarantined row(s) carried into it")
+            except Exception as _carry_failed:                              # noqa: BLE001
+                print(f"                : the quarantine could not be carried ({_carry_failed})")
             _rel.save(_store_db)
             _store_moved_counts, _store_moved = {}, []
+            # AND IT IS COUNTED, §7: a degraded fallback that leaves only a log line is the shape
+            # this pipeline keeps shipping. `store_rebuilt` reaches run_report and status.html.
+            _store_rebuilt_after_refusal = 1
         print(f"store           : {sum(c[0] for c in _store_moved_counts.values())} row(s) "
               f"written, {sum(c[1] for c in _store_moved_counts.values())} dropped, "
               f"{sum(c[2] for c in _store_moved_counts.values())} unchanged; "
@@ -8947,7 +8966,9 @@ def main():
     # HOW MANY ROWS THE STORE REFUSED, which was a log line and nothing else. On 2026-10-12 a run
     # refused four rows, two work anchors held by two works and a duplicated offer, published with
     # every check green, and the reader lost nothing only by luck. `rows the store refused` reads it.
-    _store_census(_src_health, {**(_run_scalars or {}), "store_refused": len(_store_refused)})
+    _store_census(_src_health, {**(_run_scalars or {}),
+                                "store_refused": len(_store_refused) + len(_store_refused_now or []),
+                                "store_rebuilt": _store_rebuilt_after_refusal})
 
     print(f"syndicated      : {sum(1 for r in releases if r.get('syndicated'))}")
     print(f"provenance      : {dict(Counter(r.get('provenance') for r in releases))}")

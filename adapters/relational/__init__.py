@@ -31,9 +31,11 @@ from names import provenance as _prov                                   # noqa: 
 from names import ruby as _rubymod                                      # noqa: E402
 from facts import romanisation as _romanmod                             # noqa: E402
 
-#: HOW A ROLE PHRASE DIVIDES, which `facts/credit/splitter.ROLE_PHRASE` already writes as the
-#: separators a field puts between two jobs.
-_ROLE_SEP = re.compile(r"[\s\u3000・･/／]+")
+from facts import credit as _credit                                     # noqa: E402
+
+#: HOW A ROLE PHRASE DIVIDES, asked of `facts/credit`, which matches the phrase in the first place.
+#: This was a hand-typed copy, and a copy is how the two would come to disagree.
+_ROLE_SEP = re.compile(_credit.ROLE_JOIN)
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SCHEMA = pathlib.Path(__file__).resolve().parent / "schema.sql"
@@ -47,7 +49,7 @@ BUILD = ROOT / "data" / "build"
 QUESTIONS = {name: spec["sql"] for name, spec in _delta.DERIVATIONS.items()}
 
 
-def open_db(path=None):
+def open_db(path=None, create=False):
     """A connection to an existing store, with the foreign keys ON.
 
     THE ONE OPENER, AND §5a IS THE WHOLE REASON IT EXISTS. `PRAGMA foreign_keys = ON` sits at the
@@ -65,7 +67,13 @@ def open_db(path=None):
     So nothing in this package calls `sqlite3.connect` directly any more. `adapters/lint/onewriter`
     already refuses a second writer; this is the same argument about a second OPENER.
     """
-    db = sqlite3.connect(pathlib.Path(path or DB))
+    at = pathlib.Path(path or DB)
+    # A MISSING STORE IS NOT AN EMPTY ONE. `sqlite3.connect` creates the file, so a reader run
+    # before any build failed on `no such table: work` and left a 0-byte store behind, which the
+    # next build then took for an existing one to update. `create` makes a new store; this opens one.
+    if not create and str(path) != ":memory:" and not at.exists():
+        raise FileNotFoundError(f"{at} does not exist; run ./build.py to make the store")
+    db = sqlite3.connect(at)
     db.execute("PRAGMA foreign_keys = ON")
     return db
 
@@ -112,7 +120,7 @@ def create(path=None):
         except sqlite3.DatabaseError:
             kept = []                      # no quarantine to carry, which is the ordinary case
         p.unlink()
-    db = open_db(p)
+    db = open_db(p, create=True)
     db.executescript(SCHEMA.read_text(encoding="utf-8"))
     # `executescript` COMMITS AND THE PRAGMA SURVIVES IT, since it is connection state rather than a
     # statement in a transaction. Asserted rather than assumed, because everything below rests on it.
@@ -517,7 +525,7 @@ def save(db, path=None):
     return path
 
 
-def renderings(db, doc, put=None, surface_id=None, counts=None):
+def renderings(db, doc, put=None, surface_id=None, counts=None, quarantine=False, at=None):
     """The derived name map, loaded into the store. STORE-PLAN §6.
 
     A SEPARATE STEP BECAUSE THE MAP IS DOWNSTREAM OF TWO FILES THE STORE EMITS. `floor` is every
@@ -533,7 +541,10 @@ def renderings(db, doc, put=None, surface_id=None, counts=None):
     """
     refused = []
     if put is None:
-        put = _putter(db, refused)
+        # QUARANTINED ON THE SAME TERMS AS THE COMPILE, where the caller asks. The build called this
+        # with no putter and threw the answer away, so a romanisation or ruby row the schema
+        # refused was neither quarantined nor counted, and status.html reported nothing refused.
+        put = _putter(db, refused, quarantine, at)
     if surface_id is None:
         surface_id = _surfacer(db)
     if counts is None:
@@ -2098,6 +2109,24 @@ def _migrate(db, fresh):
                     "delete data/relational.db and let the next run rebuild it")
             db.execute(f"ALTER TABLE {table} ADD COLUMN {r[1]} {r[2] or ''}")
             done.append(f"+column {table}.{r[1]}")
+    # A TABLE OR INDEX ON BOTH SIDES IS COMPARED, not assumed. Only additions were looked at, so a
+    # tightened CHECK, a new foreign key or a changed UNIQUE was never applied, and `apply` then
+    # stamped the new schema's digest on a store enforcing the old one. An index can be rebuilt in
+    # place; a table cannot be altered that way in SQLite, and this says so.
+    for name, kind, sql in fresh.execute(
+            "SELECT name, type, sql FROM sqlite_master WHERE type IN ('table', 'index')"
+            " AND sql IS NOT NULL AND name NOT LIKE 'sqlite_%'"):
+        if name not in held or name == "derivation":
+            continue
+        if kind == "index":
+            if _ddl(held[name]) != _ddl(sql):
+                db.execute(f"DROP INDEX {name}")
+                db.execute(sql)
+                done.append(f"~index {name}")
+        elif _table_shape(db, name) != _table_shape(fresh, name):
+            raise RuntimeError(
+                f"the schema changed how {name} is defined (a constraint, key or column type); "
+                "delete data/relational.db and let the next run rebuild it")
     # `derivation` IS THE STORE'S OWN MEMORY AND NOT THE SCHEMA'S, made by `delta.ensure` on
     # whichever store is in front of it, so a scratch that has never converged does not have one.
     gone = [t for t, in db.execute(
@@ -2109,6 +2138,59 @@ def _migrate(db, fresh):
         raise RuntimeError(f"the schema no longer has {', '.join(gone)}; delete "
                            "data/relational.db and let the next run rebuild it")
     return done
+
+
+def carry_quarantine(src, dst):
+    """Copy into `dst` every quarantined row of `src` it does not already hold. Returns how many.
+
+    §5g's record is the one table a rebuild cannot recompute, so every path that replaces or
+    reconciles a store carries it: `create` from the old file, `apply` from the scratch, and the
+    build's fallback from the live store into the scratch it is about to save."""
+    held = set(dst.execute("SELECT target, refusal, row, came_from FROM quarantine"))
+    new = [r for r in src.execute(
+               "SELECT target, refusal, row, came_from, at FROM quarantine ORDER BY id")
+           if r[:4] not in held]
+    dst.executemany("INSERT INTO quarantine (target, refusal, row, came_from, at) "
+                    "VALUES (?, ?, ?, ?, ?)", new)
+    return len(new)
+
+
+def _ddl(sql):
+    """A statement with its spacing and case folded, so a reformatted index is not a changed one."""
+    return re.sub(r"\s+", " ", (sql or "").strip()).lower().replace("( ", "(").replace(" )", ")")
+
+
+def _table_shape(db, table):
+    """What a table enforces, independent of the order its columns were added in.
+
+    Columns by name with their type, NOT NULL, default and key position; foreign keys; unique
+    indexes the table declares inline; and every CHECK clause. An `ALTER TABLE ADD COLUMN` rewrites
+    the stored statement's text, so the text itself cannot be compared."""
+    cols = sorted(tuple(r[1:6]) + (r[6],) for r in db.execute(f"PRAGMA table_xinfo({table})"))
+    fks = sorted(tuple(r[2:]) for r in db.execute(f"PRAGMA foreign_key_list({table})"))
+    uniq = sorted(
+        (r[2], r[3], tuple(c[2] for c in db.execute(f"PRAGMA index_info('{r[1]}')")))
+        for r in db.execute(f"PRAGMA index_list({table})") if r[3] in ("u", "pk"))
+    sql = (db.execute("SELECT sql FROM sqlite_master WHERE name = ?", (table,)).fetchone() or [""])[0]
+    return cols, fks, uniq, sorted(_ddl(c) for c in _checks_in(sql or ""))
+
+
+def _checks_in(sql):
+    """Every `CHECK (...)` clause in a CREATE TABLE, read with its brackets balanced."""
+    out, i = [], 0
+    while True:
+        m = re.search(r"\bCHECK\s*\(", sql[i:], re.I)
+        if not m:
+            return out
+        start = i + m.end() - 1
+        depth, j = 0, start
+        while j < len(sql):
+            depth += {"(": 1, ")": -1}.get(sql[j], 0)
+            j += 1
+            if depth == 0:
+                break
+        out.append(sql[start:j])
+        i = j
 
 
 def apply(db, source=None, quarantine=False, at=None, fresh=None):
@@ -2174,6 +2256,14 @@ def apply(db, source=None, quarantine=False, at=None, fresh=None):
         # store carries them failed on the run after a build and passed on the run after that: a
         # check alternating with nothing wrong is worse than no check, because the first person to
         # see it green stops reading it.
+        if table == "quarantine":
+            # TONIGHT'S REFUSALS ARE ADDED, and yesterday's are kept. Skipping the table kept
+            # yesterday's and also dropped tonight's, which existed only in the scratch: an
+            # unattended run with a store already present published 0 quarantined rows however
+            # many it had refused, on exactly the path §5g's record exists for.
+            held = db.execute("SELECT count(*) FROM quarantine").fetchone()[0]
+            counts["quarantine"] = (carry_quarantine(fresh, db), 0, held)
+            continue
         if table in THE_STORE_S_OWN:
             continue
         # WHAT A ROW STATES, WHICH IS NOT EVERY COLUMN IT HAS. A generated column cannot be written

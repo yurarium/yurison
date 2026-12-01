@@ -171,6 +171,10 @@ def resolve_short(url, cache):
     return S.isbn_of(final)
 
 
+#: What `from_publisher` returns in place of a page when the page it needed did not answer.
+UNFETCHED = "not fetched"
+
+
 def from_publisher(urls, cache):
     """`(isbn, page)` where a link identifies a book in a publisher's own catalogue, else `(None, None)`.
 
@@ -186,7 +190,12 @@ def from_publisher(urls, cache):
         page = P.publisher_page(got[0], got[1])
         if not page:
             continue
-        isbn = P.publisher_isbn(fetch(page, cache) or "", engines.host_of(page))
+        body = fetch(page, cache)
+        if body is None:
+            # A PUBLISHER PAGE THAT DID NOT ANSWER said nothing, and its caller must not record
+            # that the volume has no printed edition. `UNFETCHED` in place of the page says so.
+            return None, UNFETCHED
+        isbn = P.publisher_isbn(body, engines.host_of(page))
         if P.states_id(isbn, got[0], got[1]):
             return isbn, page
     return None, None
@@ -233,7 +242,8 @@ def from_giga(url, cache):
             if got:
                 out.append(book(got, b["title"], via=short[0]))
                 continue
-        notes.append(f"block {b['title'][:30]!r} states no number")
+        notes.append(f"block {b['title'][:30]!r}: publisher page not fetched" if page == UNFETCHED
+                     else f"block {b['title'][:30]!r} states no number")
     return out, notes
 
 
@@ -261,8 +271,12 @@ def from_comici(url, cache, max_items=None):
         return [], ["page not fetched"]
     found = P.comici_store_items(body)
     if not found["items"] and found["all_url"]:
-        body = fetch(urllib.parse.urljoin(url, found["all_url"]), cache) or ""
-        found = P.comici_store_items(body)
+        # A REFUSED VOLUME LIST IS NOT AN EMPTY ONE. `or ""` filed a 403 as "the platform lists no
+        # volume", kept the work out of the next 59 runs, and lost the `全3冊` the page stated.
+        whole = fetch(urllib.parse.urljoin(url, found["all_url"]), cache)
+        if whole is None:
+            return [], ["volume list not fetched"]
+        found = P.comici_store_items(whole)
     if not found["items"]:
         return [], ["no 単行本情報 block; the platform lists no volume for this series"]
     base = f"https://{engines.host_of(url)}"
@@ -280,6 +294,8 @@ def from_comici(url, cache, max_items=None):
         got, pub = from_publisher(links, cache)
         if got:
             out.append(book(got, via=pub))
+        elif pub == UNFETCHED:
+            notes.append(f"store item {item}: publisher page not fetched")
         else:
             notes.append(f"store item {item} offers no printed edition")
     if found["stated"]:
@@ -358,11 +374,8 @@ def from_comicboost(url, cache):
         return [], ["no コミックス block; the platform lists no volume for this series"]
     out, notes = [], []
     for u in links:
-        got = P.publisher_isbn(fetch(u, cache) or "", engines.host_of(u))
-        if got:
-            out.append(book(got, via=u))
-        else:
-            notes.append(f"publisher page {u} states no ISBN")
+        out_or_note = _publisher_book(u, cache)
+        (out if isinstance(out_or_note, dict) else notes).append(out_or_note)
     return out, notes
 
 
@@ -377,12 +390,27 @@ def from_yanmaga(url, cache):
         return [], ["no コミックス banner; the platform lists no volume for this series"]
     out, notes = [], []
     for u in links:
-        got = P.publisher_isbn(fetch(u, cache) or "", engines.host_of(u))
-        if got:
-            out.append(book(got, via=u))
-        else:
-            notes.append(f"publisher page {u} states no ISBN")
+        out_or_note = _publisher_book(u, cache)
+        (out if isinstance(out_or_note, dict) else notes).append(out_or_note)
     return out, notes
+
+
+def _publisher_book(u, cache):
+    """A publisher's book page as a volume, or the note saying why not.
+
+    A PAGE THAT DID NOT ANSWER STATES NOTHING, which is not the same as stating no ISBN. Both routes
+    read a refusal as `""` and recorded the publisher as silent, which `due()` then left alone."""
+    body = fetch(u, cache)
+    if body is None:
+        return f"publisher page {u} not fetched"
+    got = P.publisher_isbn(body, engines.host_of(u))
+    return book(got, via=u) if got else f"publisher page {u} states no ISBN"
+
+
+def answered(rows):
+    """How many rows the platform actually answered: a volume, or a note that is not a failure."""
+    return sum(1 for r in rows
+               if r["volumes"] or any("not fetched" not in str(n) for n in r["notes"]))
 
 
 ROUTES = {"giga": from_giga, "comici": from_comici, "kadokomi": from_kadokomi,
@@ -558,7 +586,10 @@ def main(argv=None):
               + (f"  {notes[0][:60]}" if notes and not books else ""))
 
     asked = len(todo)
-    got = sum(1 for r in rows if r["volumes"] or r["notes"])
+    # A NOTE THAT A PAGE WAS NOT FETCHED IS NOT AN ANSWER. Every route returns one on failure, so
+    # counting any note made `got == asked` on a run where nothing was fetched at all, and this
+    # floor could never fire on the case it was written for.
+    got = answered(rows)
     if asked and got < asked * FLOOR:
         sys.exit(f"HEALTH: {got} of {asked} works produced neither a volume nor a reason "
                  f"(under the {FLOOR:.0%} floor). That is a run that stopped rather than a "

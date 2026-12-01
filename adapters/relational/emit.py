@@ -42,10 +42,10 @@ from facts import imprint as _impmod                                    # noqa: 
 from facts import namekey as _namekey                                   # noqa: E402
 from facts import inclusion as _inclusion                              # noqa: E402
 from facts import volumenumber as _volnum                               # noqa: E402
-try:
-    import pass4_analyser as _p4                                        # noqa: E402
-except Exception:                                                       # noqa: BLE001
-    _p4 = None
+# IMPORTED PLAINLY. A failed import fell back to English names without the typography `render`
+# applies, so the names a reader was sent diverged from every other rendering and nothing said so.
+# It needs yaml and this package's own modules, which every runner that emits already has.
+import pass4_analyser as _p4                                            # noqa: E402
 
 
 #: The sentence at the head of `credits.json`, addressed to a reader of the file. It is not data
@@ -920,7 +920,7 @@ def _latin(en):
         return en
     if _BOTH_NAMES.search(en):
         en = re.sub(r"\s*[（(][^)）]*[)）]\s*$", "", en)
-    return _p4.latinise(en) if _p4 else en
+    return _p4.latinise(en)
 
 
 def _cite(claim, which):

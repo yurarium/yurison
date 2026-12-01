@@ -272,6 +272,17 @@ def js(v):
     return json.dumps(v, ensure_ascii=False)
 
 
+def outside_this_run(path, host):
+    """The rows a previous run wrote for leads this run was not asked about.
+
+    Only a run narrowed by `--host` leaves anything outside itself; a full run re-asks every lead,
+    and a lead the search no longer holds is meant to go."""
+    if not host or not pathlib.Path(path).exists():
+        return []
+    held = (yaml.safe_load(pathlib.Path(path).read_text()) or {}).get("confirmed") or []
+    return [r for r in held if host not in (r.get("url") or "")]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--search", default="data/queue/serialisation-search.yaml")
@@ -304,6 +315,11 @@ def main(argv=None):
                      "publisher": w.get("publisher"), "madb": w.get("madb"),
                      "url": url, "platform": plat, "verdict": v, "evidence": ev,
                      "page_says": (says["lines"] + says["credits"])[:5]})
+
+    # A PASS MUST NOT DELETE WHAT IT IS NOT LOOKING AT, which `editions/capture.merge` and
+    # `promote.append_seeds` state one file over. `--host X` rewrote the file from X's leads alone,
+    # so every other host's verdicts went, and the next promote wrote a joins file without them.
+    rows += outside_this_run(a.out, a.host)
 
     L = ["# Every serialisation lead, taken to the platform's own page and tested for agreement.",
          "#",

@@ -134,6 +134,24 @@ def js(v):
     return json.dumps(v, ensure_ascii=False)
 
 
+def held_rows(path):
+    """The rows the last sweep wrote, as `write` wrote them."""
+    p = pathlib.Path(path)
+    if not p.exists():
+        return []
+    import yaml
+    out = []
+    # READ BACK INTO THE SHAPE `write` TAKES. The file spells the state `nico` and the hits
+    # `nico_hits`, where a fresh row holds the state as `nico_state` and the hits as `nico`.
+    for r in (yaml.safe_load(p.read_text()) or {}).get("asked") or []:
+        r = dict(r)
+        for site in ("nico", "antenna"):
+            r[f"{site}_state"] = r.pop(site, None)
+            r[site] = r.pop(f"{site}_hits", None) or []
+        out.append(r)
+    return out
+
+
 def write(path, rows, since, retrieved):
     L = [
         "# Where each printed work with no web address might have been serialised.",
@@ -221,6 +239,13 @@ def main(argv=None):
         if done % 25 == 0:
             print(f"  {done}/{len(pop)}")
 
+    # A NARROWER RUN KEEPS WHAT A WIDER ONE FOUND. `--limit 20`, which this module recommends for
+    # sampling, or a later `--since`, rewrote the file from the works it asked alone, and
+    # confirm.py and promote.py then dropped every lead the earlier sweep had found. Rows for works
+    # still print-only and not asked this time are kept; a work that has left the population goes.
+    asked = {r["id"] for r in rows}
+    still = {w["id"] for w in population(a.series, "0000", True)}
+    rows += [r for r in held_rows(a.out) if r.get("id") not in asked and r.get("id") in still]
     write(a.out, rows, a.since, datetime.date.today().isoformat())
     c = collections.Counter()
     for r in rows:

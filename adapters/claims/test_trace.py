@@ -21,6 +21,11 @@ def run(dispositions):
     return {"claims": {"trace": dispositions}}
 
 
+#: The smallest episode row comici's reader takes, assembled from the markers `comici.ROW` names.
+_COMICI_ROW = ('<div class="series-eplist-item" data-e2e="eli"><b data-e2e="eliTitle">第1話</b>'
+               '<span class="series-eplist-item-meta-date">2026/11/01</span></div>')
+
+
 def main(s):
     # ENGINE DETECTION. Getting this wrong in the permissive direction is the one mistake that
     # would put a wrong statement on the site: a partial history read as a whole one lets build.py
@@ -72,6 +77,22 @@ def main(s):
     eng, chs = trace.read_page("https://x.jp/1", "<html>nothing familiar</html>", "/tmp")
     s.eq(eng, None, "an unreadable page reports no engine")
     s.eq(chs, [], "and no chapters")
+
+    # A RANGE PAGE THAT DID NOT ANSWER FAILS THE WHOLE PAGE. It became "" and its episodes were
+    # dropped, and the rest were recorded as the complete history.
+    import comici
+    page = ('<a class="series-sort-link" href="/episodes/x/1">1</a>'
+            '<a class="series-sort-link" href="/episodes/x/2">2</a>')
+    if comici.is_comici(page + _COMICI_ROW):
+        def refusing(u):
+            raise trace.Unreachable("blocked", u, "HTTP 403")
+        try:
+            trace.read_page("https://x.jp/series/1", page + _COMICI_ROW, "/tmp", fetch=refusing)
+            s.check(False, "a refused range page is reported rather than dropped")
+        except trace.Unreachable as e:
+            s.eq(e.kind, "blocked", "a refused range page is reported rather than dropped")
+    else:
+        s.check(False, "the fixture row is one comici's reader recognises")
 
     # A REFUSAL WITH A BODY IS STILL A REFUSAL. CloudFront's 403 page is text, and reading it as a
     # page we got recorded the platform's refusal as a reader we had not written.

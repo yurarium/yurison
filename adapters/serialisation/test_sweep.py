@@ -34,6 +34,7 @@ def population(**kw):
 
 
 def main(s):
+    a_narrower_run_keeps_the_rows(s)
     got = population(since="2019")
     s.eq([w["id"] for w in got], ["w1"], "only the dated, print-only, recent work is asked about")
 
@@ -77,6 +78,20 @@ def main(s):
     s.eq(doc["asked"][0]["nico_hits"][0]["comic_id"], "1", "and the hits are a list of their own")
     s.eq(doc["asked"][0]["antenna"], "none", "a site with nothing to say still says so")
     s.check("antenna_hits" not in doc["asked"][0], "and lists nothing")
+
+
+def a_narrower_run_keeps_the_rows(s):
+    """What `write` wrote, `held_rows` reads back in the shape `write` takes, so kept rows survive."""
+    import tempfile
+    row = {"id": "w1", "title": "T", "author": "A", "publisher": ["P"], "imprint": None,
+           "first": "2020-01", "madb": None, "queries": ["q"], "nico_state": "hit",
+           "nico": [{"comic_id": "1", "title": "T", "author": "A", "url": "u"}],
+           "antenna_state": "none", "antenna": []}
+    with tempfile.TemporaryDirectory() as d:
+        a, b = pathlib.Path(d) / "a.yaml", pathlib.Path(d) / "b.yaml"
+        S.write(a, [row], "2019", "2026-12-01")
+        S.write(b, S.held_rows(a), "2019", "2026-12-01")
+        s.eq(b.read_text(), a.read_text(), "a row read back is written out exactly as it was")
 
 
 if __name__ == "__main__":

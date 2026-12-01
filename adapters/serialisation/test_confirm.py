@@ -41,6 +41,7 @@ SIDEBAR = ('<title>ストロベリークォーツ - 甘城なつき | くらげ�
 
 
 def main(s):
+    a_host_run_keeps_the_other_hosts(s)
     # ── what a page says about itself ─────────────────────────────────────────────────────────
     d = C.describes_page(DAYS)
     s.check(any("七福あくび" in x for x in d["lines"]),
@@ -181,6 +182,18 @@ def main(s):
          ["https://comic-walker.com/detail/X"], "a promotional host is not a lead")
     s.check("ddnavi.com" in C.promo_hosts(),
             "and the list of them is build.py's, so the two cannot disagree")
+
+
+def a_host_run_keeps_the_other_hosts(s):
+    """`--host X` rewrote the file from X's leads alone and every other host's verdicts went."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        p = pathlib.Path(d) / "c.yaml"
+        p.write_text("confirmed:\n  - id: w1\n    url: https://a.example/1\n"
+                     "  - id: w2\n    url: https://b.example/2\n")
+        got = C.outside_this_run(p, "a.example")
+        s.eq([r["id"] for r in got], ["w2"], "a host-narrowed run keeps every other host's rows")
+        s.eq(C.outside_this_run(p, None), [], "and a full run keeps none, re-asking them all")
 
 
 if __name__ == "__main__":

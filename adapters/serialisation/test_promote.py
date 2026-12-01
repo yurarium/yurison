@@ -24,6 +24,7 @@ DOC = {"confirmed": [
 
 
 def main(s):
+    a_held_address_is_not_written(s)
     got = P.agreed(DOC)
     s.eq(sorted(got), ["w01472"], "only an agreed lead becomes a join")
     s.eq(len(got["w01472"]), 2,
@@ -56,6 +57,14 @@ def main(s):
     s.eq(P.seed_rows(fuzrow, P.FUZ, set())[0][0], "comic-fuz.com/manga/1541",
          "a FUZ seed is its address")
     s.eq(P.seed_rows(fuzrow, P.NICO, set()), [], "and it is not offered to ニコニコ")
+
+
+def a_held_address_is_not_written(s):
+    works = {"w1": [{"url": "https://x/1"}, {"url": "https://x/2"}], "w3": [{"url": "https://x/3"}]}
+    kept, clash = P.without_clashes(works, {"https://x/1": "w2", "https://x/3": "w3"})
+    s.eq(clash, [("w1", "https://x/1", "w2")], "an address another work holds is a clash")
+    s.eq(kept, {"w1": [{"url": "https://x/2"}], "w3": [{"url": "https://x/3"}]},
+         "and it is left out of the joins, while a work's own address stays")
 
 
 if __name__ == "__main__":

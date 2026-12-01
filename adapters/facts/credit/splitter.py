@@ -72,8 +72,11 @@ _ALT_LONG = "|".join(re.escape(r) for r in sorted(ROLES, key=len, reverse=True) 
 # `キャラクター原案・漫画`, `構成協力`. Spelling each compound out as its own entry is what the
 # list was doing, and it is why キャラクターデザイン and 構成協力 were missing after a round of
 # widening that added four compounds by hand.
-ROLE_PHRASE = r"(?:%s)(?:[\s　・･/／]+(?:%s))*" % (_ALT, _ALT)
-ROLE_PHRASE_LONG = r"(?:%s)(?:[\s　・･/／]+(?:%s))*" % (_ALT_LONG, _ALT_LONG)
+#: WHAT STANDS BETWEEN TWO JOBS IN ONE ROLE PHRASE, `原作・構成` or `作画 / 原作`. Written once:
+#: the three phrase patterns below each typed it out, and the store's loader kept a fourth copy.
+ROLE_JOIN = r"[\s　・･/／]+"
+ROLE_PHRASE = r"(?:%s)(?:%s(?:%s))*" % (_ALT, ROLE_JOIN, _ALT)
+ROLE_PHRASE_LONG = r"(?:%s)(?:%s(?:%s))*" % (_ALT_LONG, ROLE_JOIN, _ALT_LONG)
 
 # A SINGLE-CHARACTER ROLE AT THE HEAD NEEDS A DELIMITER, and a longer one does not. `著：山田` and
 # `作画／彩乃浦助` are notation; a bare 作 or 画 or 絵 opening a part is far likelier to be the first
@@ -84,7 +87,7 @@ ROLE_HEAD = re.compile(r"^\s*(?:(?:%s)\s*[:：/／]|(?:%s)\s*[:：]?)\s*"
                        % (ROLE_PHRASE, ROLE_PHRASE_LONG))
 _ALT_BRACKET = "|".join(re.escape(r) for r in
                        sorted(ROLES + BRACKET_ROLES, key=len, reverse=True))
-_ROLE_PHRASE_BRACKET = r"(?:%s)(?:[\s　・･/／]+(?:%s))*" % (_ALT_BRACKET, _ALT_BRACKET)
+_ROLE_PHRASE_BRACKET = r"(?:%s)(?:%s(?:%s))*" % (_ALT_BRACKET, ROLE_JOIN, _ALT_BRACKET)
 ROLE_ONLY = re.compile(r"^\s*(?:%s)\s*[:：]?\s*$" % _ROLE_PHRASE_BRACKET)
 
 # A role label appearing mid-string after whitespace starts a new credit: `原案：士郎正宗　漫画：

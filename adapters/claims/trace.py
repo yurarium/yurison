@@ -134,16 +134,42 @@ def unreachable(status, text):
     return "error"
 
 
-def read_page(url, html, cache):
-    """Chapters for one work page, or None where no reader here can take it."""
+class Unreachable(Exception):
+    """A page the work page depends on did not answer, so its history cannot be read whole."""
+
+    def __init__(self, kind, url, note):
+        super().__init__(f"{kind}: {url} ({note})")
+        self.kind, self.url, self.note = kind, url, note
+
+
+def _body(url, cache):
+    """The text of a page this one links to, or Unreachable.
+
+    A PARTIAL HISTORY USED AS A WHOLE ONE TURNS A LIVE CLAIM INTO A REFUTATION, which this module's
+    own docstring says and its fetches did not honour: a refused range page became "" and its
+    episodes were dropped, and comici's last range holds the newest chapters, the ones a claim is
+    about. A refused series feed became [] and was recorded as the platform listing nothing.
+    """
+    res = net.fetch(url, cache, 1)
+    bad = unreachable(res.status, res.text)
+    if bad:
+        raise Unreachable(bad, url, f"HTTP {res.status}" if res.status else res.error)
+    return res.text
+
+
+def read_page(url, html, cache, fetch=None):
+    """Chapters for one work page, or None where no reader here can take it.
+
+    Raises Unreachable when a page it needs did not answer. `fetch` is for the test."""
+    get = fetch or (lambda u: _body(u, cache))
     eng = engine_of(html)
     if eng == "comici":
-        return eng, comici.chapters(html, url, lambda u: (net.fetch(u, cache, 1).text or ""))
+        return eng, comici.chapters(html, url, get)
     if eng == "gigaviewer":
         feed = series_feed_url(html, url)
         if not feed:
             return eng, []
-        return eng, series_feeds.episodes(net.fetch(feed, cache, 1).text or "")
+        return eng, series_feeds.episodes(get(feed))
     return None, []
 
 
@@ -184,7 +210,13 @@ def main(argv=None):
             checkstate.record(checks, plat, t["work_title"], bad,
                               note=f"HTTP {res.status}" if res.status else res.error)
             continue
-        eng, chs = read_page(t["url"], res.text, cache)
+        try:
+            eng, chs = read_page(t["url"], res.text, cache)
+        except Unreachable as e:
+            tally[f"a page it links to was unreachable ({e.note})"] += 1
+            checkstate.record(checks, plat, t["work_title"], e.kind,
+                              note=f"{e.note} on {e.url}, which this page's history needs")
+            continue
         if not eng:
             tally["no reader for this site"] += 1
             # Reached, and unreadable by anything here. That is an adapter owed, not a finding.

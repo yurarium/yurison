@@ -42,6 +42,7 @@ def _refuses(s, db, sql, args, why):
 
 
 def main(s):
+    a_changed_definition_is_not_migrated_past(s)
     db = _fresh()
 
     # AN EDGE NAMING NOBODY IS REFUSED. `every credit identifier resolves` and `a shipped identifier
@@ -900,6 +901,46 @@ def main(s):
              " VALUES (NULL,'w00001','webcomics.jp','https://webcomics.jp/tag/x','2026-09-27')",
              (), "and the same work-level admission twice is refused")
 
+
+
+def a_changed_definition_is_not_migrated_past(s):
+    """`_migrate` compared only what was added, so a tightened constraint was never applied."""
+    import sqlite3
+    held, fresh = sqlite3.connect(":memory:"), sqlite3.connect(":memory:")
+    held.execute("CREATE TABLE t (a TEXT CHECK (a <> 'x'))")
+    fresh.execute("CREATE TABLE t (a TEXT CHECK (a <> 'y'))")
+    try:
+        relational._migrate(held, fresh)
+        s.check(False, "a changed CHECK is refused rather than stamped over")
+    except RuntimeError:
+        s.check(True, "a changed CHECK is refused rather than stamped over")
+
+    held, fresh = sqlite3.connect(":memory:"), sqlite3.connect(":memory:")
+    held.execute("CREATE TABLE t (a TEXT CHECK (a <> 'x'))")
+    held.execute("ALTER TABLE t ADD COLUMN b INTEGER")
+    fresh.execute("CREATE TABLE t (a TEXT CHECK (a <> 'x'), b INTEGER)")
+    s.eq(relational._migrate(held, fresh), [],
+         "a column an earlier migration added is the same table, though its text differs")
+
+    held, fresh = sqlite3.connect(":memory:"), sqlite3.connect(":memory:")
+    for db in (held, fresh):
+        db.execute("CREATE TABLE t (a TEXT, b TEXT)")
+    held.execute("CREATE INDEX t_a ON t (a)")
+    fresh.execute("CREATE INDEX t_a ON t (a, b)")
+    s.eq(relational._migrate(held, fresh), ["~index t_a"], "a changed index is rebuilt in place")
+    s.eq([r[2] for r in held.execute("PRAGMA index_info('t_a')")], ["a", "b"], "with its new columns")
+
+    # A MISSING STORE IS NOT AN EMPTY ONE: opening it used to create a 0-byte file.
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        gone = pathlib.Path(d) / "none.db"
+        try:
+            relational.open_db(gone)
+            s.check(False, "opening a store that does not exist is refused")
+        except FileNotFoundError:
+            s.check(True, "opening a store that does not exist is refused")
+        s.check(not gone.exists(), "and leaves no empty file behind")
+        s.check(relational.create(gone) is not None and gone.exists(), "while create still makes one")
 
 
 if __name__ == "__main__":

@@ -321,6 +321,23 @@ def main(s):
         s.eq(relational._index_columns(db, "probe_one"), None,
              "an expression that is not a coalesce is one this may not key on")
 
+    quarantine_reaches_the_live_store(s)
+
+
+def quarantine_reaches_the_live_store(s):
+    """A row refused tonight is in the store this run publishes, beside yesterday's."""
+    live, scratch = relational.create(":memory:"), relational.create(":memory:")
+    relational.quarantine_row(live, "INSERT INTO work VALUES (?)", ["old"], "yesterday", "bad",
+                              "2026-11-30")
+    relational.quarantine_row(scratch, "INSERT INTO work VALUES (?)", ["new"], "tonight", "bad",
+                              "2026-12-01")
+    relational.quarantine_row(scratch, "INSERT INTO work VALUES (?)", ["old"], "yesterday", "bad",
+                              "2026-12-01")
+    _c, refused, _m = relational.apply(live, fresh=scratch)
+    s.eq(refused, [], "a scratch holding quarantined rows applies without refusal")
+    got = sorted(r[0] for r in live.execute("SELECT came_from FROM quarantine"))
+    s.eq(got, ["tonight", "yesterday"], "tonight's refusal is added and yesterday's is kept once")
+
 
 if __name__ == "__main__":
     sys.exit(testkit.run(main, "delta"))

@@ -1886,10 +1886,20 @@ def _load_feed(db, source, put, counts):
     # WHICH WORK A RELEASE BELONGS TO, by the identifier it carries and then by the folded title.
     # An exact title match resolves 944 of 974; these two resolve 971, and the 3 left carry no
     # identifier at all. Suspecting the rule before the data is what §2 taught, twice.
-    by_fold = {}
+    #
+    # BY TITLE AND PLATFORM FIRST, AND NEVER A GUESS. Two works can share a folded title; where a
+    # platform separates them it decides, and where nothing does the release gets no work rather
+    # than whichever series row came first. build.py applied this rule to its own copy of the
+    # rows after the store was compiled, so the store, and the feed it emits, never saw it.
+    by_fold, by_fold_plat, shared = {}, {}, set()
     for _k, r in _rows("series", "series", source):
         if r.get("id") in held and r.get("work"):
-            by_fold.setdefault(_namekey.fold(r["work"]), r["id"])
+            f = _namekey.fold(r["work"])
+            if by_fold.get(f) not in (None, r["id"]):
+                shared.add(f)
+            by_fold.setdefault(f, r["id"])
+            for src in (r.get("sources") or []):
+                by_fold_plat.setdefault((f, src.get("platform")), r["id"])
     seen_rel = set()
     for rel in releases:
         rid = rel.get("id")
@@ -1899,8 +1909,10 @@ def _load_feed(db, source, put, counts):
         if not rid or rid in seen_rel or not rel.get("plat_name"):
             continue
         seen_rel.add(rid)
-        wid = rel.get("wid") if rel.get("wid") in held else by_fold.get(
-            _namekey.fold(rel.get("work") or ""))
+        f = _namekey.fold(rel.get("work") or "")
+        wid = (rel.get("wid") if rel.get("wid") in held
+               else by_fold_plat.get((f, rel.get("plat_name")))
+               or (None if f in shared else by_fold.get(f)))
         ch = rel.get("channel") or {}
         put("INSERT INTO release (id, work, platform, instalment, published, url, kind, first_seen,"
             " work_raw, author, author_basis, plat_slug, adv, web, basis, conf, why, moved, ident,"

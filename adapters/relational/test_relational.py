@@ -42,6 +42,7 @@ def _refuses(s, db, sql, args, why):
 
 
 def main(s):
+    a_shared_title_is_not_guessed(s)
     a_changed_definition_is_not_migrated_past(s)
     db = _fresh()
 
@@ -941,6 +942,29 @@ def a_changed_definition_is_not_migrated_past(s):
             s.check(True, "opening a store that does not exist is refused")
         s.check(not gone.exists(), "and leaves no empty file behind")
         s.check(relational.create(gone) is not None and gone.exists(), "while create still makes one")
+
+
+def a_shared_title_is_not_guessed(s):
+    """A release reaches a work by title and platform, and gets none where a title is shared."""
+    src = {"series": {"series": [
+        {"id": "w90001", "work": "同じ題", "state": "active", "state_basis": "b",
+         "sources": [{"platform": "P", "url": "https://x/1"}], "chapters": 1},
+        {"id": "w90002", "work": "同じ題", "state": "active", "state_basis": "b",
+         "sources": [{"platform": "Q", "url": "https://y/1"}], "chapters": 1},
+        {"id": "w90003", "work": "一つだけ", "state": "active", "state_basis": "b",
+         "sources": [{"platform": "P", "url": "https://x/3"}], "chapters": 1}]},
+        "releases": [
+        {"id": "r1", "work": "同じ題", "plat_name": "Q", "plat": "q", "ep": "第1話",
+         "pub": "2026-11-01", "url": "https://y/1/1"},
+        {"id": "r2", "work": "同じ題", "plat_name": "Z", "plat": "z", "ep": "第1話",
+         "pub": "2026-11-01", "url": "https://z/1"},
+        {"id": "r3", "work": "一つだけ", "plat_name": "Z", "plat": "z", "ep": "第1話",
+         "pub": "2026-11-01", "url": "https://z/3"}]}
+    db, _c, _r = relational.build(path=":memory:", source=src)
+    got = dict(db.execute("SELECT id, work FROM release"))
+    s.eq(got["r1"], "w90002", "a platform that separates two works with one title decides")
+    s.eq(got["r2"], None, "where nothing separates them the release gets no work, not the first")
+    s.eq(got["r3"], "w90003", "and a title only one work holds still finds it")
 
 
 if __name__ == "__main__":

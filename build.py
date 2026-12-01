@@ -9,7 +9,7 @@ Fails closed: any validation error aborts the build without writing.
 
 Usage:  build.py [--out data/build]
 """
-import argparse, datetime, glob, json, pathlib, re, statistics, sys, unicodedata
+import argparse, datetime, glob, json, os, pathlib, re, statistics, sys, unicodedata
 import urllib.parse as urlparse
 from collections import Counter, defaultdict
 
@@ -1537,6 +1537,11 @@ def ep_number(title):
     """
     import unicodedata
     s = unicodedata.normalize("NFKC", title or "")
+    # A PRIZE CITATION IS NOT A CHAPTER NUMBER, as `stated_chapter_number` already asks: the 24 in
+    # 【第24回角川漫画新人大賞】入選 is the twenty-fourth contest. Read as chapter 24 here, a work
+    # later serialised had a "chapter above 1" in the ledger and its real 第1話 was not new.
+    if is_prize_entry(s):
+        return None
     pats = [
         r"(?:第|#|その)\s*(\d+)\s*(?:話|回|章)?",
         r"^\s*(\d+)\s*(?:話|回|章)",
@@ -1553,10 +1558,9 @@ def ep_number(title):
     # numbers itself in, which this knows far more of: その7, File.30, 2皿目 and the rest. The
     # arithmetic was written out three times and the カドコミ adapter had none of it, so its
     # rotation guard skipped every kanji-numbered chapter.
-    if re.search(r"第[一二三四五六七八九十]+[話回章]", s):
-        m = re.search(r"[一二三四五六七八九十]+", s)
-        return _ser.kanji_number(m.group(0)) if m else None
-    return None
+    # THE NUMERAL AFTER 第, not the first anywhere: 三姉妹の日常 第五話 is chapter 5, not 3.
+    m = re.search(r"第([一二三四五六七八九十百]+)[話回章]", s)
+    return _ser.kanji_number(m.group(1)) if m else None
 
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
@@ -2700,7 +2704,10 @@ def load_names():
         sys.path.insert(0, str(pathlib.Path(__file__).parent / "adapters" / "names"))
         import kana as _kana
     except Exception:
-        return {}, {}
+        # THREE, AS THE CALLER UNPACKS. This returned two, so the path meant to degrade to
+        # Japanese-only names raised ValueError at the caller instead, after the ledger and the
+        # archives were already written.
+        return {}, {}, {}
     try:
         import pass4_analyser as _p4
     except Exception:
@@ -3285,7 +3292,9 @@ def write_feed_split(out, releases, _today, platforms, plat_meta, lapsed,
             #
             # A name has a right answer we converge on and is not history. What IS history is which
             # updates happened in the month, and that is what stays fixed: the file is rewritten
-            # every build, and `no published update leaves its month` compares the row sets. Item 1
+            # every build, and the site's build (`build/from_store.py` in the site repository)
+            # carries forward any row a published month held and this one no longer does, and
+            # prints it. That is where the rule lives since Store 11; this side warns. Item 1
             # is what makes that safe, because a row's month is now decided by the first-seen
             # ledger rather than by whichever build happened to write the file first.
             try:
@@ -3433,6 +3442,12 @@ def write_run_record(out, _today, releases, platforms, works, series_rows,
     # observation from inside the build unless the run says which happened. So the per-source
     # freshness below is not decoration — it is the evidence a refutation rests on.
     src_health = []
+    # `retrieved` IS THE NEWEST FILE'S, AND SAYS ONLY THAT THE SOURCE IS STILL BEING WRITTEN. A
+    # directory holding one fresh file and one frozen since August reads as fresh here; the frozen
+    # one is `producers.py`'s to name, file by file against each producer's own age limit, and
+    # since 2026-12-01 a producer it cannot measure is reported as not measured rather than as
+    # current. A file that does not parse is counted, where it used to be skipped unseen.
+    unreadable = []
     for d0 in sorted(glob.glob("data/source/*/")):
         name = pathlib.Path(d0).name
         files = sorted(glob.glob(d0 + "*.yaml"))
@@ -3443,6 +3458,7 @@ def write_run_record(out, _today, releases, platforms, works, series_rows,
             try:
                 y = yaml.safe_load(open(f)) or {}
             except Exception:
+                unreadable.append(f)
                 continue
             r0 = str(y.get("retrieved") or "")[:10]
             retrieved = max(retrieved, r0)
@@ -3688,7 +3704,10 @@ def write_run_record(out, _today, releases, platforms, works, series_rows,
                 # THE BIBLIOGRAPHY'S RELEASE, which the site's footer cites. It was typed into the
                 # footer as 1.2.18 and stayed there when `madb/release.py` moved the routes on, so
                 # it is read off the records: the newest release any of them states.
-                "madb_release": madb_release(glob.glob("data/source/madb/*.yaml"))}
+                "madb_release": madb_release(glob.glob("data/source/madb/*.yaml")),
+                "source_files_unreadable": len(unreadable)}
+    if unreadable:
+        print(f"source files    : {len(unreadable)} could not be read, e.g. {unreadable[0]}")
     for _section, _got in (("identification", dict(Counter(r.get("ident") for r in releases))),
                            ("collapsed", {"duplicate_chapters": dropped_dupes,
                                           "thin_sitemap": thin_dropped,
@@ -4547,8 +4566,9 @@ def main():
                     # this way, and takecomic 425 of its 506.
                     #
                     # IT IS NOT A COLLISION IN A NAME ONLY. Two rows sharing `(plat, id)` are ONE
-                    # row to anything keyed that way, and `no published update leaves its month` is
-                    # keyed that way, so a row that genuinely vanished could be masked by its twin
+                    # row to anything keyed that way, and the site's month carry-forward
+                    # (`build/from_store.py`) is keyed that way, so a row that genuinely vanished
+                    # could be masked by its twin
                     # still being there. The measure could not see the thing it exists to see.
                     #
                     # THE WORK'S ADDRESS IS ALREADY THERE, on all 377 works that have title-keyed
@@ -4835,19 +4855,24 @@ def main():
     # the sources permitted here are only those that return whole histories. Everything else can
     # attest what it shows and must not be used to deny what it does not.
     history_read = {}
-    platform_history = load_platform_history(
+    # THE PARTIAL LISTINGS, NAMED ONCE AND KEPT OUT OF THE WHOLE HISTORIES. yomonga.yaml sits in
+    # data/source/webpages and so reached the history glob below as a whole history, the kind
+    # allowed to deny a chapter, while four lines later it was read as a partial listing that may
+    # never deny one. マンガよもんが expires chapters, so it is the second.
+    _partial_files = ["data/source/kadokomi/chapters.yaml", "data/source/nicovideo/works.yaml",
+                      "data/source/webpages/yomonga.yaml"]
+    platform_history = load_platform_history([f for f in (
         glob.glob("data/source/gigaviewer/*-series-feeds.yaml")
         + glob.glob("data/source/gigaviewer/*-confirmed.yaml")
         + glob.glob("data/source/comicfuz/works.yaml")
         # The comici and rendered-page adapters write here, in the same shape. Omitting them left
         # 28 of 43 claims reported as untraced while their chapter lists sat on disk, one of them
         # in a file called claim-resolved.yaml. Fetched, written, and read by nothing.
-        + glob.glob("data/source/webpages/*.yaml"), reads=history_read)
+        + glob.glob("data/source/webpages/*.yaml"))
+        if f not in _partial_files], reads=history_read)
 
     # AND WHAT THE PARTIAL LISTINGS SHOW, which may say we looked and may never deny a chapter.
-    partial_listings = load_partial_listings(["data/source/kadokomi/chapters.yaml",
-                                              "data/source/nicovideo/works.yaml",
-                                              "data/source/webpages/yomonga.yaml"])
+    partial_listings = load_partial_listings(_partial_files)
 
     # WHAT EACH PLATFORM SAYS ABOUT ITS OWN RHYTHM. GigaViewer prints a work's cadence and its
     # next update date, and we were inferring both from gaps between the chapters we happened to
@@ -6046,8 +6071,16 @@ def main():
         # str() on the value: YAML parses a bare 2026-08-02 into a datetime.date, and mixing those
         # with the string dates everything else uses makes the feed sort raise TypeError. Which it
         # did, silently, because the failure was hidden behind a grep and a pipe's exit code.
-        ledger = {k: str(v) for k, v in
-                  ((yaml.safe_load(ledger_path.read_text()) or {}).get("first_seen") or {}).items()}
+        _ledger_doc = yaml.safe_load(ledger_path.read_text()) or {}
+        ledger = {k: str(v) for k, v in (_ledger_doc.get("first_seen") or {}).items()}
+        # A LEDGER CUT SHORT STILL PARSES, at a line boundary, so it is checked against the count
+        # it states. Read short, every release it lost would be sighted again today and shown as
+        # news, and the archive rows it held would move months. This ledger is never revised, so
+        # the only safe answer to a short one is to stop and have somebody restore it.
+        _stated = _ledger_doc.get("count")
+        if isinstance(_stated, int) and _stated != len(ledger):
+            sys.exit(f"LEDGER: {ledger_path} states {_stated} sightings and holds {len(ledger)}. "
+                     "It was cut short; restore it from git before building.")
     today_iso = str(_dating.today())
     new_sightings = 0
     # ── WHAT A SIGHTING IS KEYED ON, AND WHY IT IS NO LONGER THE PLATFORM'S NAME ──────────────
@@ -6128,7 +6161,10 @@ def main():
         releases[:] = [r for r in releases if id(r) not in _gone]
         print(f"late one-shots  : {len(_backlog)} already in the captures before "
               f"{ONESHOT_LATE_FROM}, so not news")
-    ledger_path.write_text(
+    # WRITTEN WHOLE OR NOT AT ALL: a temporary file renamed over the old one, so a run killed here
+    # leaves yesterday's ledger rather than half of today's.
+    _ledger_tmp = ledger_path.with_suffix(".yaml.part")
+    _ledger_tmp.write_text(
         "# When each release was FIRST seen by this pipeline. Written once per release and never\n"
         "# revised (REQUIREMENTS §5). Source files are snapshots and get overwritten every run;\n"
         "# this is the part that has to persist, and it is why the repo — not the working tree —\n"
@@ -6143,6 +6179,7 @@ def main():
         f"updated: {today_iso}\ncount: {len(ledger)}\nfirst_seen:\n"
         + "".join(f"  {json.dumps(k, ensure_ascii=False)}: {v}\n"
                  for k, v in sorted(ledger.items())))
+    os.replace(_ledger_tmp, ledger_path)
 
     # ── A GUESSED DATE IS LOCKED AT FIRST SIGHTING, §5 ────────────────────────────────────────
     #
@@ -8007,90 +8044,81 @@ def main():
     # Bound before the block, because the naming helpers run inside a `try` that swallows anything
     # and the credit division below reads this whether or not they got that far. An empty map is
     # the honest degraded state: nothing is settled, so every ・ is treated exactly as it was.
+    # THE INTERPUNCT RULINGS, SETTLED BEFORE ANY NAMING PASS. They need no analyser, and inside the
+    # naming block a failure in the gloss or the title readings left every split unruled.
     _credit_ruled = {}
+    # THE PEOPLE, NOT ONLY THE FIELDS. The store holds one record per PERSON and this was fed
+    # whole credit fields, which `is_credit_line` then declines to read, so nobody named only
+    # alongside somebody else ever entered it. That is why 49 of 191 release rows rendered
+    # their authors in Japanese on an English page: the composer had nothing to compose from.
+    # The parts are added beside the fields, so a person credited only alongside somebody else
+    # still gets a record of their own.
+    #
+    # AND FROM EVERY COLLECTION THAT CARRIES A CREDIT, WHICH IS WHAT `credit_fields` IS FOR.
+    # This read `series_rows + releases`, which is the 更新 and 作品 tabs and nothing else, so
+    # `index[].c` on the catalogue tab and `works[].creator` on the 発売 tab were never fed to
+    # the pass at all: 579 people the interface renders had no record in the store, and the
+    # number nowhere said so, because every measure of the naming work is taken over the store.
+    # `credit_fields` already assembles the right set for the splitter, and it was sitting 280
+    # lines below this call answering the same question for the division pass. Two producers of
+    # one set, and the older one was the smaller (STANDING-INSTRUCTIONS §3).
+    #
+    # WITHOUT THE REGISTRY, WHICH IS NOT AVAILABLE YET. `credit_page_data` runs after this, and
+    # the strings only the registry holds are joined fields like `iimAn&惟丞` that
+    # `is_credit_line` refuses anyway, so nothing reaches the store through that argument.
+    # WHERE AN INTERPUNCT SEPARATES PEOPLE AND WHERE IT IS A CHARACTER IN SOMEBODY'S NAME,
+    # settled here because this is the first thing that needs it and everything below reuses
+    # the answer (§3). `adapters/names/interpunct.py` reads the evidence only off credit fields
+    # holding no ・ at all: `くろば・Ｕ` is one artist, nothing credits くろば or Ｕ alone, and
+    # the store held both halves with a registry identifier each because the splitter that
+    # filled it had already decided. A rule asking the store would agree with that split.
+    # `idx` IS NOT PASSED, AND IT ADDS NOTHING. The index's `c` is the works rows' `creator`
+    # collapsed, so `credit_fields` sees every one of the 2,704 fields either way, measured. §6
+    # needs it gone from here because the index is emitted from the store now, which is built
+    # further down, and a compiler that had to build the store early to feed a list that is a
+    # projection of what it already holds would be reasoning in a circle.
     try:
-        sys.path.insert(0, str(pathlib.Path(__file__).parent / "adapters" / "names"))
-        import pass4_analyser as _p4
-        # A TITLE THAT PRINTS ITS OWN READING IS ANSWERED BEFORE THE ANALYSER IS ASKED. The gloss
-        # states what the analyser would otherwise guess, and it is right where the analyser is
-        # wrong: 恋する小惑星 is said アステロイド and reads ショウワクセイ off the characters. The
-        # gloss survives only at ingest, so `work_alias` wrote down what it removed and this is
-        # where the second half of that fact is spent.
-        _gl_written, _gl_disagreed, _gl_left = _gloss.fill_store(
-            glossed_titles(), _p4.segment_reader())
-        if _gl_written:
-            print(f"names           : {len(_gl_written)} title(s) read as their own gloss prints "
-                  f"them, {_gl_left} already answered")
-        for _gl_title, _gl_held, _gl_want in _gl_disagreed:
-            # NOT RESOLVED HERE. A reviewer settled one of these and a bracket states the other,
-            # and a build has no standing to pick. Printed so it is a thing somebody looks at.
-            print(f"names           : {_gl_title} is read {_gl_held!r} and its gloss "
-                  f"says {_gl_want!r}")
-        _p4.fill_missing({r["work"] for r in series_rows}, "titles")
-        # THE PEOPLE, NOT ONLY THE FIELDS. The store holds one record per PERSON and this was fed
-        # whole credit fields, which `is_credit_line` then declines to read, so nobody named only
-        # alongside somebody else ever entered it. That is why 49 of 191 release rows rendered
-        # their authors in Japanese on an English page: the composer had nothing to compose from.
-        # The parts are added beside the fields, so a person credited only alongside somebody else
-        # still gets a record of their own.
-        #
-        # AND FROM EVERY COLLECTION THAT CARRIES A CREDIT, WHICH IS WHAT `credit_fields` IS FOR.
-        # This read `series_rows + releases`, which is the 更新 and 作品 tabs and nothing else, so
-        # `index[].c` on the catalogue tab and `works[].creator` on the 発売 tab were never fed to
-        # the pass at all: 579 people the interface renders had no record in the store, and the
-        # number nowhere said so, because every measure of the naming work is taken over the store.
-        # `credit_fields` already assembles the right set for the splitter, and it was sitting 280
-        # lines below this call answering the same question for the division pass. Two producers of
-        # one set, and the older one was the smaller (STANDING-INSTRUCTIONS §3).
-        #
-        # WITHOUT THE REGISTRY, WHICH IS NOT AVAILABLE YET. `credit_page_data` runs after this, and
-        # the strings only the registry holds are joined fields like `iimAn&惟丞` that
-        # `is_credit_line` refuses anyway, so nothing reaches the store through that argument.
-        # WHERE AN INTERPUNCT SEPARATES PEOPLE AND WHERE IT IS A CHARACTER IN SOMEBODY'S NAME,
-        # settled here because this is the first thing that needs it and everything below reuses
-        # the answer (§3). `adapters/names/interpunct.py` reads the evidence only off credit fields
-        # holding no ・ at all: `くろば・Ｕ` is one artist, nothing credits くろば or Ｕ alone, and
-        # the store held both halves with a registry identifier each because the splitter that
-        # filled it had already decided. A rule asking the store would agree with that split.
-        # `idx` IS NOT PASSED, AND IT ADDS NOTHING. The index's `c` is the works rows' `creator`
-        # collapsed, so `credit_fields` sees every one of the 2,704 fields either way, measured. §6
-        # needs it gone from here because the index is emitted from the store now, which is built
-        # further down, and a compiler that had to build the store early to feed a list that is a
-        # projection of what it already holds would be reasoning in a circle.
         _credit_ruled = _interpunct_rulings(credit_fields([], works, series_rows, releases))
-        # A NAME SOMEBODY CURATED WHOLE IS ONE PERSON, and that is not the circular question the
-        # note above rules out. The objection there is that the STORE was filled by the splitter,
-        # so asking it back would only echo the split; `curated.yaml` is written by hand, and an
-        # entry keyed on the whole string with a reading and a note is a person having looked. The
-        # corpus settles a ・ from credits recorded apart, and a name nothing else credits leaves it
-        # nothing to work from: アナ・C・サンチェス, ブリリアント・ブラウン and ステファン・セジク are three
-        # foreign names that appear on one work each. The first came out `Ana, C, Sanchesu` against
-        # the store's `Ana C Sanchesu`, and it was invisible only because the phrase cache had been
-        # written before the ruling machinery existed and was never re-derived.
+    # A NAME SOMEBODY CURATED WHOLE IS ONE PERSON, and that is not the circular question the
+    # note above rules out. The objection there is that the STORE was filled by the splitter,
+    # so asking it back would only echo the split; `curated.yaml` is written by hand, and an
+    # entry keyed on the whole string with a reading and a note is a person having looked. The
+    # corpus settles a ・ from credits recorded apart, and a name nothing else credits leaves it
+    # nothing to work from: アナ・C・サンチェス, ブリリアント・ブラウン and ステファン・セジク are three
+    # foreign names that appear on one work each. The first came out `Ana, C, Sanchesu` against
+    # the store's `Ana C Sanchesu`, and it was invisible only because the phrase cache had been
+    # written before the ruling machinery existed and was never re-derived.
         _credit_ruled.update(_curated_whole_credits())
-        # INSTALLED ONCE, so nothing downstream has to remember to pass it. Of 31 splitter calls in
-        # the project, 5 passed the ruling and 26 did not, which is how くろば・Ｕ came to be in the
-        # store cut in half with an identifier on each piece.
-        _credit_fact.use_rulings(_credit_ruled)
+    except Exception as e:                                                  # noqa: BLE001
+        print(f"credits         : interpunct rulings not settled ({e.__class__.__name__}: {e})")
+    # INSTALLED ONCE, so nothing downstream has to remember to pass it. Of 31 splitter calls in
+    # the project, 5 passed the ruling and 26 did not, which is how くろば・Ｕ came to be in the
+    # store cut in half with an identifier on each piece.
+    _credit_fact.use_rulings(_credit_ruled)
 
-        # THE AUTHORSHIP AN EXCLUDED ROUTE STILL CARRIES. The owner ruled on 2026-08-11 that
-        # excluding a chapter route no browser can open does not disbelieve what the listing says
-        # about who made the work, and that this must not put the route back as a serialisation.
-        # So it creates no row, no source, no chapter and no address, joins on no title, and runs
-        # over rows that already exist, reaching them by the identity the listing already has.
-        #
-        # HERE, AND NOT WHERE THE ROWS ARE BUILT, because `use_rulings` has just run. Written
-        # earlier it had to cut the field itself, and a ・ is the one separator that cannot be cut
-        # without the corpus: 矢立肇・富野由悠季 is two people and くろば・Ｕ is one. Below this line
-        # the entry point knows, so the question is simply asked.
-        #
-        # INTO THE BYLINE, WHICH IS WHERE AUTHORSHIP LIVES. Putting it in `credits` alone was tried
-        # and reached nobody: `linkedCredits` drew '' for the anthology, and `credit_identity`
-        # mints its edges from `author` and reads `credits` for roles only, so the credit page kept
-        # an edge the corpus still did not support. A statement no reader can see and no pass can
-        # find has not survived. It is also what this corpus already does with an anthology:
-        # ゆるゆり コミックアンソロジー carries 16 contributors in its byline. `アンソロジー` was refused
-        # because it names nobody, never because a contributor may not stand there.
+    # THE AUTHORSHIP AN EXCLUDED ROUTE STILL CARRIES. The owner ruled on 2026-08-11 that
+    # excluding a chapter route no browser can open does not disbelieve what the listing says
+    # about who made the work, and that this must not put the route back as a serialisation.
+    # So it creates no row, no source, no chapter and no address, joins on no title, and runs
+    # over rows that already exist, reaching them by the identity the listing already has.
+    #
+    # HERE, AND NOT WHERE THE ROWS ARE BUILT, because `use_rulings` has just run. Written
+    # earlier it had to cut the field itself, and a ・ is the one separator that cannot be cut
+    # without the corpus: 矢立肇・富野由悠季 is two people and くろば・Ｕ is one. Below this line
+    # the entry point knows, so the question is simply asked.
+    #
+    # INTO THE BYLINE, WHICH IS WHERE AUTHORSHIP LIVES. Putting it in `credits` alone was tried
+    # and reached nobody: `linkedCredits` drew '' for the anthology, and `credit_identity`
+    # mints its edges from `author` and reads `credits` for roles only, so the credit page kept
+    # an edge the corpus still did not support. A statement no reader can see and no pass can
+    # find has not survived. It is also what this corpus already does with an anthology:
+    # ゆるゆり コミックアンソロジー carries 16 contributors in its byline. `アンソロジー` was refused
+    # because it names nobody, never because a contributor may not stand there.
+    # AHEAD OF THE NAMING BLOCK, AND IN A TRY OF ITS OWN. It is a data step and not a naming pass,
+    # and inside that block an exception in any earlier pass (the gloss, the title readings)
+    # skipped it, so anthology rows published with no byline, or with the `Various` basis, and the
+    # only trace was "automatic reading pass skipped". The reading pass below sees what it adds.
+    try:
         if _idreg.exists():
             _ao_credited = 0
             for _ao in _app_only_authorship:
@@ -8122,6 +8150,29 @@ def main():
                     _ao_credited += 1
             if _ao_credited:
                 print(f"credits kept from an excluded app-only route: {_ao_credited}")
+    except Exception as e:                                                  # noqa: BLE001
+        print(f"credits kept from an excluded app-only route: not added "
+              f"({e.__class__.__name__}: {e})")
+
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).parent / "adapters" / "names"))
+        import pass4_analyser as _p4
+        # A TITLE THAT PRINTS ITS OWN READING IS ANSWERED BEFORE THE ANALYSER IS ASKED. The gloss
+        # states what the analyser would otherwise guess, and it is right where the analyser is
+        # wrong: 恋する小惑星 is said アステロイド and reads ショウワクセイ off the characters. The
+        # gloss survives only at ingest, so `work_alias` wrote down what it removed and this is
+        # where the second half of that fact is spent.
+        _gl_written, _gl_disagreed, _gl_left = _gloss.fill_store(
+            glossed_titles(), _p4.segment_reader())
+        if _gl_written:
+            print(f"names           : {len(_gl_written)} title(s) read as their own gloss prints "
+                  f"them, {_gl_left} already answered")
+        for _gl_title, _gl_held, _gl_want in _gl_disagreed:
+            # NOT RESOLVED HERE. A reviewer settled one of these and a bracket states the other,
+            # and a build has no standing to pick. Printed so it is a thing somebody looks at.
+            print(f"names           : {_gl_title} is read {_gl_held!r} and its gloss "
+                  f"says {_gl_want!r}")
+        _p4.fill_missing({r["work"] for r in series_rows}, "titles")
         _p4.fill_missing({p for f in credit_fields([], works, series_rows, releases)
                           for p in [f] + _credits.split_credits(f)[0] if p}, "authors",
                          ruled=_credit_ruled)
@@ -8903,36 +8954,13 @@ def main():
              "platform_meta": plat_meta, "lapsed": lapsed},
             ensure_ascii=False, indent=1, default=jsonable))
 
-    # THE WORK'S OWN IDENTIFIER ON EVERY UPDATE, so a row in the feed can offer the record of the
-    # work it is an instalment of. The feed is keyed by CHAPTER and knew only the chapter's address,
-    # so the updates tab could send a reader to the platform and nowhere else.
-    #
-    # Runs after the identity pass above, which is what puts an id on a series row in the first
-    # place. Matched on the title AND the platform where both are known, because a normalised title
-    # is not an identifier: where two works share one and no platform separates them, the row gets
-    # no id rather than a guess at which work it belongs to. That is identity.py's own rule about a
-    # contested anchor, applied to the same question from the other side.
-    _wid_by_work, _wid_ambiguous = {}, set()
-    for _wrow in series_rows:
-        if not _wrow.get("id"):
-            continue
-        _wkey = norm_work(_wrow.get("work"))
-        if _wid_by_work.get(_wkey) not in (None, _wrow["id"]):
-            _wid_ambiguous.add(_wkey)
-        _wid_by_work.setdefault(_wkey, _wrow["id"])
-        for _wsrc in (_wrow.get("sources") or []):
-            _wid_by_work.setdefault((_wkey, _wsrc.get("platform")), _wrow["id"])
-    _wid_linked = 0
-    for _frow in releases:
-        _wkey = norm_work(_frow.get("work"))
-        _found = _wid_by_work.get((_wkey, _frow.get("plat")))
-        if not _found and _wkey not in _wid_ambiguous:
-            _found = _wid_by_work.get(_wkey)
-        if _found:
-            _frow["wid"] = _found
-            _wid_linked += 1
-    print(f"updates carrying their work's identifier: {_wid_linked} of {len(releases)}"
-          f"{f'; {len(_wid_ambiguous)} title(s) shared by more than one work' if _wid_ambiguous else ''}")
+    # WHICH WORK EACH UPDATE BELONGS TO IS THE STORE'S TO SAY, by title and platform and never by
+    # a guess where a title is shared (`relational.build`). This file assigned it here, after the
+    # store had been compiled from the same rows, so its rule and its count described nothing that
+    # shipped. The count is now asked of the store.
+    _wid_linked = _store_db.execute("SELECT count(*) FROM release WHERE work IS NOT NULL").fetchone()[0]
+    _wid_all = _store_db.execute("SELECT count(*) FROM release").fetchone()[0]
+    print(f"updates carrying their work's identifier: {_wid_linked} of {_wid_all}")
 
     write_feed_split(out, releases, _today, platforms, plat_meta, lapsed,
                      contradicted_works, print_candidates, web_works, samples,

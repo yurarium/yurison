@@ -149,6 +149,16 @@ INVARIANTS = {
         "asserts": "empty",
         "fallback": "the refused rows are missing from every page the store feeds",
         "canary": "INSERT OR REPLACE INTO run_report (key, value) VALUES ('store_refused', '1')"},
+    # EVERY CAPTURE IN data/source PARSED. A file that did not was skipped by the run's census, so
+    # a source whose capture was truncated counted fewer rows and nothing named the file.
+    "every source file parses": {
+        "sql": "SELECT value FROM run_report WHERE key = 'source_files_unreadable'"
+               " AND CAST(value AS INTEGER) > 0",
+        "reads": ("run_report",),
+        "asserts": "empty",
+        "fallback": "the unparsed capture's rows are missing from the store",
+        "canary": "INSERT OR REPLACE INTO run_report (key, value)"
+                  " VALUES ('source_files_unreadable', '1')"},
     "no capture is dated after the run that read it": {
         "sql": "SELECT s.source, s.retrieved FROM run_source s"
                " WHERE s.retrieved > (SELECT value FROM run_report WHERE key = 'generated')",

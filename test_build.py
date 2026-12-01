@@ -22,6 +22,7 @@ spec.loader.exec_module(b)
 
 
 def main(s):
+    load_names_degrades_whole(s)
     # ── A COMPLETE SERIES DOES NOT MAKE THE TRAILING PLATFORM'S CHAPTER THE FINALE ────────────
     #
     # 彼氏の女友達がぐいぐい来る(私に) is carried to 第20話 on カドコミ, whose capture says
@@ -282,6 +283,9 @@ def main(s):
     s.eq(b.ep_number("第1話"), 1, "a numbered first chapter")
     s.eq(b.ep_number("第12話"), 12, "a later chapter")
     s.eq(b.ep_number("１２話"), 12, "full-width digits count the same")
+    s.eq(b.ep_number("【第24回角川漫画新人大賞】入選"), None,
+         "a prize citation is not a chapter number, as stated_chapter_number already says")
+    s.eq(b.ep_number("三姉妹の日常 第五話"), 5, "and a kanji chapter number is the one after 第")
     s.check(b.ep_number("読切") is None, "a one-shot has no episode number")
     s.check(b.ep_number("休載イラスト") is None, "a notice has no episode number")
 
@@ -1271,6 +1275,20 @@ def oneshot_sentences(s):
                           {}, {"1": "X -A-", "2": "X -B-"})
     s.eq([v.get("designation") for v in held], ["上", "B", None],
          "a record's own name is never replaced, and an ISBN nobody names stays as it was")
+
+
+def load_names_degrades_whole(s):
+    """With kana unimportable, load_names returns the three empty maps its caller unpacks."""
+    held = sys.modules.get("kana")
+    sys.modules["kana"] = None
+    try:
+        got = b.load_names()
+    finally:
+        if held is None:
+            sys.modules.pop("kana", None)
+        else:
+            sys.modules["kana"] = held
+    s.eq(got, ({}, {}, {}), "the fallback returns three maps, as the normal path does")
 
 
 if __name__ == "__main__":

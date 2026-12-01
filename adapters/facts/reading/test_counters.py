@@ -50,6 +50,25 @@ def main(s):
     s.eq(c.counted(None, "本", "ホン"), "ホン", "no number, nothing to agree with")
     s.eq(c.counted(3, "本当", "ホントウ"), "ホントウ", "a word opening on a counter's character")
 
+    # ── review fixes ───────────────────────────────────────────────────────────────────────────
+    s.eq(c.number("①"), None, "a circled number is a part marker, not a count")
+    s.eq(c.number("²"), None, "nor is a superscript")
+    s.eq(c.ending(0), 0, "0 ends on no sound change")
+    s.eq(c.counted(0, "本", "ポン"), "ホン", "so 0本 keeps the usual reading")
+    s.eq(c.counted(34, "日間", "ニチカン"), "カカン", "34日間 is さんじゅうよっかかん")
+    s.eq(c.counted(44, "日", "ニチ"), "カ", "44日 is よんじゅうよっか")
+    s.eq(c.counted(12, "分", "ブン"), "フン", "分 after a number is minutes")
+
+    # ── the neighbours ─────────────────────────────────────────────────────────────────────────
+    s.eq(c.in_context(["12", "分", "の", "エチュード"], ["イチニ", "ブン", "ノ", "エチュード"]),
+         ["イチニ", "フン", "ノ", "エチュード"], "12分のエチュード is twelve minutes")
+    s.eq(c.in_context(["3", "分", "の", "1"], ["サン", "ブン", "ノ", "イチ"]),
+         ["サン", "ブン", "ノ", "イチ"], "3分の1 is a fraction and keeps ブン")
+    s.eq(c.in_context(["1", ".", "6", "分"], ["イチ", "テン", "ロク", "フン"]),
+         ["イチ", "テン", "ロク", "フン"], "1.6分 is not judged on the 6")
+    s.eq(c.in_context(["3", "本"], ["サン", "ポン"]), ["サン", "ボン"], "a plain number still is")
+    s.eq(c.in_context([None, "本"], ["サン", "ポン"]), ["サン", "ポン"], "a compound before is no number")
+
 
 if __name__ == "__main__":
     raise SystemExit(testkit.run(main, pathlib.Path(__file__).name))

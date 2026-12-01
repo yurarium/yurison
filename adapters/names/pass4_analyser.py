@@ -354,6 +354,8 @@ def latin_reading(surface):
     `ヨンゴ フンカン`, "four five", beside `45` for the same title spelled half-width.
     """
     folded = unicodedata.normalize("NFKC", surface or "")
+    # ① AND ² FOLD TO DIGITS TOO, and that is wanted: the analyser reads them as words, and
+    # 【宣伝話⑩】 came out `Senden Hanashi Ichirei`, 少女² `Shōjo ni` and ２.９ `Ni.kyū`.
     return folded if folded.isascii() and any(c.isalnum() for c in folded) else None
 
 
@@ -430,18 +432,18 @@ def analyse(tokenizer, s, mode=None, want_flag=False, prefer_kun=False):
             items.append(text)                      # a bare str marks a compound
         else:
             items.extend(tokenizer.tokenize(text, mode))
-    last = None
-    for m in items:
+    # A COUNTER IS READ AFTER THE NUMBER IN FRONT OF IT, which the analyser does not do: it read
+    # 19日 as カ and 15話 as ハナシ. `facts/reading/counters` has the sound changes, and it is given
+    # the whole run because a fraction (3分の1) and a decimal (1.6分) are decided by the neighbours.
+    _toks = [None if isinstance(m, str) else m for m in items]
+    _read = _counters().in_context([m and m.surface() for m in _toks],
+                                   [m and m.reading_form() for m in _toks])
+    for m, _r in zip(items, _read):
         if isinstance(m, str):
             out.append(("\x00" if (out and out[-1].endswith("\x02")) else "") + COMPOUND_READING[m])
-            last = None
             continue
         surf = m.surface()
-        r = m.reading_form()
-        # A COUNTER IS READ AFTER THE NUMBER IN FRONT OF IT, which the analyser does not do: it read
-        # 19日 as カ and 15話 as ハナシ. `facts/reading/counters` has the sound changes.
-        r = _counters().counted(_counters().number(last), surf, r)
-        last = surf
+        r = _r
         # A っ DOUBLES THE CONSONANT THAT FOLLOWS IT, so a token ending in one cannot be the end of
         # a word: whatever it doubles is in the next token. Sudachi cuts まっぴるま into まっ and
         # ぴるま and the romaniser wrote what it was handed, `Shiranaima Ppiruma`, a word beginning
@@ -1249,23 +1251,26 @@ def overruled(tokenizer, s, reading, mode=None):
     for key, want in COMPOUND_READING.items():
         if key in str(s or "") and want not in held:
             return True
-    last = None
-    for m in tokenizer.tokenize(s, mode):
+    toks = list(tokenizer.tokenize(s, mode))
+    surfs = [m.surface() for m in toks]
+    fixed = _counters().in_context(surfs, [kata(m.reading_form() or "") for m in toks])
+    for i, m in enumerate(toks):
         want = READING_OVERRIDE.get(m.surface())
         got = kata(m.reading_form() or "")
         if want and got and got != want and got in held:
             return True
         # THE NUMBER RULES ARE OURS TOO, and a reading written before them holds the analyser's
-        # answer beside the digits it belongs to: `101 カカン`, or `ヨンゴ` where ４５ stands. Matched
-        # with the number in front, because カ alone is in half the readings in the store.
-        n = _counters().number(last)
-        fixed = _counters().counted(n, m.surface(), got)
-        if n is not None and fixed != got and any(f"{n}{g}{got}" in held for g in ("", " ")):
+        # answer beside the digits it belongs to: `101 カカン`. Matched with the number in front,
+        # because カ alone is in half the readings in the store.
+        n = _counters().number(surfs[i - 1]) if i else None
+        if n is not None and fixed[i] != got and any(f"{n}{g}{got}" in held for g in ("", " ")):
             return True
-        if (_counters().number(m.surface()) is not None and not m.surface().isascii()
-                and got and got in held):
+        # A FULL-WIDTH NUMBER READ DIGIT BY DIGIT, `ヨンゴ` where ４５ stands. Stale only while the
+        # number itself is missing from the reading: the analyser's ニ for ２ is also the particle,
+        # and testing for it alone found every fixed reading stale again on the next build.
+        n = _counters().number(m.surface())
+        if n is not None and not m.surface().isascii() and str(n) not in held and got in held:
             return True
-        last = m.surface()
     return False
 
 

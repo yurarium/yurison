@@ -19,6 +19,9 @@ the number, which is printed as digits, so 回 is カイ after every number and 
 """
 import unicodedata
 
+#: The characters a number is written in: ASCII and full-width digits, and nothing NFKC folds there.
+DIGITS = "0123456789０１２３４５６７８９"
+
 #: The way a number ends when it is said: its last digit, or the round unit it ends on.
 ROUND = (10, 100, 1000, 10000)
 
@@ -45,8 +48,14 @@ COUNTERS = {
     "話": ("ワ", {}),
 }
 
-#: 日 after these numbers is カ, as the day of the month or a count of days. After any other it is ニチ.
-_DAYS_KA = {2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 20, 24}
+#: 日 after these numbers is カ, as the day of the month or a count of days: ふつか to とおか and
+#: はつか. After any other it is ニチ, except a number past ten ending in 4, which ends on よっか
+#: (じゅうよっか, にじゅうよっか, さんじゅうよっか).
+_DAYS_KA = {2, 3, 4, 5, 6, 7, 8, 9, 10, 20}
+
+
+def _day_is_ka(n):
+    return n in _DAYS_KA or (n > 10 and n % 10 == 4)
 _DAY = ("ニチ", "カ")
 
 #: What may follow a counter inside the analyser's token: 日目, 日間, 日後. Anything else means the
@@ -55,15 +64,22 @@ SUFFIXES = ("", "目", "間", "後", "前", "半")
 
 
 def number(surface):
-    """The integer a token of digits writes, half- or full-width, or None."""
-    if not surface:
+    """The integer a token of digits writes, half- or full-width, or None.
+
+    ONLY THOSE TWO WIDTHS. NFKC also folds ① and ² to digits, and a circled number is a part
+    marker that the title writes as a shape, not a count."""
+    if not surface or not all(c in DIGITS for c in surface):
         return None
-    flat = unicodedata.normalize("NFKC", surface)
-    return int(flat) if flat.isascii() and flat.isdigit() else None
+    return int(unicodedata.normalize("NFKC", surface))
 
 
 def ending(n):
-    """How `n` ends when said: its last digit, or 10, 100, 1000 or 10000 when it is round."""
+    """How `n` ends when said: its last digit, or 10, 100, 1000 or 10000 when it is round.
+
+    0 is ゼロ or れい and ends on no sound change, so it answers 0 and every counter keeps its usual
+    reading after it."""
+    if n == 0:
+        return 0
     if n % 10:
         return n % 10
     for unit in ROUND:
@@ -72,11 +88,17 @@ def ending(n):
     return ROUND[-1]
 
 
+#: Readings the analyser gives a counter that are another word written with the same character.
+#: 分 read ブン is the fraction word of 3分の1, chosen by the analyser for 12分のエチュード too.
+#: `in_context` decides whether a fraction is meant before this is used.
+_OTHER_WORD = {"分": ("ブン",)}
+
+
 def _usual_forms(counter):
     if counter == "日":
         return _DAY
     usual, after = COUNTERS[counter]
-    return (usual, *set(after.values()))
+    return (usual, *set(after.values()), *_OTHER_WORD.get(counter, ()))
 
 
 def counted(n, surface, reading):
@@ -84,9 +106,8 @@ def counted(n, surface, reading):
     counter it opens on read as it is after `n`.
 
     The token may run past the counter into one of SUFFIXES, 日間 or 日目, and the rest of its
-    reading is kept. A token
-    that does not open on a listed counter, or whose reading does not open on any form of it, is
-    returned unchanged rather than guessed at.
+    reading is kept. A token that does not open on a listed counter, or whose reading does not open
+    on any form of it, is returned unchanged rather than guessed at.
     """
     if n is None or not surface or not reading:
         return reading
@@ -94,7 +115,7 @@ def counted(n, surface, reading):
     if surface[1:] not in SUFFIXES:
         return reading
     if c == "日":
-        want = _DAY[1] if n in _DAYS_KA else _DAY[0]
+        want = _DAY[1] if _day_is_ka(n) else _DAY[0]
     elif c in COUNTERS:
         usual, after = COUNTERS[c]
         want = after.get(ending(n), usual)
@@ -109,3 +130,35 @@ def counted(n, surface, reading):
     if c == "話" and surface == "話":
         return want
     return reading
+
+
+#: What may sit inside a number between its digit groups: 2.5, 1,000. A counter after one of these
+#: is judged by the whole number, which a token at a time cannot see, so it is left as read.
+_INSIDE_A_NUMBER = ".．,，"
+
+
+def in_context(surfaces, readings):
+    """`readings`, one per token, with every counter read after the number in front of it.
+
+    `surfaces` and `readings` are parallel lists for one string as the analyser cut it; an entry
+    that is not a token (a compound the caller read itself) is None in both. The neighbours decide
+    two things one token cannot:
+
+    A NUMBER IS WHOLE ONLY WHERE NOTHING JOINS IT TO THE ONE BEFORE. 1.6分 is cut 1 / . / 6 / 分,
+    and the 6 alone would give プン where いってんろくふん is meant.
+
+    分 BEFORE の AND A NUMBER IS A FRACTION, 3分の1, and its ブン is right. Anywhere else after a
+    number 分 is minutes, which is how 12分のエチュード, A Twelve-Minute Étude, is read.
+    """
+    out = list(readings)
+    for i, (surf, r) in enumerate(zip(surfaces, readings)):
+        if i == 0 or surf is None or r is None:
+            continue
+        before = surfaces[i - 2] if i >= 2 else None
+        if before and before in _INSIDE_A_NUMBER and i >= 3 and number(surfaces[i - 3]) is not None:
+            continue
+        if (surf == "分" and i + 2 < len(surfaces) and surfaces[i + 1] == "の"
+                and number(surfaces[i + 2] or "") is not None):
+            continue
+        out[i] = counted(number(surfaces[i - 1]), surf, r)
+    return out

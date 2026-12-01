@@ -181,6 +181,17 @@ def main(s):
                 "and so is one reading full-width digits one at a time")
         s.check(not p4.overruled(_tk, "15才", "15サイ", SplitMode.C),
                 "a counter read right is not")
+        s.check(not p4.overruled(_tk, "百合アンソロジー２ 君に会いに",
+                                 "ユリ アンソロジー 2 キミ ニ アイ ニ", SplitMode.C),
+                "a fixed full-width number is not stale for the particle ニ elsewhere")
+        s.check(p4.overruled(_tk, "百合アンソロジー２ 君に会いに",
+                             "ユリ アンソロジー ニ キミ ニ アイ ニ", SplitMode.C),
+                "while the unfixed one is")
+        s.eq(p4.analyse(_tk, "12分のエチュード", SplitMode.C), "12フン ノ エチュード",
+             "分 after a number is minutes")
+        s.eq(p4.analyse(_tk, "3分の1の恋", SplitMode.C), "3ブン ノ 1 ノ コイ", "unless it is a fraction")
+        s.eq(p4.analyse(_tk, "ステップ①", SplitMode.C), "ステップ 1",
+             "a circled number reads as its digit, not as the word イチ")
     except ImportError:
         s.skip("sudachipy absent")
 

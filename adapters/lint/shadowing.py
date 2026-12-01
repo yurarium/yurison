@@ -54,7 +54,7 @@ import argparse, ast, collections, pathlib, re, sys
 # WHICH FILES ARE THIS REPOSITORY'S OWN is asked of git, in one place, because an agent
 # worktree at .claude/worktrees/ is a second copy of this repo inside it and walking counted
 # every file once per tree. See `lint/tree`.
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.append(str(pathlib.Path(__file__).resolve().parent))
 import tree as _tree                                                    # noqa: E402
 
 
@@ -85,7 +85,33 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 #: A directory a module puts on sys.path. `[^)]*` was wrong here and reported nothing at all,
 #: because `Path(__file__)` closes a bracket before `parents[` is reached; the fixture in
 #: test_shadowing.py is what said so.
-_INSERT = re.compile(r'sys\.path\.insert\(.*?parents\[(\d+)\](?P<tail>(?:\s*/\s*"[^"]+")*)')
+_INSERT = re.compile(r'sys\.path\.insert\(.*?(?:parents\[(\d+)\]|((?:\.parent)+)(?![\w.]))'
+                     r'(?P<tail>(?:\s*/\s*["\'][^"\']+["\'])*)')
+#: The same, through a name the file binds to its own location: `ROOT / "adapters" / "facts"`.
+#: These were 347 of the tree's inserts and the pattern above saw none of them.
+_INSERT_NAMED = re.compile(r'sys\.path\.insert\(\s*0\s*,\s*str\(\s*(\w+)'
+                           r'(?P<tail>(?:\s*/\s*["\'][^"\']+["\'])*)\s*\)')
+_BINDING = re.compile(r'^(\w+)\s*=\s*(?:pathlib\.|_pl\.)?Path\(__file__\)\.resolve\(\)'
+                      r'(?:\.parents\[(\d+)\]|(\.parent))?\s*$', re.M)
+
+
+def _insert_calls(text):
+    """The source of every real `sys.path.insert(...)` call in `text`.
+
+    READ AS CODE AND NOT AS TEXT, so an insert written inside a string (a test building a fixture
+    tree) is not taken for one the file makes. A file that does not parse falls back to its text,
+    which over-reports rather than going quiet."""
+    import ast
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return [text]
+    out = []
+    for n in ast.walk(tree):
+        if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "insert"
+                and ast.unparse(n.func.value) in ("sys.path", "_sys.path")):
+            out.append(ast.get_source_segment(text, n) or "")
+    return out
 
 
 def _reachable(root):
@@ -104,12 +130,29 @@ def _reachable(root):
         except (OSError, UnicodeDecodeError):
             continue
         here = set()
-        for m in _INSERT.finditer(text):
+        calls = _insert_calls(text)
+        for m in (m for c in calls for m in _INSERT.finditer(c)):
             try:
-                d = f.resolve().parents[int(m.group(1))]
+                up = int(m.group(1)) if m.group(1) else m.group(2).count(".parent") - 1
+                d = f.resolve().parents[up]
             except IndexError:
                 continue
-            for part in re.findall(r'"([^"]+)"', m.group("tail")):
+            for part in re.findall(r'["\']([^"\']+)["\']', m.group("tail")):
+                d = d / part
+            if d.is_dir():
+                here.add(d)
+        named = {}
+        for b in _BINDING.finditer(text):
+            try:
+                named[b.group(1)] = (f.resolve().parents[int(b.group(2))] if b.group(2)
+                                     else f.resolve().parent if b.group(3) else f.resolve())
+            except IndexError:
+                continue
+        for m in (m for c in calls for m in _INSERT_NAMED.finditer(c)):
+            if m.group(1) not in named:
+                continue
+            d = named[m.group(1)]
+            for part in re.findall(r'["\']([^"\']+)["\']', m.group("tail")):
                 d = d / part
             if d.is_dir():
                 here.add(d)

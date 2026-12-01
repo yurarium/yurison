@@ -20,7 +20,7 @@ import pathlib
 import re
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.append(str(pathlib.Path(__file__).resolve().parent))
 import tree as _tree                                                    # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]

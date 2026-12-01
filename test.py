@@ -195,6 +195,14 @@ A FIXTURE IS PART OF THE SUBJECT. A parser test is a claim about a page somebody
             # among them. That is 16 s of a cycle spent proving nothing had changed by changing it.
             named += sorted(x for x in (ROOT / "data" / "build").rglob("*")
                             if x.is_file() and x.name not in (".green-tree.json", "checks.json"))
+        # `check.py --self-test` PROVES CHECKS IT IMPORTS FROM FORTY-SEVEN OTHER MODULES, the
+        # facts' checks.py files among them, and keyed on check.py alone it was skipped after an
+        # edit to any of them. The cycle then passed `--proved-by tests` to a gate that skipped its
+        # own proof, so a check that had lost its ability to fail went through unproven. Its key is
+        # every source file and the store, the same inputs the gate's own `code` class hashes.
+        if own.name == "check.py":
+            from adapters.lint import tree as _tree
+            named += _tree.own_files(".py", root=ROOT) + [ROOT / "data" / "relational.db"]
         for m in re.findall(r"data/fixtures/[\w./-]+", text):
             # A SUITE OFTEN NAMES THE DIRECTORY and reads whatever captures are in it, so a path
             # that is a directory expands to its files. Hashing the directory itself hashes nothing.

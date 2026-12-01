@@ -28,7 +28,6 @@ import argparse
 import os
 import pathlib
 import re
-import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -57,13 +56,15 @@ COMMENT = re.compile(r"^\s*(?:#|//|\*|/\*)\s?(.*)$")
 
 
 def _tracked():
-    out = subprocess.run(["git", "ls-files", "-z", "*.py", "*.js"], cwd=str(ROOT),
-                         capture_output=True, text=True, timeout=60).stdout.split("\0")
-    got = [ROOT / f for f in out if f and (ROOT / f).exists()]
-    site = ROOT.parent / "yurarium.github.io"
-    if site.is_dir():
-        got += [p for p in (site / "kari").rglob("*.js") if "node_modules" not in p.parts]
-    return got
+    """This repository's own Python and JavaScript, asked of `lint/tree`.
+
+    THE SITE REPOSITORY IS NOT READ HERE. It was, through a sibling checkout, so the count depended
+    on whether one existed (CI has none) and an edit to the site's JS left the gate's remembered
+    answer standing, since the gate hashes nothing from that tree. The site lints its own text.
+    """
+    sys.path.append(str(pathlib.Path(__file__).resolve().parent))
+    import tree as _tree
+    return _tree.own_files(".py", ".js", root=ROOT)
 
 
 def findings(paths=None):

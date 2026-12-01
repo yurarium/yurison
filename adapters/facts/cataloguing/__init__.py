@@ -244,3 +244,22 @@ def edition_statement(title):
     """
     other = areas(title).other
     return other if other in EDITIONS else ""
+
+
+def _checks():
+    import importlib
+    return importlib.import_module(".checks", __name__)
+
+
+def equals_any():
+    """Every spelling of the parallel-title sign, looser than the one the ingest acts on. Owned by
+    `checks.py` beside the census that uses it, and reached through here."""
+    return _checks().EQUALS_ANY
+
+
+#: WHAT THIS FACT CAN BE CHECKED ON, reached through the entry point. check.py imported
+#: `cataloguing.checks` by its bare name, which `adapters/lint/facts.py` now reports.
+CHECKS = {
+    "titles carrying cataloguing punctuation":
+        lambda works: _checks().CHECKS["titles carrying cataloguing punctuation"](works),
+}

@@ -34,7 +34,7 @@ import sys
 # WHICH FILES ARE THIS REPOSITORY'S OWN is asked of git, in one place, because an agent
 # worktree at .claude/worktrees/ is a second copy of this repo inside it and walking counted
 # every file once per tree. See `lint/tree`.
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.append(str(pathlib.Path(__file__).resolve().parent))
 import tree as _tree                                                    # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]

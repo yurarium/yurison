@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.append(str(pathlib.Path(__file__).resolve().parent))
 import testkit
 import shadowing
 
@@ -71,6 +71,23 @@ def main(s):
             'sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))\n')
         got = dict(shadowing.collisions(root))
         s.check("store" in got, "two modules answering to `store` on one path are reported")
+
+    # THE SAME TREE SPELLED THE OTHER WAYS THIS REPOSITORY WRITES AN INSERT: through a name bound
+    # to the file's location, and through `.parent`. The pattern read only `parents[N]`, which is
+    # how check.py's `import facts` got the facts package where it wanted the lint, for months.
+    for spelling in ('ROOT = pathlib.Path(__file__).resolve().parents[1]\n'
+                     'sys.path.insert(0, str(ROOT / "names"))\n'
+                     'sys.path.insert(0, str(ROOT))\n',
+                     'sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "names"))\n'
+                     'sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))\n'):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "names").mkdir()
+            (root / "store").mkdir()
+            (root / "names" / "store.py").write_text("X = 1\n")
+            (root / "store" / "__init__.py").write_text('import sys, pathlib\n' + spelling)
+            got = dict(shadowing.collisions(root))
+            s.check("store" in got, f"and it is reported when written {spelling.split(chr(10))[0][:40]!r}")
 
     # THE COUNTER-CASE IS THE WHOLE DESIGN. Thirteen platforms each hold a `releases.py` and that
     # is correct: a caller writes `gigaviewer.releases`, and a platform's own directory reaches the

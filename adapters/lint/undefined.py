@@ -41,12 +41,15 @@ def findings(paths=None, root=None):
     """`[(path, line, name)]` for every use of a name nothing in scope defines."""
     root = pathlib.Path(root or ROOT)
     if paths is None:
-        out = subprocess.run(["git", "ls-files", "-z", "*.py"], cwd=str(root),
-                             capture_output=True, text=True, timeout=60).stdout.split("\0")
-        paths = [root / f for f in out if f and (root / f).exists()]
+        # `lint/tree`, which checks git's answer and includes a module not yet committed. This
+        # asked git for tracked files and ignored a failure, so a new adapter was never read and a
+        # refused repository read as an empty one.
+        sys.path.append(str(pathlib.Path(__file__).resolve().parent))
+        import tree as _tree
+        paths = _tree.own_files(".py", root=root)
     paths = [str(p) for p in paths]
     if not paths:
-        return []
+        return [("", 0, "no Python file was found to check")]
 
     try:
         from pyflakes.api import checkPath
@@ -60,6 +63,17 @@ def findings(paths=None, root=None):
         checkPath(p, reporter)
 
     got = []
+    # A FILE THAT DOES NOT PARSE IS A FINDING. pyflakes reports it on the error stream, which was
+    # discarded, so a half-written module with an undefined name in it contributed nothing.
+    for line in err.getvalue().splitlines():
+        m = re.match(r"^(.*?):(\d+):(?:\d+:)? (.*)$", line)
+        if m and m.group(1) in paths:
+            path = m.group(1)
+            try:
+                path = str(pathlib.Path(path).relative_to(root))
+            except ValueError:
+                pass
+            got.append((path, int(m.group(2)), f"does not parse: {m.group(3)}"))
     for line in buf.getvalue().splitlines():
         m = _UNDEFINED.match(line)
         if m:
@@ -91,13 +105,15 @@ def main():
             (p / "waiting.py").write_text(
                 "def g(r):\n"
                 "    return r.get('reading_basis') or _rd.DEFAULT_BASIS\n")
+            (p / "broken.py").write_text("def f(:\n    return ROOT\n")
             (p / "fine.py").write_text(
                 "import pathlib\n"
                 "ROOT = pathlib.Path('.')\n"
                 "def f():\n"
                 "    inner = 1\n"
                 "    return ROOT, inner\n")
-            got = findings([p / "crashed.py", p / "waiting.py", p / "fine.py"], root=p)
+            got = findings([p / "crashed.py", p / "waiting.py", p / "broken.py", p / "fine.py"],
+                           root=p)
         names = {g[2] for g in got}
         where = {g[0] for g in got}
         if "ROOT" not in names:
@@ -106,13 +122,16 @@ def main():
         if "_rd" not in names:
             print("  self-test FAILED — a name on the unevaluated side of an `or` was not caught")
             return 1
+        if "broken.py" not in where:
+            print("  self-test FAILED: a file that does not parse was not reported")
+            return 1
         if "fine.py" in where:
             print("  self-test FAILED — a module global and a local were reported")
             return 1
         if os.environ.get("YURA_CANARY"):
             print("CANARY-PROVEN")
-        print("  self-test passed (2 undefined names caught, a defined global and a local "
-              "left alone)")
+        print("  self-test passed (2 undefined names and an unparseable file caught, a defined "
+              "global and a local left alone)")
         return 0
 
     got = findings()

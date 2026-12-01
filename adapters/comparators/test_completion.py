@@ -4,10 +4,9 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import testkit  # noqa: E402
-import completion as c  # noqa: E402
+from comparators import completion as c  # noqa: E402
 
 COVERS = ["adapters/comparators/completion.py"]
 

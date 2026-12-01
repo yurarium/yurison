@@ -74,6 +74,43 @@ def main(s):
     s.ne(proof, chk._verify_key(chk.SELF_TEST, moved, set()),
          "and so does a change to the build, because the canaries are planted in the real context")
 
+    store_moves_the_data_key(s)
+    a_refused_git_is_not_an_empty_tree(s)
+
+
+def store_moves_the_data_key(s):
+    """The store is read by every check and sits in no git class, so it is hashed by name."""
+    import os
+    import tempfile
+    import relational
+    held = relational.DB
+    with tempfile.TemporaryDirectory() as d:
+        db = pathlib.Path(d) / "relational.db"
+        try:
+            relational.DB = db
+            db.write_bytes(b"one")
+            before = chk._input_keys()["data"]
+            db.write_bytes(b"two")
+            s.ne(before, chk._input_keys()["data"], "a rebuilt store moves the data key")
+        finally:
+            relational.DB = held
+
+
+def a_refused_git_is_not_an_empty_tree(s):
+    """git refusing the repository used to make `code` the digest of nothing."""
+    import os
+    import filecache
+    was = os.environ.get("GIT_DIR")
+    os.environ["GIT_DIR"] = "/nonexistent"
+    try:
+        s.ne(chk._input_keys()["code"], filecache.digest([]),
+             "the code key still hashes the files when git cannot answer")
+    finally:
+        if was is None:
+            os.environ.pop("GIT_DIR", None)
+        else:
+            os.environ["GIT_DIR"] = was
+
 
 if __name__ == "__main__":
     sys.exit(testkit.run(main, "incremental"))

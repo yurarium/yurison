@@ -103,9 +103,7 @@ RENDERED = "rendered"
 
 def render_page(url, cache):
     """The DOM a browser produces for `url`, through the one renderer this project has."""
-    import sys as _sys
-    _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "remaining"))
-    import releases as _remaining
+    from remaining import releases as _remaining
     return _remaining.render(url, pathlib.Path(cache))
 
 
@@ -199,10 +197,7 @@ def page_author(html, where=None):
     プラットフォーム` shape and the labelled `著者：` form, and puts both through `people_only`, which
     refuses a chapter label sitting where a name belongs. Two copies of that would be two answers.
     """
-    import sys as _sys
-    _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "remaining"))
-    _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "names"))
-    import releases as _remaining
+    from remaining import releases as _remaining
     from names import credits as _credits
     if where == "title":
         m = re.search(r"<title>[^<|]*?\s+-\s+([^<|]+?)\s*\|", html or "")

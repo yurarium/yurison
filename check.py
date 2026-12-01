@@ -226,6 +226,15 @@ def _yaml(p, default=None):
 # code — the degradation lives where the data is produced, and naming it here is what stops a
 # silent fallback from being mistaken for a passing check.
 
+
+def _could_not_run(e):
+    """The violation an invariant returns when the code it asks cannot be loaded or raises.
+
+    A CHECK THAT CANNOT RUN HAS NOT PASSED. Six invariants returned [] here, which the gate printed
+    as `ok` and remembered, so an import error in the lint they wrap turned the rule off in silence.
+    Not remembered, because a pass is all `keep` banks."""
+    return [f"the check could not run: {type(e).__name__}: {e}"]
+
 def inv_ruby_spells_reading(ctx):
     """Defined in `adapters/facts/reading/checks.py`, beside the thing it checks."""
     from facts import reading as _f
@@ -248,8 +257,8 @@ def inv_no_ruby_over_latin(ctx):
     sys.path.insert(0, str(ROOT / "adapters" / "names"))
     try:
         import kana, pass4_analyser as p4
-    except Exception:
-        return []
+    except Exception as e:                                              # noqa: BLE001
+        return _could_not_run(e)
     bad = []
 
     def look(where, spans):
@@ -339,8 +348,8 @@ def inv_the_tracker_states_what_it_claims(ctx):
         import importlib
         importlib.reload(tracker)
         return tracker.problems()
-    except Exception:                                                   # noqa: BLE001
-        return []
+    except Exception as e:                                              # noqa: BLE001
+        return _could_not_run(e)
 
 
 def inv_a_fact_is_reached_through_its_entry_point(ctx):
@@ -357,16 +366,15 @@ def inv_a_fact_is_reached_through_its_entry_point(ctx):
     the four assemblers that produced `facts/romanisation` were exactly that shape.
     """
     try:
-        sys.path.insert(0, str(ROOT / "adapters" / "lint"))
-        import facts as _facts
+        from adapters.lint import facts as _facts
         import importlib
         importlib.reload(_facts)
         got = _facts.findings()
-    except Exception:                                                   # noqa: BLE001
-        # THE LINT BEING UNAVAILABLE IS NOT A VIOLATION. It reads source files and cannot be shown
-        # a canary through `ctx`, so its own proof is `adapters/lint/facts.py --self-test`, which
-        # ./test.py discovers.
-        return []
+    except Exception as e:                                              # noqa: BLE001
+        # THE LINT BEING UNAVAILABLE IS REPORTED, not passed. Its own proof is
+        # `adapters/lint/facts.py --self-test`, which ./test.py runs, but a gate run alone would
+        # otherwise print `ok` and remember it.
+        return _could_not_run(e)
     return [f"{path}:{line} reaches facts.{fact}.{sub}" for path, line, fact, sub in got]
 
 
@@ -389,8 +397,7 @@ def inv_every_name_is_defined_where_it_is_used(ctx):
     `UNMEASURED`'s argument in the invariants' half of the file.
     """
     try:
-        sys.path.insert(0, str(ROOT / "adapters" / "lint"))
-        import undefined as _und
+        from adapters.lint import undefined as _und
         import importlib
         importlib.reload(_und)
         got = _und.findings()
@@ -462,8 +469,8 @@ def inv_every_kind_the_run_reports_has_a_gloss(ctx):
     try:
         sys.path.insert(0, str(ROOT / "adapters"))
         import status as _status
-    except Exception:                                                   # noqa: BLE001
-        return []
+    except Exception as e:                                              # noqa: BLE001
+        return _could_not_run(e)
     # THE SECTIONS THE PAGE DRAWS AS ROWS, which `run_report` holds under dotted keys.
     want = {"identification", "collapsed"}
     bad = []
@@ -489,13 +496,12 @@ def inv_the_store_has_one_writer(ctx):
     also written in the store's own docstring.
     """
     try:
-        sys.path.insert(0, str(ROOT / "adapters" / "lint"))
-        import onewriter as _ow
+        from adapters.lint import onewriter as _ow
         import importlib
         importlib.reload(_ow)
         got = _ow.findings()
-    except Exception:                                                   # noqa: BLE001
-        return []
+    except Exception as e:                                              # noqa: BLE001
+        return _could_not_run(e)
     return [f"{path}:{line}: {what}" for path, line, what in got]
 
 
@@ -517,13 +523,12 @@ def inv_a_name_is_answered_by_one_module(ctx):
     the fault, so the check is held to catching it rather than to returning zero.
     """
     try:
-        sys.path.insert(0, str(ROOT / "adapters" / "lint"))
-        import shadowing as _shadowing
+        from adapters.lint import shadowing as _shadowing
         import importlib
         importlib.reload(_shadowing)
         got = _shadowing.collisions()
-    except Exception:                                                   # noqa: BLE001
-        return []
+    except Exception as e:                                              # noqa: BLE001
+        return _could_not_run(e)
     return [f"{name}: {', '.join(paths)}" for name, paths in got]
 
 
@@ -2048,8 +2053,7 @@ def inv_no_workflow_step_reads_a_file_the_run_emits(ctx):
     block in a workflow.
     """
     try:
-        sys.path.insert(0, str(ROOT / "adapters" / "lint"))
-        import corpusjson as _cj
+        from adapters.lint import corpusjson as _cj
         import importlib
         importlib.reload(_cj)
         return [f"{path}:{line}: {what}" for path, line, what in _cj.workflow_findings()]
@@ -2057,7 +2061,31 @@ def inv_no_workflow_step_reads_a_file_the_run_emits(ctx):
         return [f"the workflows could not be read, so nothing was asked: {why}"]
 
 
+
+def inv_no_machine_tells_in_reader_text(ctx, paths=None):
+    """This repository's own public prose says things rather than performing them.
+
+    STANDING-INSTRUCTIONS §11 SAYS check.py HOLDS THIS, and from Store 11 (798dadcfe) it did not.
+    The checks on what a reader is shown moved to the site with the page, and this repository's
+    README went with nothing: READER_TEXT stayed defined and unread, and the self-test went on
+    naming an invariant that no longer existed.
+
+    Only the HARD list and structure are absolute; words that are filler only in bulk are the
+    `stock phrasing` budget. A child that does not finish is a violation and not a clean answer.
+    """
+    files = [str(f) for f in (paths or READER_TEXT) if pathlib.Path(f).exists()]
+    if not files:
+        return ["none of the reader text this invariant reads exists"]
+    out = subprocess.run([sys.executable, str(ROOT / "adapters" / "lint" / "tics.py"), "--prose",
+                          *files], capture_output=True, text=True, timeout=60)
+    if not re.search(r"^\d+ tic\(s\), \d+ structural in \d+ file\(s\)$", out.stdout, re.M):
+        return [f"tics.py did not finish: {out.stderr.strip()[-200:]}"]
+    bad = [l.split(" -> ")[0].strip() for l in out.stdout.splitlines() if " -> " in l]
+    bad += [l.strip() for l in out.stdout.splitlines() if l.startswith("STRUCTURE:")]
+    return bad
+
 INVARIANTS = [
+    ("no machine tells in reader text", inv_no_machine_tells_in_reader_text),
     ("ruby covers its surface", inv_ruby_covers_its_surface),
     ("a kana name's reading spells it", inv_kana_reading_spells_its_name),
     ("a division cites its source", inv_a_division_cites_its_source),
@@ -2450,10 +2478,13 @@ def budget_stock_phrasing_in_comments(ctx):
     standard library, so its own text is the whole of what the count depends on.
     """
     try:
-        tracked = subprocess.run(["git", "ls-files", "-z", "*.py", "*.md"], cwd=str(ROOT),
-                                 capture_output=True, text=True, timeout=60).stdout.split("\0")
-        files = [ROOT / f for f in tracked
-                 if f and not f.startswith("data/") and (ROOT / f).exists()]
+        # `lint/tree`, which checks git's answer and sees a file not yet committed. This called
+        # git itself, ignored a failure (an empty list measured 0 and was banked as a tightening)
+        # and asked for tracked files only.
+        files = [f for f in _tree.own_files(".py", ".md")
+                 if f.relative_to(ROOT).parts[0] != "data"]
+        if not files:
+            return UNMEASURED    # this could not be measured; see UNMEASURED
         lint = ROOT / "adapters" / "lint" / "tics.py"
 
         def scan(paths):
@@ -2608,8 +2639,7 @@ def budget_modules_reading_a_corpus_file(ctx):
     is a path assembled far from where it is opened, stated in adapters/lint/corpusjson.py.
     """
     try:
-        sys.path.insert(0, str(ROOT / "adapters" / "lint"))
-        import corpusjson as _cj
+        from adapters.lint import corpusjson as _cj
         import importlib
         importlib.reload(_cj)
         return len(_cj.findings())
@@ -2661,7 +2691,13 @@ def budget_structural_triples(ctx):
         out = subprocess.run(
             [sys.executable, str(ROOT / "adapters" / "lint" / "tics.py"), "--prose", *files],
             capture_output=True, text=True, timeout=120)
-        return sum(1 for l in out.stdout.splitlines() if l.startswith("STRUCTURE:"))
+        # AN EMPTY ANSWER IS NOT A ZERO. A crashed child printed no STRUCTURE: lines and this
+        # returned 0, which a source budget ratchets to. The child's closing summary is the proof
+        # it read every file, and the structural count is taken from there.
+        m = re.search(r"^\d+ tic\(s\), (\d+) structural in (\d+) file\(s\)$", out.stdout, re.M)
+        if out.returncode not in (0, 1) or not m or int(m.group(2)) != len(files):
+            return UNMEASURED    # this could not be measured; see UNMEASURED
+        return int(m.group(1))
     except Exception:
         return UNMEASURED    # this could not be measured; see UNMEASURED
 
@@ -3642,9 +3678,8 @@ def budget_credits_that_restate_a_name(ctx):
 # length of one commit, which is the fault the census exists to stop.
 def _equals_any():
     sys.path.insert(0, str(ROOT / "adapters"))
-    sys.path.insert(0, str(ROOT / "adapters" / "facts"))
-    from cataloguing import checks as _cat
-    return _cat.EQUALS_ANY
+    from facts import cataloguing as _cat
+    return _cat.equals_any()
 
 
 EQUALS_ANY = _equals_any()
@@ -3673,8 +3708,7 @@ def budget_titles_carrying_cataloguing_punctuation(ctx):
     the rest of what this fact is blind to, which is `facts/cataloguing/BLINDSPOT.md`.
     """
     sys.path.insert(0, str(ROOT / "adapters"))
-    sys.path.insert(0, str(ROOT / "adapters" / "facts"))
-    from cataloguing import checks as _cat
+    from facts import cataloguing as _cat
     return _cat.CHECKS["titles carrying cataloguing punctuation"](
         [r.get("work") for r in ctx["series"]])
 
@@ -5098,8 +5132,13 @@ def _store_asks():
     try:
         sys.path.insert(0, str(ROOT / "adapters"))
         from relational import asks as _asks
-    except Exception:                                                   # noqa: BLE001
-        return [], [], []
+    except Exception as e:                                              # noqa: BLE001
+        # AN UNREADABLE asks.py IS ONE VIOLATION AND NOT FOURTEEN PASSES. Returning three empty
+        # lists removed every SQL invariant, budget and probe, and the gate printed `all right`
+        # over the shorter list. The error is the finding.
+        err = f"{type(e).__name__}: {e}"
+        return [("the store's own checks can be read",
+                 lambda ctx, _e=err: [f"adapters/relational/asks.py did not import: {_e}"])], [], []
     invariants, budgets, probes = [], [], []
 
     def _rows(spec):
@@ -6127,6 +6166,16 @@ def self_test():
         print("  self-test FAILED — 'no machine tells in reader text':")
         print("   ", sub.stdout.strip().replace("\n", "\n    "))
         ok = False
+    # AND THE INVARIANT ITSELF, on a file holding one tell, so a parse of the lint's output that
+    # stopped matching would show here rather than as a clean README.
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as _d:
+        _bad = pathlib.Path(_d) / "README.md"
+        _bad.write_text("The pipeline reads sources \u2014 and writes the store.\n")
+        if not inv_no_machine_tells_in_reader_text(ctx, [_bad]):
+            print("  self-test FAILED: 'no machine tells in reader text' passed a file with an "
+                  "em dash in it")
+            ok = False
 
     # THE ASSUMPTION `freeze` RESTS ON, checked instead of trusted. If a check wrote to the context
     # it was handed, every probe after it ran against corrupted data and the run means nothing.
@@ -6176,9 +6225,11 @@ def _input_keys():
     # that is not committed yet does not move this digest, so every remembered pass stood while the
     # tree held a module none of them had ever read: the gate answered `all right` locally and the
     # same commit failed on the runner. A new file is exactly when a source-wide rule is at risk.
-    tracked = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
-                             cwd=str(ROOT), capture_output=True, text=True,
-                             timeout=60).stdout.split("\0")
+    # ASKED OF `lint/tree`, WHICH CHECKS GIT'S ANSWER. This called git itself and ignored a
+    # failure, so a refused repository (dubious ownership, a GIT_DIR inherited from a hook) gave an
+    # empty list, `code` became the digest of nothing, and no code edit could invalidate a pass.
+    from adapters.lint import tree as _tree
+    tracked = [str(p.relative_to(ROOT)) for p in _tree.own_files(root=ROOT)]
     # WHAT A RUN WRITES IS NOT WHAT A RUN READS. `docs/tracker.html` is regenerated by every gate
     # and carries the time it ran, and `docs/budgets.json` is rewritten whenever a budget tightens.
     # Both are tracked, so leaving them in the `code` class meant a gate invalidated its own cache
@@ -6195,6 +6246,12 @@ def _input_keys():
         (data if f.startswith("data/") else code).append(at)
     build = [x for x in (BUILD.rglob("*") if BUILD.is_dir() else [])
              if x.is_file() and x.name not in (".green-tree.json", "checks.json")]
+    # AND THE STORE, which every collection a check reads is built from (`_store`, `_emitted`). It
+    # is gitignored and outside data/build, so it was in no class: a gate run before `./build.py`
+    # was remembered, the build rewrote the store, and the next gate skipped every check as having
+    # unchanged inputs without reading the rows the build had just written.
+    import relational as _relational
+    build += [_relational.DB] if _relational.DB.exists() else []
     # NO `site` KEY ANY MORE, §11. It hashed the other repository so a check reading the deployed
     # tree would be re-run when that tree moved, and no check reads it: what a reader is shown is
     # checked where it is rendered. An empty digest is kept rather than the key removed, because
@@ -6243,8 +6300,9 @@ def main():
     ap.add_argument("--proved-by", metavar="WHO", default=None,
                     help="another process now running is proving the checks can fail; only "
                          "cycle.py passes this, and it fails if that process fails")
-    g.add_argument("--deploy-window", action="store_true",
-                   help="re-answer only the invariants a copy can change, and patch checks.json")
+    # NO `--deploy-window`. It patched the window before `deploy.sh`, which went in Store 11, and
+    # main() had stopped reading it: accepted and ignored, it ran an unnamed gate with no proof and
+    # wrote a green-tree token the pre-push hook honours.
     g.add_argument("--self-test", action="store_true", help="prove the checks can fail")
     ap.add_argument("--no-tighten", action="store_true", help="do not record improved budgets")
     ap.add_argument("--data-advisory", action="store_true",
@@ -6388,7 +6446,8 @@ def main():
             continue
         # A BUDGET IS A NUMBER AND NOT A VERDICT, so a remembered one carries its value.
         held = verified.get(name) if a.incremental else None
-        if isinstance(held, list) and len(held) == 2 and held[0] == _verify_key(name, keys, sensitive):
+        if (isinstance(held, list) and len(held) == 2 and held[1] is not UNMEASURED
+                and held[0] == _verify_key(name, keys, sensitive)):
             n = held[1]
             budget_values[name] = n
             skipped += 1
@@ -6504,7 +6563,9 @@ def main():
             if not inv_results.get(name):
                 keep[name] = _verify_key(name, keys, sensitive)
         for name, _fn, _w in BUDGETS_DEF:
-            if name in budget_values:
+            # AN UNMEASURED BUDGET IS PRINTED AND NEVER BANKED. Banked as `[key, None]`, the next
+            # run on the same tree took the remembered branch and compared None with a number.
+            if name in budget_values and budget_values[name] is not UNMEASURED:
                 keep[name] = [_verify_key(name, keys, sensitive), budget_values[name]]
         # THE PROOF, on the same terms as everything else here: recorded only where this run
         # established it, so a failing proof leaves nothing behind and the next run re-runs it.

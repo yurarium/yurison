@@ -25,7 +25,7 @@ import sys
 # WHICH FILES ARE THIS REPOSITORY'S OWN is asked of git, in one place, because an agent
 # worktree at .claude/worktrees/ is a second copy of this repo inside it and walking counted
 # every file once per tree. See `lint/tree`.
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.append(str(pathlib.Path(__file__).resolve().parent))
 import tree as _tree                                                    # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -36,6 +36,23 @@ FACTS = ROOT / "adapters" / "facts"
 # write it and the one the self-test caught me missing.
 IN_PATH = re.compile(r"^\s*(?:from|import)\s+(?:adapters\.)?facts\.(\w+)\.(\w+)", re.M)
 IN_NAMES = re.compile(r"^\s*from\s+(?:adapters\.)?facts\.(\w+)\s+import\s+([^\n#]+)", re.M)
+
+#: A file that puts `adapters/facts` itself on sys.path, which makes a fact importable by its bare
+#: name and its submodules by `fact.sub`.
+_FACTS_ON_PATH = re.compile(r"sys\.path\.insert\([^\n]*[\"']facts[\"']\s*\)")
+#: `import fact.sub`, `from fact.sub import x` (group 2), or `from fact import names` (group 3).
+BARE = re.compile(r"^\s*(?:import|from)\s+(\w+)(?:\.(\w+))?(?:\s+import\s+([^\n#]+))?", re.M)
+
+
+def _names(text, m, group=2):
+    """The imported names of a `from ... import` match, reading on past a line break when they
+    are bracketed. `IN_NAMES` stopped at the line's end and saw only `(` of a parenthesised list."""
+    raw = m.group(group) or ""
+    if raw.strip().startswith("("):
+        close = text.find(")", m.start(group))
+        raw = text[m.start(group):close + 1] if close >= 0 else raw
+    raw = raw.replace("(", " ").replace(")", " ").replace("\\", " ")
+    return [n.strip() for n in raw.replace("\n", ",").split(",") if n.strip()]
 
 
 def owned(facts_dir=None):
@@ -86,13 +103,26 @@ def findings(paths=None, facts_dir=None):
             report(m, m.group(1), m.group(2))
         for m in IN_NAMES.finditer(text):
             fact = m.group(1)
-            for raw in m.group(2).split(","):
-                nm = raw.strip().split(" as ")[0].strip().strip("()")
+            for raw in _names(text, m):
+                nm = raw.split(" as ")[0].strip()
                 # A NAME IS A REACH-PAST ONLY IF IT IS A FILE. `from facts.romanisation import
                 # romanise` asks for the entry point's own function and is the intended use;
                 # `import kana` asks for a module the package happens to contain.
                 if nm and (root / fact / f"{nm}.py").exists():
                     report(m, fact, nm)
+        # A BARE IMPORT REACHES PAST THE SAME WAY, once the file has put the facts directory on
+        # its path: `from cataloguing import checks` is `from facts.cataloguing import checks`
+        # spelled without the package. check.py did exactly that, twice, and was not reported.
+        if _FACTS_ON_PATH.search(text):
+            for m in BARE.finditer(text):
+                if m.group(1) in facts:
+                    if m.group(2):
+                        report(m, m.group(1), m.group(2))
+                    else:
+                        for raw in _names(text, m, group=3):
+                            nm = raw.split(" as ")[0].strip()
+                            if nm and (root / m.group(1) / f"{nm}.py").exists():
+                                report(m, m.group(1), nm)
     return out
 
 
@@ -114,7 +144,10 @@ def main():
             caught = {}
             for label, line in (("in the path", "import facts.canary.inner"),
                                 ("in the names", "from facts.canary import inner"),
-                                ("aliased", "from facts.canary import inner as x")):
+                                ("aliased", "from facts.canary import inner as x"),
+                                ("bracketed", "from facts.canary import (\n    inner,\n)"),
+                                ("bare", "import sys\nsys.path.insert(0, str(ROOT / 'facts'))\n"
+                                         "from canary import inner")):
                 bad = pathlib.Path(d) / "bad.py"
                 bad.write_text(line + "\n")
                 caught[label] = bool(findings([bad], facts_dir=fake.parent))

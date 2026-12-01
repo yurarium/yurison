@@ -190,8 +190,17 @@ def kata(s):
     return "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in s)
 
 
+def _script():
+    """`facts/script`, imported late for the reason `_misread` is."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from facts import script
+    return script
+
+
 def has_kanji(s):
-    return any("\u4e00" <= c <= "\u9fff" for c in s)
+    """`facts/script`'s answer. This kept its own range, U+4E00-9FFF, so a reading holding 㐂 (CJK
+    extension A) or a compatibility ideograph passed as kana: 多㐂 was stored as `タ 㐂`."""
+    return _script().has_kanji(s)
 
 
 _UNIHAN = None
@@ -655,7 +664,9 @@ def _bracketed_role(s):
 
 
 def has_japanese(s):
-    return any("\u3040" <= c <= "\u30ff" or "\u4e00" <= c <= "\u9fff" for c in s)
+    """`facts/script`'s answer, for the same reason as `has_kanji`: a name written only in 㐂 was
+    never queued for a reading."""
+    return _script().has_script(s)
 
 
 def is_credit_line(s, ruled=None):
@@ -714,9 +725,14 @@ def credit_fields_built(root="data/build"):
         if not f.exists():
             doc = _from_store[name]()
             got = doc.get(rows_at) or []
+            # THE SAME SHAPE AS THE FILE BRANCH BELOW, a stripped string. This appended
+            # `(field, url)`, and `interpunct.settled` splits `str(field)`, so with the corpus JSON
+            # gone every key it settled was a tuple's repr (`中村明日美子'・None)`) and the real
+            # names, くろば・U among them, were never settled at all.
             for r in got:
-                if isinstance(r, dict) and r.get(field):
-                    out.append((r.get(field), r.get("url")))
+                value = r.get(field) if isinstance(r, dict) else None
+                if isinstance(value, str) and value.strip():
+                    out.append(value.strip())
             continue
         try:
             doc = json.loads(f.read_text())
@@ -769,6 +785,7 @@ def main():
     for kind in ("titles", "authors"):
         f = STORE / f"{kind}.yaml"
         doc = yaml.safe_load(f.read_text())
+        _before = _names_store().snapshot(doc)
         names = doc["names"]
 
         # Everything the pipeline has seen, not just what already has a record.
@@ -830,30 +847,16 @@ def main():
             # kind and the one below fills what a later pass named. Guarding one of them let the
             # analyser write スタジオクロマト・スタジオコロリド a second time, on the very run
             # after the guard went in, which is what a rule applied at one of two producers buys.
-            if not _reading_facts().spells(s, r):
+            if not _must_spell(s, r, kind):
                 skipped += 1
                 continue
-            same_as_surface = r.replace(" ", "") == s.replace(" ", "")
-            rec = names.setdefault(s, {})
-            if not same_as_surface:
-                spans = furigana_spans(tok, s, modes[0])
-                if spans:
-                    rec["furigana_spans"] = spans
-            rec.update({"reading": r, "reading_at": today, "reading_basis": "analyser",
-                        "reading_pass": 4, "reading_source": ANALYSER,
-                        "reading_source_kind": "analyser",
-                        # Never true. This is the labelled guess §5d permits, not a claim.
-                        "verified": False})
-            if uncertain or unrecognised_compound(tok, s, modes[0]):
-                rec["reading_uncertain"] = True
-            rec.setdefault("basis", "romaji")
-            rec.setdefault("reading_note", ANALYSER_CAVEAT)
+            _record_analysed(names.setdefault(s, {}), tok, s, r, uncertain, modes, today)
             added += 1
 
         print(f"{kind}: {len(todo)} without a reading -> {added} guessed, {skipped} left alone")
         if not a.dry_run:
             doc["names"] = names
-            f.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=True, width=100))
+            _names_store().write_back(f, doc, _before)
 
 
 
@@ -1223,6 +1226,61 @@ def segment_reader():
 OVERRULABLE = ("analyser", "back-converted")
 
 
+def _record_analysed(rec, tok, s, r, uncertain, modes, today):
+    """Write an analyser reading into a name record. The one producer; there were two copies.
+
+    WHAT A NEW READING SUPERSEDES GOES WITH IT. Both copies set `furigana_spans` and
+    `reading_uncertain` only where they applied and never removed them, so a record re-read after a
+    table fix kept the old doubt mark, and the old spans stood beside a reading they did not spell.
+    """
+    rec.pop("furigana_spans", None)
+    rec.pop("reading_uncertain", None)
+    if r.replace(" ", "") != s.replace(" ", ""):
+        spans = furigana_spans(tok, s, modes[0])
+        # SPANS THAT DO NOT SPELL THE READING ARE NOT STORED. `furigana_spans` re-tokenises and
+        # knows nothing of the counter rules or the compound table `analyse` applied, so it put
+        # はなし over 15話 read ワ. The build drops such spans and realigns from the reading anyway;
+        # storing them only kept a record that contradicted itself.
+        if spans and _kana_tables.ruby_spells(spans, r):
+            rec["furigana_spans"] = spans
+    rec.update({"reading": r, "reading_at": today, "reading_basis": "analyser",
+                "reading_pass": 4, "reading_source": ANALYSER,
+                "reading_source_kind": "analyser",
+                # Never true. This is the labelled guess §5d permits, not a claim.
+                "verified": False})
+    if uncertain or unrecognised_compound(tok, s, modes[0]):
+        rec["reading_uncertain"] = True
+    rec.setdefault("basis", "romaji")
+    rec.setdefault("reading_note", ANALYSER_CAVEAT)
+
+
+def _names_store():
+    """`names/store`, whose `write_back` every write here goes through: under the store's lock,
+    atomically, and applying only the records this pass changed to the file as it is now."""
+    import store
+    return store
+
+
+def _must_spell(s, r, kind):
+    """Whether this reading may be written: a NAME's reading must spell it, and a title's need not.
+
+    THE RULE IS FOR NAMES, as the check it mirrors says (`a kana name's reading spells it` reads
+    authors alone). A kana title's reading legitimately differs from its surface, because は is the
+    topic particle and is read ワ: the guard refused キミ ワ シュガー for きみはシュガー and left the
+    surface reading, so 27 kana titles romanised `Kimihashugā`.
+
+    BUT A TITLE'S READING MUST STILL SPELL IT EVERYWHERE ELSE. The analyser also reads a leading は
+    as the particle, `ワ ナレナイ ヨ` for はなれないよ and `ワ ピチュ` for はぴちゅ！, and the guard
+    was what refused those. So a title may read a particle as it is said, a ワ or エ standing as its
+    own word after the first, and every other kana must be the title's own."""
+    if kind in ("authors", "publishers"):
+        return _reading_facts().spells(s, r)
+    words = r.split(" ")
+    said = [{"ワ": "ハ", "エ": "ヘ"}.get(w, w) if i and w in ("ワ", "エ") else w
+            for i, w in enumerate(words)]
+    return _reading_facts().spells(s, " ".join(said))
+
+
 def _reading_facts():
     """`facts/reading`, imported late so this module keeps working run from its own directory."""
     import sys as _s
@@ -1294,6 +1352,7 @@ def fill_missing(strings, kind, quiet=False, refresh=False, ruled=None):
     if not f.exists():
         return 0
     doc = yaml.safe_load(f.read_text()) or {}
+    _before = _names_store().snapshot(doc)
     names = doc.setdefault("names", {})
     todo = [s for s in strings
             if s and wants_reading(s, names.get(s) or {}, kind, refresh)
@@ -1376,25 +1435,14 @@ def fill_missing(strings, kind, quiet=False, refresh=False, ruled=None):
         # interpunct into a space, and the reading stopped spelling the name. `a kana name's
         # reading spells it` caught it after the fact and blocked a gate; nothing had stopped it
         # being written. One rule, in `facts/reading`, asked here before writing and there after.
-        if not _reading_facts().spells(s, r):
+        if not _must_spell(s, r, kind):
             skipped_spelling += 1
             continue
-        rec = names.setdefault(s, {})
-        if r.replace(" ", "") != s.replace(" ", ""):
-            spans = furigana_spans(tok, s, modes[0])
-            if spans:
-                rec["furigana_spans"] = spans
-        rec.update({"reading": r, "reading_at": today, "reading_basis": "analyser",
-                    "reading_pass": 4, "reading_source": ANALYSER,
-                    "reading_source_kind": "analyser", "verified": False})
-        if uncertain or unrecognised_compound(tok, s, modes[0]):
-            rec["reading_uncertain"] = True
-        rec.setdefault("basis", "romaji")
-        rec.setdefault("reading_note", ANALYSER_CAVEAT)
+        _record_analysed(names.setdefault(s, {}), tok, s, r, uncertain, modes, today)
         added += 1
     if added:
         doc["names"] = names
-        f.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=True, width=100))
+        _names_store().write_back(f, doc, _before)
         if not quiet:
             # COUNTED APART BECAUSE THEY ARE DIFFERENT CLAIMS. A surface reading is exact and needs
             # no marking; an analyser's is a guess and the interface marks it. One number covering
@@ -1536,6 +1584,16 @@ def renderer_fingerprint():
               WRAPPED_PAT.pattern,
               repr(sorted(EXTRA_EN.items())), repr(sorted(CIRCLED.items())),
               repr(sorted(_mr.MISREAD.items())), repr(sorted(_mr.NOT_INSIDE.items()))]
+    # AND THE TABLES `analyse` READS, which its source names and does not contain. Hashing the
+    # function caught a change to how it consults READING_OVERRIDE and missed a row added to it,
+    # so 2026-11-28's counter rules and every override since reached titles and not the phrase
+    # map. The counter rules and the kana romaniser are hashed as source for the same reason.
+    parts += [repr(sorted(READING_OVERRIDE.items())), repr(sorted(COMPOUND_READING.items())),
+              repr(sorted(PARTICLE_SOUND.items())), repr(sorted(PREFIX_GLUE)),
+              repr(SELF_STANDING), repr(CATEGORY_WORD), repr(sorted(LETTER_NAME.items()))]
+    import kana as _kana
+    parts += [_counters().counter_rules_source(), inspect.getsource(_kana),
+              inspect.getsource(_script())]
     return hashlib.sha256("".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
@@ -1611,6 +1669,7 @@ def fill_chapters(names_seen, quiet=False, ruled=None, credits=True):
         return 0
     f = STORE / "phrases.yaml"
     doc = yaml.safe_load(f.read_text()) if f.exists() else {}
+    _before = _names_store().snapshot(doc)
     doc.setdefault("note", "Chapter names and credit lines rendered for the English view. Structure "
                            "is translated (第12話 -> Ch. 12, 原作 -> story); names are romanised.")
     names = doc.setdefault("names", {})
@@ -1682,7 +1741,7 @@ def fill_chapters(names_seen, quiet=False, ruled=None, credits=True):
             added += 1
     if added:
         doc["names"] = names
-        f.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=True, width=100))
+        _names_store().write_back(f, doc, _before)
         if not quiet:
             print(f"phrases filled  : {added} chapter names / credits rendered")
     return added

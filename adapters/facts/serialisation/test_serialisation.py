@@ -40,7 +40,13 @@ def main(s):
     #
     # THE ONLY WAY THESE CAN BE WRONG. A list nothing produces is a list that refuses a correct row
     # the day the compiler learns a new word, so the assertion worth making is against the data.
-    rows = _rows("series.json", "series")
+    # THE WORK ROWS COME FROM THE STORE. series.json is no longer written, so this half of the
+    # census had silently stopped running, held up only by the feed half beside it.
+    rows = []
+    if (BUILD.parent / "relational.db").exists():
+        sys.path.insert(0, str(BUILD.parents[1] / "adapters"))
+        import population
+        rows = population.series()
     if rows:
         used = {r.get("state") for r in rows if r.get("state")}
         s.eq(sorted(used - set(serialisation.states())), [],

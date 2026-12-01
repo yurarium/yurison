@@ -162,3 +162,10 @@ def in_context(surfaces, readings):
             continue
         out[i] = counted(number(surfaces[i - 1]), surf, r)
     return out
+
+
+def counter_rules_source():
+    """This module's source, for a cache keyed on how readings are made (`renderer_fingerprint`)."""
+    import inspect
+    import sys
+    return inspect.getsource(sys.modules[__name__])

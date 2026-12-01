@@ -10,6 +10,7 @@ import store
 
 
 def main(s):
+    write_back_keeps_what_another_pass_wrote(s)
     # Word boundaries are a presentation choice, not a disagreement. A kana surface carries no
     # space; a source that separates family from given does. Treating that as a conflict filled the
     # review list with 23 non-conflicts, and a review list nobody trusts is a review list nobody
@@ -317,6 +318,31 @@ def _concurrency(s):
         # YAML. A surviving journal is what said something had gone wrong.
         s.check(not list((root / ".journal").glob("*.jsonl")),
                 "a completed compaction leaves no journal behind")
+
+
+def write_back_keeps_what_another_pass_wrote(s):
+    """A pass that read the file before another wrote it puts back only what it changed itself."""
+    import tempfile
+    import yaml
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / "titles.yaml"
+        f.write_text(yaml.safe_dump({"names": {"A": {"reading": "ア"}, "B": {"reading": "ビ"}}}))
+        doc = yaml.safe_load(f.read_text())
+        before = store.snapshot(doc)
+        doc["names"]["A"]["reading"] = "エー"
+        # ANOTHER PASS WRITES IN BETWEEN.
+        other = yaml.safe_load(f.read_text())
+        other["names"]["C"] = {"reading": "シー"}
+        other["names"]["B"]["en"] = "Bee"
+        f.write_text(yaml.safe_dump(other))
+        s.eq(store.write_back(f, doc, before), 1, "one record changed and one is written")
+        got = yaml.safe_load(f.read_text())["names"]
+        s.eq(got["A"]["reading"], "エー", "this pass's change is there")
+        s.eq(got.get("C"), {"reading": "シー"}, "and the other pass's new record survived it")
+        s.eq(got["B"].get("en"), "Bee", "and so did its edit to a record this pass did not touch")
+        s.eq(store.write_back(f, got and yaml.safe_load(f.read_text()),
+                              store.snapshot(yaml.safe_load(f.read_text()))), 0,
+             "a pass that changed nothing writes nothing")
 
 
 if __name__ == "__main__":

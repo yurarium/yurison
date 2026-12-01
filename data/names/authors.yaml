@@ -7944,9 +7944,10 @@ names:
     verified: true
   むぎちゃぽよこ:
     basis: romaji
-    reading: ムギチャポヨコ
+    reading: ムギチャ ポヨコ
     reading_at: '2026-10-15'
     reading_basis: surface
+    reading_boundary: むぎちゃ ぽよこ
     reading_pass: 1
     reading_source: surface
     verified: true
@@ -11041,9 +11042,10 @@ names:
     verified: false
   ニシハタケイ:
     basis: romaji
-    reading: ニシハタケイ
+    reading: ニシハタ ケイ
     reading_at: '2026-11-01'
     reading_basis: surface
+    reading_boundary: 西畑けい
     reading_pass: 1
     reading_source: surface
     verified: true
@@ -14021,18 +14023,11 @@ names:
     verified: false
   二月 公:
     basis: romaji
-    furigana_spans:
-    - - 二
-      - に
-    - - 月
-      - がつ
-    - - ' '
-      - null
-    - - 公
-      - こう
-    reading: ニガツコウ
+    reading: ニガツ コウ
     reading_at: '2026-10-15'
     reading_basis: analyser
+    reading_boundary: 二月公
+    reading_boundary_basis: community-printed
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
     reading_pass: 4

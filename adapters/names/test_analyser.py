@@ -16,9 +16,16 @@ import pass4_analyser as p4
 
 
 def main(s):
+    a_rereading_clears_what_it_supersedes(s)
+    a_title_may_say_its_particles(s)
+    a_table_row_moves_the_fingerprint(s)
+    credit_fields_are_strings_from_the_store(s)
     # Script tests the rest of the module leans on.
     s.check(p4.has_kanji("田口"), "kanji detected")
     s.check(not p4.has_kanji("タグチ"), "katakana is not kanji")
+    s.check(p4.has_kanji("タ 㐂") and p4.has_kanji("欄コ"),
+            "extension A and a compatibility ideograph are kanji, so such a reading is refused")
+    s.check(p4.has_japanese("㐂"), "and a name written in one is Japanese")
     s.check(p4.is_kana_ch("ア"), "katakana is kana")
     s.check(not p4.is_kana_ch("A"), "a latin letter is not kana")
     s.eq(p4.kata("ゆり"), "ユリ", "readings are normalised to katakana")
@@ -533,12 +540,70 @@ def main(s):
             "the sentence is named once and not typed at each site")
     s.eq(src.count('rec["note"] = '), 0,
          "no site assigns the English's note, which is what put a reading's doubt in it")
-    s.eq(src.count('rec.setdefault("reading_note", ANALYSER_CAVEAT)'), 2,
-         "both write sites offer it to the reading's own slot")
+    # ONE WRITE SITE NOW, `_record_analysed`, which both passes call: there were two copies, and
+    # one of them kept a stale doubt mark the other would have cleared.
+    s.eq(src.count('rec.setdefault("reading_note", ANALYSER_CAVEAT)'), 1,
+         "the one write site offers it to the reading's own slot")
+    s.eq(src.count("_record_analysed(names.setdefault(s, {})"), 2, "and both passes call it")
     # AND IT DEFERS. A reading somebody has already reasoned about outranks a sentence about an
     # analyser, and NAMES-PLAN §5d admits this pass precisely because it labels itself a guess.
     s.check('rec["reading_note"] = ' not in src,
             "offered with setdefault, so an argument already written there survives")
+
+def credit_fields_are_strings_from_the_store(s):
+    """With no corpus JSON, the fields come from the store and must be strings like the files'."""
+    import tempfile
+    held = (p4._population.index, p4._population.records, p4._population.series,
+            p4._population.feed_window)
+    try:
+        p4._population.index = lambda: [{"c": " くろば・U ", "url": "https://x/1"}]
+        p4._population.records = lambda: [{"creator": "渡辺零・駿馬京"}]
+        p4._population.series = lambda: [{"author": None}]
+        p4._population.feed_window = lambda: []
+        with tempfile.TemporaryDirectory() as d:
+            s.eq(p4.credit_fields_built(d), ["くろば・U", "渡辺零・駿馬京"],
+                 "the store branch gives stripped strings, never (field, url) tuples")
+    finally:
+        (p4._population.index, p4._population.records, p4._population.series,
+         p4._population.feed_window) = held
+
+
+def a_table_row_moves_the_fingerprint(s):
+    """A row added to a table `analyse` reads re-renders the phrase map, as a code change does."""
+    before = p4.renderer_fingerprint()
+    p4.READING_OVERRIDE["\u732b"] = "\u30cb\u30e3\u30fc"
+    try:
+        s.ne(before, p4.renderer_fingerprint(), "a reading override invalidates rendered phrases")
+    finally:
+        p4.READING_OVERRIDE.pop("\u732b", None)
+    s.eq(before, p4.renderer_fingerprint(), "and taking it out restores the fingerprint")
+
+
+def a_title_may_say_its_particles(s):
+    """A kana title's reading may read は and へ as they are said, and must spell it otherwise."""
+    s.check(p4._must_spell("きみはシュガー", "キミ ワ シュガー", "titles"),
+            "a title reads its particle は as ワ")
+    s.check(p4._must_spell("くちびるへのリビドー", "クチビル エ ノ リビドー", "titles"),
+            "and へ as エ")
+    s.check(not p4._must_spell("はなれないよ", "ワ ナレナイ ヨ", "titles"),
+            "but a leading は is the word's own sound and is refused as ワ")
+    s.check(not p4._must_spell("きみはシュガー", "キミ ワ シュガー", "authors"),
+            "and a name's reading must spell it exactly")
+
+
+def a_rereading_clears_what_it_supersedes(s):
+    """A record re-read after a fix loses the old doubt mark and spans unless the new read sets them."""
+    try:
+        from sudachipy import Dictionary, SplitMode
+    except ImportError:
+        s.skip("sudachipy absent")
+        return
+    tok = Dictionary().create()
+    rec = {"reading": "ジュカラス", "reading_uncertain": True, "furigana_spans": [["濡", "じゅ"]]}
+    p4._record_analysed(rec, tok, "アイウ", "アイウ", False, [SplitMode.C], "2026-12-01")
+    s.check("reading_uncertain" not in rec, "a certain re-read clears the old doubt mark")
+    s.check("furigana_spans" not in rec, "and spans a kana reading has no use for")
+
 
 if __name__ == "__main__":
     sys.exit(testkit.run(main, "pass4_analyser"))

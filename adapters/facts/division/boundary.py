@@ -66,6 +66,7 @@ stayed behind on the donor. `fill` therefore writes `reading_boundary_basis` bes
 were in that state when this was written.
 """
 import pathlib
+import sys
 from facts import division as _division  # noqa: E402
 import re
 import unicodedata
@@ -608,7 +609,12 @@ def restate_donor_bases(names):
     return marked
 
 
-STORE = pathlib.Path(__file__).resolve().parents[2] / "data" / "names" / "authors.yaml"
+# parents[3]: this module lives at adapters/facts/division/. It said parents[2] from the move on
+# 2026-08-09 (70ecd82f9), which named adapters/data/names/authors.yaml, a file that does not exist,
+# and `fill_store` reads a missing store as the documented fallback. So every build since then
+# divided nothing and restated nothing, and said nothing. analyser_division.py was fixed for the
+# same move; this was not. test_boundary.py asserts the default names a file that is there.
+STORE = pathlib.Path(__file__).resolve().parents[3] / "data" / "names" / "authors.yaml"
 
 
 def fill_store(path=None):
@@ -626,6 +632,12 @@ def fill_store(path=None):
     if not path.exists():
         return {}, {}
     doc = yaml.safe_load(path.read_text()) or {}
+    # THROUGH `names/store`: the store's lock, an atomic write, and only the records this pass
+    # changed, applied to the file as it is now. A whole-file write from a copy read minutes
+    # earlier is how a concurrent pass's work was lost.
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+    from names import store as _namestore
+    _before = _namestore.snapshot(doc)
     names = doc.get("names") or {}
     before = {k: (v or {}).get("reading_boundary_basis") for k, v in names.items()}
     added, refusals = fill(names)
@@ -635,7 +647,7 @@ def fill_store(path=None):
     changed = any((v or {}).get("reading_boundary_basis") != before.get(k)
                   for k, v in names.items())
     if added or changed:
-        path.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=True, width=100))
+        _namestore.write_back(path, doc, _before)
     return added, refusals
 
 

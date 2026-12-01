@@ -56,6 +56,7 @@ RULES CONSIDERED AND NOT TAKEN.
   and the two cannot be told apart in the string.
 """
 import pathlib
+import sys
 import re
 
 from . import kana
@@ -283,6 +284,12 @@ def fill_store(glossed, read, path=None, today=None):
     if not path.exists() or not read:
         return {}, [], 0
     doc = yaml.safe_load(path.read_text()) or {}
+    # THROUGH `names/store`: the store's lock, an atomic write, and only the records this pass
+    # changed, applied to the file as it is now. A whole-file write from a copy read minutes
+    # earlier is how a concurrent pass's work was lost.
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from names import store as _namestore
+    _before = _namestore.snapshot(doc)
     names = doc.setdefault("names", {})
     # THE BUILD'S PAIRS AND THE STORE'S OWN KEYS, in one call, because they are one rule asked of
     # two populations. A caller passing nothing still gets the store's own, so a run that ingested
@@ -290,5 +297,5 @@ def fill_store(glossed, read, path=None, today=None):
     glossed = dict(self_glossed(names), **(glossed or {}))
     written, disagreed, left = fill(names, glossed, read, today or str(datetime.date.today()))
     if written:
-        path.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=True, width=100))
+        _namestore.write_back(path, doc, _before)
     return written, disagreed, left

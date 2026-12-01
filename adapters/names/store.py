@@ -129,6 +129,83 @@ def same_reading(a, b):
     return str(a).replace(" ", "").replace("　", "") == str(b).replace(" ", "").replace("　", "")
 
 
+def locked(root):
+    """An exclusive lock over a name store's directory, held for one read-change-write."""
+    import contextlib
+    import fcntl
+
+    @contextlib.contextmanager
+    def held():
+        r = pathlib.Path(root)
+        r.mkdir(parents=True, exist_ok=True)
+        fh = open(r / ".lock", "w", encoding="utf-8")
+        try:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+            yield
+        finally:
+            try:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            finally:
+                fh.close()
+    return held()
+
+
+def write_yaml(path, doc):
+    """Write `doc` to `path` atomically, so a crash part-way cannot truncate the file."""
+    path = pathlib.Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".tmp-", suffix=".yaml")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            yaml.safe_dump(doc, f, allow_unicode=True, sort_keys=True,
+                           default_flow_style=False, width=100)
+            f.flush()
+            os.fsync(f.fileno())
+        os.chmod(tmp, 0o644)  # mkstemp is 0600; these are data files like every other in data/
+        os.replace(tmp, path)
+    except BaseException:
+        pathlib.Path(tmp).unlink(missing_ok=True)
+        raise
+
+
+def snapshot(doc, section="names"):
+    """A copy of one section's records as they were read, for `write_back` to diff against."""
+    import copy
+    return copy.deepcopy((doc or {}).get(section) or {})
+
+
+def write_back(path, doc, before, section="names"):
+    """Write what this pass changed in `doc[section]` into the file as it is NOW, under the lock.
+
+    THE AUTOPILOT PASSES READ A FILE, SPEND MINUTES IN SUDACHI, AND WROTE THE WHOLE FILE BACK, so
+    anything another process wrote in between was lost: `compact` records four curated names lost
+    on 2026-08-10 to exactly that. And `write_text` could leave a truncated file behind a crash.
+    This takes the difference between `before` (from `snapshot`) and `doc[section]`, records changed
+    or added and records removed, and applies only that to a fresh read, atomically. A record both
+    this pass and another changed takes this pass's version, which is the narrowest loss there is.
+
+    Returns how many records it wrote or removed. Top-level keys other than `section` are taken from
+    `doc` where this pass changed them."""
+    path = pathlib.Path(path)
+    now = (doc or {}).get(section) or {}
+    changed = {k: v for k, v in now.items() if before.get(k) != v}
+    removed = [k for k in before if k not in now]
+    if not changed and not removed:
+        return 0
+    with locked(path.parent):
+        disk = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.exists() else {}
+        held = disk.setdefault(section, {}) or {}
+        held.update(changed)
+        for k in removed:
+            held.pop(k, None)
+        disk[section] = held
+        for k, v in (doc or {}).items():
+            if k != section and disk.get(k) != v:
+                disk[k] = v
+        write_yaml(path, disk)
+    return len(changed) + len(removed)
+
+
 class NameStore:
     """authors.yaml + titles.yaml + attempts.yaml, with an append-only journal in front."""
 
@@ -312,22 +389,7 @@ class NameStore:
 
     def _locked(self):
         """An exclusive lock over the store's directory, for the length of one compaction."""
-        import contextlib
-        import fcntl
-
-        @contextlib.contextmanager
-        def held():
-            self.root.mkdir(parents=True, exist_ok=True)
-            fh = open(self.root / ".lock", "w", encoding="utf-8")
-            try:
-                fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
-                yield
-            finally:
-                try:
-                    fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
-                finally:
-                    fh.close()
-        return held()
+        return locked(self.root)
 
     def _merge_from_disk(self):
         """Take whatever is on disk now and put back the records THIS store touched.
@@ -391,19 +453,7 @@ class NameStore:
 
     def _write_yaml(self, path, doc):
         """Atomic: a crash during compaction must not be able to truncate the answers."""
-        path.parent.mkdir(parents=True, exist_ok=True)
-        fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".tmp-", suffix=".yaml")
-        try:
-            with os.fdopen(fd, "w", encoding="utf-8") as f:
-                yaml.safe_dump(doc, f, allow_unicode=True, sort_keys=True,
-                               default_flow_style=False, width=100)
-                f.flush()
-                os.fsync(f.fileno())
-            os.chmod(tmp, 0o644)  # mkstemp is 0600; these are data files like every other in data/
-            os.replace(tmp, path)
-        except BaseException:
-            pathlib.Path(tmp).unlink(missing_ok=True)
-            raise
+        write_yaml(path, doc)
 
     def maybe_compact(self, every=200):
         if self._dirty >= every:

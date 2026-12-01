@@ -198,9 +198,14 @@ def main(s):
     # line (まんがタイムきらら, コミックハイ!, 楽園, ヤングキング, and 講談社's and 小学館's own).
     # Those are the two shapes this file refuses, and a number falling here means somebody folded
     # one of them in.
-    build = pathlib.Path(__file__).resolve().parents[2] / "data" / "build" / "series.json"
-    if build.exists():
-        corpus = I.series_rows(build.parent)
+    # READ FROM THE STORE, where it is. This named adapters/data/build/series.json, one level short
+    # of the repository and a file the build stopped writing besides, so the census below had not
+    # run since STORE-PLAN §13 and nothing said so. A checkout with no store skips it, and says so.
+    store = pathlib.Path(__file__).resolve().parents[3] / "data" / "relational.db"
+    if not store.exists():
+        print("  (no store here; the imprint census needs one and was not run)")
+    else:
+        corpus = I.series_rows(None)
         _held, left = I.census(corpus, lines)
         for house, want in (("一迅社", 1), ("芳文社", 1), ("クロスフォリオ出版", 1), ("KADOKAWA", 1),
                             ("ナンバーナイン", 3), ("新書館", 0), ("竹書房", 0), ("コンパス", 0),

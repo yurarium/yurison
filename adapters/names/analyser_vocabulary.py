@@ -124,10 +124,16 @@ def apply_store(path=None):
     if tokenise is None or not path.exists():
         return {}, collections.Counter()
     doc = yaml.safe_load(path.read_text()) or {}
+    # THROUGH `names/store`: the store's lock, an atomic write, and only the records this pass
+    # changed, applied to the file as it is now. A whole-file write from a copy read minutes
+    # earlier is how a concurrent pass's work was lost.
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from names import store as _namestore
+    _before = _namestore.snapshot(doc)
     names = doc.get("names") or {}
     marked, refusals = apply(names, tokenise, read)
     if marked:
-        path.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=True, width=100))
+        _namestore.write_back(path, doc, _before)
     return marked, refusals
 
 

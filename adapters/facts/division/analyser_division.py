@@ -317,14 +317,17 @@ def retire_store(path=None):
         return {}, []
     text = path.read_text()
     doc = yaml.safe_load(text) or {}
+    # THROUGH `names/store`: the store's lock, an atomic write, and only the records this pass
+    # changed, applied to the file as it is now. A whole-file write from a copy read minutes
+    # earlier is how a concurrent pass's work was lost.
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+    from names import store as _namestore
+    _before = _namestore.snapshot(doc)
     names = doc.get("names") or {}
     changed, kept = retire_all(names)
-    written = yaml.safe_dump(doc, allow_unicode=True, sort_keys=True, width=100)
-    # Compared rather than assumed, so a run with nothing left to correct leaves the file alone and
-    # a second run is free. Every kept record is marked on every pass, so counting the corrections
-    # would not have told us whether the file moved.
-    if written != text:
-        path.write_text(written)
+    # ONLY WHAT MOVED IS WRITTEN, which `write_back` decides by comparing records, so a run with
+    # nothing left to correct leaves the file alone and a second run is free.
+    _namestore.write_back(path, doc, _before)
     return changed, kept
 
 

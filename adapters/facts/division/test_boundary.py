@@ -13,6 +13,11 @@ COVERS = ["adapters/facts/division/boundary.py"]
 
 
 def main(s):
+    # THE DEFAULT STORE IS A FILE THAT IS THERE. It named adapters/data/names/authors.yaml after
+    # the move into facts/division, `fill_store` took the missing file for the documented
+    # fallback, and the autopilot divided nothing for four months.
+    s.check(b.STORE.exists(), f"the default store exists: {b.STORE}")
+
     # THE CASE THIS EXISTS FOR. 五十嵐純 gets its boundary from a stated reading; いがらしゆみこ
     # has none in its surface and romanised as one word.
     s.eq(b.carry("いがらしゆみこ", "イガラシ ユミコ"), "イガラシ ユミコ",

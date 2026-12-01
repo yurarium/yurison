@@ -1241,6 +1241,20 @@ lines:
     spellings:
       - マーガレットコミックス
 
+  - id: margaret-comics-digital
+    publishers: [集英社]
+    name: マーガレットコミックスDIGITAL
+    parent: マーガレットコミックス
+    name_basis:
+      source: corpus
+      note: >-
+        集英社's digital-first strand of マーガレットコミックス, one row, stated by BOOK☆WALKER. Held
+        as a line of its own under its parent, as ヤングジャンプコミックスDIGITAL is, and found
+        when the imprint census in test_imprint.py ran again after months of reading a file the
+        build no longer writes.
+    spellings:
+      - マーガレットコミックスDIGITAL
+
   # ── KADOKAWA, continued ──────────────────────────────────────────────────────────────────────
   #
   # Four lines the label index does not carry, kept apart from the 25 above because the index is

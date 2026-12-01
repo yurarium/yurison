@@ -179,33 +179,9 @@ if FAILS:
 print("all name invariants hold")
 
 
-def test_ruby_spells_the_reading():
-    """A record must not contradict itself on the page.
-
-    Spans and readings come from different paths — the analyser tokenises, a sourced reading
-    arrives whole — and nothing forced them to agree until this. Three titles shipped reading
-    ワタシ while their ruby said わたくし. The invariant is mechanical, so it is a test rather than
-    a habit.
-    """
-    import json, pathlib
-    f = pathlib.Path(__file__).resolve().parents[2] / "data" / "build" / "series.json"
-    if not f.exists():
-        print("  skip  ruby/reading agreement (no build output)")
-        return
-    import kana
-    bad = []
-    for r in json.load(open(f))["series"]:
-        we = r.get("work_en") or {}
-        rd, rb = we.get("reading"), we.get("ruby")
-        if not rd or not rb:
-            continue
-        # kana.ruby_spells, not a string comparison: furigana writes a particle as it is spelled
-        # and the reading records it as it sounds, so は under アノコワ is right and わ over は
-        # would be the error.
-        if not kana.ruby_spells(rb, rd):
-            bad.append(r["work"])
-    assert not bad, f"ruby does not spell the reading for {len(bad)}: {bad[:3]}"
-    print(f"  ok    ruby spells the reading, all rows that have both")
+# NO RUBY/READING AGREEMENT TEST HERE. It read data/build/series.json, which STORE-PLAN §13 stopped
+# writing, so it printed `skip` on every run for months. check.py holds the same rule as the
+# invariant `ruby spells the reading`, against the store.
 
 
 def test_no_ruby_over_latin():
@@ -232,6 +208,5 @@ def test_no_ruby_over_latin():
     print("  ok    no ruby over Latin or ASCII")
 
 
-test_ruby_spells_the_reading()
 test_no_ruby_over_latin()
 print("\nall name invariants hold")

@@ -1,4 +1,4 @@
-generated: '2026-11-30'
+generated: '2026-12-01'
 names:
   '*sow*':
     basis: stated
@@ -33705,6 +33705,23 @@ names:
     reading: ヤジマコズミ
     reading_at: '2026-10-15'
     reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  矢村いち:
+    basis: romaji
+    furigana_spans:
+    - - 矢村
+      - やむら
+    - - いち
+      - null
+    reading: ヤムラ イチ
+    reading_at: '2026-12-01'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
     reading_pass: 4

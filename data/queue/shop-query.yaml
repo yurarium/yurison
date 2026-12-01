@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 272
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 223
-  works_asked: 973
+  works_asked: 974
   works_with_a_hit: 293
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -9588,6 +9588,16 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query answered nothing"
+  - work_url: "https://tonarinoyj.jp/episode/12207421984454510603"
+    id: "w03571"
+    work: "高嶺の花たれ 秘河白蓮"
+    author: "せうゆプリン"
+    platform: "となりのヤングジャンプ"
+    retrieved: "2026-12-01"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://tonarinoyj.jp/episode/12207421984454510608"
     id: "w00130"
     work: "英雄少女と呪われの銀姫"

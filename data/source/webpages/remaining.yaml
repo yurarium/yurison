@@ -246,7 +246,7 @@ works:
     chapter_count: 1
     chapters:
       - title: "特別読切"
-        updated: 2026-11-30
+        updated: 2026-12-01
         access_modes: ["free"]
         date_basis: read
   - work_title: "公爵令嬢の籠絡ミッション～魔王との政略結婚が、人類最後の切り札です!…って、魔王が女の子の場合はどう..."
@@ -500,6 +500,15 @@ works:
         updated: 2025-08-08
         author: "コダマナオコ"
         access_modes: ["free"]
+  - work_title: "宙-CHUU-"
+    url: "https://urasunday.com/title/2087"
+    platform_name: "裏サンデー"
+    route: "rendered"
+    chapter_count: 1
+    chapters:
+      - title: "第91話 マンガワンからの お知らせ"
+        updated: 2026-12-01
+        date_basis: rendered
   - work_title: "戻らない季節。"
     url: "https://flowercomics.jp/title/3311"
     platform_name: "フラコミlike!"
@@ -564,11 +573,11 @@ works:
     chapter_count: 2
     chapters:
       - title: "Vol.1"
-        updated: 2026-11-30
+        updated: 2026-12-01
         access_modes: ["free"]
         date_basis: read
       - title: "Vol.2"
-        updated: 2026-11-30
+        updated: 2026-12-01
         access_modes: ["free"]
         date_basis: read
   - work_title: "灼熱の魔女様の楽しい温泉領地経営 ～魔力ゼロで辺境に追放されましたが、災厄級のあたためスキルで温泉帝..."
@@ -896,13 +905,3 @@ works:
         updated: 2023-12-27
         author: "ねこ末端"
         date_basis: heuristic
-  - work_title: "宙-CHUU-"
-    url: "https://urasunday.com/title/2087"
-    platform_name: "裏サンデー"
-    route: "rendered"
-    read: "2026-11-30"
-    chapter_count: 1
-    chapters:
-      - title: "第91話 マンガワンからの お知らせ"
-        updated: 2026-11-01
-        date_basis: rendered

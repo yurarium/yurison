@@ -212,8 +212,15 @@ A FIXTURE IS PART OF THE SUBJECT. A parser test is a claim about a page somebody
     return got
 
 
+#: What git exports to a hook about the repository it runs in. A suite run under them aims every
+#: git call at that repository: from a worktree's pre-push, test_review.py's throwaway commits and
+#: config went into the real clone and left its hooks path pointing at a deleted directory.
+GIT_REPO_VARS = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR",
+                 "GIT_OBJECT_DIRECTORY", "GIT_PREFIX")
+
+
 def run_one(label, argv, canary, timeout=300):
-    env = dict(os.environ)
+    env = {k: v for k, v in os.environ.items() if k not in GIT_REPO_VARS}
     env["PYTHONSTARTUP"] = ""
     if canary:
         env["YURA_CANARY"] = "1"

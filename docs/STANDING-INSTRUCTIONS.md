@@ -143,9 +143,10 @@ switch off its own check. A Claude Code hook (`review.py hook`) refuses the comm
 skipping git's hooks and file-tool edits to `.git/config` and `.git/hooks`. It is wired in each
 clone's own `.claude/settings.local.json`, which is not committed, so a fresh clone has the git
 hooks and not this one. It runs the working copy and lets a call through if that copy cannot load,
-so pre-push is the boundary that does not depend on it. It also refuses a command that only names
-a skip, as in a commit message; `git commit -F <file>` and `git config --get` go through. The briefs and records live in
-`.git/review/` and are not committed.
+so pre-push is the boundary that does not depend on it. It reads command text, so it refuses some
+commands that only read or mention a skip; a script file run with `python3`, `git commit -F
+<file>` and `git config --get` go through. The briefs and records live in `.git/review/` and are
+not committed.
 
 **What is out of reach, said plainly.** The Claude Code hook reads command text, and a command can
 always be spelled so it cannot read it: a `git push --no-verify` through a variable or a script, a

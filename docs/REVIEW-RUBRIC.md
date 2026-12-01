@@ -212,7 +212,11 @@ variables first.** git exports `GIT_DIR` to a hook run from a linked worktree, a
 overrides `git -C`.
 *Shipped:* `.githooks/review-push.sh`, called from the site's pre-push in a worktree, asked the site
 for the published `review.py` and fell back to the pipeline's working copy.
-*Check:* every `git -C` in a hook or a script a hook runs; test it with `GIT_DIR` set elsewhere.
+*Check:* every `git -C` in a hook or a script a hook runs, and every suite or gate the hook starts;
+test each with `GIT_DIR` set to another repository.
+*Also shipped:* the pipeline's pre-push ran the test suites with the worktree's `GIT_DIR`, and
+`test_review.py` wrote its throwaway config into the real clone. `test.py` and pre-push now drop
+the variables.
 
 ## Objects
 

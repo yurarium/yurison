@@ -139,8 +139,12 @@ parent (other context lines, a resolved conflict) is a new change that needs its
 record; inside git's hook the index is the commit's, however the commit was asked for.
 `.githooks/pre-push` refuses to publish any commit that changes code without one, however that
 commit was made. It runs the `review.py` published on the pipeline's main, so a change cannot
-switch off its own check. A Claude Code hook refuses the common spellings of skipping git's hooks
-and file-tool edits to `.git/config` and `.git/hooks`. The briefs and records live in
+switch off its own check. A Claude Code hook (`review.py hook`) refuses the common spellings of
+skipping git's hooks and file-tool edits to `.git/config` and `.git/hooks`. It is wired in each
+clone's own `.claude/settings.local.json`, which is not committed, so a fresh clone has the git
+hooks and not this one. It runs the working copy and lets a call through if that copy cannot load,
+so pre-push is the boundary that does not depend on it. It also refuses a command that only names
+a skip, as in a commit message; `git commit -F <file>` and `git config --get` go through. The briefs and records live in
 `.git/review/` and are not committed.
 
 **What is out of reach, said plainly.** The Claude Code hook reads command text, and a command can

@@ -28,7 +28,8 @@ WHERE IT IS ENFORCED, AND WHAT IS OUT OF REACH.
     was made: --no-verify, amend, cherry-pick, commit-tree. It runs the review.py last published
     on the remote's main where there is one, so a change cannot switch off its own check.
   * The Claude Code hook refuses the common spellings of skipping those hooks and edits to
-    .git/config or .git/hooks.
+    .git/config or .git/hooks. It is wired in each clone's uncommitted .claude/settings.local.json
+    and runs this working copy, so pre-push is the boundary that does not depend on it.
 Out of reach: `git push --no-verify` spelled in a way the hook does not read (a variable, a script,
 an alias), editing .githooks/pre-push or .githooks/review-push.sh, and a change to this file passing its own pre-commit
 (pre-push, running the published copy, catches that one). This holds a cooperative author to the process.

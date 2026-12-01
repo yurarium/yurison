@@ -205,6 +205,15 @@ whatever it falls back to.
 the working copy, and judged only commits not on `--remotes`, so `update-ref` on a remote-tracking
 ref excused any commit. Both now ask the remote with `ls-remote` and refuse when they cannot.
 
+## Other repositories
+
+**R31. A git call aimed at another repository from inside a hook clears git's repository
+variables first.** git exports `GIT_DIR` to a hook run from a linked worktree, and `GIT_DIR`
+overrides `git -C`.
+*Shipped:* `.githooks/review-push.sh`, called from the site's pre-push in a worktree, asked the site
+for the published `review.py` and fell back to the pipeline's working copy.
+*Check:* every `git -C` in a hook or a script a hook runs; test it with `GIT_DIR` set elsewhere.
+
 ## Objects
 
 **R28. A gate reads objects as git sends them.** git honours replace refs when it reads, and

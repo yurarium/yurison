@@ -15,6 +15,10 @@ set -uo pipefail
 # OBJECTS AS PUSH SENDS THEM: with replace refs honoured, `git show "$MAIN:review.py"` could read a
 # substitute for the published commit.
 export GIT_NO_REPLACE_OBJECTS=1
+# THE PIPELINE'S OWN REPOSITORY: a hook run from a linked worktree exports GIT_DIR, which overrides
+# `git -C "$PIPE"`, and the site's push then asked the site for review.py and fell back to the
+# working copy.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY
 PIPE="${1:?pipeline clone}"
 REMOTE="${2:?remote}"
 INPUT="$(cat)"

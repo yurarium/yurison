@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """review.py: a code change needs a recorded review before it is committed or published.
 
-COVERS = ['review.py']
+COVERS = ['review.py', '.githooks/review-push.sh', 'docs/REVIEW-RUBRIC.md']
 
 THE RULE UNDER TEST is STANDING-INSTRUCTIONS §8a. Tested with real `git commit`s and a real pre-push
 check in temporary repositories, because two independent reviews of this file got unreviewed code
@@ -12,6 +12,7 @@ variables, cherry-pick and commit-tree. Each is here.
 """
 import importlib.util
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -312,6 +313,20 @@ def main(s):
         s.check(push_check(good, remote=str(pathlib.Path(d) / "nowhere.git")) != 0,
                 "and refuses when the remote cannot be asked")
         (repo / "review.py").write_text("import sys\nsys.exit(0)\n")
+        # A SITE WHOSE REMOTE'S MAIN HAS NO review.py, as a hook run from its worktree would see.
+        site, site_bare = pathlib.Path(d) / "site", pathlib.Path(d) / "site.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(site_bare)], check=True)
+        subprocess.run(["git", "init", "-q", str(site)], check=True)
+        for args in (["config", "user.email", "t@example.test"], ["config", "user.name", "t"],
+                     ["remote", "add", "origin", str(site_bare)],
+                     ["commit", "-q", "--allow-empty", "-m", "site"],
+                     ["push", "-q", "origin", "HEAD:refs/heads/main"]):
+            _git(site, *args)
+        line = f"refs/heads/main {bad} refs/heads/main {good}\n"
+        s.check(subprocess.run([str(script), str(repo), "origin"], input=line, cwd=str(repo),
+                               env=dict(os.environ, GIT_DIR=str(site / ".git")),
+                               capture_output=True, text=True).returncode != 0,
+                "and a GIT_DIR from the hook that called it does not point it at another repository")
         s.check(push_check(bad) != 0,
                 "and an edited working copy of review.py does not change the verdict")
         _git(repo, "remote", "set-url", "origin", str(pathlib.Path(d) / "nowhere.git"))

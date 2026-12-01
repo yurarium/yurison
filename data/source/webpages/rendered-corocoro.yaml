@@ -10,7 +10,7 @@ source: webpages
 platform: corocoro
 platform_name: "コロコロオンライン"
 publisher: ""
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -21,6 +21,9 @@ works:
     url: "https://www.corocoro.jp/title/773"
     chapter_count: 10
     chapters:
+      - title: "第12話"
+        updated: 2027-01-25
+        date_basis: rendered
       - title: "第11話"
         updated: 2026-11-30
         date_basis: rendered
@@ -32,9 +35,6 @@ works:
         date_basis: rendered
       - title: "第8話"
         updated: 2026-03-16
-        date_basis: rendered
-      - title: "第7話"
-        updated: 2026-01-26
         date_basis: rendered
       - title: "第4話"
         updated: 2025-06-16

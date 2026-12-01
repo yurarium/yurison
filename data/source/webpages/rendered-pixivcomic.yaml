@@ -10,7 +10,7 @@ source: webpages
 platform: pixivcomic
 platform_name: "pixivコミック"
 publisher: "ピクシブ"
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -57,12 +57,8 @@ works:
   - work_title: "作りたい女と食べたい女"
     author: "ゆざきさかおみ"
     url: "https://comic.pixiv.net/works/7182"
-    chapter_count: 8
+    chapter_count: 7
     chapters:
-      - title: "第54話 ピザパ"
-        updated: 2026-11-24
-        access_modes: ["free"]
-        date_basis: rendered
       - title: "第41話 受け入れてくれる場所"
         updated: 2026-08-25
         access_modes: ["free"]
@@ -94,12 +90,8 @@ works:
   - work_title: "姫騎士と姫巫女"
     author: "真くん"
     url: "https://comic.pixiv.net/works/13609"
-    chapter_count: 4
+    chapter_count: 3
     chapters:
-      - title: "第14話"
-        updated: 2026-11-24
-        access_modes: ["free"]
-        date_basis: rendered
       - title: "第3話"
         updated: 2026-09-08
         access_modes: ["free"]
@@ -2286,6 +2278,7 @@ works:
   - work_title: "彼氏の女友達がぐいぐい来る(私に)"
     author: "あめみくろ"
     url: "https://comic.pixiv.net/works/13373"
+    read: "2026-12-01"
     chapter_count: 2
     chapters:
       - title: "第20話 紗優と真央の話"
@@ -2299,6 +2292,7 @@ works:
   - work_title: "壊していいよ、すいかちゃん"
     author: "虫歯"
     url: "https://comic.pixiv.net/works/13400"
+    read: "2026-12-01"
     chapter_count: 7
     chapters:
       - title: "7 屈しない！"
@@ -2332,6 +2326,7 @@ works:
   - work_title: "バクガタリzzZ"
     author: "鰤尾みちる"
     url: "https://comic.pixiv.net/works/12795"
+    read: "2026-12-01"
     chapter_count: 2
     chapters:
       - title: "第7話"
@@ -2345,6 +2340,7 @@ works:
   - work_title: "かいじゅう色の島"
     author: "はっとりみつる"
     url: "https://comic.pixiv.net/works/5470"
+    read: "2026-12-01"
     chapter_count: 2
     chapters:
       - title: "第33話"

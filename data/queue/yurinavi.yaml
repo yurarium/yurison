@@ -6,17 +6,9 @@
 # and require a human content_tier call — that is the whole reason the queue exists.
 source: yurinavi
 role: discovery-only
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: discovery_queue
 candidates:
-  - work_title: "りのちゃんの好きなこと"
-    signal: "oneshot"
-    announced: "Wed, 18 Nov 2026 10:49:15 +0000"
-    url: "https://yurinavi.com/2026/11/18/rinochan-yomikiri/"
-    platform: "hanayume-plus"
-    work_url: "https://hanayume.com/episodes/be6d25f129323"
-    headline: "美形女子高生と純朴小学生のピュア百合読み切り「りのちゃんの好きなこと」WEBで公開"
-    status: unconfirmed
   - work_title: "けもみみ巫女の異世界神社再興記"
     signal: "new-serial"
     announced: "Tue, 24 Nov 2026 11:00:04 +0000"
@@ -25,6 +17,23 @@ candidates:
     platform_code: "KC_021699_S"
     work_url: "https://comic-walker.com/detail/KC_021699_S"
     headline: "元女子高生の狐巫女が異世界で信仰を集める百合ファンタジー「けもみみ巫女の異世界神社再興記」WEBで連載開始"
+    status: unconfirmed
+  - work_title: "声がだせない少女は「彼女が優しすぎる"
+    signal: "adaptation"
+    announced: "Tue, 01 Dec 2026 14:32:32 +0000"
+    url: "https://yurinavi.com/2026/12/01/koekano-anime/"
+    platform: "championcross"
+    work_url: "https://championcross.jp/episodes/9be2fa7797f29"
+    headline: "「声がだせない少女は「彼女が優しすぎる」と思っている」TVアニメ化決定。13巻分が期間限定で無料公開に。"
+    status: unconfirmed
+  - work_title: "ふたりの距離の測りかた"
+    signal: "new-serial"
+    announced: "Tue, 01 Dec 2026 11:36:08 +0000"
+    url: "https://yurinavi.com/2026/12/01/futarinokyorino-start/"
+    platform: "kadokomi"
+    platform_code: "KC_021734_S"
+    work_url: "https://comic-walker.com/detail/KC_021734_S"
+    headline: "人見知りな先輩とイケメン美女な後輩の社会人百合漫画「ふたりの距離の測りかた」WEBで連載開始"
     status: unconfirmed
   - work_title: "陰キャ女子でも春したいッ！"
     signal: "new-serial"
@@ -52,6 +61,14 @@ candidates:
     platform_code: "12207421984537962123"
     work_url: "https://tonarinoyj.jp/episode/12207421984537962123"
     headline: "血を飲むのが怖い吸血鬼と血を飲ませたいお姉さんの読み切り百合漫画「血も涙もある‼︎」WEBで公開"
+    status: unconfirmed
+  - work_title: "りのちゃんの好きなこと"
+    signal: "oneshot"
+    announced: "2026-11-18"
+    url: "https://yurinavi.com/2026/11/18/rinochan-yomikiri/"
+    platform: "hanayume-plus"
+    work_url: "https://hanayume.com/episodes/be6d25f129323"
+    headline: "美形女子高生と純朴小学生のピュア百合読み切り「りのちゃんの好きなこと」WEBで公開"
     status: unconfirmed
   - work_title: "回って避ける"
     signal: "oneshot"

@@ -5,18 +5,18 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
 distinct_works: 315
-works_on_watched_platform: 288
+works_on_watched_platform: 289
 platforms_total: 51
 platforms_watched: 40
 # ranked by works reachable on NO watched platform
 platforms_missing:
   - platform: "マガポケ"
-    works: 10
+    works: 9
   - platform: "ヤンジャン+"
     works: 4
   - platform: "COMICリュウライブ"
@@ -285,7 +285,12 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021734_S"
     antenna_id: "219044"
-    tags: ["百合"]
+    tags: ["最近のコメント数"]
+  - title: "機動戦士ガンダム EXVS. ガールズonエクストリーム"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_021632_S"
+    antenna_id: "219038"
+    tags: ["百合", "ガンダム", "ゲーム・eスポーツ"]
   - title: "リリィズコンプレックス"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_005531_S"
@@ -295,7 +300,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006778_S"
     antenna_id: "190226"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "女子高生", "学園"]
   - title: "ココロメイクコスメティカ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_009488_S"
@@ -956,11 +961,6 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/01147"
     antenna_id: "105649"
     tags: ["お色気・微エロ", "百合", "異種族・人外", "ギャグ・コメディ", "吸血鬼・ヴァンパイア", "完結"]
-  - title: "魔法少女は嘘をつく"
-    platform: "マガポケ"
-    url: "https://pocket.shonenmagazine.com/title/03302"
-    antenna_id: "213714"
-    tags: ["百合", "読み切り", "魔法少女"]
   - title: "私のブルーガーネット"
     platform: "マンガPark"
     url: "https://manga-park.com/title/98459"
@@ -990,7 +990,7 @@ works_missing:
     platform: "マンガよもんが"
     url: "https://www.yomonga.com/titles/2532/"
     antenna_id: "200569"
-    tags: ["百合"]
+    tags: ["最近のコメント数"]
   - title: "かわいい同盟"
     platform: "マンガワン"
     url: "https://manga-one.com/viewer/290902"

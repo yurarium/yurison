@@ -37,14 +37,14 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 key: work_url
 counts:
-  hits_agreeing_on_a_creator: 272
+  hits_agreeing_on_a_creator: 273
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 223
-  works_asked: 974
-  works_with_a_hit: 293
+  works_asked: 978
+  works_with_a_hit: 294
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
     id: "w03552"
@@ -515,6 +515,16 @@ works:
     author: "村岡ユウ"
     platform: "チャンピオンクロス"
     retrieved: "2026-08-07"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://championcross.jp/series/e1aa05ff39ede/"
+    id: "w03573"
+    work: "声がだせない少女は『彼女が優しすぎる』と思っている"
+    author: "矢村いち"
+    platform: "チャンピオンクロス"
+    retrieved: "2026-12-02"
     hits: []
     notes:
       - "author query returned no title this database recognises"
@@ -4365,6 +4375,16 @@ works:
     notes:
       - "author query answered nothing"
       - "title query answered nothing"
+  - work_url: "https://comic-walker.com/detail/KC_021734_S"
+    id: "w03572"
+    work: "ふたりの距離の測りかた"
+    author: "みかん氏"
+    platform: "カドコミ"
+    retrieved: "2026-12-02"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://comic-y-ours.com/episode/12207421983394553051"
     id: "w03296"
     work: "アンラッキースケベ"
@@ -6704,6 +6724,16 @@ works:
     author: "森"
     platform: "MAGCOMI"
     retrieved: "2026-11-28"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query answered nothing"
+  - work_url: "https://magcomi.com/episode/12207421984467700165"
+    id: "w03285"
+    work: "東京つけものがたり"
+    author: "ぜろわん"
+    platform: "MAGCOMI"
+    retrieved: "2026-12-02"
     hits: []
     notes:
       - "author query returned no title this database recognises"
@@ -9688,6 +9718,21 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
+  - work_url: "https://tonarinoyj.jp/episode/12207421984570878731"
+    id: "w00130"
+    work: "英雄少女と呪われの銀姫"
+    author: "アルト / 絵本奈央"
+    platform: "となりのヤングジャンプ"
+    query: "author"
+    retrieved: "2026-12-02"
+    hits:
+      - series_url: null
+        title_listed: "英雄少女と呪われの銀姫 1"
+        shop_author: "アルト(Story) 絵本奈央(Comic)"
+        imprint: "ヤングジャンプコミックスDIGITAL"
+        publisher: "集英社"
+        agreement: "creator"
+        completed_marker: false
   - work_url: "https://tonarinoyj.jp/episode/13933686331772859580"
     id: "w00982"
     work: "ストライク・オア・ガター"

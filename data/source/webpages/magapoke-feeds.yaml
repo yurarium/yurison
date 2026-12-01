@@ -23,7 +23,7 @@ source: magapoke
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: platform-stated
@@ -2517,8 +2517,12 @@ works:
     title_id: "2901"
     url: "https://pocket.shonenmagazine.com/title/02901"
     feed: "https://mgpk-cdn.magazinepocket.com/static/rss/2901/feed.xml"
-    chapter_count: 67
+    chapter_count: 68
     chapters:
+      - title: "【#62】Confliction"
+        updated: 2026-12-02
+        author: "原作/大鷹シン 漫画/ホマレ"
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/447429"
       - title: "【#61】ワカレミチ"
         updated: 2026-11-25
         author: "原作/大鷹シン 漫画/ホマレ"
@@ -3121,8 +3125,12 @@ works:
     title_id: "2758"
     url: "https://pocket.shonenmagazine.com/title/02758"
     feed: "https://mgpk-cdn.magazinepocket.com/static/rss/2758/feed.xml"
-    chapter_count: 72
+    chapter_count: 73
     chapters:
+      - title: "【第66話】助けて☆後輩☆ガール"
+        updated: 2026-12-02
+        author: "ヒロユキ"
+        url: "https://pocket.shonenmagazine.com/title/02758/episode/447727"
       - title: "【第65話】絶望☆ヒモ☆ガール"
         updated: 2026-11-18
         author: "ヒロユキ"

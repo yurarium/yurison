@@ -12,10 +12,62 @@
 source: webpages
 platform: backfill
 platform_name: ""
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "ドリーム☆ジャンボ☆ガール"
+    author: "ヒロユキ"
+    url: "https://pocket.shonenmagazine.com/title/02758/episode/443143"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 10
+    chapters:
+      - title: "【第54話】力を合わせて☆生き残れ☆ガール"
+        updated: 2026-08-26
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02758/episode/443143"
+      - title: "【第55話】全力☆買収☆ガール"
+        updated: 2026-09-02
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02758/episode/443414"
+      - title: "【第56話】仲間全員☆NTR☆ガール"
+        updated: 2026-09-09
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02758/episode/443793"
+      - title: "【第57話】不安は☆友達☆ガール"
+        updated: 2026-09-16
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02758/episode/444146"
+      - title: "【第58話】ごほうび☆バニー☆ガール"
+        updated: 2026-09-24
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02758/episode/444438"
+      - title: "【第59話】さみしくて☆くっつき☆ガール"
+        updated: 2026-09-30
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02758/episode/444741"
+      - title: "【第60話】信じて☆スゴスゴ☆ガール"
+        updated: 2026-10-14
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02758/episode/445472"
+      - title: "【第61話】最強☆親友☆ガール"
+        updated: 2026-10-21
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/02758/episode/445807"
+      - title: "【第62話】有能☆後輩☆ガール"
+        updated: 2026-10-28
+        access_modes: ["free"]
+        url: "https://pocket.shonenmagazine.com/title/02758/episode/446039"
+      - title: "【第63話】先輩は☆過去の女☆ガール"
+        updated: 2026-11-04
+        access_modes: ["free"]
+        url: "https://pocket.shonenmagazine.com/title/02758/episode/446290"
+  - work_title: "獄門撫子此処ニ在リ"
+    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
+    url: "https://www.corocoro.jp/title/773"
+    platform_name: "コロコロオンライン"
+    route: "author-link"
   - work_title: "小林さんちのメイドラゴン"
     author: "クール教信者"
     url: "https://comic-action.com/episode/12207421984440039145"
@@ -639,11 +691,6 @@ works:
       - title: "第1話「スイカの皮の白だし漬け」"
         updated: 2026-09-01
         access_modes: ["free"]
-  - work_title: "獄門撫子此処ニ在リ"
-    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
-    url: "https://www.corocoro.jp/title/773"
-    platform_name: "コロコロオンライン"
-    route: "author-link"
   - work_title: "英雄少女と呪われの銀姫"
     author: "アルト/絵本奈央"
     url: "https://tonarinoyj.jp/episode/12207421984570878731"
@@ -1187,7 +1234,7 @@ works:
         url: "https://pocket.shonenmagazine.com/title/02901/episode/445733"
       - title: "【#58】lgnite"
         updated: 2026-11-04
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
         url: "https://pocket.shonenmagazine.com/title/02901/episode/446072"
   - work_title: "怨霊日和"
     author: "イマイ悠"
@@ -1198,15 +1245,15 @@ works:
     chapters:
       - title: "【第6話】怖がりと幽霊さん"
         updated: 2026-10-07
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
         url: "https://pocket.shonenmagazine.com/title/03338/episode/445065"
       - title: "【第7話】幽霊さんとデート"
         updated: 2026-10-14
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
         url: "https://pocket.shonenmagazine.com/title/03338/episode/445457"
       - title: "【第8話】続・幽霊さんとデート"
         updated: 2026-10-21
-        access_modes: ["free"]
+        access_modes: ["purchase"]
         url: "https://pocket.shonenmagazine.com/title/03338/episode/445801"
       - title: "【第9話】ギャルとバイト"
         updated: 2026-11-04
@@ -1665,7 +1712,7 @@ works:
     url: "https://tonarinoyj.jp/episode/12207421984516805784"
     platform_name: "となりのヤングジャンプ"
     route: "gigaviewer-feed"
-    chapter_count: 23
+    chapter_count: 7
     chapters:
       - title: "[第34話] バカ女26時"
         updated: 2026-11-18
@@ -1679,56 +1726,8 @@ works:
       - title: "[年賀イラスト] バカ女26時"
         updated: 2025-01-01
         access_modes: ["free"]
-      - title: "[第16話] バカ女26時"
-        updated: 2024-12-18
-        access_modes: ["free"]
-      - title: "[第15話] バカ女26時"
-        updated: 2024-11-20
-        access_modes: ["free"]
-      - title: "[第14話] バカ女26時"
-        updated: 2024-10-16
-        access_modes: ["free"]
-      - title: "[第13話] バカ女26時"
-        updated: 2024-09-18
-        access_modes: ["free"]
-      - title: "[第12話] バカ女26時"
-        updated: 2024-08-21
-        access_modes: ["free"]
-      - title: "[第11話] バカ女26時"
-        updated: 2024-07-17
-        access_modes: ["free"]
-      - title: "[第10話] バカ女26時"
-        updated: 2024-06-19
-        access_modes: ["free"]
-      - title: "[番外編] バカ女26時"
-        updated: 2024-05-22
-        access_modes: ["free"]
-      - title: "[第9話] バカ女26時"
-        updated: 2024-05-15
-        access_modes: ["free"]
-      - title: "[第8話] バカ女26時"
-        updated: 2024-04-17
-        access_modes: ["free"]
-      - title: "[第7話] バカ女26時"
-        updated: 2024-12-30
-        access_modes: ["free"]
-      - title: "[第6話] バカ女26時"
-        updated: 2024-12-30
-        access_modes: ["free"]
-      - title: "[第5話] バカ女26時"
-        updated: 2024-12-30
-        access_modes: ["free"]
       - title: "[年賀イラスト] バカ女26時"
         updated: 2024-01-01
-        access_modes: ["free"]
-      - title: "[第4話] バカ女26時"
-        updated: 2024-12-30
-        access_modes: ["free"]
-      - title: "[第3話] バカ女26時"
-        updated: 2024-12-30
-        access_modes: ["free"]
-      - title: "[第2話②] バカ女26時"
-        updated: 2024-12-30
         access_modes: ["free"]
       - title: "[第2話①] バカ女26時"
         updated: 2023-11-29
@@ -2486,49 +2485,6 @@ works:
       - title: "第1話"
         updated: 2025-08-08
         access_modes: ["free"]
-  - work_title: "ドリーム☆ジャンボ☆ガール"
-    author: "ヒロユキ"
-    url: "https://pocket.shonenmagazine.com/title/02758/episode/443143"
-    platform_name: "マガポケ"
-    route: "magapoke-episode"
-    chapter_count: 9
-    chapters:
-      - title: "【第54話】力を合わせて☆生き残れ☆ガール"
-        updated: 2026-08-26
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02758/episode/443143"
-      - title: "【第55話】全力☆買収☆ガール"
-        updated: 2026-09-02
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02758/episode/443414"
-      - title: "【第56話】仲間全員☆NTR☆ガール"
-        updated: 2026-09-09
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02758/episode/443793"
-      - title: "【第57話】不安は☆友達☆ガール"
-        updated: 2026-09-16
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02758/episode/444146"
-      - title: "【第58話】ごほうび☆バニー☆ガール"
-        updated: 2026-09-24
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02758/episode/444438"
-      - title: "【第59話】さみしくて☆くっつき☆ガール"
-        updated: 2026-09-30
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02758/episode/444741"
-      - title: "【第60話】信じて☆スゴスゴ☆ガール"
-        updated: 2026-10-14
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/02758/episode/445472"
-      - title: "【第61話】最強☆親友☆ガール"
-        updated: 2026-10-21
-        access_modes: ["free"]
-        url: "https://pocket.shonenmagazine.com/title/02758/episode/445807"
-      - title: "【第63話】先輩は☆過去の女☆ガール"
-        updated: 2026-11-04
-        access_modes: ["free"]
-        url: "https://pocket.shonenmagazine.com/title/02758/episode/446290"
   - work_title: "今日はカノジョがいないから"
     author: "岩見樹代子"
     url: "https://comic-days.com/episode/12207421984421587282"

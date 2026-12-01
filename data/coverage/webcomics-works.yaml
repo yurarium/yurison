@@ -7,7 +7,7 @@
 # Distinct from webcomics-gap.yaml, which lists only what is NOT yet reachable.
 source: webcomics.jp
 role: discovery-only
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: candidate_works
 works: 315
 candidates:
@@ -863,7 +863,7 @@ candidates:
   - title: "ふたりの距離の測りかた"
     platforms: ["カドコミ"]
     urls: ["https://comic-walker.com/detail/KC_021734_S"]
-    tags: ["百合"]
+    tags: ["最近のコメント数", "百合"]
   - title: "ふたりはだいたいこんなかんじ"
     platforms: ["comicブースト"]
     urls: ["https://comic-boost.com/content/00670001"]
@@ -3359,6 +3359,10 @@ candidates:
   - title: "橙山寮のあの子たち"
     platforms: ["コミックDAYS"]
     urls: ["https://comic-days.com/episode/10044607041200248108"]
+  - title: "機動戦士ガンダム EXVS. ガールズonエクストリーム"
+    platforms: ["カドコミ"]
+    urls: ["https://comic-walker.com/detail/KC_021632_S"]
+    tags: ["ガンダム", "ゲーム・eスポーツ", "百合"]
   - title: "欠けた月とドーナッツ"
     platforms: ["コミックDAYS", "一迅プラス"]
     urls: ["https://comic-days.com/episode/3270296674372407139", "https://ichicomi.com/episode/2550912965923203336"]

@@ -4,24 +4,27 @@
 # criterion. `raw` holds title+author unsplit; separating them needs the platform page.
 source: yurinavi-webyuri
 role: coverage-yardstick
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: coverage_gap
-works_listed: 131
-platforms_total: 24
+works_listed: 139
+platforms_total: 25
 platforms_watched: 16
-works_on_watched_platforms: 92
+works_on_watched_platforms: 97
 platforms:
   - platform: "カドコミ"
-    works: 53
+    works: 56
     watched: true
   - platform: "きららベース"
-    works: 25
+    works: 27
     watched: false
   - platform: "一迅プラス"
     works: 12
     watched: true
   - platform: "ガンガンONLINE"
     works: 5
+    watched: true
+  - platform: "コミックDAYS"
+    works: 4
     watched: true
   - platform: "サンデーうぇぶり"
     works: 3
@@ -32,9 +35,6 @@ platforms:
   - platform: "マガポケ"
     works: 3
     watched: false
-  - platform: "コミックDAYS"
-    works: 3
-    watched: true
   - platform: "一迅社プラス"
     works: 3
     watched: false
@@ -51,6 +51,9 @@ platforms:
     works: 2
     watched: true
   - platform: "花とゆめ＋"
+    works: 2
+    watched: true
+  - platform: "くらげバンチ"
     works: 2
     watched: true
   - platform: "マグコミ"
@@ -74,13 +77,13 @@ platforms:
   - platform: "コミックガルド"
     works: 1
     watched: true
-  - platform: "くらげバンチ"
-    works: 1
-    watched: true
   - platform: "COMIC OGYAAA!!"
     works: 1
     watched: true
   - platform: "週刊コロコロ"
+    works: 1
+    watched: false
+  - platform: "サイコミ"
     works: 1
     watched: false
 works:
@@ -108,6 +111,12 @@ works:
     watched_platform: true
     title: "ボイタボイネ"
     url: "https://comic.pixiv.net/works/12194"
+  - raw: "AMOR -恋するキューピッドアモル- 錆々"
+    platform: "きららベース"
+    last_update_seen: 12-05
+    watched_platform: false
+    title: "AMOR -恋するキューピッドアモル-"
+    url: "https://manga.nicovideo.jp/comic/85068"
   - raw: "あくまじょグリモワール 仮死亡殺"
     platform: "きららベース"
     last_update_seen: 11-26
@@ -162,6 +171,12 @@ works:
     watched_platform: false
     title: "アイドルビーバック！"
     url: "https://manga.nicovideo.jp/comic/64462"
+  - raw: "アオバとカノン 若葉アオ"
+    platform: "きららベース"
+    last_update_seen: 12-01
+    watched_platform: false
+    title: "アオバとカノン"
+    url: "https://manga.nicovideo.jp/comic/85148"
   - raw: "エイティエイトを２でわって 有馬"
     platform: "きららベース"
     last_update_seen: 11-28
@@ -258,6 +273,12 @@ works:
     watched_platform: false
     title: "魔女まじょS-WITCH"
     url: "https://manga.nicovideo.jp/comic/69333"
+  - raw: "ヒモお姉さん、餌付け中。 春露彗"
+    platform: "くらげバンチ"
+    last_update_seen: 12-08
+    watched_platform: true
+    title: "ヒモお姉さん、餌付け中。"
+    url: "https://kuragebunch.com/episode/12207421984481017739"
   - raw: "ファーストペンギン・レクイエム タダノなつ"
     platform: "くらげバンチ"
     last_update_seen: 11-24
@@ -294,6 +315,12 @@ works:
     watched_platform: true
     title: "きょうはなにしよう？"
     url: "https://comic-walker.com/detail/KC_008653_S"
+  - raw: "けもみみ巫女の異世界神社再興記 神様がくれた奇跡の力のせいで祀られすぎて困ってます。 もずくず/いつきみずほ"
+    platform: "カドコミ"
+    last_update_seen: 12-05
+    watched_platform: true
+    title: "けもみみ巫女の異世界神社再興記 神様がくれた奇跡の力のせいで祀られすぎて困ってます。"
+    url: "https://comic-walker.com/detail/KC_021699_S"
   - raw: "この恋、一旦持ち帰らせていただきます！ あおと響"
     platform: "カドコミ"
     last_update_seen: 11-27
@@ -456,6 +483,12 @@ works:
     watched_platform: true
     title: "対ありでした。 ～お嬢さまは格闘ゲームなんてしない～"
     url: "https://comic-walker.com/detail/KC_002994_S"
+  - raw: "弟子入り厨娘ごはん日記 米湯/みみ"
+    platform: "カドコミ"
+    last_update_seen: 12-04
+    watched_platform: true
+    title: "弟子入り厨娘ごはん日記"
+    url: "https://comic-walker.com/detail/KC_021172_S"
   - raw: "彗星、ロック・ユー 晴瀬ひろき"
     platform: "カドコミ"
     last_update_seen: 11-16
@@ -588,6 +621,12 @@ works:
     watched_platform: true
     title: "超かぐや姫！"
     url: "https://comic-walker.com/detail/KC_008281_S"
+  - raw: "陰キャ女子でも春したいッ！ 沼地どろまる"
+    platform: "カドコミ"
+    last_update_seen: 12-11
+    watched_platform: true
+    title: "陰キャ女子でも春したいッ！"
+    url: "https://comic-walker.com/detail/KC_021577_S"
   - raw: "エデンの塔 ルルチカクーニャと塔の迷宮 matoba"
     platform: "ガンガンONLINE"
     last_update_seen: 11-26
@@ -624,6 +663,12 @@ works:
     watched_platform: true
     title: "新刊100億冊ください"
     url: "https://comic-days.com/episode/12207421983484134468"
+  - raw: "是騒騒 羅川真里茂"
+    platform: "コミックDAYS"
+    last_update_seen: 12-02
+    watched_platform: true
+    title: "是騒騒"
+    url: "https://comic-days.com/episode/12207421984407366690"
   - raw: "笑顔のたえない職場です。 くずしろ"
     platform: "コミックDAYS"
     last_update_seen: 11-21
@@ -660,6 +705,12 @@ works:
     watched_platform: false
     title: "魔女とくゅらす"
     url: "https://heros-web.com/series/2b64bc0622a2a"
+  - raw: "カースト上位に遊ばれて!! 〜ギャル3人に翻弄されてワタシどうなっちゃうの!?〜 牡丹燈鬼"
+    platform: "サイコミ"
+    last_update_seen: 12-05
+    watched_platform: false
+    title: "カースト上位に遊ばれて!! 〜ギャル3人に翻弄されてワタシどうなっちゃうの!?〜"
+    url: "https://cycomi.com/title/276"
   - raw: "#ギャルとギャルの百合 イノウエ"
     platform: "サンデーうぇぶり"
     last_update_seen: 11-10

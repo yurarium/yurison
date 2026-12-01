@@ -8,11 +8,17 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: update_claims
 window_days: 60
-claims: 430
+claims: 428
 updates:
+  - work: "是騒騒 羅川真里茂"
+    platform: "コミックDAYS"
+    date: 2026-12-02
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "黒の世界は白墨に染まる"
     platform: "マンガよもんが"
     date: 2026-12-01
@@ -48,13 +54,13 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/56284"
     listing_tags: ["百合", "アニメ化"]
-  - work: "獄門撫子此処ニ在リ"
-    platform: "コロコロオンライン"
+  - work: "機動戦士ガンダム EXVS. ガールズonエクストリーム"
+    platform: "カドコミ"
     date: 2026-12-01
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://www.corocoro.jp/title/773"
-    listing_tags: ["最近のコメント数"]
+    url: "https://comic-walker.com/detail/KC_021632_S"
+    listing_tags: ["百合", "ガンダム", "ゲーム・eスポーツ"]
   - work: "東京つけものがたり ぜろわん / あずやちとせ"
     platform: "マグコミ"
     date: 2026-12-01
@@ -74,14 +80,14 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-action.com/episode/13933686331613879685"
-    listing_tags: ["アニメ化", "ドラゴン・竜", "社会人", "お色気・微エロ", "メイド", "百合", "現代ファンタジー"]
+    listing_tags: ["最近のコメント数"]
   - work: "娘が彼女を連れてきた話"
     platform: "マンガよもんが"
     date: 2026-12-01
     source: "webcomics.jp"
     provenance: claimed
     url: "https://www.yomonga.com/titles/2532/"
-    listing_tags: ["百合"]
+    listing_tags: ["最近のコメント数"]
   - work: "女にはそれぞれ裏がある"
     platform: "マンガよもんが"
     date: 2026-12-01
@@ -123,13 +129,26 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/75923"
     listing_tags: ["百合", "ホラー"]
+  - work: "シャドウ・アサシンズ・ワールド ～影は薄いけど、最強忍者やってます～"
+    platform: "コミックDAYS"
+    date: 2026-12-01
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-days.com/episode/2550912964518073379"
+    listing_tags: ["暗殺者・殺し屋", "VR", "中二病", "先生と生徒・師弟", "女子高生", "忍者", "ブロ・シスマンス", "スキル制", "百合"]
+  - work: "アオバとカノン 若葉アオ"
+    platform: "きららベース"
+    date: 2026-12-01
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "ふたりの距離の測りかた"
     platform: "カドコミ"
     date: 2026-12-01
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021734_S"
-    listing_tags: ["百合"]
+    listing_tags: ["最近のコメント数"]
   - work: "ささやくように恋を唄う"
     platform: "マガポケ"
     date: 2026-12-01
@@ -166,19 +185,19 @@ updates:
     url: "https://manga-park.com/title/98459"
     listing_tags: ["百合", "エロ"]
   - work: "獄門撫子此処ニ在リ"
-    platform: "てれびくんヒーローコミックス"
+    platform: "コロコロオンライン"
     date: 2026-11-30
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://televikun-super-hero-comics.com/rensai/gokumonnadeshiko/"
-    listing_tags: ["百合", "妖怪", "女子高生", "コミカライズ", "ざまぁ", "頭脳戦・心理戦", "現代", "チート"]
+    url: "https://www.corocoro.jp/title/773"
+    listing_tags: ["最近のコメント数"]
   - work: "堕天使そぷらのちゃんの復讐"
     platform: "カドコミ"
     date: 2026-11-30
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_006778_S"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "女子高生", "学園"]
   - work: "フレンドガールフレンド"
     platform: "花とゆめ+"
     date: 2026-11-30
@@ -828,13 +847,6 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/02758"
     listing_tags: ["ギャグ・コメディ", "マネー", "百合"]
-  - work: "シャドウ・アサシンズ・ワールド ～影は薄いけど、最強忍者やってます～"
-    platform: "コミックDAYS"
-    date: 2026-11-25
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-days.com/episode/2550912964518073379"
-    listing_tags: ["暗殺者・殺し屋", "VR", "中二病", "先生と生徒・師弟", "女子高生", "忍者", "ブロ・シスマンス", "スキル制", "百合"]
   - work: "アウトサイダーパラダイス"
     platform: "カドコミ"
     date: 2026-11-25
@@ -2886,31 +2898,3 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/53909"
     listing_tags: ["百合", "アイドル", "アニメ化", "4コマ"]
-  - work: "葵とおねーちゃん"
-    platform: "comicブースト"
-    date: 2026-10-02
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-boost.com/content/01780001"
-    listing_tags: ["百合", "読み切り"]
-  - work: "怪獣ロマンティクス"
-    platform: "マガポケ"
-    date: 2026-10-02
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/03196"
-    listing_tags: ["百合", "怪獣"]
-  - work: "念願の悪役令嬢(ラスボス)の身体を手に入れたぞ!"
-    platform: "マガポケ"
-    date: 2026-10-02
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/02328"
-    listing_tags: ["転生", "百合", "猫", "学園", "バトル", "無自覚チート", "ギャグ・コメディ", "悪役令嬢", "乙女ゲーム", "聖女"]
-  - work: "仕事のあとは同じ教室で"
-    platform: "カドコミ"
-    date: 2026-10-02
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_020132_S"
-    listing_tags: ["百合", "読み切り"]

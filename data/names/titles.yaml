@@ -8813,21 +8813,21 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - あたしはおかずじゃないんだが？
-      - null
     note: おかず is the dish eaten with rice, and in slang it is the thing somebody uses to get themselves
       going. The title is using both.
-    reading: アタシ ワ オカズジャ ナイ ンダガ？
+    reading: アタシハオカズジャナインダガ？
     reading_at: '2026-12-01'
-    reading_basis: analyser
+    reading_basis: surface
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: アタシ ワ オカズジャ ナイ ンダガ？
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   あたし達って付き合ってるよね!?:
     basis: official-jp
     en: WE ARE DATING, RIGHT!?
@@ -14623,21 +14623,21 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - きみはシュガー
-      - null
     note: シュガー is the borrowed sugar, used as a term of endearment the way English uses it, which is what
       the flat copula is setting up.
-    reading: キミ ワ シュガー
+    reading: キミハシュガー
     reading_at: '2026-12-01'
-    reading_basis: analyser
+    reading_basis: surface
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: キミ ワ シュガー
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   きみは終末:
     basis: official-jp
     en: My Beloved Apocalypse
@@ -15059,19 +15059,19 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - くちびるへのリビドー
-      - null
-    reading: クチビル エ ノ リビドー
+    reading: クチビルヘノリビドー
     reading_at: '2026-12-01'
-    reading_basis: analyser
+    reading_basis: surface
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: クチビル エ ノ リビドー
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   くちべた食堂:
     basis: translated
     en: The Tongue-Tied Diner
@@ -18597,20 +18597,20 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - そして、ふたりは
-      - null
     note: The sentence stops before its verb, which is where the story goes.
-    reading: ソシテ、 フタリ ワ
+    reading: ソシテ、フタリハ
     reading_at: '2026-12-01'
-    reading_basis: analyser
+    reading_basis: surface
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: ソシテ、 フタリ ワ
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   そして彼女は頁をめくる:
     basis: translated
     en: And Then She Turns the Page
@@ -21042,18 +21042,19 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - なとりとしずは
-      - null
-    reading: ナトリ ト シズ ワ
+    reading: ナトリトシズハ
     reading_at: '2026-12-01'
-    reading_basis: analyser
+    reading_basis: surface
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: ナトリ ト シズ ワ
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   ななかさんの印税生活入門:
     basis: translated
     en: Nanaka-san's Introduction to Living Off Royalties
@@ -22956,25 +22957,25 @@ names:
     en_source: sevenseasentertainment.com
     en_source_kind: licensor
     en_url: https://sevenseasentertainment.com/series/the-two-of-them-are-pretty-much-like-this/
-    furigana_spans:
-    - - ふたりはだいたいこんなかんじ
-      - null
     note: The licensor's own catalogue entry, which states the Japanese title as ふたりはだいたいこんなかんじ. An English
       reader meets the work under this name.
-    reading: フタリ ワ ダイタイ コンナ カンジ
+    reading: フタリハダイタイコンナカンジ
     reading_at: '2026-12-01'
-    reading_basis: analyser
+    reading_basis: surface
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: フタリ ワ ダイタイ コンナ カンジ
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
     translation_note: Our own rendering, kept beside the attested one because EN_ORDER is the reader's
       to set and a reader who moves the work's own English down is asking for exactly this form. It was
       a second entry under the same key until 2026-08-10, one quoted and one bare, so YAML kept whichever
       came last and the other never reached the store.
-    verified: false
+    verified: true
   ふたりべや:
     basis: translated
     en: 'Futaribeya: A Room for Two'
@@ -25494,20 +25495,20 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - ゆたさんはままならない!
-      - null
     note: ままならない is things not going as you would have them, an old and slightly formal negative.
-    reading: ユタサン ワ ママ ナラナイ!
+    reading: ユタサンハママナラナイ!
     reading_at: '2026-12-01'
-    reading_basis: analyser
+    reading_basis: surface
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: ユタサン ワ ママ ナラナイ!
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   ゆびきりげんまん:
     basis: translated
     en: Pinky Promise, Part 1
@@ -27450,20 +27451,20 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - わたしはサキュバスとキスをした
-      - null
     note: サキュバス is the succubus in katakana.
-    reading: ワタシ ワ サキュバス ト キス ヲ シタ
+    reading: ワタシハサキュバストキスヲシタ
     reading_at: '2026-12-01'
-    reading_basis: analyser
+    reading_basis: surface
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: ワタシ ワ サキュバス ト キス ヲ シタ
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   わたしは赤い糸を信じてる:
     basis: translated
     en: I Believe in the Red Thread
@@ -27864,6 +27865,13 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  アオバとカノン:
+    reading: アオバトカノン
+    reading_at: '2026-12-01'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   アクアリウムは踊らない:
     basis: official-jp
     en: The Aquarium does not dance
@@ -32152,19 +32160,19 @@ names:
     verified: false
   ギャルとオタクはわかりあえない。:
     basis: romaji
-    furigana_spans:
-    - - ギャルとオタクはわかりあえない。
-      - null
-    reading: ギャル ト オタク ワ ワカリアエナイ。
+    reading: ギャルトオタクハワカリアエナイ。
     reading_at: '2026-12-01'
-    reading_basis: analyser
+    reading_basis: surface
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: ギャル ト オタク ワ ワカリアエナイ。
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   ギャルとギャルがゆるく暮らす話:
     basis: translated
     en: A Story About Two Gyaru Living an Easy Life Together
@@ -46001,21 +46009,21 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - ワタシはサバサバしてただけなのに
-      - null
     note: サバサバ is the doubled word for somebody who does not fuss, and 自分でサバサバしてると言う女 is a Japanese internet
       type. The title is answering that.
-    reading: ワタシ ワ サバサバ シテタ ダケナ ノ ニ
+    reading: ワタシハサバサバシテタダケナノニ
     reading_at: '2026-12-01'
-    reading_basis: analyser
+    reading_basis: surface
+    reading_conflicts:
+    - basis: analyser
+      source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+      value: ワタシ ワ サバサバ シテタ ダケナ ノ ニ
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   ワンコと距離の測り方:
     basis: translated
     en: How to Keep Your Distance from a Puppy
@@ -67037,29 +67045,6 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - 恋
-      - こい
-    - - の
-      - null
-    - - 話
-      - はなし
-    - - 'しか、したくない。 '
-      - null
-    - - 天野
-      - あまの
-    - - しゅにんた
-      - null
-    - - 創作
-      - そうさく
-    - - 百合
-      - ゆり
-    - - 再録
-      - さいろく
-    - - 集
-      - しゅう
-    - - ２
-      - に
     note: The comma after しか is the work's own. 創作 marks the pieces as the artist's own invention rather
       than drawn on somebody else's characters.
     reading: コイ ノ ハナシ シカ、 シタク ナイ。   アマノシュ ニンタ ソウサク ユリ サイロクシュウ 2
@@ -75181,6 +75166,24 @@ names:
     reading_basis: analyser
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  機動戦士ガンダム EXVS. ガールズonエクストリーム:
+    basis: romaji
+    furigana_spans:
+    - - 機動
+      - きどう
+    - - 戦士
+      - せんし
+    - - ガンダム EXVS. ガールズonエクストリーム
+      - null
+    reading: キドウ センシ ガンダム   EXVS.   ガールズ on エクストリーム
+    reading_at: '2026-12-01'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   機動戦士ガンダム 水星の魔女 青春フロンティア:
@@ -86637,32 +86640,17 @@ names:
     en_reviewed: '2026-09-02'
     en_source: https://comic-days.com/episode/12207421983805333025
     en_source_kind: derived
-    furigana_spans:
-    - - 私
-      - わたし
-    - - の
-      - null
-    - - 好
-      - す
-    - - きな
-      - null
-    - - 人
-      - ひと
-    - - はとても〇〇
-      - null
     note: '〇〇 IS THE TITLE''S DEVICE AND IT STAYS. The blank is what a reader is invited to fill, and
       コミックDAYS fills it on the same page: 幼馴染のお姉ちゃんは超鈍感, the childhood friend who is like an older sister
       is hopelessly slow on the uptake, and 私が絶対好きにさせてやる, I am going to make her like me. Read 2026-09-02.
       Writing 鈍感 into the English would answer the question the title asks.'
     reading: ワタシ ノ スキナ ヒト ワ トテモ 〇〇
-    reading_at: '2026-12-01'
-    reading_basis: analyser
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
-    reading_source_kind: analyser
-    verified: false
+    reading_at: '2026-09-02'
+    reading_basis: surface
+    reading_reviewed: '2026-09-02'
+    reading_source: https://comic-days.com/episode/12207421983805333025
+    reading_source_kind: derived
+    verified: true
   私の好きは雪に解けない。:
     basis: translated
     en: My Love Does Not Melt Away in the Snow.

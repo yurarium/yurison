@@ -6,7 +6,7 @@ platform: youngchampion
 platform_name: "ヤングチャンピオン"
 publisher: "秋田書店"
 engine: comici
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
@@ -14,7 +14,7 @@ works:
     status: "完結"
     author: "とみさー"
     url: "https://youngchampion.jp/series/d141a795a719e"
-    read: "2026-12-01"
+    read: "2026-12-02"
     chapter_count: 29
     chapters:
       - title: "第1話"
@@ -108,8 +108,8 @@ works:
     status: "連載中"
     author: "古部亮"
     url: "https://youngchampion.jp/series/81d9b296d7bc7"
-    read: "2026-12-01"
-    chapter_count: 96
+    read: "2026-12-02"
+    chapter_count: 97
     chapters:
       - title: "第1話"
         updated: "2022-08-16"
@@ -389,22 +389,25 @@ works:
         access_modes: ["free-timed"]
       - title: "第50話②"
         updated: "2026-09-30"
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "第51話①"
         updated: "2026-10-21"
         access_modes: ["free"]
       - title: "第51話②"
         updated: "2026-11-04"
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第52話①"
         updated: "2026-11-18"
+        access_modes: ["purchase"]
+      - title: "第52話②"
+        updated: "2026-12-02"
         access_modes: ["purchase"]
   - work_title: "公爵令嬢の籠絡ミッション～魔王との政略結婚が、人類最後の切り札です！…って、魔王が女の子の場合はどうすればいいのですか！？～"
     status: "連載中"
     author: "りんご飴サード,川田暁生"
     url: "https://youngchampion.jp/series/86c1162f34a04"
-    read: "2026-12-01"
-    chapter_count: 39
+    read: "2026-12-02"
+    chapter_count: 40
     chapters:
       - title: "第1話①"
         updated: "2025-11-05"
@@ -519,15 +522,18 @@ works:
         access_modes: ["free-timed"]
       - title: "第13話②"
         updated: "2026-11-11"
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "第13話③"
         updated: "2026-11-18"
+        access_modes: ["free"]
+      - title: "第14話①"
+        updated: "2026-12-02"
         access_modes: ["purchase"]
   - work_title: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
     status: "連載中"
     author: "右腹,羽田 宇佐,U35"
     url: "https://youngchampion.jp/series/e95df2815bad1"
-    read: "2026-12-01"
+    read: "2026-12-02"
     chapter_count: 33
     chapters:
       - title: "第1話①"
@@ -633,7 +639,7 @@ works:
     status: "連載中"
     author: "ネコ太郎"
     url: "https://youngchampion.jp/series/90af950945671"
-    read: "2026-12-01"
+    read: "2026-12-02"
     chapter_count: 74
     chapters:
       - title: "第1話"
@@ -862,7 +868,7 @@ works:
     status: "読み切り"
     author: "矢田ネドコ"
     url: "https://youngchampion.jp/series/f82a97494ac07"
-    read: "2026-12-01"
+    read: "2026-12-02"
     chapter_count: 1
     chapters:
       - title: "隣人"

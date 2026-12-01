@@ -12,7 +12,7 @@ source: webpages
 platform: flowercomics
 platform_name: "フラコミlike!"
 publisher: "小学館"
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: platform-stated
@@ -25,28 +25,37 @@ works:
     chapters:
       - title: "Episode.1 -1"
         updated: 2025-08-22
+        date_basis: platform-stated
         access_modes: ["free"]
       - title: "Episode.1 -2"
         updated: 2025-08-22
+        date_basis: platform-stated
         access_modes: ["free"]
       - title: "Episode.2 -1"
         updated: 2025-11-28
+        date_basis: platform-stated
         access_modes: ["free"]
       - title: "Episode.2 -2"
         updated: 2025-12-26
+        date_basis: platform-stated
         access_modes: ["free-timed"]
       - title: "Episode.3 -1"
         updated: 2026-03-27
+        date_basis: platform-stated
         access_modes: ["free-timed"]
       - title: "Episode.3 -2"
         updated: 2026-04-24
+        date_basis: platform-stated
         access_modes: ["free-timed"]
       - title: "Episode.4 -1"
         updated: 2026-07-24
+        date_basis: platform-stated
         access_modes: ["purchase"]
       - title: "Episode.4 -2"
         updated: 2026-08-21
+        date_basis: platform-stated
         access_modes: ["purchase"]
       - title: "Episode.5 -1"
         updated: 2026-11-27
+        date_basis: platform-stated
         access_modes: ["purchase"]

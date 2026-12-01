@@ -10,7 +10,7 @@ source: gigaviewer
 platform: magcomi
 platform_name: "MAGCOMI"
 publisher: "マッグガーデン"
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works_confirmed: 4
@@ -72,8 +72,11 @@ works:
       signal: "new-serial"
       article: "https://yurinavi.com/2026/09/05/toukyo-tsukemono-start/"
       headline: "漬物が繋ぐ、人気モデル×新人編集者の社会人ガールズストーリー「東京つけものがたり」WEBでスタート"
-    chapter_count: 4
+    chapter_count: 5
     chapters:
+      - title: "第4話「ぬか漬けオードブル（前編）」"
+        updated: 2026-12-01
+        url: "https://magcomi.com/episode/12207421984467700165"
       - title: "第3話「塩麹漬け（後編）」"
         updated: 2026-11-03
         url: "https://magcomi.com/episode/12207421984304225733"

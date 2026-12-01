@@ -174,25 +174,9 @@ def feed_series_name(xml):
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 
-def jst_date(stamp):
-    """The date a Japanese platform considers this to be, not the date UTC does.
-
-    GigaViewer stamps <updated> in UTC. 少年ジャンプ+ and サンデーうぇぶり publish at 15:00Z — which is
-    midnight JST the NEXT day — so slicing the first ten characters dated every one of their
-    chapters a day early. 春雷卓球's page prints 2026年07月31日 against a feed stamp of
-    2026-07-30T15:00:00Z, and the series says 毎週金曜更新: the 31st is the Friday.
-
-    Not every platform is affected — コミックDAYS stamps 03:00Z and 一迅プラス 02:00Z, both mid-morning
-    JST — which is exactly why this survived: it is invisible on the platforms one happens to check.
-    """
-    s = (stamp or "").strip()
-    try:
-        d = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
-    except ValueError:
-        return s[:10]
-    if d.tzinfo is None:
-        return s[:10]
-    return d.astimezone(JST).date().isoformat()
+from facts import dating as _dating                                          # noqa: E402
+#: `facts/dating` owns this; the name is kept for callers that ask this module.
+jst_date = _dating.jst_date
 
 
 def episodes(xml):
@@ -306,6 +290,82 @@ def with_held(found, held):
             out[name] = sid
             reached.add(sid)
     return out
+
+
+def assign_access(eps, free_ids, _ticketed, _free_on, unanswered):
+    """Set each episode's `access_modes` from the free-only feed and the page probes.
+
+    `_ticketed(url)` answers True, False, or None where the page did not answer, and `_free_on(url)`
+    a date or None; `unanswered` is the list the probes record their failures in. Where any probe
+    went unanswered, the paid chapters are left with no access stated. Mutates `eps`.
+    """
+    if free_ids is not None:
+        paid = [e for e in eps if e.get("url") and e["url"] not in free_ids]
+        first_ticketed = len(paid)          # index of the oldest run that IS ticketed
+        if paid:
+            if _ticketed(paid[0]["url"]):
+                first_ticketed = 0          # even the newest is ticketed
+            elif not _ticketed(paid[-1]["url"]):
+                first_ticketed = len(paid)  # none of them are
+            else:
+                lo, hi = 0, len(paid) - 1   # paid[lo] not ticketed, paid[hi] ticketed
+                while hi - lo > 1:
+                    mid = (lo + hi) // 2
+                    if _ticketed(paid[mid]["url"]):
+                        hi = mid
+                    else:
+                        lo = mid
+                first_ticketed = hi
+        ticket_urls = {e["url"] for e in paid[first_ticketed:]}
+        # Does this platform schedule its paid chapters to become free? Ask the ends, as with
+        # the ticket probe — a work is usually uniform in this, and a platform that does not do
+        # it at all answers no on the first chapter and costs one request.
+        scheduled = {}
+        for probe in ([paid[0], paid[-1]] if len(paid) > 1 else paid[:1]):
+            got = _free_on(probe["url"])
+            if got:
+                scheduled[probe["url"]] = got
+        # THE SCHEDULED TEST RUNS FIRST, and this is why.
+        #
+        # `作品チケット対象です` is a statement about the SERIES and 一迅プラス prints it on every
+        # chapter page, so the ticket probe answered yes for chapters that cost money.
+        # 映しちゃダメな顔 came out as 19 chapters readable on a daily ticket where a reader can
+        # open two, and 第21話 among them states 「8月6日に無料公開予定」, which is the platform
+        # saying outright that it is not free yet.
+        #
+        # A chapter naming a date it BECOMES free is not free now, whatever banner shares the
+        # page with it. So that test is asked first and the ticket test gets what it does not
+        # answer. Ordering, not a new probe: both answers were already fetched.
+        for e in eps:
+            if e.get("url") in free_ids:
+                e["access_modes"] = ["free"]
+            elif unanswered:
+                continue
+            elif scheduled.get(e.get("url")):
+                e["access_modes"] = ["purchase"]
+                e["free_from"] = scheduled[e["url"]]
+                e["access_note"] = ("先行 — costs money now; the platform states a date it "
+                                    "becomes free")
+            elif e.get("url") in ticket_urls:
+                e["access_modes"] = ["free-timed"]
+            elif scheduled:
+                # PAID NOW, free on a stated date — which is `purchase`, not `free-timed`.
+                #
+                # I got this wrong when I added it. `free-timed` in this project means readable
+                # RIGHT NOW at no cost, merely rate-limited: a ticket, a daily charge. A chapter
+                # showing 「2026年08月07日に無料公開予定」 also shows 80pt and 購入して読む, and its
+                # own data layer says can_read: false. Filing it as free-timed made the interface
+                # tell a reader that every chapter of ゆりゆりぱにっく was readable at no cost when
+                # 18 of its 24 cost 80pt each.
+                #
+                # The distinction is the one FUZ already draws between チャージ and 先行, and it
+                # is the only one that matters at the moment someone decides what to open.
+                e["access_modes"] = ["purchase"]
+                if scheduled.get(e.get("url")):
+                    e["free_from"] = scheduled[e["url"]]
+                e["access_note"] = "先行 — costs money now; the platform states a date it becomes free"
+            else:
+                e["access_modes"] = ["purchase"]
 
 
 def main():
@@ -423,18 +483,26 @@ def main():
         # bisection: about seven probes for ninety chapters instead of one wrong answer or ninety
         # right ones. The two ends are probed first, which also catches a work that is uniformly one
         # or the other without any search at all.
+        # A PROBE THAT DID NOT ANSWER IS NOT A NO. `_page` turned a fetch error into "", so a
+        # failed probe read as "not ticket-readable" and "no scheduled date", and the bisection
+        # filed free-timed chapters as purchase with no note. A failed probe is recorded, and the
+        # paid chapters of that work are left with no access stated (§5): absence, not a guess.
+        unanswered = []
+
         def _page(url):
             try:
                 return fetch(url, cache)
             except (urllib.error.HTTPError, urllib.error.URLError, OSError):
-                return ""
+                unanswered.append(url)
+                return None
 
         def _ticketed(url):
-            return bool(TICKET_RE.search(_page(url)))
+            page = _page(url)
+            return None if page is None else bool(TICKET_RE.search(page))
 
         def _free_on(url):
             """The date the platform says this chapter stops costing anything, if it says one."""
-            m = FREE_ON_RE.search(_page(url))
+            m = FREE_ON_RE.search(_page(url) or "")
             if not m:
                 return None
             mth, day = int(m.group(1)), int(m.group(2))
@@ -445,71 +513,9 @@ def main():
                 d = datetime.date(yr + 1, mth, day)
             return d.isoformat()
 
-        if free_ids is not None:
-            paid = [e for e in eps if e.get("url") and e["url"] not in free_ids]
-            first_ticketed = len(paid)          # index of the oldest run that IS ticketed
-            if paid:
-                if _ticketed(paid[0]["url"]):
-                    first_ticketed = 0          # even the newest is ticketed
-                elif not _ticketed(paid[-1]["url"]):
-                    first_ticketed = len(paid)  # none of them are
-                else:
-                    lo, hi = 0, len(paid) - 1   # paid[lo] not ticketed, paid[hi] ticketed
-                    while hi - lo > 1:
-                        mid = (lo + hi) // 2
-                        if _ticketed(paid[mid]["url"]):
-                            hi = mid
-                        else:
-                            lo = mid
-                    first_ticketed = hi
-            ticket_urls = {e["url"] for e in paid[first_ticketed:]}
-            # Does this platform schedule its paid chapters to become free? Ask the ends, as with
-            # the ticket probe — a work is usually uniform in this, and a platform that does not do
-            # it at all answers no on the first chapter and costs one request.
-            scheduled = {}
-            for probe in ([paid[0], paid[-1]] if len(paid) > 1 else paid[:1]):
-                got = _free_on(probe["url"])
-                if got:
-                    scheduled[probe["url"]] = got
-            # THE SCHEDULED TEST RUNS FIRST, and this is why.
-            #
-            # `作品チケット対象です` is a statement about the SERIES and 一迅プラス prints it on every
-            # chapter page, so the ticket probe answered yes for chapters that cost money.
-            # 映しちゃダメな顔 came out as 19 chapters readable on a daily ticket where a reader can
-            # open two, and 第21話 among them states 「8月6日に無料公開予定」, which is the platform
-            # saying outright that it is not free yet.
-            #
-            # A chapter naming a date it BECOMES free is not free now, whatever banner shares the
-            # page with it. So that test is asked first and the ticket test gets what it does not
-            # answer. Ordering, not a new probe: both answers were already fetched.
-            for e in eps:
-                if e.get("url") in free_ids:
-                    e["access_modes"] = ["free"]
-                elif scheduled.get(e.get("url")):
-                    e["access_modes"] = ["purchase"]
-                    e["free_from"] = scheduled[e["url"]]
-                    e["access_note"] = ("先行 — costs money now; the platform states a date it "
-                                        "becomes free")
-                elif e.get("url") in ticket_urls:
-                    e["access_modes"] = ["free-timed"]
-                elif scheduled:
-                    # PAID NOW, free on a stated date — which is `purchase`, not `free-timed`.
-                    #
-                    # I got this wrong when I added it. `free-timed` in this project means readable
-                    # RIGHT NOW at no cost, merely rate-limited: a ticket, a daily charge. A chapter
-                    # showing 「2026年08月07日に無料公開予定」 also shows 80pt and 購入して読む, and its
-                    # own data layer says can_read: false. Filing it as free-timed made the interface
-                    # tell a reader that every chapter of ゆりゆりぱにっく was readable at no cost when
-                    # 18 of its 24 cost 80pt each.
-                    #
-                    # The distinction is the one FUZ already draws between チャージ and 先行, and it
-                    # is the only one that matters at the moment someone decides what to open.
-                    e["access_modes"] = ["purchase"]
-                    if scheduled.get(e.get("url")):
-                        e["free_from"] = scheduled[e["url"]]
-                    e["access_note"] = "先行 — costs money now; the platform states a date it becomes free"
-                else:
-                    e["access_modes"] = ["purchase"]
+        assign_access(eps, free_ids, _ticketed, _free_on, unanswered)
+        if unanswered:
+            failed.append((name, f"{len(unanswered)} access probe(s) unanswered"))
         if eps:
             works.append({"work_title": name, "series_id": sid, "episodes": eps})
 

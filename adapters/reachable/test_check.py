@@ -36,9 +36,10 @@ def main(s):
     s.eq(with_fetch(lambda u, limit=None: (None, 403))[0], "blocked",
          "no response is blocked rather than gone")
 
-    # A stub page is a redirect target or an error page dressed as a 200.
-    s.eq(with_fetch(lambda u, limit=None: ("<html>tiny</html>", 200))[0], "gone",
-         "a page too small to be a work is gone")
+    # A STUB PAGE is a redirect target or an error page dressed as a 200, which is the platform
+    # not answering rather than the platform saying the work is gone; `gone` is 404 and 410.
+    s.eq(with_fetch(lambda u, limit=None: ("<html>tiny</html>", 200))[0], "blocked",
+         "a page too small to be a work is unread, not gone")
 
     s.eq(with_fetch(lambda u, limit=None: (BIG.replace("xxx", "公開終了", 1), 200))[0], "withdrawn",
          "a page saying 公開終了 is withdrawn")

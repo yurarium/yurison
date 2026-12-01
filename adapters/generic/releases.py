@@ -32,6 +32,7 @@ from collections import Counter
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import captures  # noqa: E402
 import dedicated  # noqa: E402
 import net  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "recon"))
@@ -316,6 +317,11 @@ def main():
                 refusing.append(f"{plan['platform']}: {why}")
             continue
         pid = re.sub(r"[^a-z0-9]+", "-", host.lower()).strip("-")
+        # THE WORKS THIS RUN DID NOT REACH KEEP THEIR LAST ANSWER, each marked with the day it was
+        # read. With no floor, one work answering was enough to rewrite the platform's file as one.
+        resolved = len(rows)
+        rows += captures.carried_works(out / f"generic-{pid}.yaml", {w["url"] for w in rows},
+                                       wanted={t["url"] for t in targets.get(host, [])})
         L = [f"# {plan['platform']} — chapters extracted heuristically from work pages.",
              "#",
              "# NOT a publisher-stated field. Blocks carrying a date and a chapter-like label were",
@@ -336,6 +342,8 @@ def main():
             if w.get("author"):
                 L.append(f"    author: {js(w['author'])}")
             L.append(f"    url: {js(w['url'])}")
+            if w.get("read"):
+                L.append(f"    read: {js(w['read'])}")
             L.append(f"    chapter_count: {len(w['episodes'])}")
             L.append("    chapters:")
             for e in w["episodes"]:
@@ -350,7 +358,8 @@ def main():
         (out / f"generic-{pid}.yaml").write_text("\n".join(L))
         n = sum(len(w["episodes"]) for w in rows)
         written.append((plan["platform"], len(rows), n))
-        print(f"{plan['platform'][:20]:22} works={len(rows):3} chapters={n:4}"
+        print(f"{plan['platform'][:20]:22} works={resolved:3}+{len(rows) - resolved} carried "
+              f"chapters={n:4}"
               f"{f'  failed={failed}' if failed else ''}{f'  refused={refused}' if refused else ''}")
 
     print(f"\n{len(written)} platform(s), {sum(w for _, w, _ in written)} works, "

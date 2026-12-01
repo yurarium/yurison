@@ -1643,29 +1643,8 @@ def access_change_kind(r):
     return "access-change", "an earlier chapter the platform listed again or changed the terms of"
 
 
-def jst_date(stamp):
-    """The date a Japanese platform considers a timestamp to fall on.
-
-    Atom <updated> is UTC. 少年ジャンプ+ and サンデーうぇぶり publish at 15:00Z, which is midnight JST
-    the NEXT day, so taking the first ten characters dated every one of their chapters a day early:
-    春雷卓球's page prints 2026年07月31日 against a stamp of 2026-07-30T15:00:00Z, and the series
-    updates 毎週金曜 — the 31st is the Friday.
-
-    コミックDAYS stamps 03:00Z and 一迅プラス 02:00Z, both mid-morning JST and unaffected, which is why
-    this survived: it is invisible on whichever platform one happens to check first.
-
-    A bare date passes through unchanged; only a real timestamp is converted.
-    """
-    s = str(stamp or "").strip()
-    if len(s) <= 10 or "T" not in s:
-        return s[:10]
-    try:
-        d = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
-    except ValueError:
-        return s[:10]
-    return d.astimezone(JST).date().isoformat() if d.tzinfo else s[:10]
-
-
+#: `facts/dating` owns this; the name is kept for the callers here.
+jst_date = _dating.jst_date
 from facts import worktitle as _worktitle
 
 

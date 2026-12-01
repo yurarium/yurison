@@ -47,6 +47,9 @@ ENDS = re.compile(r'class="publish-end-date">\s*(\d{4})/(\d{1,2})/(\d{1,2})')
 AUTHOR = re.compile(r'(?:漫画|作画|著者|原作)\s*[：:]\s*(?:</?[^>]+>\s*)*([^<>"\'./\s][^<>"\'.]{0,17})')
 
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import captures as _captures  # noqa: E402
+
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
@@ -113,6 +116,11 @@ def main():
 
     if len(works) < MIN_WORKS:
         sys.exit(f"only {len(works)} works resolved (minimum {MIN_WORKS}); not writing")
+    # THE WORKS THIS RUN DID NOT REACH KEEP THEIR LAST ANSWER, each marked with the day it was read.
+    kept = _captures.carried_works(pathlib.Path(a.out) / f"{PLATFORM}.yaml",
+                                   {w["url"] for w in works},
+                                   wanted={w.get("url") for w in src.get("works") or []})
+    works += kept
 
     L = ["# マンガよもんが — chapters, author and access from the work page's own markup.",
          "#",
@@ -131,9 +139,11 @@ def main():
          "date_basis: platform-stated", "date_confidence: reported", "works:"]
     for w in works:
         L.append(f"  - work_title: {js(w['work_title'])}")
-        if w["author"]:
+        if w.get("author"):
             L.append(f"    author: {js(w['author'])}")
         L.append(f"    url: {js(w['url'])}")
+        if w.get("read"):
+            L.append(f"    read: {js(w['read'])}")
         L.append(f"    chapter_count: {len(w['episodes'])}")
         L.append("    chapters:")
         for e in w["episodes"]:
@@ -149,7 +159,8 @@ def main():
     n = sum(len(w["episodes"]) for w in works)
     print(f"works resolved : {len(works)}")
     print(f"chapters       : {n}")
-    print(f"with author    : {sum(1 for w in works if w['author'])} of {len(works)}")
+    print(f"with author    : {sum(1 for w in works if w.get('author'))} of {len(works)}; "
+          f"{len(kept)} carried from their last read")
     if failed:
         print(f"unresolved     : {len(failed)}")
         for t, r in failed:

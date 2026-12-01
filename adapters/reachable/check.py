@@ -24,7 +24,7 @@ Four answers, kept distinct because they mean different things:
 A `gone` result does not delete anything. The work was published, on that date, by that author, and
 that stays true — the record simply stops claiming you can read it.
 
-Usage:  check.py --series data/build/series.json --out data/source/reachable \
+Usage:  check.py --out data/source/reachable \
                  --retrieved 2026-08-02 [--state oneshot] [--limit 400]
 """
 import argparse, json, pathlib, re, sys, time
@@ -67,8 +67,11 @@ def probe(url):
         return "gone", code, "status"
     if not body:
         return "blocked", code, "no response"
+    # A SHORT PAGE IS NOT THE PLATFORM SAYING IT IS GONE. `gone` is reserved above for 404 and
+    # 410; a 200 under 2,000 bytes is a redirect stub or a challenge page as often as anything, and
+    # recording it as `gone` put words in the platform's mouth.
     if len(body) < 2000:
-        return "gone", code, "stub page"
+        return "blocked", code, "a page too short to read (a stub, a redirect or a challenge)"
     if ENDED.search(body):
         return "withdrawn", code, "page says 公開終了"
     # GigaViewer keeps serving a withdrawn work's page and its series feed; the feed is simply
@@ -86,14 +89,17 @@ def probe(url):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--series", required=True)
+    # THE STORE BY DEFAULT, §13. This required a series.json the build no longer writes, so the
+    # adapter could not run, and `population`, imported for exactly this, went unused.
+    ap.add_argument("--series", default=None,
+                    help="read work rows from this series.json instead of from the store")
     ap.add_argument("--out", required=True)
     ap.add_argument("--retrieved", required=True)
     ap.add_argument("--state", help="only rows in this state (e.g. oneshot)")
     ap.add_argument("--limit", type=int, default=500)
     a = ap.parse_args()
 
-    rows = json.load(open(a.series))["series"]
+    rows = population.series(a.series)
     if a.state:
         rows = [r for r in rows if r.get("state") == a.state]
     rows = [r for r in rows if r.get("url")][: a.limit]

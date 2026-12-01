@@ -23,6 +23,7 @@ Usage:  releases.py --gap data/coverage/webcomics-gap.yaml --out data/source/com
                     --cache $YURI_CACHE/fuz-cache --retrieved 2026-08-01
 """
 import argparse, json, pathlib, re, sys, time, urllib.error, urllib.request
+import http.client
 from collections import Counter
 
 import yaml
@@ -182,6 +183,35 @@ def fuz_targets(rows):
     return targets
 
 
+def stamp_flips(works, prior, today):
+    """Record each chapter's access change against the previous run's `prior` {chapter_id: chapter}.
+    Returns how many flipped this run."""
+    flips = 0
+    for w in works:
+        for c in w["chapters"]:
+            held = prior.get(c["chapter_id"]) or {}
+            was = (held.get("access_modes") or [None])[0]
+            now = (c["access_modes"] or [None])[0]
+            # A FLIP STAYS RECORDED WHILE THE CHAPTER STAYS WHERE IT MOVED TO. The stamp was
+            # written only on the run that saw the change, so the next run, finding the chapter
+            # free both times, wrote it without one, and the 無料化 release left the feed after one
+            # run: the store held 0 such releases for November.
+            if was and now and was == now and held.get("access_changed_on"):
+                for k in ("access_changed", "access_changed_on", "became_free"):
+                    if held.get(k) is not None:
+                        c[k] = held[k]
+                continue
+            if was and now and was != now:
+                c["access_changed"] = f"{was} -> {now}"
+                c["access_changed_on"] = today
+                # FROM A PAID STATE ONLY. 幸腹グラフィティ moved from `free` to `free-timed` on
+                # 2026-10-16, a narrowing, and all 32 chapters entered the feed as newly free.
+                if became_free(was, now):
+                    c["became_free"] = True
+                flips += 1
+    return flips
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gap", required=True, help="Tier C yardstick naming FUZ works")
@@ -233,7 +263,10 @@ def main():
             continue
         # BELOW HTTP TOO. A connection reset during one handshake ended this whole adapter on
         # 2026-10-16, where a 404 costs one work; the same gap closed in webpages/releases.py.
-        except (urllib.error.URLError, OSError) as e:
+        # AND A PAGE THAT ARRIVED BROKEN. A truncated __NEXT_DATA__ raises JSONDecodeError, a
+        # ValueError, and a body cut short raises IncompleteRead, an HTTPException; neither is an
+        # OSError, and either ended the whole run with nothing written.
+        except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException) as e:
             failed.append((tgt["title"], type(e).__name__))
             continue
         if not pp or "manga" not in pp:
@@ -288,20 +321,8 @@ def main():
         for w in old.get("works") or []:
             for c in w.get("chapters") or []:
                 if c.get("chapter_id") is not None:
-                    prior[c["chapter_id"]] = (c.get("access_modes") or [None])[0]
-    flips = 0
-    for w in works:
-        for c in w["chapters"]:
-            was = prior.get(c["chapter_id"])
-            now = (c["access_modes"] or [None])[0]
-            if was and now and was != now:
-                c["access_changed"] = f"{was} -> {now}"
-                c["access_changed_on"] = a.retrieved
-                # FROM A PAID STATE ONLY. 幸腹グラフィティ moved from `free` to `free-timed` on
-                # 2026-10-16, a narrowing, and all 32 chapters entered the feed as newly free.
-                if became_free(was, now):
-                    c["became_free"] = True
-                flips += 1
+                    prior[c["chapter_id"]] = c
+    flips = stamp_flips(works, prior, a.retrieved)
 
     if len(works) < MIN_WORKS:
         sys.exit(f"HEALTH: resolved {len(works)} works (< {MIN_WORKS}). Refusing to write.")

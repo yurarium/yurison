@@ -197,6 +197,16 @@ def cache_age(s):
     s.check(not fz.became_free("free", "free-timed"), "free to free-timed did not")
     s.check(not fz.became_free("free-timed", "free"), "nor free-timed to free")
 
+    # A FLIP STAYS ON THE CHAPTER ON THE NEXT RUN, or its 無料化 release lasts one run.
+    day1 = [{"chapters": [{"chapter_id": 1, "access_modes": ["free"]}]}]
+    s.eq(fz.stamp_flips(day1, {1: {"access_modes": ["purchase"]}}, "2026-11-30"), 1,
+         "a paid chapter turning free is a flip")
+    day2 = [{"chapters": [{"chapter_id": 1, "access_modes": ["free"]}]}]
+    fz.stamp_flips(day2, {1: day1[0]["chapters"][0]}, "2026-12-01")
+    c = day2[0]["chapters"][0]
+    s.eq((c.get("became_free"), c.get("access_changed_on")), (True, "2026-11-30"),
+         "and the next run, finding it free both times, keeps the flip and the day it happened")
+
 
 if __name__ == "__main__":
     sys.exit(testkit.run(main, "comicfuz.releases"))

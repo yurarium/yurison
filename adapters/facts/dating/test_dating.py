@@ -16,6 +16,7 @@ from facts import dating                                                # noqa: 
 
 
 def main(s):
+    jst_date_has_one_home(s)
     # EVERY TERM IS COMPLETE. A term with no sentence reaches a reader as a bare slug, and a term
     # missing from the table gets the fallback sentence, which then says the wrong thing confidently.
     for basis in dating.bases():
@@ -71,6 +72,15 @@ def main(s):
     s.eq(at.astimezone(dating.JST).date(), _dt.date(2026, 8, 15),
          "15:30 UTC on the 14th is the 15th in Tokyo")
     s.eq(at.date(), _dt.date(2026, 8, 14), "where UTC still calls it the 14th")
+
+
+def jst_date_has_one_home(s):
+    import datetime as _dt
+    s.eq(dating.jst_date("2026-07-30T15:00:00Z"), "2026-07-31", "15:00 UTC is the next day in Japan")
+    s.eq(dating.jst_date("2026-07-30T14:59:59Z"), "2026-07-30", "and a second earlier is not")
+    s.eq(dating.jst_date(_dt.date(2026, 7, 30)), "2026-07-30",
+         "a date read back from YAML passes through rather than raising")
+    s.eq(dating.jst_date(""), "", "and nothing stays nothing")
 
 
 if __name__ == "__main__":

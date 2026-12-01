@@ -19,6 +19,7 @@ Usage:  releases.py --works data/coverage/webcomics-works.yaml --out data/source
 """
 import argparse
 import datetime, json, pathlib, re, sys, time, urllib.error, urllib.request
+import http.client
 from collections import Counter
 
 import yaml
@@ -303,7 +304,10 @@ def main():
             continue
         # BELOW HTTP TOO. A connection reset during one handshake ended this whole adapter on
         # 2026-10-16, where a 404 costs one work; the same gap closed in webpages/releases.py.
-        except (urllib.error.URLError, OSError) as e:
+        # AND A PAGE THAT ARRIVED BROKEN. A truncated __NEXT_DATA__ raises JSONDecodeError, a
+        # ValueError, and a body cut short raises IncompleteRead, an HTTPException; neither is an
+        # OSError, and either ended the whole run with nothing written.
+        except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException) as e:
             failed.append((title, type(e).__name__))
             continue
         if not d:

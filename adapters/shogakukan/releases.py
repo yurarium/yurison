@@ -62,6 +62,9 @@ BADGE = {"無料": ["free"], "チケット": ["free-timed"], "黄色いCマー�
          "黄色いCマークと青いPマーク": ["purchase"]}
 
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import captures as _captures  # noqa: E402
+
 def get(url):
     """Plain fetch first. フラコミlike! serves the whole chapter list this way and rendering it would
     be a browser spent on markup already in hand."""
@@ -133,19 +136,29 @@ def emit(site, today, a):
     for w in site.get("works") or []:
         dom = get(w.get("url"))
         eps = chapters(dom, today) if dom else []
+        basis = "platform-stated"
         if not eps:
             dom = render(w.get("url"))
             eps = chapters(dom, today) if dom else []
             rendered += bool(eps)
+            basis = "rendered"
         if not eps:
             failed.append((w.get("work_title"), "no chapter rows on the page"))
             continue
+        # THE BASIS IS PER WORK, written on each chapter, which build.py reads before the file's.
+        # One field for the file labelled every work `rendered` if any one needed the browser.
         works.append({"work_title": w.get("work_title"), "author": authors(dom),
-                      "url": w.get("url"), "episodes": eps})
+                      "url": w.get("url"),
+                      "episodes": [dict(e, date_basis=basis) for e in eps]})
 
     if not works:
         print(f"{site['name'][:18]:20} no work resolved")
         return
+    # THE WORKS THIS RUN DID NOT REACH KEEP THEIR LAST ANSWER, each marked with the day it was read.
+    kept = _captures.carried_works(pathlib.Path(a.out) / f"{site['id']}.yaml",
+                                   {w["url"] for w in works},
+                                   wanted={w.get("url") for w in site.get("works") or []})
+    works += kept
 
     L = [f"# {site['name']} — chapters, authors and access from the work page.",
          "#",
@@ -168,14 +181,18 @@ def emit(site, today, a):
          "date_confidence: reported", "works:"]
     for w in works:
         L.append(f"  - work_title: {js(w['work_title'])}")
-        if w["author"]:
+        if w.get("author"):
             L.append(f"    author: {js(w['author'])}")
         L.append(f"    url: {js(w['url'])}")
+        if w.get("read"):
+            L.append(f"    read: {js(w['read'])}")
         L.append(f"    chapter_count: {len(w['episodes'])}")
         L.append("    chapters:")
         for e in w["episodes"]:
             L.append(f"      - title: {js(e['title'])}")
             L.append(f"        updated: {e['updated']}")
+            if e.get("date_basis"):
+                L.append(f"        date_basis: {e['date_basis']}")
             if e.get("access_modes"):
                 L.append(f"        access_modes: {js(e['access_modes'])}")
     L.append("")
@@ -183,7 +200,7 @@ def emit(site, today, a):
 
     n = sum(len(w["episodes"]) for w in works)
     acc = sum(1 for w in works for e in w["episodes"] if e.get("access_modes"))
-    au = sum(1 for w in works if w["author"])
+    au = sum(1 for w in works if w.get("author"))
     print(f"{site['name'][:18]:20} works={len(works)} chapters={n} access={acc} author={au}"
           f"{'  (rendered)' if rendered else ''}")
     for t, r in failed:

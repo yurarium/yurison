@@ -432,7 +432,9 @@ def carry_over(path, rows):
     if path.exists():
         old = yaml.safe_load(path.read_text()) or {}
         fresh = {w["url"] for w in rows if w.get("url")}
-        keep = [w for w in (old.get("works") or []) if w.get("url") not in fresh]
+        # EACH KEPT WORK SAYS WHEN IT WAS READ, so a carried row cannot pass for a fresh one.
+        keep = [dict(w, read=str(w.get("read") or old.get("retrieved") or ""))
+                for w in (old.get("works") or []) if w.get("url") not in fresh]
     return keep
 
 def js(v):
@@ -490,6 +492,33 @@ def stated_schedules(works):
     """`{url: stated_schedule}` for the captured works whose pages stated one."""
     return {w["url"]: w["stated_schedule"] for w in works
             if w.get("url") and w.get("stated_schedule")}
+
+
+def work_lines(w):
+    """One work as the capture writes it, whether this run rendered it or carried it."""
+    L = [f"  - work_title: {js(w.get('work_title', ''))}"]
+    if w.get("author"):
+        L.append(f"    author: {js(w['author'])}")
+    L.append(f"    url: {js(w.get('url', ''))}")
+    if w.get("read"):
+        L.append(f"    read: {js(w['read'])}")
+    if w.get("stated_schedule"):
+        L.append("    stated_schedule:")
+        for k2, v2 in sorted(w["stated_schedule"].items()):
+            L.append(f"      {k2}: {js(v2)}")
+    L.append(f"    chapter_count: {len(w['episodes'])}")
+    L.append("    chapters:")
+    for e in w["episodes"]:
+        L.append(f"      - title: {js(e.get('title', ''))}")
+        L.append(f"        updated: {e.get('updated')}")
+        if e.get("access_modes"):
+            L.append(f"        access_modes: {js(e['access_modes'])}")
+        if e.get("price"):
+            L.append(f"        access_note: {js('point price ' + e['price'])}")
+        elif e.get("access_note"):
+            L.append(f"        access_note: {js(e['access_note'])}")
+        L.append(f"        date_basis: {e.get('date_basis', 'rendered')}")
+    return L
 
 
 def main():
@@ -623,45 +652,16 @@ def main():
              f"publisher: {js(plat.get('publisher', ''))}", f"retrieved: {a.retrieved}",
              "record_type: web_work_chapters", "identification_mode: discovery-candidate",
              "date_basis: rendered", "date_confidence: reported", "works:"]
+        # ONE ROW WRITER FOR A FRESH WORK AND A CARRIED ONE. The carried branch was a second copy
+        # that left out `stated_schedule`, so one run in which a work was carried rather than
+        # re-rendered erased its stated cadence, the strongest evidence `due` has for it.
         for w in rows:
-            L.append(f"  - work_title: {js(w['work_title'])}")
-            if w.get("author"):
-                L.append(f"    author: {js(w['author'])}")
-            L.append(f"    url: {js(w['url'])}")
-            if w.get("stated_schedule"):
-                L.append("    stated_schedule:")
-                for k2, v2 in sorted(w["stated_schedule"].items()):
-                    L.append(f"      {k2}: {js(v2)}")
-            L.append(f"    chapter_count: {len(w['episodes'])}")
-            L.append("    chapters:")
-            for e in w["episodes"]:
-                L.append(f"      - title: {js(e['title'])}")
-                L.append(f"        updated: {e['updated']}")
-                if e.get("access_modes"):
-                    L.append(f"        access_modes: {js(e['access_modes'])}")
-                if e.get("price"):
-                    L.append(f"        access_note: {js('point price ' + e['price'])}")
-                elif e.get("access_note"):
-                    L.append(f"        access_note: {js(e['access_note'])}")
-                L.append("        date_basis: rendered")
+            L += work_lines(w)
         # Everything this run did not reach, written back unchanged. See carry_over.
         path = out / f"rendered-{plat['id']}.yaml"
         kept = carry_over(path, [{"url": w["url"]} for w in rows])
         for w in kept:
-            L.append(f"  - work_title: {js(w.get('work_title', ''))}")
-            if w.get("author"):
-                L.append(f"    author: {js(w['author'])}")
-            L.append(f"    url: {js(w.get('url', ''))}")
-            L.append(f"    chapter_count: {len(w.get('chapters') or [])}")
-            L.append("    chapters:")
-            for e in (w.get("chapters") or []):
-                L.append(f"      - title: {js(e.get('title', ''))}")
-                L.append(f"        updated: {e.get('updated')}")
-                if e.get("access_modes"):
-                    L.append(f"        access_modes: {js(e['access_modes'])}")
-                if e.get("access_note"):
-                    L.append(f"        access_note: {js(e['access_note'])}")
-                L.append(f"        date_basis: {e.get('date_basis', 'rendered')}")
+            L += work_lines(dict(w, episodes=w.get("chapters") or []))
         L.append("")
         path.write_text("\n".join(L))
         n = sum(len(w["episodes"]) for w in rows)

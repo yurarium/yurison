@@ -173,6 +173,11 @@ def confirm(row, cache):
     return shop.details(r.text), None
 
 
+def unanswered(row):
+    """Whether every query for this work failed: no hit, and no note but a failure."""
+    return not row["hits"] and all("query failed" in str(n) for n in row["notes"])
+
+
 def silenced(rows):
     """How many works the shop refused to answer at all, which is what the ceiling counts.
 
@@ -327,7 +332,11 @@ def main(argv=None):
         best = ", ".join(sorted({h["agreement"] for h in hits})) or "nothing stocked"
         print(f"  {str(w.get('work'))[:26]:28} {best}")
 
-    answered = sum(1 for r in rows if r["hits"] or r["notes"])
+    # A NOTE THAT A QUERY FAILED IS NOT AN ANSWER. Any note counted, so a run with the network
+    # down passed this floor and wrote every work as answered, and `held` kept each of them out
+    # of every later run. Only a hit or the shop's own "nothing" counts here, and a row whose
+    # every query failed is left out of the file so the next run asks it again.
+    answered = sum(1 for r in rows if not unanswered(r))
     if todo and answered < len(todo) * FLOOR:
         sys.exit(f"HEALTH: {answered} of {len(todo)} works produced neither a hit nor a reason "
                  f"(under the {FLOOR:.0%} floor). That is a run that stopped and not a shop with "
@@ -338,6 +347,8 @@ def main(argv=None):
                  f"(over the {SILENCE_CEILING:.0%} ceiling). This shop says 'no results' with a "
                  "404, so a run being refused looks exactly like a shop with no stock. Refusing "
                  "to write.")
+
+    rows = [r for r in rows if not unanswered(r)]
 
     doc.setdefault("source", "bookwalker.jp")
     doc.setdefault("role", "print-edition-discovery")

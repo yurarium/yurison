@@ -53,6 +53,9 @@ PAUSE = 1.5
 MIN_WORKS = 20
 
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import captures as _captures  # noqa: E402
+
 def fetch(cid, cache, max_age_days=1):
     f = cache / f"{cid}.html"
     if f.exists() and (time.time() - f.stat().st_mtime) / 86400 < max_age_days:
@@ -323,6 +326,13 @@ def main():
         sys.exit(f"HEALTH: resolved {len(works)} works (< {MIN_WORKS}). The meta_info markup may "
                  "have changed. Refusing to write.")
 
+    # THE WORKS THIS RUN DID NOT REACH KEEP THEIR LAST ANSWER, each marked with the day it was read.
+    kept = _captures.carried_works(out / "nicovideo.yaml", {w["comic_id"] for w in works},
+                                   key="comic_id", wanted=set(targets),
+                                   rename=(("work_title", "title"),))
+    resolved = len(works)
+    works += kept
+
     L = ["# ニコニコ漫画 work-level update dates, read from div.meta_info on each work page.",
          "#",
          "# WORK level, not chapter level: the platform states that the work updated on a date, and",
@@ -335,12 +345,12 @@ def main():
          f"retrieved: {a.retrieved}", "record_type: work_update_dates",
          "identification_mode: discovery-candidate",
          "granularity: work",
-         f"works_resolved: {len(works)}", "works:"]
+         f"works_resolved: {resolved}", f"works_carried: {len(kept)}", "works:"]
     for w in sorted(works, key=lambda w: w["updated"], reverse=True):
         L.append(f"  - work_title: {js(w['title'])}")
         for k in ("author", "url", "comic_id", "updated", "started", "episode_count",
                   "free_episodes", "app_only_route", "format", "channel", "channel_slug",
-                  "latest_episode", "latest_episode_url"):
+                  "latest_episode", "latest_episode_url", "read"):
             if w.get(k) not in (None, ""):
                 L.append(f"    {k}: {js(w[k])}")
     L.append("")
@@ -350,7 +360,8 @@ def main():
     started = sum(1 for w in works if w.get("started"))
     freed = sum(1 for w in works if w.get("free_episodes"))
     print(f"works targeted : {len(targets)}")
-    print(f"works resolved : {len(works)}  ({dated} dated, {started} with a start date)")
+    print(f"works resolved : {resolved}  ({dated} dated, {started} with a start date); "
+          f"{len(kept)} carried from their last read")
     print(f"free-episode counts stated : {freed}")
     if failed:
         print(f"failed         : {len(failed)}  {Counter(r for _, r in failed).most_common(3)}")

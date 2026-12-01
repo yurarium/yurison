@@ -166,3 +166,27 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 def today():
     """The date it is in Japan, which is the date this corpus is keeping."""
     return datetime.datetime.now(JST).date()
+
+
+def jst_date(stamp):
+    """The date a Japanese platform considers a timestamp to fall on, as `YYYY-MM-DD`.
+
+    Atom <updated> is UTC. 少年ジャンプ+ and サンデーうぇぶり publish at 15:00Z, which is midnight JST
+    the NEXT day, so taking the first ten characters dated every one of their chapters a day early:
+    春雷卓球's page prints 2026年07月31日 against a stamp of 2026-07-30T15:00:00Z, and the series
+    updates 毎週金曜, the 31st being the Friday. コミックDAYS stamps 03:00Z and 一迅プラス 02:00Z,
+    both mid-morning JST and unaffected, which is why it survived.
+
+    ONE COPY. There were three, in build.py and both GigaViewer adapters, and they had already
+    drifted: one called `.strip()` on its argument and raised on a date read back from YAML.
+
+    A bare date, or a date object, passes through as its date; only a real timestamp is converted.
+    """
+    s = str(stamp or "").strip()
+    if len(s) <= 10 or "T" not in s:
+        return s[:10]
+    try:
+        d = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return s[:10]
+    return d.astimezone(JST).date().isoformat() if d.tzinfo else s[:10]

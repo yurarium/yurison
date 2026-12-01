@@ -166,6 +166,10 @@ def main(s):
                                      "title query answered nothing"]}
     answered = {"hits": [], "notes": ["author query returned no title this database recognises"]}
     s.eq(capture.silenced([refused, refused]), 2, "a shop that refused every query is counted")
+    down = {"hits": [], "notes": ["author query failed: URLError", "title query failed: URLError"]}
+    s.check(capture.unanswered(down), "a work whose every query failed was not answered")
+    s.check(not capture.unanswered({"hits": [], "notes": ["author query answered nothing"]}),
+            "while one the shop answered with nothing was")
     s.eq(capture.silenced([answered, answered]), 0,
          "a shop that answered and named something else is not, because it answered")
     s.eq(capture.silenced([{"hits": [{"agreement": "creator"}], "notes": []}]), 0,

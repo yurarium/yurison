@@ -15,6 +15,7 @@ COVERS = ["adapters/captures.py"]
 
 
 def main(s):
+    unreached_works_are_carried(s)
     one_shape_and_a_copy(s)
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
@@ -92,6 +93,28 @@ def one_shape_and_a_copy(s):
              "a cold and a warm cache give the same type")
         cold["works"].append("edited")
         s.eq(captures.load(f, root=side)["works"], [], "and editing one result changes no other")
+
+
+def unreached_works_are_carried(s):
+    """A work this run did not answer keeps its last rows, marked with the day they were read."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / "p.yaml"
+        f.write_text("retrieved: 2026-11-30\nworks:\n"
+                     "  - work_title: A\n    url: https://x/a\n    chapters: [{title: 1}]\n"
+                     "  - work_title: B\n    url: https://x/b\n    chapters: []\n"
+                     "  - work_title: C\n    url: https://x/c\n    read: '2026-10-01'\n")
+        captures._MEMO.clear()
+        got = captures.carried_works(f, done={"https://x/a"}, wanted={"https://x/a", "https://x/c"})
+        s.eq([w["url"] for w in got], ["https://x/c"],
+             "an answered work is replaced and an untargeted one is let go")
+        s.eq(got[0]["read"], "2026-10-01", "a carried work keeps the day it was really read")
+        captures._MEMO.clear()
+        got = captures.carried_works(f, done=set())
+        s.eq([(w["url"], w["read"]) for w in got][:2],
+             [("https://x/a", "2026-11-30"), ("https://x/b", "2026-11-30")],
+             "and a work with no `read` takes the file's last `retrieved`")
+        s.eq(got[0]["episodes"], [{"title": 1}], "with its chapters under the writer's own name")
 
 
 if __name__ == "__main__":

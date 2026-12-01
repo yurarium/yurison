@@ -25,16 +25,6 @@ import argparse, datetime, json, pathlib, re, sys, time, urllib.error, urllib.re
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
 
-def jst_date(stamp):
-    """The date a Japanese platform considers a UTC timestamp to fall on."""
-    s = str(stamp or "").strip()
-    if len(s) <= 10 or "T" not in s:
-        return s[:10]
-    try:
-        d = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
-    except ValueError:
-        return s[:10]
-    return d.astimezone(JST).date().isoformat() if d.tzinfo else s[:10]
 import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
@@ -45,6 +35,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import population as _population                                             # noqa: E402
 from facts import serialisation as _ser                                      # noqa: E402
+from facts import dating as _dating                                          # noqa: E402
+#: `facts/dating` owns this; the name is kept for callers that ask this module.
+jst_date = _dating.jst_date
 import series_feeds                                                          # noqa: E402
 
 UA = "yurarium/0.1 (bibliographic database; +https://yurarium.github.io/)"
@@ -304,7 +297,18 @@ def main():
                 totals["skipped (no series pages)"] += 1
                 continue
             for sp in p["series_pages"]:
-                html, cached = get(sp["url"], cache, a.force)
+                # ONE PLATFORM'S LISTING FAILING DEGRADES THAT PLATFORM, as the feed fetch below
+                # already says. This fetch had no guard, and ichicomi is first in platforms.yaml,
+                # so one 503 on its listing raised out of main() and no platform was written.
+                try:
+                    html, cached = get(sp["url"], cache, a.force)
+                except OSError as e:
+                    print(f"HEALTH: {p['id']} — series listing {sp['url']} unreachable "
+                          f"({type(e).__name__}: {e}). Writing nothing for this platform.",
+                          file=sys.stderr)
+                    totals["degraded"] += 1
+                    series = None
+                    break
                 found = yuri_series(html, p["yuri_genre"], sp.get("label", ""))
                 if not found:
                     print(f"HEALTH: {p['id']} — no yuri series found at {sp['url']}. "

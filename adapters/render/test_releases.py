@@ -15,6 +15,7 @@ import releases as rd
 
 
 def main(s):
+    a_carried_work_keeps_its_schedule(s)
     scheduled(s)
     # A REFUSAL RENDERS TOO, and a page that does not name the work is not a reading of it.
     s.check(not rd.names_work("<html><body><h1>403 ERROR</h1>The request could not be satisfied."
@@ -296,6 +297,15 @@ def scheduled(s):
             rd.CHROME = browser
     s.eq(rd.stated_schedules([{"url": "u", "stated_schedule": {"cadence": "毎週火曜"}}, {"url": "v"}]),
          {"u": {"cadence": "毎週火曜"}}, "a page's stated schedule is carried from the last capture")
+
+
+def a_carried_work_keeps_its_schedule(s):
+    """The carried branch wrote no stated_schedule, so one carried run erased a work's cadence."""
+    w = {"work_title": "W", "url": "https://x/w", "read": "2026-11-30",
+          "stated_schedule": {"cadence": "毎週金曜"}, "chapters": [{"title": "1", "updated": "2026-11-28"}]}
+    text = "\n".join(rd.work_lines(dict(w, episodes=w["chapters"])))
+    s.check("stated_schedule:" in text and "毎週金曜" in text, "a carried work keeps its stated schedule")
+    s.check("read: " in text, "and says when it was read")
 
 
 if __name__ == "__main__":

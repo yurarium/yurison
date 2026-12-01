@@ -48,6 +48,9 @@ PERIOD = re.compile(r"(\d{4})[./](\d{1,2})[./](\d{1,2})\s*[〜~-]\s*(?:(\d{4})[.
 MIN_WORKS = 3
 
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import captures as _captures  # noqa: E402
+
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
@@ -146,6 +149,11 @@ def main():
 
     if len(works) < MIN_WORKS:
         sys.exit(f"only {len(works)} works resolved (minimum {MIN_WORKS}); not writing")
+    # THE WORKS THIS RUN DID NOT REACH KEEP THEIR LAST ANSWER, each marked with the day it was read.
+    kept = _captures.carried_works(pathlib.Path(a.out) / f"{PLATFORM}.yaml",
+                                   {w["url"] for w in works},
+                                   wanted={w.get("url") for w in spec.get("works") or []})
+    works += kept
 
     L = ["# ガンガンONLINE — chapters, dates, author and access from the page's own embedded state.",
          "#",
@@ -166,9 +174,11 @@ def main():
          "date_basis: platform-stated", "date_confidence: reported", "works:"]
     for w in works:
         L.append(f"  - work_title: {js(w['work_title'])}")
-        if w["author"]:
+        if w.get("author"):
             L.append(f"    author: {js(w['author'])}")
         L.append(f"    url: {js(w['url'])}")
+        if w.get("read"):
+            L.append(f"    read: {js(w['read'])}")
         if w.get("stated_schedule"):
             L.append("    stated_schedule:")
             for k2, v2 in sorted(w["stated_schedule"].items()):
@@ -187,7 +197,8 @@ def main():
     free = sum(1 for w in works for e in w["episodes"] if e["access_modes"] == ["free"])
     print(f"works resolved  : {len(works)}")
     print(f"chapters        : {n}  ({free} free, {n - free} purchase)")
-    print(f"with author     : {sum(1 for w in works if w['author'])}")
+    print(f"with author     : {sum(1 for w in works if w.get('author'))}; "
+          f"{len(kept)} carried from their last read")
     if no_state:
         print(f"no page state   : {len(no_state)}  {no_state[:4]}")
     if empty:

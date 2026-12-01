@@ -54,7 +54,6 @@ from thin import evidence as E  # noqa: E402
 from thin import sources  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SERIES = ROOT / "data/build/series.json"
 ANTENNA = ROOT / "data/coverage/webcomics-works.yaml"
 KADOKOMI = ROOT / "data/source/kadokomi/catalogue.yaml"
 BW_CAPTURE = ROOT / "data/queue/bookwalker-yuri.yaml"
@@ -93,7 +92,10 @@ def load():
     import sys as _s
     _s.path.insert(0, str(ROOT / "adapters"))
     import population
-    rows = population.series(SERIES if SERIES.exists() else None)
+    # THE STORE, unless a caller names a file. A series.json left by an old local build was read in
+    # preference whenever it existed, so this assembled evidence against rows weeks out of date
+    # and said nothing; the store is what §13 made the one compiled form.
+    rows = population.series(None)
     antenna = {key(c["title"]) for c in (yaml.safe_load(ANTENNA.read_text())["candidates"])}
     cat = yaml.safe_load(KADOKOMI.read_text())
     tagged = {w["code"] for w in cat["works"]}

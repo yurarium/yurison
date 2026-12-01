@@ -92,6 +92,37 @@ def load(path, root=None):
     return copy.deepcopy(doc)
 
 
+def carried_works(path, done, key="url", wanted=None, section="works",
+                  rename=(("chapters", "episodes"),)):
+    """The works a capture's last run wrote that this run did not answer, each with `read`.
+
+    A PASS KEEPS WHAT IT DID NOT LOOK AT. Six adapters rewrote their file from the works one run
+    reached, so a DNS blip that let 21 of 377 ニコニコ works through cut the file from 501 works to
+    21 and exited 0. Five others carried their unreached works forward, each with its own copy of
+    this; these use one.
+
+    `done` holds the keys this run answered; `wanted`, where given, the keys it was asked about,
+    so a work no longer targeted is let go. Each kept work carries `read`, the day its rows were
+    last read, so a carried row cannot pass for a fresh one. `rename` maps a field as the file
+    spells it to the name the adapter's writer reads.
+    """
+    doc = load(path)
+    prior = str(doc.get("retrieved") or "")
+    out = []
+    for w in doc.get(section) or []:
+        k = str(w.get(key) or "")
+        if not k or k in {str(x) for x in done} or (wanted is not None
+                                                    and k not in {str(x) for x in wanted}):
+            continue
+        w = dict(w)
+        for was, now in rename:
+            if was in w:
+                w[now] = w.pop(was)
+        w["read"] = str(w.get("read") or prior)
+        out.append(w)
+    return out
+
+
 def sweep(root=None, keep=40):
     """Drop the oldest sidecars past `keep`, so a directory of them cannot grow without bound."""
     d = pathlib.Path(root or cache_root())

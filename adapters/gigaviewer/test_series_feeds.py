@@ -15,6 +15,7 @@ import series_feeds as sf
 
 
 def main(s):
+    an_unanswered_probe_is_not_a_no(s)
     # ── two real feeds ────────────────────────────────────────────────────────────────────────
     #
     # Both come out of the series-feed cache with their addresses and retrieval dates recorded.
@@ -198,6 +199,28 @@ def main(s):
          "a page's own id is kept, and a series not running says nothing")
     s.eq(sf.page_facts(data.replace("N", "1"))["ongoing"], True,
          "and a series the platform says is running is recorded as running")
+
+def an_unanswered_probe_is_not_a_no(s):
+    """A probe that failed leaves the paid chapters with no access, rather than calling them paid."""
+    def eps():
+        return [{"url": "https://x/3"}, {"url": "https://x/2"}, {"url": "https://x/1"}]
+    got = eps()
+    unanswered = []
+
+    def ticketed(url):
+        if url == "https://x/3":
+            unanswered.append(url)
+            return None
+        return True
+    sf.assign_access(got, {"https://x/1"}, ticketed, lambda u: None, unanswered)
+    s.eq([e.get("access_modes") for e in got], [None, None, ["free"]],
+         "a failed probe leaves the paid chapters unstated, and the free one stays free")
+
+    got, unanswered = eps(), []
+    sf.assign_access(got, {"https://x/1"}, lambda u: True, lambda u: None, unanswered)
+    s.eq([e.get("access_modes") for e in got], [["free-timed"], ["free-timed"], ["free"]],
+         "while answered probes still decide them")
+
 
 if __name__ == "__main__":
     sys.exit(testkit.run(main, "series_feeds"))

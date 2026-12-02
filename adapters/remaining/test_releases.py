@@ -237,8 +237,10 @@ def a_failed_read_keeps_the_last_one(s):
             "a chapter dated by the reading stays marked as one")
     s.eq(rm.carried(d / "absent.yaml", ["http://x.jp/fails"]), [], "no file means nothing to carry")
     (d / "unmarked.yaml").write_text((d / "remaining.yaml").read_text().replace("    named: true\n", ""))
-    s.eq(rm.carried(d / "unmarked.yaml", ["http://x.jp/fails"]), [],
-         "and a row read off a page without asking it for the work's name is not carried")
+    got = rm.carried(d / "unmarked.yaml", ["http://x.jp/fails"])
+    s.eq([(r["work_title"], r.get("named")) for r in got], [("失敗する作品", None)],
+         "a row read off a page without asking it for the work's name is carried, unmarked, so a "
+         "person decides whether it was the work's page (REQUIREMENTS §4)")
 
     # THROUGH THE WRITER: a run where every page fails still holds the failed target, and says when.
     (d / "targets.yaml").write_text('works:\n  - title: "失敗する作品"\n    url: "http://x.jp/fails"\n')
@@ -327,9 +329,10 @@ def a_page_that_does_not_name_the_work_is_not_read(s):
         rm.fetch, rm.render, sys.argv = real
     doc = yaml.safe_load((d / "remaining.yaml").read_text())
     got = {w["work_title"]: w for w in doc["works"]}
-    s.check("宙-CHUU-" not in got,
-            "a page that does not name the work is not read, and a last reading never checked for "
-            "the work's name is not kept for it")
+    s.eq([(c["title"], got.get("宙-CHUU-", {}).get("named")) for c in
+          got.get("宙-CHUU-", {}).get("chapters") or []], [("第1話", None)],
+         "a page that does not name the work is not read; its last reading, never checked for the "
+         "work's name, is kept unmarked for a person to judge")
     s.eq([(c["title"], str(c["updated"])) for c in got.get("消えた作品", {}).get("chapters") or []],
          [("第1話", "2026-08-01")],
          "a page saying the work is gone is one sighting, which a maintenance page also gives, so "
@@ -345,7 +348,8 @@ def a_page_that_does_not_name_the_work_is_not_read(s):
     s.check("manga-one.com/?from_redirect=true" in said.getvalue(),
             "the run says where the address went")
 
-    # A RUN THAT READS NOTHING STILL LETS GO. Only 宙-CHUU- asked, and its old row must leave.
+    # A RUN THAT READS NOTHING STILL REWRITES THE FILE. Only 宙-CHUU- is asked, so the rows of the
+    # two works no longer targeted leave, and 宙-CHUU-'s unread row stays.
     (d / "targets.yaml").write_text(f'works:\n  - title: "宙-CHUU-"\n    url: "{ura}"\n')
     (d / "remaining.yaml").write_text("\n".join(old + [""]))
     rm.fetch = lambda u: fetched.get(u, ("", u))
@@ -357,8 +361,24 @@ def a_page_that_does_not_name_the_work_is_not_read(s):
             rm.main()
     finally:
         rm.fetch, rm.render, sys.argv = real
+    s.eq([w["work_title"] for w in yaml.safe_load((d / "remaining.yaml").read_text())["works"]],
+         ["宙-CHUU-"], "a run that reached nothing rewrites the file without the rows it let go")
+
+    # AND A RUN WITH NO ROW TO WRITE AT ALL still rewrites the file. Its one target is new, so there
+    # is no old reading to carry, and every row the file held is for a work no longer asked.
+    (d / "targets.yaml").write_text('works:\n  - title: "新しい作品"\n    url: "http://x.jp/new"\n')
+    (d / "remaining.yaml").write_text("\n".join(old + [""]))
+    rm.fetch = lambda u: ("", u)
+    rm.render = lambda u, c: ""
+    sys.argv = ["releases.py", "--works", str(d / "targets.yaml"), "--out", str(d),
+                "--cache", str(d / "cache"), "--retrieved", "2026-12-02"]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            rm.main()
+    finally:
+        rm.fetch, rm.render, sys.argv = real
     s.eq(yaml.safe_load((d / "remaining.yaml").read_text())["works"], [],
-         "a run that reached nothing rewrites the file without the row it let go")
+         "a run that reached nothing and carried nothing writes the file empty")
 
     # BUT A SHELL POINTING AT THE FRONT PAGE IS NOT A STATEMENT. A single-page app's first
     # response links the site's root before it draws; with the render come back empty that shell

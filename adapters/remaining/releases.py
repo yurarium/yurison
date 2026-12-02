@@ -396,11 +396,10 @@ def carried(path, urls):
     for w in old.get("works") or []:
         if w.get("url") not in urls:
             continue
-        if w.get("route") in PAGE_ROUTES and w.get("named") is not True:
-            # ONLY A READING OF THE WORK'S OWN PAGE IS KEPT. A row read off a page before
-            # `names_work` was asked may be a reading of some other page, as 宙-CHUU-'s was, and
-            # carrying it would keep that reading for as long as the page went on failing.
-            continue
+        # A READING NEVER CHECKED FOR THE WORK'S NAME IS KEPT AND LEFT UNMARKED. It may be a
+        # reading of some other page, as 宙-CHUU-'s was, and it may be the only record of a work
+        # whose page has gone. Which it is, REQUIREMENTS §4 leaves to a person: the row is carried
+        # without `named`, and check.py's `a page read for a work named it` names it at check-in.
         eps = []
         for c in w.get("chapters") or []:
             e = {k: v for k, v in c.items() if k != "date_basis"}
@@ -495,8 +494,9 @@ def main():
                 page = rh
         if eps and route in PAGE_ROUTES and not names_work(page, w.get("title")):
             # A PAGE THAT DOES NOT NAME THE WORK IS NOT A READING OF IT (see
-            # `sent_to_a_front_page`). It is a failure to read, carried as any other is, and only a
-            # reading that was itself checked for the work's name is carried (see `carried`).
+            # `sent_to_a_front_page`). It is a failure to read, and the work's last reading is
+            # carried as on any other; one never checked for the work's name is carried unmarked,
+            # for check.py to name at check-in (see `carried`).
             # NOT LET GO ON ONE SIGHTING, even of a page saying the work is gone: one night's
             # maintenance page says the same, and net.py holds that only a run of such answers is
             # evidence. This route counts no run, so a work gone for good is carried, under its

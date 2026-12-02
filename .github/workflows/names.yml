@@ -27,6 +27,9 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
+          # ENOUGH HISTORY FOR `persistence.py --fetch` to find the store this tree descends from;
+          # see the same setting in gate.yml.
+          fetch-depth: 200
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -62,9 +65,26 @@ jobs:
           limit: ${{ vars.NAMING_LIMIT || '12' }}
           claude-version: ${{ vars.CLAUDE_CODE_VERSION || 'latest' }}
 
+      # NO WORK LEAVES WITHOUT A RULING, here as in update.yml: this run publishes a store too, and
+      # the next run compares with whichever store was published last. A loss, or a comparison that
+      # could not be made, holds the publish (PERSISTENCE-PLAN step 1).
+      - name: Fetch the last published store
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 adapters/relational/persistence.py --fetch
+
+      - name: No work leaves without a ruling
+        id: persist
+        continue-on-error: true
+        run: |
+          python3 adapters/relational/persistence.py --check \
+            || { echo "::warning::a work the last published store held is not answered for, or no comparison could be made; this run does not publish"; exit 1; }
+
       - name: Publish the store with the names in it
         id: publish
-        if: steps.naming.outputs.pushed == 'yes' && steps.naming.outputs.outcome == 'committed' && steps.store.outputs.have == 'yes'
+        if: steps.naming.outputs.pushed == 'yes' && steps.naming.outputs.outcome == 'committed' && steps.store.outputs.have == 'yes' && steps.persist.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

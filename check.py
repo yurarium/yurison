@@ -609,6 +609,27 @@ def inv_a_withdrawn_source_stays_withdrawn(ctx):
             for f, here in ctx.get("withdrawn") or [] if here]
 
 
+def inv_no_work_leaves_without_a_ruling(ctx):
+    """Every work the last published store answered for is answered for by this one.
+
+    REQUIREMENTS §4: a work leaves only by a takedown a person writes. `build.py` held that by
+    refusing to shrink, comparing a count with a file the build no longer writes, so it compared
+    nothing; and a count hides a loss on any day a work arrives. w03443 led nowhere for four weeks.
+    This asks of each identifier, through `adapters/relational/persistence.py`: still held,
+    forwarded to a work that is, or taken out by a scope ruling. The baseline is the last
+    published store, fetched by `adapters/relational/persistence.py --fetch`; with none the check
+    fails, since a comparison that was not made has not passed.
+    fallback: none at check-in, where a person can answer it. The update run reports the loss and
+    publishes without the work, until PERSISTENCE-PLAN step 6 carries it forward.
+    """
+    if ctx.get("persistence_error"):
+        return [ctx["persistence_error"]]
+    return [f"{wid} {title} was in the last published store and nothing answers for it now: no "
+            f"work, no merge and no scope ruling. If the published store is newer than this tree, "
+            f"pull first; otherwise merge it, rule it out of scope, or restore what dropped it"
+            for wid, title in ctx.get("persistence_lost") or []]
+
+
 def inv_a_page_read_for_a_work_named_it(ctx):
     """Every row the remaining route read off a work's own page says the page named the work.
 
@@ -2136,6 +2157,7 @@ INVARIANTS = [
     ("a withdrawn source stays withdrawn", inv_a_withdrawn_source_stays_withdrawn),
     ("a disabled platform leaves no output", inv_a_disabled_platform_leaves_no_output),
     ("a page read for a work named it", inv_a_page_read_for_a_work_named_it),
+    ("no work leaves without a ruling", inv_no_work_leaves_without_a_ruling),
     ("content flags are accounted for", inv_content_flags_are_accounted_for),
     ("scope rulings are accounted for", inv_scope_rulings_are_accounted_for),
     ("state agrees with its own date", inv_state_agrees_with_its_own_date),
@@ -5280,6 +5302,9 @@ def context():
         # bytes nobody has re-serialised on the way in.
         "fixtures": _fixture_files(),
         "disabled_outputs": _disabled_outputs(),
+        # WHAT THE LAST PUBLISHED STORE HELD THAT THIS ONE DOES NOT ANSWER FOR, or why it could not
+        # be asked. Computed here so a canary can plant a loss.
+        **_persistence_ctx(),
         # THE ROUTES THAT READ A WORK'S OWN PAGE, as the adapter that marks their rows names them.
         "page_routes": _page_routes(),
         # THE REMAINING ROUTE'S ROWS, each with its file, so a canary can plant one.
@@ -5289,6 +5314,20 @@ def context():
                       (_yaml(ROOT / "data" / "coverage" / "withdrawn-sources.yaml", {}) or {})
                       .get("sources") or [] if w.get("file")],
     }
+
+
+def _persistence_ctx():
+    """`{"persistence_lost": [(id, title)], "persistence_error": str or None}`."""
+    sys.path.insert(0, str(ROOT / "adapters" / "relational"))
+    import persistence
+    # ANY FAILURE TO READ IS A FAILED CHECK AND NOT A CRASHED GATE. A baseline in yesterday's schema
+    # or a corrupt download raises a sqlite error, and letting it out of `context()` stopped every
+    # other check and, in the update run, the commit and the publish after them.
+    try:
+        return {"persistence_lost": persistence.check(), "persistence_error": None}
+    except Exception as e:                                              # noqa: BLE001
+        return {"persistence_lost": [],
+                "persistence_error": f"no comparison was made: {type(e).__name__}: {e}"}
 
 
 def _page_readings():
@@ -5663,6 +5702,9 @@ def self_test():
              names_shipped=dict(c.get("names_shipped") or {}, titles=dict(
                  (c.get("names_shipped") or {}).get("titles") or {},
                  **{"カナリア:歌": {"en": "CANARY SONG", "basis": "official-jp"}})))), 1),
+        ("no work leaves without a ruling", inv_no_work_leaves_without_a_ruling,
+         lambda c: c.update(persistence_lost=list(c.get("persistence_lost") or [])
+                            + [("w99999", "カナリア")])),
         ("a page read for a work named it", inv_a_page_read_for_a_work_named_it,
          lambda c: c.update(page_readings=list(c.get("page_readings") or []) + [
              ("CANARY.yaml", {"work_title": "宙-CHUU-", "url": "https://urasunday.com/title/2087",
@@ -6331,6 +6373,11 @@ def _input_keys():
     # unchanged inputs without reading the rows the build had just written.
     import relational as _relational
     build += [_relational.DB] if _relational.DB.exists() else []
+    # AND THE LAST PUBLISHED STORE, which `no work leaves without a ruling` compares against. It is
+    # a fetched copy under data/cache, which git ignores, so fetching a newer one moved nothing.
+    sys.path.insert(0, str(ROOT / "adapters" / "relational"))
+    import persistence as _persistence
+    build += [_persistence.BASELINE] if _persistence.BASELINE.exists() else []
     # NO `site` KEY ANY MORE, §11. It hashed the other repository so a check reading the deployed
     # tree would be re-run when that tree moved, and no check reads it: what a reader is shown is
     # checked where it is rendered. An empty digest is kept rather than the key removed, because

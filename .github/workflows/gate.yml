@@ -32,7 +32,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # ENOUGH HISTORY TO FIND THE STORE THIS TREE DESCENDS FROM, so `persistence.py --fetch` can
+      # tell which published store to compare with. A one-commit clone cannot say, and judging an
+      # older tree against a newer store reads every work minted since as lost. About fourteen
+      # commits land a day, so 200 reaches two weeks back; past that the check fails and says so.
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 200
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -73,6 +79,18 @@ jobs:
       # `PRAGMA foreign_keys = ON` and quarantine OFF, so a row the schema will not admit fails the
       # job, which is the whole of what this step asked for. What is lost is the SECOND, independent
       # load from the emitted files, and that comparison stopped existing when the files did.
+
+      # THE LAST PUBLISHED STORE, which `no work leaves without a ruling` compares this build with
+      # (PERSISTENCE-PLAN step 1). Fetched rather than skipped: with no baseline the check fails,
+      # because a comparison that was not made has not passed.
+      - name: Fetch the last published store
+        timeout-minutes: 8
+        # A FAILED FETCH IS REPORTED BY THE CHECK THAT NEEDED IT, which fails saying no comparison
+        # was made. Stopping here skipped the tests and the gate and left only a traceback.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 adapters/relational/persistence.py --fetch
 
       - name: Invariants and budgets, reported so the status page has them
         run: python3 check.py --runtime

@@ -4160,23 +4160,9 @@ def main():
             warnings.append(wid)
         works.append(w)
 
-    # Append-and-mark (§4): the build never shrinks silently.
-    #
-    # A TAKEDOWN IS NOT THE ONLY WAY A RECORD CAN GO, and §4 did not anticipate the other one. A
-    # work leaves this database only by takedown, and that stands. What also happens is that the
-    # pipeline WRITES A RECORD IT SHOULD NOT HAVE: the BOOK☆WALKER ingest read 93 titles with the
-    # publisher's own imprint still bracketed on the end, so 93 works we already held entered a
-    # second time under a name nobody uses. Removing those is not a deletion of a work, it is the
-    # retraction of a record that was never valid, and the work stays in the corpus throughout.
-    #
-    # The guard cannot tell those apart and should not try. It asks for the reason in writing, the
-    # same discipline a takedown gets, in data/corrections.yaml.
-    #
-    # AND A SCOPE RULING IS THAT REASON IN WRITING. `data/scope.yaml` names the work, the clause of
-    # DEFINITIONS §6 it fails and the publisher's own page that says so, which is more than a
-    # corrections entry carries. Allowing the fall here rather than asking for the same fall to be
-    # recorded twice keeps one register, so a ruling withdrawn later takes its allowance with it
-    # instead of leaving a stale number authorising a shrink nobody asked for.
+    # Append-and-mark (§4) is checked by identifier against the last published store, in
+    # `adapters/relational/persistence.py` and the gate's `no work leaves without a ruling`. A count
+    # compared with `works.json` stood here and never ran: the build writes that file only when asked.
     out = pathlib.Path(a.out)
     # PRINTED EVERY RUN AND NOT ONLY ON THE RUN THAT DROPS THEM. A line that appears once, on the
     # build where the count falls, and never again is how a refusal becomes invisible the day after
@@ -4184,23 +4170,6 @@ def main():
     if refused_ids:
         print(f"out of scope    : {len(refused_ids)} record(s) refused by data/scope.yaml "
               f"(DEFINITIONS §6): {', '.join(refused_ids)}")
-    prev = out / "works.json"
-    if prev.exists():
-        before = len(json.loads(prev.read_text())["works"])
-        if len(works) < before:
-            allowed = len(refused_ids)
-            _cor = pathlib.Path("data/corrections.yaml")
-            if _cor.exists():
-                _cdoc = yaml.safe_load(_cor.read_text()) or {}
-                for _fix in (_cdoc.get("corrections") or []):
-                    if str(_fix.get("build_baseline")) == str(before):
-                        allowed += int(_fix.get("records") or 0)
-                        print(f"correction: {allowed} record(s) retracted, {_fix.get('why')}")
-            if before - len(works) > allowed:
-                errors.append(
-                    f"record count fell {before} -> {len(works)}; a fall needs a takedown record "
-                    f"(§4) or an entry in data/corrections.yaml naming the baseline, the count and "
-                    f"why. Refusing to write.")
 
     if errors:
         print(f"BUILD FAILED — {len(errors)} validation error(s):", file=sys.stderr)

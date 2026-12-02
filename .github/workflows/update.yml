@@ -113,7 +113,11 @@ jobs:
       # planned time it ran for has been covered.
       - name: Record the start
         run: echo "RUN_STARTED=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" >> "$GITHUB_ENV"
+      # ENOUGH HISTORY FOR `persistence.py --fetch` to find the store this tree descends from; see
+      # the same setting in gate.yml.
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 200
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -302,6 +306,16 @@ jobs:
       # ── Stage D — compile. This one is allowed to fail the run. ───────────────────────────────
       - name: Compile
         run: python3 build.py --unattended
+
+      # THE LAST PUBLISHED STORE, which `no work leaves without a ruling` compares this build with
+      # (PERSISTENCE-PLAN step 1). Fetched rather than skipped: with no baseline the check fails,
+      # because a comparison that was not made has not passed.
+      - name: Fetch the last published store
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 adapters/relational/persistence.py --fetch
+        continue-on-error: true
 
       # ── WHAT THE COMPILED DATABASE IS MISSING, which only a compile can say ────────────────
       #
@@ -628,8 +642,23 @@ jobs:
       # A RELEASE ASSET RATHER THAN A COMMIT. 30 MB of binary per run would be a gigabyte of git
       # history a year, and a release asset never enters it at all. `GITHUB_TOKEN` is enough
       # because the release is on this repository; no cross-repository credential exists any more.
+      # NO WORK LEAVES WITHOUT A RULING (REQUIREMENTS §4, PERSISTENCE-PLAN step 1). Every work the
+      # last published store answered for must still be held, forwarded or ruled out.
+      # A LOSS HOLDS THE PUBLISH. The next run compares with the store this one publishes, so a store
+      # published without the work would make the loss invisible from tomorrow on: reported once and
+      # accepted for good, as w03443 was. The owner ruled on 2026-12-02 that a missing work is
+      # carried forward (PERSISTENCE-PLAN step 6), which replaces this hold. A comparison that could
+      # not be made holds it too, since it has not passed.
+      - name: No work leaves without a ruling
+        id: persist
+        continue-on-error: true
+        run: |
+          python3 adapters/relational/persistence.py --check \
+            || { echo "::warning::a work the last published store held is not answered for, or no comparison could be made; see the log"; exit 1; }
+
       - name: Publish the store
         id: publish
+        if: steps.persist.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -657,7 +686,7 @@ jobs:
       # overnight costs latency rather than the update. The annotation is what stops that decaying
       # into a notification nobody notices has stopped arriving.
       - name: Tell a consumer the store has moved
-        if: ${{ vars.CONSUMER_REPO != '' && vars.CONSUMER_WORKFLOW != '' }}
+        if: ${{ vars.CONSUMER_REPO != '' && vars.CONSUMER_WORKFLOW != '' && steps.publish.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ secrets.CONSUMER_TOKEN }}
           TAG: ${{ steps.publish.outputs.tag }}

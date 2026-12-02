@@ -97,6 +97,28 @@ def _unit(s):
     s.eq((by["w03344"]["related"][0]["kind"], by["w03344"]["related"][0]["order"]),
          ("series", "follows"), "a later title in a series reads the earlier one as its predecessor")
     s.check("kind" not in by["w00336"]["related"][0], "and a version pair carries no kind")
+
+    # A SOURCE THE PLATFORM WITHDREW IS NOT THE HEADLINE where another carries the work, and it
+    # says where it stands while a reachable one says nothing (PERSISTENCE-PLAN step 5).
+    rel.execute("INSERT INTO work (id, title) VALUES ('w09001', '移った作品')")
+    for plat in ("裏サンデー", "マンガワン"):
+        rel.execute("INSERT OR IGNORE INTO platform (name) VALUES (?)", (plat,))
+    rel.execute("INSERT INTO offer (work, platform, url, instalments, free, retrieved, standing,"
+                " standing_since) VALUES ('w09001','裏サンデー','https://u.example/1',7,7,"
+                "'2026-12-02','withdrawn','2026-12-02')")
+    rel.execute("INSERT INTO offer (work, platform, url, instalments, free, retrieved, standing)"
+                " VALUES ('w09001','マンガワン','https://m.example/1',27,3,'2026-12-02','reachable')")
+    first = rel.execute("SELECT id FROM offer WHERE url = 'https://u.example/1'").fetchone()[0]
+    rel.execute("INSERT INTO serialisation (work, offer, chapters) VALUES ('w09001', ?, 27)",
+                (first,))
+    row = {r["id"]: r for r in emit.series(rel, "2026-12-02")["series"]}["w09001"]
+    s.eq((row["url"], row["free"], row["sources"][0]["platform"]),
+         ("https://m.example/1", 3, "マンガワン"),
+         "the headline is the platform still carrying the work, though the compiler chose the "
+         "withdrawn one")
+    s.eq([(x["platform"], x.get("standing"), x.get("standing_since")) for x in row["sources"]],
+         [("マンガワン", None, None), ("裏サンデー", "withdrawn", "2026-12-02")],
+         "and only the withdrawn source states where it stands")
     try:
         rel.execute("INSERT INTO work_relation (a, b, kind) VALUES ('w00336','w02460','sequel')")
         s.check(False, "a kind the schema does not name must be refused")

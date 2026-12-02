@@ -9,6 +9,7 @@ are the parts that classify: a wrong answer here mislabels a work in the reader'
 than crashing anything, so nothing else would catch it.
 """
 import importlib.util
+import re
 import pathlib
 import sys
 
@@ -23,6 +24,7 @@ spec.loader.exec_module(b)
 
 def main(s):
     load_names_degrades_whole(s)
+    sources_say_where_they_stand(s)
     # ── A COMPLETE SERIES DOES NOT MAKE THE TRAILING PLATFORM'S CHAPTER THE FINALE ────────────
     #
     # 彼氏の女友達がぐいぐい来る(私に) is carried to 第20話 on カドコミ, whose capture says
@@ -1275,6 +1277,45 @@ def oneshot_sentences(s):
                           {}, {"1": "X -A-", "2": "X -B-"})
     s.eq([v.get("designation") for v in held], ["上", "B", None],
          "a record's own name is never replaced, and an ISBN nobody names stays as it was")
+
+
+def sources_say_where_they_stand(s):
+    """PERSISTENCE-PLAN step 5: each source's standing, and the day it was last confirmed."""
+    import datetime
+    today = datetime.date(2026, 12, 2)
+    checks = {"Ｐ|作品": {"result": "blocked", "since": "2026-10-22", "last_checked": "2026-12-01"},
+              "P|消えた": {"result": "missing", "since": "2026-11-20", "nights": 12,
+                          "last_checked": "2026-12-01"}}
+    s.eq(b.source_standing(checks, {}, {}, "P", "作品", today), ("refused", "2026-10-22"),
+         "an address refusing us is refused since its first night, found through the title fold")
+    s.eq(b.source_standing(checks, {}, {}, "P", "消えた", today), ("withdrawn", "2026-11-20"),
+         "twelve nights of the platform saying it is gone withdraw the work")
+    s.eq(b.source_standing({}, {}, {b.norm_work("裏サンデー"): "2026-12-02"}, "裏サンデー", "x", today),
+         ("withdrawn", "2026-12-02"), "the owner's closure ruling withdraws at once")
+    s.eq(b.source_standing({}, {"Q": {"refused_since": "2026-10-22", "last_reached": "2026-10-01"}},
+                           {}, "Q", "x", today), ("refused", "2026-10-22"),
+         "a platform closed to us as a whole refuses each of its works")
+    s.eq(b.source_standing({}, {}, {}, "R", "x", today), (None, None), "and nothing known says nothing")
+    s.eq(b.source_standing({}, {}, {b.norm_work("P"): "2027-01-31"}, "P", "x", today), (None, None),
+         "a closure ruled for a later day is not one yet")
+    s.eq(b.source_standing({"Q|y": {"result": "ok", "last_reached": "2026-09-01",
+                                    "last_checked": "2026-09-01"}},
+                           {"Q": {"refused_since": "2026-10-22", "last_reached": "2026-10-01"}},
+                           {}, "Q", "y", today), ("refused", "2026-10-22"),
+         "and a platform refusing us since a later day outranks an address last answered before it")
+
+    # WHEN A ROW WAS LAST READ: its own date, else its file's; `read: true` is not a date.
+    import datetime as _dt
+    doc = {"retrieved": "2026-12-02"}
+    s.eq([b.read_on(w, doc) for w in ({"read": "2026-11-06"}, {"read": _dt.date(2026, 11, 6)},
+                                      {"read": True}, {})],
+         ["2026-11-06", "2026-11-06", "2026-12-02", "2026-12-02"],
+         "a carried row's own read day, as text or a date, and the file's day otherwise")
+    # AND THE INGEST TAKES IT FROM THERE, where an offer's `retrieved` is decided. main() is not
+    # run here, so the wiring is read from the source: a second copy of the rule would be the fault.
+    src = pathlib.Path(__file__).resolve().parent.joinpath("build.py").read_text(encoding="utf-8")
+    s.check("_readon = read_on(w, _d)" in src and 'str(_d.get("retrieved") or "")[:10]\n' not in src,
+            "the platform's last-read day of a row is read through read_on and nowhere else")
 
 
 def load_names_degrades_whole(s):

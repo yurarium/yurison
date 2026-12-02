@@ -118,6 +118,23 @@ def main(s):
          "a failing source says for how long, longest first, and whether it has an issue open")
     s.eq(sh["healthy"], 1, "and the sources answering are counted, not listed")
     s.eq(status.source_health([], "2026-10-16")["failing"], [], "a run with no ledger fails nobody")
+
+    # WHO IS REFUSING US, by platform, and how many sources withdrew a work (PERSISTENCE-PLAN §4).
+    rows = [{"id": "w1", "sources": [
+                {"platform": "P", "standing": "refused", "standing_since": "2026-10-22",
+                 "retrieved": "2026-10-21"},
+                {"platform": "P", "standing": "refused", "standing_since": "2026-10-23",
+                 "retrieved": "2026-10-21"},
+                {"platform": "Q", "standing": "withdrawn", "standing_since": "2026-11-01"},
+                {"platform": "R"}]},
+            {"id": "w2", "sources": [{"platform": "P", "standing": "refused",
+                                      "standing_since": "2026-10-25", "retrieved": "2026-10-24"}]}]
+    s.eq(status.standing(rows),
+         {"refused": [{"platform": "P", "works": 2, "since": "2026-10-22",
+                       "last_confirmed": "2026-10-24"}], "withdrawn": 1},
+         "refusals are listed by platform from their earliest day, counting a work held at two "
+         "addresses there once, and withdrawals counted")
+    s.eq(status.standing([]), {"refused": [], "withdrawn": 0}, "and a corpus with none lists none")
     doc = status.build(RUN, C2, SERIES, INDEX, {"x": 1}, {})
     s.eq(len(doc["gate"]["invariants"]), 2, "the data checks are the ones counted")
     s.check("development_checks" not in doc["gate"],

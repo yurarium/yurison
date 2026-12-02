@@ -983,15 +983,24 @@ def series(db, generated):
                     "priced": pr, "latest": la, "partial": bool(pa), "format": fmt,
                     "retrieved": re_,
                     **({"latest_work_level": True} if wl else {}),
-                    **({"sold_by_chapter": True} if _identity.shop_record(u) else {})}
-                   for p, u, n, f, ft, pr, la, pa, fmt, re_, wl in db.execute(
+                    **({"sold_by_chapter": True} if _identity.shop_record(u) else {}),
+                    # ONLY WHERE THE SOURCE HAS STOPPED ANSWERING. A reachable source is every
+                    # other row, and saying so on each would add a field to every source served.
+                    **({"standing": st, "standing_since": ss}
+                       if st in ("refused", "withdrawn") else {})}
+                   for p, u, n, f, ft, pr, la, pa, fmt, re_, wl, st, ss in db.execute(
                        "SELECT platform, url, instalments, free, free_timed, priced, latest,"
-                       " partial, format, retrieved, latest_work_level FROM offer"
-                       " WHERE work = ? ORDER BY id", (wid,))]
+                       " partial, format, retrieved, latest_work_level, standing, standing_since"
+                       " FROM offer WHERE work = ? ORDER BY id", (wid,))]
         # THE ROW THE FILE SHOWS IS THE CHOSEN OFFER'S, and the rest follow it in the order they
         # were loaded, which is the order the compiler ranked them in.
-        sources.sort(key=lambda s: s["url"] != _url_of(db, offer_id))
         best = next((s for s in sources if s["url"] == _url_of(db, offer_id)), None)
+        # NOT A PLATFORM THAT WITHDREW THE WORK, where another still carries it (PERSISTENCE-PLAN
+        # step 5). The row's address and access counts are the headline a reader follows, and the
+        # compiler chose the offer before any source's standing was known to it.
+        if best and best.get("standing") == "withdrawn":
+            best = next((s for s in sources if s.get("standing") != "withdrawn"), best)
+        sources.sort(key=lambda s: s is not best)
         state = db.execute(
             "SELECT state, basis, basis_ja, completed_basis, completed_basis_ja FROM work_state"
             " WHERE work = ?", (wid,)).fetchone() or (None, None, None, None, None)

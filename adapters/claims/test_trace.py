@@ -93,6 +93,11 @@ def main(s):
             s.eq(e.kind, "blocked", "a refused range page is reported rather than dropped")
     else:
         s.check(False, "the fixture row is one comici's reader recognises")
+    s.eq([trace.linked_result(k) for k in ("missing", "blocked", "error")],
+         ["error", "blocked", "error"],
+         "a linked page's 404 is a fault and not the work gone; its refusal is still a refusal")
+    s.check("linked_result(e.kind)" in pathlib.Path(trace.__file__).read_text(encoding="utf-8"),
+            "and the trace records a linked page's failure through it")
 
     # A REFUSAL WITH A BODY IS STILL A REFUSAL. CloudFront's 403 page is text, and reading it as a
     # page we got recorded the platform's refusal as a reader we had not written.

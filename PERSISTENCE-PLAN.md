@@ -124,6 +124,38 @@ previous store, marked as in step 5, and opens one issue per work so carried.
 Order: 1 and 2 first, since the first shows what is being lost and the second is small. Then 3,
 which closes the main loss path. Steps 4 to 6 belong together and wait on §4.
 
+## 5a. Where each step stands
+
+- **1. Ids, not counts.** Done (`4e06c17f3`). The gate fetches the last published store and a loss
+  holds the nightly publish.
+- **2. Flag instead of drop.** Done (`08c694896`).
+- **3. A target list decides what is read, not what is kept.** Done (`06a1f21d7`, rebased as
+  `35f719554`). A capture keeps a row that left its target list unless another capture records the
+  same work's chapters, read through the identity registry. Leaving a list stops reads; it does not
+  start them again elsewhere.
+- **4. One record of source state.** Done (`c6e5d2bd2`). `checkstate` records the day each run
+  of answers began and on how many nights it was seen, and reads a source as `reachable`,
+  `refused` from the first night, or `withdrawn` after seven nights observed of the platform's own
+  word or on the owner's `closed:` ruling in `data/platforms.yaml`. The first route to look at an
+  address on a night speaks for it, unless all it found was a fault. The render, generic and
+  claim-trace routes write to it. The remaining route does not: its fetch answers a 403, a 404 and
+  a timeout alike. The adapters that carry through `captures.carried_works` record no outcome yet;
+  their rows still carry `read`.
+- **5. The build, store and site carry it.** An offer's `retrieved` is the day the platform last
+  confirmed the work, not the day its file was written. Offers gain `standing` and
+  `standing_since`, and a withdrawn offer is never a work's headline while another carries it. An
+  empty browser render and a linked page's 404 are faults, never a refusal or a withdrawal, and a
+  fault neither starts nor breaks a run of nights. The site (`021d62c14`) draws a withdrawn source
+  as "No longer on <platform> (last seen <date>)", unlinked, leaves it out of predicted chapters,
+  and lists the platforms refusing us on the status page.
+  **Not yet done: silence counted to the last look.** A refused source's work still ages toward
+  `slow` and `dormant` as if we were watching (§3e). Nine review rounds of a first version kept
+  finding cases in how a work's status sentence is reworded once its count stops (a hiatus, a
+  chapter on the day of the last look, a late syndicated copy, a reviewer's verdict), so it is set
+  aside to be designed on paper, case by case, before it is written again.
+- **6. Corpus-level carry.** Done (`65a255a9f`). The issue per carried work is not opened yet; the
+  run log names each one.
+
 ## 6. Not in this plan
 
 - The render route accepting structured chapters without asking whether the page names the work,

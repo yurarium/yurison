@@ -249,6 +249,37 @@ def source_health(rows, today, threshold=3):
     return {"failing": failing, "healthy": healthy, "threshold": threshold}
 
 
+def standing(series):
+    """`{refused, withdrawn}`: the platforms refusing us, and how many sources withdrew a work.
+
+    A REFUSAL IS A FACT ABOUT US, SO IT IS SHOWN HERE AND NOT ON THE WORK (PERSISTENCE-PLAN §4).
+    One entry per platform, with the works it holds that we cannot read, the earliest day a
+    refusal among them began, and the newest day any of them was last confirmed. A withdrawal is a
+    fact about the work and is shown on its page; this counts them so the page can say how many.
+    """
+    refused, withdrawn = {}, 0
+    for r in series:
+        for src in r.get("sources") or []:
+            if src.get("standing") == "withdrawn":
+                withdrawn += 1
+            if src.get("standing") != "refused":
+                continue
+            e = refused.setdefault(src.get("platform"), {
+                "platform": src.get("platform"), "works": set(), "since": None,
+                "last_confirmed": None})
+            # WORKS, NOT SOURCES: a work held at two addresses on one platform is one work.
+            e["works"].add(r.get("id") or id(r))
+            since, seen = src.get("standing_since"), src.get("retrieved")
+            if since and (e["since"] is None or since < e["since"]):
+                e["since"] = since
+            if seen and (e["last_confirmed"] is None or seen > e["last_confirmed"]):
+                e["last_confirmed"] = seen
+    for e in refused.values():
+        e["works"] = len(e["works"])
+    return {"refused": sorted(refused.values(), key=lambda e: (e["since"] or "", e["platform"])),
+            "withdrawn": withdrawn}
+
+
 def build(run, checks, series, index, budgets, queues, previous=None, shape=None,
           ledger=None, health=None):
     """The whole file. Nothing here is computed twice and nothing is rounded."""
@@ -289,6 +320,7 @@ def build(run, checks, series, index, budgets, queues, previous=None, shape=None
                         if b.get("name") not in ENGINEERING],
         },
         "source_health": source_health(health or [], run.get("generated")),
+        "standing": standing(series),
         "connectors": connectors(run, shape,
                                  {d["source"]: d for d in (ledger or {}).get("drops") or []}),
         "ledger": {"runs_held": (ledger or {}).get("runs_held", 0),

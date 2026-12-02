@@ -1708,6 +1708,14 @@ CREATE TABLE offer (
   -- the registry states which listing is one. NOT a closed vocabulary: `data/identity/` may name a
   -- format nothing here has met, and a foreign key would refuse the registry's own word for it.
   format     TEXT NOT NULL DEFAULT 'standard',
+  -- WHERE THE SOURCE STANDS, PERSISTENCE-PLAN steps 4 and 5. `reachable`: it answered with the
+  -- work. `refused`: it did not show us the page, a fact about us, shown on the status page.
+  -- `withdrawn`: the platform said for seven nights that the work is not there, or the owner ruled
+  -- the platform closed, a fact about where the work can be read, shown on the work page. NULL is
+  -- nothing known. `retrieved` above is the day the platform last confirmed the work, so a
+  -- withdrawn source reads "last seen" from it; `standing_since` is when the standing began.
+  standing   TEXT CHECK (standing IS NULL OR standing IN ('reachable', 'refused', 'withdrawn')),
+  standing_since TEXT CHECK (standing_since IS NULL OR standing_since GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
   UNIQUE (work, platform, url)
 );
 

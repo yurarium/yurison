@@ -510,6 +510,42 @@ CHAPTER_NUM_RE = re.compile(r"第[0-9０-９]+[話回]|[0-9０-９]+話|#[0-9０
 HIATUS_FRESH_DAYS = 180
 
 
+def read_on(work, doc):
+    """The day a capture row was last read: its own `read` where it carries one, else its file's.
+
+    A ROW CARRIED FORWARD SAYS WHEN IT WAS READ, as `read`, and that is the day the platform last
+    confirmed it; the file's `retrieved` is the day the file was written. Taking the file's date made
+    a work a route could not reach for weeks look freshly read (PERSISTENCE-PLAN §3e). `read: true`
+    marks a chapter dated by its reading elsewhere, so only a date counts here.
+    """
+    got = work.get("read")
+    if isinstance(got, (str, datetime.date)) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(got)[:10]):
+        return str(got)[:10]
+    return str(doc.get("retrieved") or "")[:10]
+
+
+
+def source_standing(checks, access, closed_on, platform, work, today):
+    """`(standing, since)` for one source of a work, from the ledgers every reader writes to.
+
+    ONE READING OF A SOURCE (PERSISTENCE-PLAN step 4): the owner's closure ruling for the
+    platform, then what this address answered (`checkstate.standing`), then whether the platform
+    as a whole has closed to us (`platform_access.closed`). `(None, None)` says nothing is known.
+    """
+    # A CLOSURE RULED FOR A LATER DAY is not one yet: a platform announcing サービス終了 for next
+    # month still carries the work today.
+    closed = closed_on.get(norm_work(platform))
+    got = checkstate.standing(checkstate.find(checks, platform, work, fold=norm_work),
+                              closed_on=closed if closed and str(closed) <= str(today) else None)
+    # THE NEWER OF THE TWO READINGS. A platform refusing us as a whole since a later day outranks an
+    # address last answered before it, which a route may simply have stopped visiting.
+    row = platform_access.closed(access, platform, today)
+    if row and (got[0] is None
+                or (got[0] == "reachable" and str(got[1] or "") < str(row.get("refused_since")))):
+        return "refused", row.get("refused_since")
+    return got
+
+
 def host_platforms(platforms):
     """host -> the one platform that owns it. `facts/platform` holds the rule, §12."""
     return _platform.owners(platforms)
@@ -6640,7 +6676,9 @@ def main():
             # WHEN THIS PLATFORM WAS LAST READ. The newest answer across the files describing the
             # row, because a chapter list and a confirmation record are two readings of one site
             # and the reader wants the later one.
-            _readon = str(_d.get("retrieved") or "")[:10]
+            # A ROW CARRIED FORWARD SAYS WHEN IT WAS READ, and that is the day this platform last
+            # confirmed it (PERSISTENCE-PLAN §3e); see read_on.
+            _readon = read_on(w, _d)
             if _readon > (bucket["retrieved"] or ""):
                 bucket["retrieved"] = _readon
             # THE PLATFORM'S OWN YURI TAG, kept as evidence rather than collapsed into the label.
@@ -6785,10 +6823,10 @@ def main():
 
     # Collapse each bucket's merged chapters into the row the interface reads.
     for row in series.values():
-        chs = sorted(row.pop("chapters").values(), key=lambda c: str(c.get("updated") or ""))
-        row["chapters_list"] = chs
-        row["chapters"] = collapsed_length(chs)
-        dated = [c for c in chs if c.get("updated")]
+        row_chs = sorted(row.pop("chapters").values(), key=lambda c: str(c.get("updated") or ""))
+        row["chapters_list"] = row_chs
+        row["chapters"] = collapsed_length(row_chs)
+        dated = [c for c in row_chs if c.get("updated")]
         row["dated"] = len(dated)
         # THE HEADLINE DATES COME FROM CHAPTERS SOMEBODY WATCHED APPEAR. A platform importing its
         # back catalogue stamps every chapter with the day it imported, and that date is real and
@@ -6798,7 +6836,7 @@ def main():
         # that watched something happen.
         observed = [c for c in dated if c.get("date_observed")]
         # A LAUNCH IS SEEN, NOT IMPORTED. See `starts_a_run`.
-        if not observed and starts_a_run(chs, row.get("chapters_stated")):
+        if not observed and starts_a_run(row_chs, row.get("chapters_stated")):
             observed = dated
         face = observed or dated
         row["dates_imported"] = bool(dated) and not observed
@@ -6814,14 +6852,14 @@ def main():
                 row["latest"] = _stated_work_date
                 row["latest_work_level"] = True
         row["latest_ep"] = (face[-1].get("title") or "").strip() if face else ""
-        row["free"] = sum(1 for c in chs
+        row["free"] = sum(1 for c in row_chs
                           if "free" in (c.get("access_modes") or []) and readable_now(c))
-        row["free_timed"] = sum(1 for c in chs
+        row["free_timed"] = sum(1 for c in row_chs
                                 if "free-timed" in (c.get("access_modes") or []) and readable_now(c))
-        row["priced"] = sum(1 for c in chs
+        row["priced"] = sum(1 for c in row_chs
                             if "purchase" in (c.get("access_modes") or []) or not readable_now(c))
         if not row["author"]:
-            row["author"] = next((c["author"] for c in reversed(chs) if c.get("author")), "")
+            row["author"] = next((c["author"] for c in reversed(row_chs) if c.get("author")), "")
         # AND FROM ANY OTHER RECORD OF THE SAME WORK, which is where a byline read off the work's
         # own page arrives. A chapter list has no room for a fact about the work, so the six
         # platforms whose adapters only ever read chapters state their author in a record with no
@@ -6832,7 +6870,7 @@ def main():
             row["author"] = author_of.get(norm_work(row["work"]), "")
         # The link is the newest chapter that has one; the work-level url only if it is a page.
         row["url"] = next((c.get("url") for c in reversed(dated) if c.get("url")), None) \
-            or next((c.get("url") for c in reversed(chs) if c.get("url")), None) or row["url"]
+            or next((c.get("url") for c in reversed(row_chs) if c.get("url")), None) or row["url"]
 
     # Authors: prefer the index built across every source over whatever a single record carried.
     # Adapters that reach a work sideways often have no author at all, and one stale row carries
@@ -7384,6 +7422,13 @@ def main():
         yaml.safe_load(pathlib.Path(_wl).read_text()) or {}
         for _wl in sorted(glob.glob(WORK_ADDRESS_CAPTURES)))
 
+    # WHAT EACH SOURCE LAST ANSWERED, read once for every work's sources below: the per-address
+    # check ledger, the per-platform refusal ledger, and the owner's closure rulings.
+    _src_checks = checkstate.load()
+    _src_access = platform_access.load()
+    _src_closed = {norm_work(x["name"]): str(x["closed"])[:10] for x in
+                   (yaml.safe_load(pathlib.Path("data/platforms.yaml").read_text()) or {})
+                   .get("platforms", []) if x.get("name") and x.get("closed")}
     works_out, by_title = [], defaultdict(list)
     for row in series.values():
         row["format"] = editions.get((norm_work(row["work"]), row["platform"]), "standard")
@@ -7505,7 +7550,12 @@ def main():
                          # left behind what it dates, so the site could not tell a reader whether
                          # it was holding a chapter's date or the work's.
                          "latest_work_level": r.get("latest_work_level"),
-                         "retrieved": r.get("retrieved")}
+                         "retrieved": r.get("retrieved"),
+                         # WHERE THE SOURCE STANDS (PERSISTENCE-PLAN steps 4 and 5): reachable,
+                         # refused since a date, or withdrawn by the platform since a date.
+                         **dict(zip(("standing", "standing_since"), source_standing(
+                             _src_checks, _src_access, _src_closed, r["platform"], r["work"],
+                             _dating.today())))}
                         for r in one_source_per_address(rows)],
             # WHY THIS WORK IS FILED AS YURI, as far as the platforms go. One row per platform
             # that applied its own tag; the print half is joined on further down, once the

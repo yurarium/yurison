@@ -145,6 +145,16 @@ class Unreachable(Exception):
         self.kind, self.url, self.note = kind, url, note
 
 
+def linked_result(kind):
+    """What a failure of a page the work page links to says about the work, for the check ledger.
+
+    A LINKED PAGE'S 404 IS NOT THE WORK GONE. The work's own page answered, and seven nights of
+    `missing` read as the platform withdrawing a work it still shows (checkstate.standing), so a
+    missing range page or feed is a fault. A refusal of that page is still a refusal of us.
+    """
+    return "blocked" if kind == "blocked" else "error"
+
+
 def _body(url, cache):
     """The text of a page this one links to, or Unreachable.
 
@@ -217,7 +227,7 @@ def main(argv=None):
             eng, chs = read_page(t["url"], res.text, cache)
         except Unreachable as e:
             tally[f"a page it links to was unreachable ({e.note})"] += 1
-            _record(checks, plat, t["work_title"], e.kind,
+            _record(checks, plat, t["work_title"], linked_result(e.kind),
                               note=f"{e.note} on {e.url}, which this page's history needs")
             continue
         if not eng:

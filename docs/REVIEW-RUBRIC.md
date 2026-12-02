@@ -160,6 +160,50 @@ and `missing` rows noted "the platform refused the page", and the build publishe
 claim's reason.
 *Check:* for each override, print the stored pairs and read each note against its result.
 
+**R47. A state read off a capped clock says so on every state that reads it.** Where a change caps
+a duration at our last look, does every branch comparing that duration with a freshness threshold
+(hiatus, active, slow, dormant) also say the count stopped?
+*Found in review:* the stale-look cap reached the hiatus test, and only the age-based branch said
+"not checked since".
+*Check:* list every comparison against the capped value and run a stale case through each.
+
+**R48. A step said to run after every branch is reached by every branch.** Where code puts a step at
+the end of a loop body so earlier branches cannot overwrite it, does a branch above it `continue`,
+`break` or `return` past it?
+*Found in review:* the stale-look clause sat after the review's sentence, the review's branch
+continued past it, and a test compared the two lines' positions in the source.
+*Check:* list every early exit between each branch and the step, and test the path, not the order
+of the text.
+
+**R49. A qualifier added to a sentence does not trigger a rule that throws the sentence away.** Where
+one pass appends a clause and a later pass reads that clause as a reason to replace the sentence,
+does the replacement lose evidence the sentence carried that the clause did not touch?
+*Found in review:* adding "not checked since" to a reviewer's verdict made the work-level pass
+rebuild it as bare arithmetic, so the verdict and a platform's running claim were lost.
+*Check:* give each kind of sentence the clause, run it through every reader of the clause, and
+compare what is published with what was there before.
+
+**R50. A clock capped at the last look does not say "today".** Where a sentence has a special
+wording for a zero or fresh count, can a count stopped at a stale look reach it? And does a state
+whose own test was passed at the old look pass it again at the new one?
+*Found in review:* a count stopped on the day of a chapter read "a chapter arrived today", and a
+hiatus corrected to a newer look kept a notice that was stale at that look.
+*Check:* give a row whose newest chapter fell on its last look a look older than STALE_LOOK_DAYS,
+and read the published sentence.
+
+**R51. An observation that says nothing touches no run.** Where a ledger counts runs of answers,
+does a fault (a timeout, a crash) start or break the run of the answer around it?
+*Found in review:* a route faulting every night ahead of one reading the same refusal restarted the
+refusal's run nightly, so the source read "refusing since today" every day.
+*Check:* record a fault then the same reading on three nights in a row, and read when the run began.
+
+**R52. A rule letting one source overturn another's state compares with the evidence for that
+state.** Where a pass overturns a row's state because another platform has something newer, does it
+compare with the date the state was read from, or with an earlier date a lagging copy can pass?
+*Found in review:* a hiatus was dropped because a syndicated copy dated the same chapter later than
+the home platform, before the skipped-slot notices.
+*Check:* give the other platform a date between the row's latest chapter and its newest notice.
+
 ## Remembered answers and keys
 
 **R5. A remembered answer is keyed on everything it read.** Does a cache, a fingerprint, a remembered

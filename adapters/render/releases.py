@@ -581,8 +581,10 @@ def main():
             if not html:
                 failed['empty render'] += 1
                 # Chromium ran the page and it produced nothing. Recorded as a look, because it is one:
-                # a claim on this work is not waiting for somebody to go and check.
-                _record(CHECKS, plat['name'], t.get('title') or '', 'blocked',
+                # a claim on this work is not waiting for somebody to go and check. AS A FAULT, NOT A
+                # REFUSAL: a crash or a timeout gives the same nothing (R44), and a refusal is read
+                # as `refused` on the status page from its first night.
+                _record(CHECKS, plat['name'], t.get('title') or '', 'error',
                                   note='rendered; the page yielded no DOM to read')
                 continue
             spec = STRUCTURED.get(plat["id"])

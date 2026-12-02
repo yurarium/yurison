@@ -14,7 +14,41 @@ import testkit
 import releases as rd
 
 
+def an_empty_render_is_a_fault(s):
+    """A browser that produced nothing is a fault, not a refusal of us (R44)."""
+    import contextlib, io, tempfile
+    d = pathlib.Path(tempfile.mkdtemp())
+    (d / "targets.yaml").write_text("platforms: []\n")
+    saved = {}
+    stubs = {"rendered_platforms": lambda spec: [{"id": "x", "name": "描く"}],
+             "works_to_render": lambda plat, nw, lim: [{"url": "https://z.jp/t/1", "title": "空"}],
+             "render": lambda *a, **k: ""}
+    real = {k: getattr(rd, k) for k in stubs}
+    real_io = (rd.due.load_history, rd.due.save_history, rd.platform.not_works,
+               rd.checkstate.load, rd.checkstate.save, sys.argv)
+    for k, v in stubs.items():
+        setattr(rd, k, v)
+    rd.due.load_history, rd.due.save_history = (lambda: {}), (lambda h: None)
+    rd.platform.not_works = lambda: set()
+    rd.checkstate.load = lambda *a, **k: {}
+    rd.checkstate.save = lambda checks, *a, **k: saved.update(checks)
+    sys.argv = ["releases.py", "--targets", str(d / "targets.yaml"), "--out", str(d),
+                "--cache", str(d / "cache"), "--retrieved", "2026-12-02"]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            rd.main()
+    finally:
+        for k, v in real.items():
+            setattr(rd, k, v)
+        (rd.due.load_history, rd.due.save_history, rd.platform.not_works,
+         rd.checkstate.load, rd.checkstate.save, sys.argv) = real_io
+    row = saved.get("描く|空") or {}
+    s.eq((row.get("result"), rd.checkstate.standing(row)), ("error", (None, None)),
+         "an empty render is recorded as a fault, which says nothing about the source")
+
+
 def main(s):
+    an_empty_render_is_a_fault(s)
     a_carried_work_keeps_its_schedule(s)
     scheduled(s)
     # A REFUSAL RENDERS TOO, and a page that does not name the work is not a reading of it.

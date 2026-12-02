@@ -100,8 +100,10 @@ def record(checks, platform, work, result, when=None, final_url=None, note=None,
         raise ValueError(f"unknown result {result!r}; expected one of {RESULTS}")
     when = str(when or _today())[:10]
     row = checks.setdefault(_key(platform, work), {})
+    # A FAULT SPEAKS FOR NOBODY: a first look that ended in `error` gives way to a later route's
+    # reading the same night, since it said nothing for that reading to be measured against.
     if (route and row.get("route") and row["route"] != route
-            and str(row.get("last_checked") or "")[:10] == when):
+            and str(row.get("last_checked") or "")[:10] == when and row.get("result") != "error"):
         return row
     if route:
         row["route"] = route
@@ -110,10 +112,19 @@ def record(checks, platform, work, result, when=None, final_url=None, note=None,
     # in nights observed: a night with no look at the work adds nothing, and the same answer twice
     # in one night is one night. A row written before these existed starts its run here, which can
     # only make a run look shorter.
-    if row.get("result") != result or not row.get("since"):
-        row["since"], row["nights"] = when, 1
-    elif when != str(row.get("last_checked") or "")[:10]:
-        row["nights"] = int(row.get("nights") or 1) + 1
+    #
+    # A FAULT TOUCHES NO RUN. `error` says nothing, so it neither starts a run nor breaks one: the
+    # run belongs to the last answer that said something (`run_of`, last seen on `run_last`). A
+    # route that faults every night ahead of one that reads the same refusal used to restart that
+    # refusal nightly, so it read "refusing since today" every day.
+    if result != "error":
+        was = row.get("run_of", row.get("result") if row.get("result") != "error" else None)
+        last = str(row.get("run_last", row.get("last_checked")) or "")[:10]
+        if was != result or not row.get("since"):
+            row["since"], row["nights"] = when, 1
+        elif when != last:
+            row["nights"] = int(row.get("nights") or 1) + 1
+        row["run_of"], row["run_last"] = result, when
     row["last_checked"] = when
     row["result"] = result
 
@@ -263,6 +274,21 @@ def _self_test():
     row = record(r, "p", "both", "missing", when="2026-09-02", route="render")
     if row.get("nights") != 2:
         print("  FAIL: the first route's run did not go on the next night"); ok = False
+    record(r, "p", "fault", "error", when="2026-09-01", route="render")
+    row = record(r, "p", "fault", "empty", when="2026-09-01", route="trace")
+    if row.get("result") != "empty":
+        print("  FAIL: a first look that said nothing kept a later reading out"); ok = False
+    # A FAULT EVERY NIGHT AHEAD OF THE SAME REFUSAL does not restart the refusal's run.
+    f = {}
+    for day in ("2026-09-01", "2026-09-02", "2026-09-03"):
+        record(f, "p", "w", "error", when=day, route="generic")
+        row = record(f, "p", "w", "blocked", when=day, route="render")
+    if (row.get("since"), row.get("nights"), standing(row)) != \
+            ("2026-09-01", 3, ("refused", "2026-09-01")):
+        print(f"  FAIL: a nightly fault restarted the run: {row}"); ok = False
+    row = record(f, "p", "w", "error", when="2026-09-04", route="render")
+    if standing(row) != (None, None) or row.get("since") != "2026-09-01":
+        print("  FAIL: a fault night said something, or broke the run"); ok = False
     two = {"P(更新終了)|W": {"last_checked": "2026-09-01", "x": "old"},
            "P|W2": {"last_checked": "2026-12-01", "x": "new"}}
     if (find(two, "P", "W", fold=lambda x: x.replace("(更新終了)", "").replace("W2", "W"))

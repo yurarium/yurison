@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 273
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 223
-  works_asked: 978
+  works_asked: 979
   works_with_a_hit: 294
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -4345,6 +4345,16 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query answered nothing"
+  - work_url: "https://comic-walker.com/detail/KC_021632_S"
+    id: "w03574"
+    work: "機動戦士ガンダム EXVS. ガールズonエクストリーム"
+    author: "吉緒もこもこ丸まさお / EXVS.企画・運営チーム / 矢立肇・富野由悠季"
+    platform: "カドコミ"
+    retrieved: "2026-12-02"
+    hits: []
+    notes:
+      - "author query answered nothing"
+      - "title query returned no title this database recognises"
   - work_url: "https://comic-walker.com/detail/KC_021644_S"
     id: "w03549"
     work: "パラレル床下収納"

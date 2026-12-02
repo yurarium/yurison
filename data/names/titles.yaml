@@ -1,4 +1,4 @@
-generated: '2026-12-01'
+generated: '2026-12-02'
 names:
   '#うちらが最強 ～陰キャ除霊師とギャルJK～':
     basis: translated
@@ -1243,6 +1243,24 @@ names:
     reading_ordinary: true
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  AMOR -恋するキューピッドアモル-:
+    basis: romaji
+    furigana_spans:
+    - - AMOR -
+      - null
+    - - 恋
+      - こい
+    - - するキューピッドアモル-
+      - null
+    reading: AMOR   - コイ スル キューピッドアモル -
+    reading_at: '2026-12-02'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   ANSWER:

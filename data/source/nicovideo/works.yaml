@@ -10,10 +10,10 @@
 source: nicovideo
 platform: nicovideo
 platform_name: ニコニコ漫画
-retrieved: 2026-12-01
+retrieved: 2026-12-02
 record_type: web_work_chapters
 identification_mode: known-works
-works_resolved: 501
+works_resolved: 503
 works:
   - work_title: "ひとりぼっちの○○生活"
     author: "カツヲ(著者)"
@@ -26771,6 +26771,36 @@ works:
     chapter_count: 1
     chapters:
       - title: "#01"
+        access_modes: ["free"]
+  - work_title: "AMOR -恋するキューピッドアモル-"
+    author: "錆々"
+    url: "https://manga.nicovideo.jp/comic/85068"
+    platform_code: "85068"
+    started: "2026-11-07"
+    updated: "2026-11-07"
+    episode_count_stated: 3
+    rights: ["錆々", "芳文社"]
+    chapter_count: 3
+    chapters:
+      - title: "第1話"
+        access_modes: ["free"]
+      - title: "第2話"
+        access_modes: ["free"]
+      - title: "第3話"
+        access_modes: ["free"]
+  - work_title: "アオバとカノン"
+    author: "若葉アオ"
+    url: "https://manga.nicovideo.jp/comic/85148"
+    platform_code: "85148"
+    started: "2026-12-01"
+    updated: "2026-12-01"
+    episode_count_stated: 2
+    rights: ["若葉アオ", "芳文社"]
+    chapter_count: 2
+    chapters:
+      - title: "第1話「青葉と花音」"
+        access_modes: ["free"]
+      - title: "第2話「絶対行きます」(前半)"
         access_modes: ["free"]
   - work_title: "間宮さんといっしょ"
     author: "ガオシ"

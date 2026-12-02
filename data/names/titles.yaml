@@ -29441,7 +29441,12 @@ names:
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I031370365
     verified: true
   エデンの塔 ルルチカクーニャと塔の迷宮:
-    basis: romaji
+    basis: translated
+    en: 'Tower of Eden: Ruruchika, Kunya and the Labyrinth Tower'
+    en_at: '2026-12-02'
+    en_reviewed: '2026-12-02'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - エデンの
       - null
@@ -29455,6 +29460,9 @@ names:
       - null
     - - 迷宮
       - めいきゅう
+    note: 'The title reads ''Tower of Eden: Ruruchika, Kunya and the Tower''s Labyrinth''. The Gangan
+      ONLINE page gives no English title. Ruruchika and Kunya are the two heroines, who meet in a labyrinth
+      tower in a post-apocalyptic world, so the names are kept and the rest is translated.'
     reading: エデン ノ トウ   ルルチカクーニャ ト トウ ノ メイキュウ
     reading_at: '2026-12-02'
     reading_basis: analyser
@@ -96286,12 +96294,20 @@ names:
     reading_source_kind: analyser
     verified: false
   陽菜ちゃんとチィ:
-    basis: romaji
+    basis: translated
+    en: Hina-chan and Chii
+    en_at: '2026-12-02'
+    en_reviewed: '2026-12-02'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - 陽菜
       - はるな
     - - ちゃんとチィ
       - null
+    note: The Tonari no Young Jump page gives no English title. It is a one-shot in which the family cat
+      Chii turns into a grown woman, and Hina-chan is the girl whose secrets Chii knows. The names are
+      kept with the honorific after a hyphen, following the related title's style.
     reading: ハルナチャン ト チィ
     reading_at: '2026-12-02'
     reading_basis: analyser

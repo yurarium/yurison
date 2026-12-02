@@ -5,14 +5,14 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-02
+retrieved: 2026-12-03
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
 distinct_works: 315
 works_on_watched_platform: 289
 platforms_total: 51
-platforms_watched: 40
+platforms_watched: 39
 # ranked by works reachable on NO watched platform
 platforms_missing:
   - platform: "マガポケ"
@@ -36,6 +36,11 @@ platforms_missing:
   - platform: "ドリコミ+"
     works: 1
 works_missing:
+  - title: "IDOL×IDOL STORY!"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3140"
+    antenna_id: "138856"
+    tags: ["百合", "アイドル"]
   - title: "このままモブじゃ終われない!"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3700"
@@ -71,11 +76,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/441"
     antenna_id: "88071"
     tags: ["野球", "女子高生", "アニメ化", "百合"]
-  - title: "IDOL×IDOL STORY!"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3140"
-    antenna_id: "138856"
-    tags: ["百合", "アイドル"]
   - title: "好都合セミフレンド"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3397"
@@ -150,7 +150,7 @@ works_missing:
     platform: "Gコミ"
     url: "https://g-comi.jp/series/3f172ce77f966"
     antenna_id: "216310"
-    tags: ["百合"]
+    tags: ["最近のコメント数"]
   - title: "暴走!?サキュバスせんぱい"
     platform: "Gコミ"
     url: "https://g-comi.jp/series/5448ec9f6077b"
@@ -290,7 +290,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_020389_S"
     antenna_id: "215767"
-    tags: ["ゲーム世界", "転生", "ファンタジー", "百合", "チート"]
+    tags: ["最近のコメント数"]
   - title: "咲きそめコンプレックス"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006662_S"
@@ -985,7 +985,7 @@ works_missing:
     platform: "マンガよもんが"
     url: "https://www.yomonga.com/titles/2532/"
     antenna_id: "200569"
-    tags: ["最近のコメント数"]
+    tags: ["百合"]
   - title: "かわいい同盟"
     platform: "マンガワン"
     url: "https://manga-one.com/viewer/290902"

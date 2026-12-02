@@ -21,12 +21,12 @@
 source: platform-retail-links
 role: print-edition-discovery
 record_type: platform_retail_capture
-retrieved: 2026-11-03
+retrieved: 2026-12-03
 key: platform_url
 counts:
-  isbns: 448
-  works: 941
-  works_with_a_printed_volume: 304
+  isbns: 455
+  works: 992
+  works_with_a_printed_volume: 312
 works:
   - platform_url: "https://comic-ogyaaa.com/episode/12207421983939282905"
     id: "w00188"
@@ -115,6 +115,17 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://comic-ogyaaa.com/episode/12207421984571693526"
+    id: "w00108"
+    work: "壊していいよ、すいかちゃん"
+    platform: "COMIC OGYAAA!!"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes:
+      - isbn: "9784834233636"
+        stated_title: "壊していいよ、すいかちゃん 1 (集英社ホームコミックス)"
+        via: "https://comic-ogyaaa.com/episode/12207421984571693526"
   - platform_url: "https://comic-ogyaaa.com/episode/2550689798327509028"
     id: "w00731"
     work: "きみと観たいレースがある"
@@ -224,10 +235,14 @@ works:
     platform: "COMICリュウ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
-    volumes: []
+    retrieved: "2026-12-03"
+    volumes:
+      - isbn: "9784199509322"
+        via: "https://comic-ryu.jp/store_items/21456"
+      - isbn: "9784199506819"
+        via: "https://comic-ryu.jp/store_items/21452"
     notes:
-      - "page not fetched"
+      - "the platform states 5 volume(s)"
   - platform_url: "https://comic.j-nbooks.jp/series/25f1325d1fd40"
     id: "w00983"
     work: "SHWD《シュード》"
@@ -255,6 +270,16 @@ works:
     notes:
       - "store item 8817 offers no printed edition"
       - "the platform states 3 volume(s)"
+  - platform_url: "https://feelweb.jp/episode/12207421983615871296"
+    id: "w00669"
+    work: "まとう君、ほころぶ私"
+    platform: "FEEL web"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://feelweb.jp/episode/2550689798763776115"
     id: "w00669"
     work: "まとう君、ほころぶ私"
@@ -265,6 +290,27 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://g-comi.jp/episodes/733105e64bf91"
+    id: "w03443"
+    work: "きっと、彼女が好きだから"
+    platform: "Gコミ"
+    engine: "comici"
+    steps: "page -> store item"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no 単行本情報 block; the platform lists no volume for this series"
+  - platform_url: "https://g-comi.jp/episodes/de67c6535ad59"
+    id: "w03528"
+    work: "クズ女子が本気の恋に落ちるまで"
+    platform: "Gコミ"
+    engine: "comici"
+    steps: "page -> store item"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "store item 19274 offers no printed edition"
+      - "the platform states 1 volume(s)"
   - platform_url: "https://g-comi.jp/series/063225706887f"
     id: "w00396"
     work: "いちこえ、にふり、タチアオイ"
@@ -281,40 +327,40 @@ works:
     platform: "Gコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://g-comi.jp/series/3f172ce77f966"
     id: "w03305"
     work: "八尺様とコロポックル-215cmと135cmの女子高生-"
     platform: "Gコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://g-comi.jp/series/5448ec9f6077b"
     id: "w00160"
     work: "暴走!?サキュバスせんぱい"
     platform: "Gコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://g-comi.jp/series/58238b3987c11"
     id: "w00217"
     work: "世界をすくってもお腹はすくから"
     platform: "Gコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://g-comi.jp/series/74403f9e30641"
     id: "w03443"
     work: "きっと、彼女が好きだから"
@@ -331,20 +377,22 @@ works:
     platform: "Gコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "store item 19270 offers no printed edition"
+      - "store item 19269 offers no printed edition"
+      - "the platform states 2 volume(s)"
   - platform_url: "https://g-comi.jp/series/82ac8f503cf40"
     id: "w00163"
     work: "喫茶 秘匿異"
     platform: "Gコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://g-comi.jp/series/bb5c13d2cf687"
     id: "w00393"
     work: "イヴとイヴたち"
@@ -375,10 +423,11 @@ works:
     platform: "Gコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "store item 19275 offers no printed edition"
+      - "the platform states 1 volume(s)"
   - platform_url: "https://heros-web.com/series/2b64bc0622a2a"
     id: "w00119"
     work: "魔女とくゅらす"
@@ -460,6 +509,46 @@ works:
     engine: "giga"
     steps: "page"
     retrieved: "2026-11-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://magcomi.com/episode/12207421984406812449"
+    id: "w03451"
+    work: "君とは一緒に死ねない～警視庁怪異調査室～"
+    platform: "MAGCOMI"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://magcomi.com/episode/12207421984467700165"
+    id: "w03285"
+    work: "東京つけものがたり"
+    platform: "MAGCOMI"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://magcomi.com/episode/12207421984482234304"
+    id: "w03538"
+    work: "シアワセとりかえばや"
+    platform: "MAGCOMI"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://magcomi.com/episode/12207421984482234310"
+    id: "w03539"
+    work: "織りゆけサルデーニャ"
+    platform: "MAGCOMI"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -677,6 +766,20 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://comic-seasons.com/episode/12207421984513315666"
+    id: "w03545"
+    work: "回って避ける"
+    platform: "Seasons"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "block 'のんのんの日常チャンネル 1' states no number"
+      - "block 'のんのんの日常チャンネル 2' states no number"
+      - "block 'のんのんの日常チャンネル 3' states no number"
+      - "block 'のんのんの日常チャンネル 4' states no number"
+      - "block '【分冊版】のんのんの日常チャンネル' states no number"
   - platform_url: "https://comic-seasons.com/episode/2551460909766158255"
     id: "w00391"
     work: "今夜、エーテルで待ちあわせ"
@@ -1945,6 +2048,16 @@ works:
       - isbn: "9784575861884"
         stated_title: "コミックス2巻発売中!"
         via: "https://comic-action.com/episode/12207421983913993738"
+  - platform_url: "https://comic-action.com/episode/12207421984440039225"
+    id: "w03522"
+    work: "変な奴"
+    platform: "webアクション"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://comic-action.com/episode/14079602755421458385"
     id: "w00784"
     work: "大好きな親友がVチューバーの自分にガチ恋してた話"
@@ -2162,6 +2275,47 @@ works:
     engine: "giga"
     steps: "page"
     retrieved: "2026-11-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://kuragebunch.com/episode/12207421984447442950"
+    id: "w00073"
+    work: "ファーストペンギン・レクイエム"
+    platform: "くらげバンチ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes:
+      - isbn: "9784107730213"
+        stated_title: "ファーストペンギン・レクイエム　１巻"
+        via: "https://amzn.asia/d/0gMptchF"
+  - platform_url: "https://kuragebunch.com/episode/12207421984452460688"
+    id: "w03523"
+    work: "タマさんの猥談原稿"
+    platform: "くらげバンチ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://kuragebunch.com/episode/12207421984508916053"
+    id: "w03537"
+    work: "ヒモお姉さん、餌付け中。"
+    platform: "くらげバンチ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://kuragebunch.com/episode/12207421984513254028"
+    id: "w03546"
+    work: "剣×薙"
+    platform: "くらげバンチ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2446,6 +2600,96 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984447306235"
+    id: "w03536"
+    work: "燕のあやかし画帳"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984454510603"
+    id: "w03571"
+    work: "高嶺の花たれ 秘河白蓮"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984467777208"
+    id: "w03526"
+    work: "ナイーブ・リザーブド"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984475668997"
+    id: "w03541"
+    work: "あのこの冷蔵庫"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984537962117"
+    id: "w03561"
+    work: "百音と四季"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984537962123"
+    id: "w03562"
+    work: "血も涙もある‼︎"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984544056494"
+    id: "w03564"
+    work: "♡劇薬お姉さん♡"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984544056504"
+    id: "w03566"
+    work: "春はめぐる"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984570878731"
+    id: "w00130"
+    work: "英雄少女と呪われの銀姫"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "block '英雄少女と呪われの銀姫 1 (ヤングジャンプコミックスDIG' states no number"
   - platform_url: "https://tonarinoyj.jp/episode/13933686331772859580"
     id: "w00982"
     work: "ストライク・オア・ガター"
@@ -3504,7 +3748,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "cmoa title 310870 not fetched"
@@ -5086,7 +5330,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "cmoa title 372908 not fetched"
@@ -5174,7 +5418,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "cmoa title 367835 not fetched"
@@ -5302,7 +5546,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "cmoa title 373741 not fetched"
@@ -5364,7 +5608,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "cmoa title 375468 not fetched"
@@ -5374,7 +5618,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "cmoa title 371164 not fetched"
@@ -5384,7 +5628,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "cmoa title 375611 not fetched"
@@ -5424,7 +5668,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "cmoa title 375609 not fetched"
@@ -5462,11 +5706,11 @@ works:
         via: "https://www.cmoa.jp/title/305750/?page=1&order=up&disp_mode=easy"
   - platform_url: "https://comic-walker.com/detail/KC_009488_S"
     id: "w00096"
-    work: "ココロメイク コスメティカ"
+    work: "ココロメイクコスメティカ"
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "cmoa title 376551 not fetched"
@@ -5486,7 +5730,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "cmoa title 375469 not fetched"
@@ -5690,7 +5934,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "cmoa title 372750 not fetched"
@@ -5864,6 +6108,116 @@ works:
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021576_S"
+    id: "w03527"
+    work: "いばら姫とおやすみ。"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021577_S"
+    id: "w03557"
+    work: "陰キャ女子でも春したいッ！"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021599_S"
+    id: "w03547"
+    work: "天地運輸が運んでやる！"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021601_S"
+    id: "w03548"
+    work: "夜海とハロゲン灯"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021614_S"
+    id: "w03524"
+    work: "私の可愛いボーイッシュちゃん"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021620_S"
+    id: "w03568"
+    work: "SRG!! My sister is a reincarnated elf from a game!?～ゲームから転生してきたエルフが私のお姉ちゃん!?～"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021632_S"
+    id: "w03574"
+    work: "機動戦士ガンダム EXVS. ガールズonエクストリーム"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021644_S"
+    id: "w03549"
+    work: "パラレル床下収納"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021657_S"
+    id: "w03563"
+    work: "夜にひまわり～お姉ちゃんとヤンキーちゃん～"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021699_S"
+    id: "w03560"
+    work: "けもみみ巫女の異世界神社再興記 神様がくれた奇跡の力のせいで祀られすぎて困ってます。"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021734_S"
+    id: "w03572"
+    work: "ふたりの距離の測りかた"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
   - platform_url: "https://www.ganganonline.com/title/1222"
     id: "w03437"
     work: "春綴る、桜咲くこの部屋で"
@@ -5942,10 +6296,10 @@ works:
     platform: "キミコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://kimicomi.com/series/22386346e628c"
     id: "w00425"
     work: "Qyootie Q! ―麒麟娘と婚約事情―"
@@ -5990,10 +6344,11 @@ works:
     platform: "キミコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "store item 18422 offers no printed edition"
+      - "the platform states 1 volume(s)"
   - platform_url: "https://kimicomi.com/series/8acb58b98ca8f"
     id: "w00008"
     work: "ステラ・ステップ"
@@ -6374,6 +6729,36 @@ works:
     engine: "giga"
     steps: "page"
     retrieved: "2026-11-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://comic-days.com/episode/12207421984407366693"
+    id: "w03525"
+    work: "是騒騒"
+    platform: "コミックDAYS"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://comic-days.com/episode/12207421984435363797"
+    id: "w00198"
+    work: "怪獣ロマンティクス"
+    platform: "コミックDAYS"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://comic-days.com/episode/12207421984453651455"
+    id: "w03555"
+    work: "どこへでも行けるなら宇宙に行きたい"
+    platform: "コミックDAYS"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7132,6 +7517,26 @@ works:
     volumes: []
     notes:
       - "block '最新2巻8月20日発売！' states no number"
+  - platform_url: "https://comic-gardo.com/episode/12207421984544858489"
+    id: "w03270"
+    work: "優等生がアダルトグッズを買いに来た"
+    platform: "コミックガルド"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "block '最新1巻11月20日発売！' states no number"
+  - platform_url: "https://comic-gardo.com/episode/12207421984544858555"
+    id: "w00059"
+    work: "病弱少女、転生して健康な肉体（最強）を手に入れる　～友達が欲しくて魔境から旅立ったのですが、どうやら私の魔法は少しおかしいようです！？～"
+    platform: "コミックガルド"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "block '最新2巻8月20日発売！' states no number"
   - platform_url: "https://comic-zenon.com/episode/11341664176573766903"
     id: "w00750"
     work: "紅茶の魔女の優雅なる宮廷生活 チートをひた隠す最弱魔導師の窓際ライフ"
@@ -7346,6 +7751,16 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://comicborder.com/episode/12207421983978154180"
+    id: "w00162"
+    work: "侵略のプリマステラ!"
+    platform: "コミックボーダー"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://comicborder.com/episode/316112896941774091"
     id: "w00888"
     work: "ハナちゃん匂いかがせて"
@@ -7526,6 +7941,41 @@ works:
     engine: "giga"
     steps: "page"
     retrieved: "2026-11-02"
+    volumes:
+      - isbn: "9784098548385"
+        stated_title: "＃ギャルとギャルの百合（２） (サンデーうぇぶりコミックス)"
+        via: "https://www.shogakukan.co.jp/books/09854838"
+      - isbn: "9784098543892"
+        stated_title: "#ギャルとギャルの百合 (1) (サンデーうぇぶり)"
+        via: "https://www.shogakukan.co.jp/books/09854389"
+  - platform_url: "https://www.sunday-webry.com/episode/12207421984486227239"
+    id: "w00131"
+    work: "なとりとしずは"
+    platform: "サンデーうぇぶり"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes:
+      - isbn: "9784098548392"
+        stated_title: "なとりとしずは (1) (少年サンデーコミックス)"
+        via: "https://www.shogakukan.co.jp/books/09854839"
+  - platform_url: "https://www.sunday-webry.com/episode/12207421984535360459"
+    id: "w03556"
+    work: "青春には遅すぎる"
+    platform: "サンデーうぇぶり"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://www.sunday-webry.com/episode/12207421984549118480"
+    id: "w00060"
+    work: "#ギャルとギャルの百合"
+    platform: "サンデーうぇぶり"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
     volumes:
       - isbn: "9784098548385"
         stated_title: "＃ギャルとギャルの百合（２） (サンデーうぇぶりコミックス)"
@@ -8099,10 +8549,12 @@ works:
     platform: "チャンピオンクロス"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
-    volumes: []
+    retrieved: "2026-12-03"
+    volumes:
+      - isbn: "9784253019637"
+        via: "https://championcross.jp/store_items/21315"
     notes:
-      - "page not fetched"
+      - "the platform states 1 volume(s)"
   - platform_url: "https://championcross.jp/episodes/c588f534a4870"
     id: "w00092"
     work: "阿佐ヶ谷サキュバス同人物語"
@@ -8147,20 +8599,20 @@ works:
     platform: "チャンピオンクロス"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://championcross.jp/series/701179c397505"
     id: "w00619"
     work: "海は荒れども、風は吹く"
     platform: "チャンピオンクロス"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://championcross.jp/series/72ba4fac7c0f4"
     id: "w00296"
     work: "エルフとひとつ屋根の下"
@@ -8207,30 +8659,30 @@ works:
     platform: "チャンピオンクロス"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://championcross.jp/series/899b7db428f7b"
     id: "w00649"
     work: "ライオンと不時着(第17回NC佳作)"
     platform: "チャンピオンクロス"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://championcross.jp/series/957d9214c3166"
     id: "w00686"
     work: "オートクチュールの果たし状"
     platform: "チャンピオンクロス"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://championcross.jp/series/ae4257e66bab5"
     id: "w00057"
     work: "上伊那ぼたん、酔へる姿は百合の花"
@@ -8251,30 +8703,44 @@ works:
     platform: "チャンピオンクロス"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://championcross.jp/series/b66656c873d76"
     id: "w00668"
     work: "ダブルピース"
     platform: "チャンピオンクロス"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
+  - platform_url: "https://championcross.jp/series/e1aa05ff39ede/"
+    id: "w03573"
+    work: "声がだせない少女は『彼女が優しすぎる』と思っている"
+    platform: "チャンピオンクロス"
+    engine: "comici"
+    steps: "page -> store item"
+    retrieved: "2026-12-03"
+    volumes:
+      - isbn: "9784253294638"
+        via: "https://championcross.jp/store_items/5744"
+      - isbn: "9784253229517"
+        via: "https://championcross.jp/store_items/5732"
+    notes:
+      - "the platform states 13 volume(s)"
   - platform_url: "https://championcross.jp/series/e7725cd6cc1a4"
     id: "w00571"
     work: "ガラスノキック"
     platform: "チャンピオンクロス"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://championcross.jp/series/f30e2f58bbbdf"
     id: "w00178"
     work: "ガールズ×ヴァンパイア"
@@ -8293,10 +8759,10 @@ works:
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/0c17f3dd1d34a"
     id: "w00550"
     work: "人魚姫"
@@ -8328,20 +8794,20 @@ works:
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/1d33d6f523321"
     id: "w00335"
     work: "実乃莉ちゃんのカメラ"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/2c1db177ce231"
     id: "w00282"
     work: "セイ少女黙示録 ですぺあ"
@@ -8361,60 +8827,60 @@ works:
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/3a2e5c054830e"
     id: "w00688"
     work: "月とシャンプー"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/3bd48e69edc37"
     id: "w00742"
     work: "怪物の友達"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/5ac7d2bcccaad"
     id: "w00568"
     work: "あの子が嫌いな17から18の理由"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/6464eb02d70cd"
     id: "w00227"
     work: "ハグフレンド(スピリッツ賞・佳作)"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/70aa2bf74a1ec"
     id: "w00710"
     work: "恋は族車に乗って(ヤングスペリオール新人賞・佳作)"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/7c900aada4b46"
     id: "w00697"
     work: "抱かれたい女〜JDだけどアラサー女子に買われています〜"
@@ -8435,90 +8901,90 @@ works:
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/9a5ca4fa0d6af"
     id: "w00275"
     work: "由花緒リニューアル"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/a40dfbeee9e5b"
     id: "w00729"
     work: "ランチメイト症候群(スピリッツ賞・奨励賞)"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/ae25feca1b999"
     id: "w00675"
     work: "臨死"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/b202bac863b25"
     id: "w00695"
     work: "おカネしか勝たん(第94回新人コミック大賞・佳作)"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/b30107af76b3b"
     id: "w00414"
     work: "潮滅に沈む翡翠、北のまちの黒曜"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/b62e5ec6aa51f"
     id: "w00251"
     work: "すべては拳から始まる(青年漫画賞・入選)"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/c0cb3b452eb5f"
     id: "w00617"
     work: "シンデレラ穢れない!"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/c0dcac7a0fd15"
     id: "w00711"
     work: "白けた夜(ヤングスペリオール新人賞・佳作)"
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/cad403cdddf52"
     id: "w00079"
     work: "あくまで!アットホームな職場です。"
@@ -8551,10 +9017,10 @@ works:
     platform: "ビッコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://youngchampion.jp/series/81d9b296d7bc7"
     id: "w00118"
     work: "スカベンジャーズアナザースカイ"
@@ -8627,10 +9093,10 @@ works:
     platform: "ヤングチャンピオン"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://yanmaga.jp/comics/%E3%81%86%E3%81%BF%E3%81%AD%E3%81%93%E3%81%AB%E3%81%AF%E8%B2%A0%E3%81%91%E3%81%AA%E3%81%84%EF%BC%81/df507db7f2c0ee5b88ab8e56c9622169"
     id: "w00781"
     work: "うみねこには負けない!"
@@ -8847,10 +9313,10 @@ works:
     platform: "ライコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://comicride.jp/series/7b86cbca64ebe"
     id: "w00048"
     work: "「お前ごときが魔王に勝てると思うな」と勇者パーティを追放されたので、王都で気ままに暮らしたい"
@@ -8871,10 +9337,10 @@ works:
     platform: "ライコミ"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://comicride.jp/series/b95a6b1493469"
     id: "w00075"
     work: "『人斬り』少女、公爵令嬢の護衛になる"
@@ -9200,6 +9666,57 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://ichicomi.com/episode/12207421984514053275"
+    id: "w03440"
+    work: "だって恋は月夜に灯るから"
+    platform: "一迅プラス"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://ichicomi.com/episode/12207421984514053281"
+    id: "w03275"
+    work: "聖なる姫のかくしごと"
+    platform: "一迅プラス"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://ichicomi.com/episode/12207421984514053285"
+    id: "w03252"
+    work: "バリキャリJKモネ先輩"
+    platform: "一迅プラス"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://ichicomi.com/episode/12207421984514053289"
+    id: "w03263"
+    work: "神は私を撮りたいって言ってます！"
+    platform: "一迅プラス"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://ichicomi.com/episode/12207421984514053296"
+    id: "w00171"
+    work: "残骸少女、きらきらな世界の底"
+    platform: "一迅プラス"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes:
+      - isbn: "9784825101210"
+        stated_title: "残骸少女、きらきらな世界の底（1） (百合姫コミックス)"
+        via: "https://ichicomi.com/episode/12207421984514053296"
   - platform_url: "https://ichicomi.com/episode/2550912965913104445"
     id: "w00481"
     work: "今宵、悪役令嬢の手をとれたら"
@@ -10224,6 +10741,16 @@ works:
     volumes: []
     notes:
       - "block '春雷卓球 1 (ジャンプコミックス)' states no number"
+  - platform_url: "https://shonenjumpplus.com/episode/9253191257982514778"
+    id: "w03565"
+    work: "不倫男殺す同盟"
+    platform: "少年ジャンプ+"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://shonenjumpplus.com/episode/9324074615352868474"
     id: "w00746"
     work: "友達100人できるかな"
@@ -10447,40 +10974,53 @@ works:
     platform: "花とゆめ+"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "store item 18240 offers no printed edition"
+      - "the platform states 1 volume(s)"
   - platform_url: "https://hanayume.com/series/96cd6ffadb9ee"
     id: "w00213"
     work: "魔法使いの作庭"
     platform: "花とゆめ+"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://hanayume.com/series/ca4ef0eb47ea3"
     id: "w00012"
     work: "運命は役に立たない"
     platform: "花とゆめ+"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "store item 20915 offers no printed edition"
+      - "store item 22459 offers no printed edition"
+      - "the platform states 2 volume(s)"
   - platform_url: "https://hanayume.com/series/dcaacd8b4831f"
     id: "w03242"
     work: "あの子のスカート"
     platform: "花とゆめ+"
     engine: "comici"
     steps: "page -> store item"
-    retrieved: "2026-11-03"
+    retrieved: "2026-12-03"
     volumes: []
     notes:
-      - "page not fetched"
+      - "no 単行本情報 block; the platform lists no volume for this series"
+  - platform_url: "https://hanayume.com/series/e8423800e9e02"
+    id: "w03554"
+    work: "りのちゃんの好きなこと"
+    platform: "花とゆめ+"
+    engine: "comici"
+    steps: "page -> store item"
+    retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://hanayume.com/series/f3ce082d639de"
     id: "w00007"
     work: "フレンドガールフレンド"

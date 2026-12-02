@@ -10,11 +10,11 @@ source: gigaviewer
 platform: tonarinoyj
 platform_name: "となりのヤングジャンプ"
 publisher: "集英社"
-retrieved: 2026-12-02
+retrieved: 2026-12-03
 record_type: web_work_chapters
 identification_mode: platform-genre
-series_resolved: 96
-series_held: 96
+series_resolved: 97
+series_held: 97
 works:
   - work_title: "17歳"
     series_id: "12207421984147412782"
@@ -1339,6 +1339,18 @@ works:
         author: "ヤマグチ"
         url: "https://tonarinoyj.jp/episode/12207421984537962123"
         free_from: 2026-11-20
+        access_modes: ["free"]
+  - work_title: "陽菜ちゃんとチィ"
+    series_id: "12207421984544055934"
+    url: "https://tonarinoyj.jp/atom/series/12207421984544055934"
+    chapter_count: 1
+    chapters:
+      - title: "[テーマ読切：おねえさん] 陽菜ちゃんとチィ"
+        updated: 2026-11-30
+        content_id: "thema_hinachantochii_0001"
+        author: "秋津貴央"
+        url: "https://tonarinoyj.jp/episode/12207421984544056532"
+        free_from: 2026-11-30
         access_modes: ["free"]
   - work_title: "雪を踏む"
     series_id: "11341664176563908282"

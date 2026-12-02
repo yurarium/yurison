@@ -10,7 +10,7 @@ source: webpages
 platform: mangaone
 platform_name: "マンガワン"
 publisher: "小学館"
-retrieved: 2026-12-02
+retrieved: 2026-12-03
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -101,18 +101,14 @@ works:
     url: "https://manga-one.com/manga/28129/chapter/355684"
     chapter_count: 10
     chapters:
-      - title: "Memory9(前編)"
-        updated: 2026-12-12
+      - title: "Memory8(後編)"
+        updated: 2026-11-28
         access_modes: ["purchase"]
         access_note: "released early to paying readers (先読)"
         date_basis: rendered
-      - title: "Memory8(後編)"
-        updated: 2026-11-28
-        access_modes: ["free"]
-        date_basis: rendered
       - title: "Memory8(前編)"
         updated: 2026-11-14
-        access_modes: ["purchase"]
+        access_modes: ["free"]
         date_basis: rendered
       - title: "Memory7(後編)"
         updated: 2026-10-24
@@ -140,6 +136,10 @@ works:
         date_basis: rendered
       - title: "Memory5(前編)"
         updated: 2026-08-15
+        access_modes: ["purchase"]
+        date_basis: rendered
+      - title: "Memory4(後編)"
+        updated: 2026-07-25
         access_modes: ["purchase"]
         date_basis: rendered
   - work_title: "妖怪殲滅のサイコリリー"

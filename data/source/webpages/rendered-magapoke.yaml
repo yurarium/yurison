@@ -10,7 +10,7 @@ source: webpages
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-02
+retrieved: 2026-12-03
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -65,6 +65,55 @@ works:
         date_basis: rendered
       - title: "【第1話(1)】奏音と咲希"
         updated: 2023-06-01
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "ぎるてぃらいぶらり"
+    author: "閉伊川広輔"
+    url: "https://pocket.shonenmagazine.com/title/03349"
+    stated_schedule:
+      cadence: "毎週木曜"
+      next_update: "2026-12-10"
+    chapter_count: 10
+    chapters:
+      - title: "【第10話】誘い方"
+        updated: 2026-12-03
+        access_modes: ["purchase"]
+        access_note: "point price 70"
+        date_basis: rendered
+      - title: "【第9話】エロい目で"
+        updated: 2026-11-26
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第8話】溜まったモン"
+        updated: 2026-11-19
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第7話】厚さ数ミリ"
+        updated: 2026-11-12
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第6話】1年で1番多い日"
+        updated: 2026-11-05
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第5話】漫画じゃないんだから"
+        updated: 2026-10-29
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第4話】言いなり"
+        updated: 2026-10-22
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第3話】一緒に入ろっか"
+        updated: 2026-10-15
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第2話】キスマークってなんですか？／君のナカ"
+        updated: 2026-10-08
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話】フィニッシュの定義／パンツの色／窒息するなら"
+        updated: 2026-10-08
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "怨霊日和"
@@ -378,7 +427,7 @@ works:
   - work_title: "世が夜なら!"
     url: "https://pocket.shonenmagazine.com/title/01147"
     stated_schedule:
-      cadence: "毎週水曜"
+      cadence: "毎週火曜"
     chapter_count: 10
     chapters:
       - title: "【単行本宣伝話】『世が夜なら！』よ、永遠に"
@@ -633,7 +682,7 @@ works:
   - work_title: "ハロー、メランコリック!"
     url: "https://pocket.shonenmagazine.com/title/01544"
     stated_schedule:
-      cadence: "毎週金曜"
+      cadence: "毎週火曜"
     chapter_count: 10
     chapters:
       - title: "【track14】ハロー、メランコリック！(2)"
@@ -1528,7 +1577,7 @@ works:
     author: "陣ノ内康暉"
     url: "https://pocket.shonenmagazine.com/title/03068"
     stated_schedule:
-      cadence: "隔週火曜"
+      cadence: "毎週水曜"
     chapter_count: 10
     chapters:
       - title: "【単行本宣伝話】"
@@ -1729,51 +1778,6 @@ works:
         date_basis: rendered
       - title: "【第1話】ハザマ学園怪奇新聞部"
         updated: 2026-06-30
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "ぎるてぃらいぶらり"
-    author: "閉伊川広輔"
-    url: "https://pocket.shonenmagazine.com/title/03349"
-    stated_schedule:
-      cadence: "毎週木曜"
-      next_update: "2026-12-03"
-    chapter_count: 9
-    chapters:
-      - title: "【第9話】エロい目で"
-        updated: 2026-11-26
-        access_modes: ["purchase"]
-        access_note: "point price 70"
-        date_basis: rendered
-      - title: "【第8話】溜まったモン"
-        updated: 2026-11-19
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第7話】厚さ数ミリ"
-        updated: 2026-11-12
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第6話】1年で1番多い日"
-        updated: 2026-11-05
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第5話】漫画じゃないんだから"
-        updated: 2026-10-29
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第4話】言いなり"
-        updated: 2026-10-22
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第3話】一緒に入ろっか"
-        updated: 2026-10-15
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話】キスマークってなんですか？／君のナカ"
-        updated: 2026-10-08
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話】フィニッシュの定義／パンツの色／窒息するなら"
-        updated: 2026-10-08
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "姫野姫子の奴隷みてえな彼氏"

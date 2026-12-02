@@ -6,9 +6,18 @@
 # and require a human content_tier call — that is the whole reason the queue exists.
 source: yurinavi
 role: discovery-only
-retrieved: 2026-12-02
+retrieved: 2026-12-03
 record_type: discovery_queue
 candidates:
+  - work_title: "陽菜ちゃんとチィ"
+    signal: "oneshot"
+    announced: "Wed, 02 Dec 2026 10:49:12 +0000"
+    url: "https://yurinavi.com/2026/12/02/hinachan-yomikiri/"
+    platform: "tonarinoyj"
+    platform_code: "12207421984544056532"
+    work_url: "https://tonarinoyj.jp/episode/12207421984544056532"
+    headline: "飼い猫がお姉さんに…? 主従逆転のドタバタコメディ読み切り「陽菜ちゃんとチィ」WEBで公開"
+    status: unconfirmed
   - work_title: "けもみみ巫女の異世界神社再興記"
     signal: "new-serial"
     announced: "Tue, 24 Nov 2026 11:00:04 +0000"
@@ -35,15 +44,6 @@ candidates:
     work_url: "https://comic-walker.com/detail/KC_021734_S"
     headline: "人見知りな先輩とイケメン美女な後輩の社会人百合漫画「ふたりの距離の測りかた」WEBで連載開始"
     status: unconfirmed
-  - work_title: "陰キャ女子でも春したいッ！"
-    signal: "new-serial"
-    announced: "Thu, 19 Nov 2026 11:26:13 +0000"
-    url: "https://yurinavi.com/2026/11/19/inkyajyoshidemo-start/"
-    platform: "kadokomi"
-    platform_code: "KC_021577_S"
-    work_url: "https://comic-walker.com/detail/KC_021577_S"
-    headline: "理想のヒロインそっくりなギャルと出会う陰キャ女子の百合漫画「陰キャ女子でも春したいッ！」WEBで連載開始"
-    status: unconfirmed
   - work_title: "弟子入り厨娘ごはん日記"
     signal: "new-serial"
     announced: "Sun, 22 Nov 2026 13:14:11 +0000"
@@ -61,6 +61,15 @@ candidates:
     platform_code: "12207421984537962123"
     work_url: "https://tonarinoyj.jp/episode/12207421984537962123"
     headline: "血を飲むのが怖い吸血鬼と血を飲ませたいお姉さんの読み切り百合漫画「血も涙もある‼︎」WEBで公開"
+    status: unconfirmed
+  - work_title: "陰キャ女子でも春したいッ！"
+    signal: "new-serial"
+    announced: "2026-11-19"
+    url: "https://yurinavi.com/2026/11/19/inkyajyoshidemo-start/"
+    platform: "kadokomi"
+    platform_code: "KC_021577_S"
+    work_url: "https://comic-walker.com/detail/KC_021577_S"
+    headline: "理想のヒロインそっくりなギャルと出会う陰キャ女子の百合漫画「陰キャ女子でも春したいッ！」WEBで連載開始"
     status: unconfirmed
   - work_title: "りのちゃんの好きなこと"
     signal: "oneshot"

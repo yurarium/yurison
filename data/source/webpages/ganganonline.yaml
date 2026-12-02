@@ -13,7 +13,7 @@ source: webpages
 platform: ganganonline
 platform_name: "ガンガンONLINE"
 publisher: "スクウェア・エニックス"
-retrieved: 2026-12-02
+retrieved: 2026-12-03
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: platform-stated
@@ -92,3 +92,13 @@ works:
       - title: "第99話-1 誕生日を決めた"
         updated: 2026-11-12
         access_modes: ["purchase"]
+  - work_title: "エデンの塔 ルルチカクーニャと塔の迷宮"
+    author: "matoba"
+    url: "https://www.ganganonline.com/title/2768"
+    stated_schedule:
+      next_update: "2026-12-10"
+    chapter_count: 1
+    chapters:
+      - title: "第2話-1"
+        updated: 2026-12-03
+        access_modes: ["free"]

@@ -6,7 +6,7 @@ source: gigaviewer
 platform: comic-days
 platform_name: "コミックDAYS"
 publisher: "講談社"
-retrieved: 2026-12-02
+retrieved: 2026-12-03
 record_type: web_releases
 identification_mode: known-works
 yuri_series_count: 0
@@ -27,6 +27,7 @@ releases:
     author: "羅川真里茂"
     advances_narrative: true
   - release_id: "comicdays:episode:12207421984565861008"
+    in_current_window: false
     work_title: "シャドウ・アサシンズ・ワールド ～影は薄いけど、最強忍者やってます～"
     web_status: "serialised"
     identified_via: "discovery-candidate"

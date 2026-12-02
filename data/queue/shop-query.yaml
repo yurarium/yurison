@@ -37,13 +37,13 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-02
+retrieved: 2026-12-03
 key: work_url
 counts:
   hits_agreeing_on_a_creator: 273
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 223
-  works_asked: 979
+  works_asked: 984
   works_with_a_hit: 294
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -1060,6 +1060,16 @@ works:
     author: "羅川真里茂"
     platform: "コミックDAYS"
     retrieved: "2026-11-18"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://comic-days.com/episode/12207421984407366693"
+    id: "w03525"
+    work: "是騒騒"
+    author: "羅川真里茂"
+    platform: "コミックDAYS"
+    retrieved: "2026-12-03"
     hits: []
     notes:
       - "author query returned no title this database recognises"
@@ -6548,6 +6558,16 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
+  - work_url: "https://kuragebunch.com/episode/12207421984508916053"
+    id: "w03537"
+    work: "ヒモお姉さん、餌付け中。"
+    author: "春露彗"
+    platform: "くらげバンチ"
+    retrieved: "2026-12-03"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://kuragebunch.com/episode/12207421984513254028"
     id: "w03546"
     work: "剣×薙"
@@ -7888,6 +7908,26 @@ works:
     notes:
       - "author query answered nothing"
       - "title query answered nothing"
+  - work_url: "https://manga.nicovideo.jp/comic/85068"
+    id: "w03576"
+    work: "AMOR -恋するキューピッドアモル-"
+    author: "錆々"
+    platform: "ニコニコ漫画"
+    retrieved: "2026-12-03"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://manga.nicovideo.jp/comic/85148"
+    id: "w03575"
+    work: "アオバとカノン"
+    author: "若葉アオ"
+    platform: "ニコニコ漫画"
+    retrieved: "2026-12-03"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://michikusacomics.jp/product/hutsukoi"
     id: "w03429"
     work: "フツーの恋って何?"
@@ -8469,6 +8509,16 @@ works:
     author: "閉伊川広輔"
     platform: "マガポケ"
     retrieved: "2026-11-26"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query answered nothing"
+  - work_url: "https://pocket.shonenmagazine.com/title/03349/episode/447439"
+    id: "w03309"
+    work: "ぎるてぃらいぶらり"
+    author: "閉伊川広輔"
+    platform: "マガポケ"
+    retrieved: "2026-12-03"
     hits: []
     notes:
       - "author query returned no title this database recognises"

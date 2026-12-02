@@ -10,11 +10,25 @@ source: gigaviewer
 platform: tonarinoyj
 platform_name: "となりのヤングジャンプ"
 publisher: "集英社"
-retrieved: 2026-12-02
+retrieved: 2026-12-03
 record_type: web_work_chapters
 identification_mode: discovery-candidate
-works_confirmed: 3
+works_confirmed: 4
 works:
+  - work_title: "陽菜ちゃんとチィ"
+    author: "秋津貴央"
+    url: "https://tonarinoyj.jp/episode/12207421984544056532"
+    series_id: "12207421984544055934"
+    is_oneshot: true
+    discovered_via:
+      signal: "oneshot"
+      article: "https://yurinavi.com/2026/12/02/hinachan-yomikiri/"
+      headline: "飼い猫がお姉さんに…? 主従逆転のドタバタコメディ読み切り「陽菜ちゃんとチィ」WEBで公開"
+    chapter_count: 1
+    chapters:
+      - title: "[テーマ読切：おねえさん] 陽菜ちゃんとチィ"
+        updated: 2026-11-30
+        url: "https://tonarinoyj.jp/episode/12207421984544056532"
   - work_title: "血も涙もある‼︎"
     author: "ヤマグチ"
     url: "https://tonarinoyj.jp/episode/12207421984537962123"

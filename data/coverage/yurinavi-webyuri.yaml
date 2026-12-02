@@ -4,15 +4,15 @@
 # criterion. `raw` holds title+author unsplit; separating them needs the platform page.
 source: yurinavi-webyuri
 role: coverage-yardstick
-retrieved: 2026-12-02
+retrieved: 2026-12-03
 record_type: coverage_gap
-works_listed: 139
+works_listed: 140
 platforms_total: 25
 platforms_watched: 16
-works_on_watched_platforms: 97
+works_on_watched_platforms: 98
 platforms:
   - platform: "カドコミ"
-    works: 56
+    works: 57
     watched: true
   - platform: "きららベース"
     works: 27
@@ -369,6 +369,12 @@ works:
     watched_platform: true
     title: "イジめてイジられて"
     url: "https://comic-walker.com/detail/KC_019052_S"
+  - raw: "ガールズ×ヴァンパイア みかみてれん/千種みのり"
+    platform: "カドコミ"
+    last_update_seen: 12-02
+    watched_platform: true
+    title: "ガールズ×ヴァンパイア"
+    url: "https://championcross.jp/series/f30e2f58bbbdf"
   - raw: "ケイヤクシマイ ヒジキ"
     platform: "カドコミ"
     last_update_seen: 11-16

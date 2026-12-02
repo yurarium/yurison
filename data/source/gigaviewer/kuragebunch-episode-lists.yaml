@@ -4,7 +4,7 @@
 source: gigaviewer
 platform: kuragebunch
 platform_name: "くらげバンチ"
-retrieved: "2026-12-02"
+retrieved: "2026-12-03"
 record_type: web_work_chapters
 identification_mode: known-works
 date_basis: stated
@@ -86,7 +86,7 @@ works:
   - work_title: "ヒモお姉さん、餌付け中。"
     series_id: "12207421984481011289"
     url: "https://kuragebunch.com/atom/series/12207421984481011289"
-    chapter_count: 3
+    chapter_count: 4
     chapters:
       - title: "第1話　月見うどんとふたりの秘密"
         updated: "2026-11-10"
@@ -99,6 +99,10 @@ works:
       - title: "第2話②　飼い猫契約とトマトリゾット"
         updated: "2026-11-18"
         url: "https://kuragebunch.com/episode/12207421984481017739"
+        access_modes: ["purchase"]
+      - title: "第3話①　ケンカのあとは焼肉パーティー"
+        updated: "2026-12-02"
+        url: "https://kuragebunch.com/episode/12207421984508916053"
         access_modes: ["purchase"]
   - work_title: "剣×薙"
     series_id: "12207421984513253016"

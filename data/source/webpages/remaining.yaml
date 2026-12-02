@@ -8,7 +8,7 @@
 source: webpages
 platform: remaining
 platform_name: ""
-retrieved: 2026-12-02
+retrieved: 2026-12-03
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
@@ -140,13 +140,13 @@ works:
   - work_title: "バトル・ウィッチーズ"
     url: "http://neetsha.jp/inside/comic.php?id=24919"
     platform_name: "新都社"
-    route: "markup"
+    route: "rendered"
     named: true
     chapter_count: 1
     chapters:
       - title: "第17話"
         updated: 2026-08-13
-        date_basis: heuristic
+        date_basis: rendered
   - work_title: "パワハラ魔王様と社畜魔女ちゃん"
     author: "カモトタツヤ"
     url: "https://kirapo.jp/meteor/titles/pawahara"
@@ -260,6 +260,208 @@ works:
         updated: 2026-12-02
         access_modes: ["free"]
         date_basis: read
+  - work_title: "公爵令嬢の籠絡ミッション～魔王との政略結婚が、人類最後の切り札です!…って、魔王が女の子の場合はどう..."
+    author: "りんご飴サード,川田暁生"
+    url: "https://youngchampion.jp/series/86c1162f34a04"
+    platform_name: "ヤンチャンWeb"
+    route: "comici"
+    chapter_count: 40
+    chapters:
+      - title: "第1話①"
+        updated: 2025-11-05
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free"]
+      - title: "第1話②"
+        updated: 2025-11-05
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free"]
+      - title: "第1話③"
+        updated: 2025-11-05
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free"]
+      - title: "第2話①"
+        updated: 2025-12-03
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第2話②"
+        updated: 2025-12-10
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第2話③"
+        updated: 2025-12-17
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第3話①"
+        updated: 2026-01-07
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第3話②"
+        updated: 2026-01-14
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第3話③"
+        updated: 2026-01-21
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第4話①"
+        updated: 2026-02-04
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第4話②"
+        updated: 2026-02-11
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第4話③"
+        updated: 2026-02-18
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第5話①"
+        updated: 2026-03-04
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第5話②"
+        updated: 2026-03-11
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第5話③"
+        updated: 2026-03-18
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第6話①"
+        updated: 2026-04-01
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第6話②"
+        updated: 2026-04-08
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第6話③"
+        updated: 2026-04-15
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第7話①"
+        updated: 2026-05-06
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第7話②"
+        updated: 2026-05-13
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第7話③"
+        updated: 2026-05-20
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第8話①"
+        updated: 2026-06-03
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第8話②"
+        updated: 2026-06-10
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第8話③"
+        updated: 2026-06-17
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第9話①"
+        updated: 2026-07-01
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第9話②"
+        updated: 2026-07-08
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第9話③"
+        updated: 2026-07-15
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第10話①"
+        updated: 2026-08-05
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第10話②"
+        updated: 2026-08-12
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第10話③"
+        updated: 2026-08-19
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第11話①"
+        updated: 2026-09-02
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第11話②"
+        updated: 2026-09-09
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第11話③"
+        updated: 2026-09-16
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第12話①"
+        updated: 2026-10-07
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第12話②"
+        updated: 2026-10-14
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第12話③"
+        updated: 2026-10-21
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第13話①"
+        updated: 2026-11-04
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第13話②"
+        updated: 2026-11-11
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第13話③"
+        updated: 2026-11-18
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["free"]
+      - title: "第14話①"
+        updated: 2026-12-02
+        author: "りんご飴サード,川田暁生"
+        access_modes: ["purchase"]
   - work_title: "十宵先輩は吸血鬼"
     author: "糸瀬ねめ"
     url: "https://kirapo.jp/meteor/titles/toyoisenpai"
@@ -335,6 +537,45 @@ works:
       - title: "第1話-1 春と桜 作品インフォメーション 『春綴る、"
         updated: 2022-10-12
         date_basis: heuristic
+  - work_title: "最恐呪物令嬢"
+    url: "https://younganimal.com/episodes/24a3e6bcb998e"
+    platform_name: "ヤングアニマルWeb"
+    route: "comici"
+    chapter_count: 9
+    chapters:
+      - title: "第一話"
+        updated: 2026-07-28
+        access_modes: ["free"]
+      - title: "第ニ話"
+        updated: 2026-08-11
+        access_modes: ["free"]
+      - title: "第三話"
+        updated: 2026-08-25
+        access_modes: ["free"]
+      - title: "第四話"
+        updated: 2026-09-08
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第五話"
+        updated: 2026-09-22
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第六話"
+        updated: 2026-10-13
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第七話"
+        updated: 2026-10-27
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第八話"
+        updated: 2026-11-10
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
+      - title: "第九話"
+        updated: 2026-11-24
+        access_modes: ["free-timed"]
+        access_note: "作品チケット — one free chapter per series per day, per account"
   - work_title: "横槍メンゴ新作読切シリーズ"
     url: "https://ynjn.jp/title/30352"
     platform_name: "ヤンジャン+"
@@ -679,246 +920,3 @@ works:
         updated: 2023-12-27
         author: "ねこ末端"
         date_basis: heuristic
-  - work_title: "公爵令嬢の籠絡ミッション～魔王との政略結婚が、人類最後の切り札です!…って、魔王が女の子の場合はどう..."
-    author: "りんご飴サード,川田暁生"
-    url: "https://youngchampion.jp/series/86c1162f34a04"
-    platform_name: "ヤンチャンWeb"
-    route: "comici"
-    read: "2026-12-02"
-    chapter_count: 40
-    chapters:
-      - title: "第1話①"
-        updated: 2025-11-05
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free"]
-      - title: "第1話②"
-        updated: 2025-11-05
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free"]
-      - title: "第1話③"
-        updated: 2025-11-05
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free"]
-      - title: "第2話①"
-        updated: 2025-12-03
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第2話②"
-        updated: 2025-12-10
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第2話③"
-        updated: 2025-12-17
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第3話①"
-        updated: 2026-01-07
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第3話②"
-        updated: 2026-01-14
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第3話③"
-        updated: 2026-01-21
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第4話①"
-        updated: 2026-02-04
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第4話②"
-        updated: 2026-02-11
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第4話③"
-        updated: 2026-02-18
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第5話①"
-        updated: 2026-03-04
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第5話②"
-        updated: 2026-03-11
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第5話③"
-        updated: 2026-03-18
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第6話①"
-        updated: 2026-04-01
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第6話②"
-        updated: 2026-04-08
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第6話③"
-        updated: 2026-04-15
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第7話①"
-        updated: 2026-05-06
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第7話②"
-        updated: 2026-05-13
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第7話③"
-        updated: 2026-05-20
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第8話①"
-        updated: 2026-06-03
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第8話②"
-        updated: 2026-06-10
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第8話③"
-        updated: 2026-06-17
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第9話①"
-        updated: 2026-07-01
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第9話②"
-        updated: 2026-07-08
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第9話③"
-        updated: 2026-07-15
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第10話①"
-        updated: 2026-08-05
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第10話②"
-        updated: 2026-08-12
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第10話③"
-        updated: 2026-08-19
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第11話①"
-        updated: 2026-09-02
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第11話②"
-        updated: 2026-09-09
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第11話③"
-        updated: 2026-09-16
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第12話①"
-        updated: 2026-10-07
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第12話②"
-        updated: 2026-10-14
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第12話③"
-        updated: 2026-10-21
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第13話①"
-        updated: 2026-11-04
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第13話②"
-        updated: 2026-11-11
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第13話③"
-        updated: 2026-11-18
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["free"]
-      - title: "第14話①"
-        updated: 2026-12-02
-        author: "りんご飴サード,川田暁生"
-        access_modes: ["purchase"]
-  - work_title: "最恐呪物令嬢"
-    url: "https://younganimal.com/episodes/24a3e6bcb998e"
-    platform_name: "ヤングアニマルWeb"
-    route: "comici"
-    read: "2026-12-02"
-    chapter_count: 9
-    chapters:
-      - title: "第一話"
-        updated: 2026-07-28
-        access_modes: ["free"]
-      - title: "第ニ話"
-        updated: 2026-08-11
-        access_modes: ["free"]
-      - title: "第三話"
-        updated: 2026-08-25
-        access_modes: ["free"]
-      - title: "第四話"
-        updated: 2026-09-08
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第五話"
-        updated: 2026-09-22
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第六話"
-        updated: 2026-10-13
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第七話"
-        updated: 2026-10-27
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第八話"
-        updated: 2026-11-10
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"
-      - title: "第九話"
-        updated: 2026-11-24
-        access_modes: ["free-timed"]
-        access_note: "作品チケット — one free chapter per series per day, per account"

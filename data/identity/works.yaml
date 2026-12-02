@@ -23443,6 +23443,19 @@ works:
 # 一迅プラス imported its catalogue, while the serialisation's real start of
 # 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
 # one-shot after the run it came before.
+  - id: w03577
+    title: "エデンの塔 ルルチカクーニャと塔の迷宮"
+    anchors:
+      - "web:https://www.ganganonline.com/title/2768"
+  - id: w03578
+    title: "陽菜ちゃんとチィ"
+    anchors:
+      - "web:https://tonarinoyj.jp/episode/12207421984544056532"
+      - "web:https://tonarinoyj.jp/atom/series/12207421984544055934"
+    attached:
+      - anchor: "web:https://tonarinoyj.jp/atom/series/12207421984544055934"
+        basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984544056532 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984544055934, so the platform places this chapter in series 12207421984544055934"
+        retrieved: 2026-12-02
 related:
   - a: w00156
     b: w00486

@@ -29440,6 +29440,30 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I031370365
     verified: true
+  エデンの塔 ルルチカクーニャと塔の迷宮:
+    basis: romaji
+    furigana_spans:
+    - - エデンの
+      - null
+    - - 塔
+      - とう
+    - - ' ルルチカクーニャと'
+      - null
+    - - 塔
+      - とう
+    - - の
+      - null
+    - - 迷宮
+      - めいきゅう
+    reading: エデン ノ トウ   ルルチカクーニャ ト トウ ノ メイキュウ
+    reading_at: '2026-12-02'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   エデンの東戸塚:
     basis: translated
     en: East Totsuka of Eden
@@ -96259,6 +96283,22 @@ names:
     reading_ordinary: true
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  陽菜ちゃんとチィ:
+    basis: romaji
+    furigana_spans:
+    - - 陽菜
+      - はるな
+    - - ちゃんとチィ
+      - null
+    reading: ハルナチャン ト チィ
+    reading_at: '2026-12-02'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   隣の仮定事情:

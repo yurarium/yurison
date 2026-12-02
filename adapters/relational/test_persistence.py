@@ -30,7 +30,34 @@ def store(works, forwards=(), ruled=()):
     return db
 
 
+def issues(s):
+    """One issue per carried work, opened once, closed when the work is answered for again."""
+    pe = p
+    carried = [{"work": "w00002", "title": "残る", "last_confirmed": "2026-11-01",
+                "carried_since": "2026-12-02"},
+               {"work": "w00003", "title": "新しい", "last_confirmed": "2026-11-20",
+                "carried_since": "2026-12-03"}]
+    got = pe.issue_plan(carried, {"Carried forward: w00002 残る (old spelling)": 11,
+                                  "Carried forward: w00001 戻った": 12,
+                                  "Source failing: other": 13})
+    s.eq([(x["action"], x.get("title") or x.get("number")) for x in got],
+         [("open", "Carried forward: w00003 新しい"), ("close", 12)],
+         "a carried work with no issue gets one, a work answered for again has its issue closed, "
+         "an issue is matched by its work id whatever the title says, and other issues are left")
+    s.check("2026-11-20" in got[0]["body"] and "takedown" in got[0]["body"],
+            "the issue says when a source last confirmed the work and what a person may decide")
+    s.eq(pe.issue_plan([], {}), [], "nothing carried and nothing open is nothing to do")
+    db = full("2026-12-02")
+    db.execute("INSERT INTO work (id, title) VALUES ('w00007', 'ある作品')")
+    db.execute("INSERT INTO work_carried (work, last_confirmed, carried_since)"
+               " VALUES ('w00007', '2026-11-01', '2026-12-02')")
+    s.eq(pe.carried_works(db), [{"work": "w00007", "title": "ある作品",
+                                 "last_confirmed": "2026-11-01", "carried_since": "2026-12-02"}],
+         "and the carried works are read from the store")
+
+
 def main(s):
+    issues(s)
     carrying(s)
     carrying_by_identity(s)
     prev = store([("w00001", "残る"), ("w00002", "合わさる"), ("w03443", "きっと、彼女が好きだから"),

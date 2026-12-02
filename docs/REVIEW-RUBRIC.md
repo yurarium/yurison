@@ -218,6 +218,13 @@ recomputes a value the build derived, does it read the set the build read, not a
 second row at one address, while the build took it over every row.
 *Check:* give a dropped duplicate row the newest date and run both.
 
+**R55. A follower of a guarded result reads the guard's verdict.** Where a step acts on something a
+later check may reject, does it run on `if: always()` and take a rejected product as a true answer?
+*Found in review:* the carried-forward issue sync would have read no carried works from a store
+whose carry had not run, and closed every issue as answered for again.
+*Check:* for each `if: always()` step, name the check that vouches for its input, and run the step
+with that check failed.
+
 ## Remembered answers and keys
 
 **R5. A remembered answer is keyed on everything it read.** Does a cache, a fingerprint, a remembered

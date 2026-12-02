@@ -3,7 +3,8 @@
 Written 2026-12-02. The owner ruled on all three questions in §4 the same day, accepting each
 recommendation: a missing work is carried forward at the corpus level, a source has withdrawn a
 work after seven nights of the platform saying so or on the owner's ruling that it closed, and a
-reader sees "No longer on <platform> (last seen <date>)". The steps in §5 are being built in order.
+reader sees "No longer on <platform> (last seen <date>)". All six steps in §5 are built; §5a says
+what each became and §5b how silence is counted once nobody can look.
 
 ## 1. The rule
 
@@ -139,8 +140,11 @@ which closes the main loss path. Steps 4 to 6 belong together and wait on §4.
   word or on the owner's `closed:` ruling in `data/platforms.yaml`. The first route to look at an
   address on a night speaks for it, unless all it found was a fault. The render, generic and
   claim-trace routes write to it. The remaining route does not: its fetch answers a 403, a 404 and
-  a timeout alike. The adapters that carry through `captures.carried_works` record no outcome yet;
-  their rows still carry `read`.
+  a timeout alike. Nor do the adapters that carry through `captures.carried_works`, by decision:
+  they read the works a platform lists and cannot tell a refusal from a withdrawal, so all they
+  could add is "reached". A platform refusing us as a whole is in `platform-access.yaml`, an
+  adapter that keeps failing is in the source-health ledger, and each row they carry keeps `read`,
+  which the build takes as the day the platform last confirmed it.
 - **5. The build, store and site carry it.** An offer's `retrieved` is the day the platform last
   confirmed the work, not the day its file was written. Offers gain `standing` and
   `standing_since`, and a withdrawn offer is never a work's headline while another carries it. An
@@ -151,8 +155,9 @@ which closes the main loss path. Steps 4 to 6 belong together and wait on §4.
   **Silence counted to the last look** follows the design in §5b: a work no platform has shown
   us for two weeks is held as it stood at the newest look, its sentence written once, at the work.
   A source's standing is read through its run of answers, so one night of faults blanks nothing.
-- **6. Corpus-level carry.** Done (`65a255a9f`). The issue per carried work is not opened yet; the
-  run log names each one.
+- **6. Corpus-level carry.** Done (`65a255a9f`). The update run opens one `carried-forward` issue
+  per work so carried, and closes it when a source answers for the work again or a ruling covers
+  it (`persistence.py --issues sync`).
 
 ## 5b. Silence counted to the last look: the design
 

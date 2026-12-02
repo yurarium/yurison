@@ -21,6 +21,7 @@ import collections
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -451,14 +452,100 @@ def check(prev_path=BASELINE, store_path=STORE):
         return lost(prev, new)
 
 
+#: THE ISSUES THAT ASK A PERSON ABOUT A CARRIED WORK (PERSISTENCE-PLAN step 6, decision B).
+LABEL = "carried-forward"
+TITLE = "Carried forward: {work} {title}"
+_TITLE_WORK = re.compile(r"^Carried forward: (w\d+)\b")
+
+
+def carried_works(db):
+    """`[{work, title, last_confirmed, carried_since}]` for every work the store carries forward."""
+    return [{"work": w, "title": t, "last_confirmed": lc, "carried_since": cs}
+            for w, t, lc, cs in db.execute(
+                "SELECT c.work, w.title, c.last_confirmed, c.carried_since FROM work_carried c"
+                " JOIN work w ON w.id = c.work ORDER BY c.work")]
+
+
+def issue_plan(carried, open_issues):
+    """The issue actions that make the open `carried-forward` issues match the carried works.
+
+    ONE ISSUE PER WORK SO CARRIED, so a person can tell a real withdrawal, which wants a takedown
+    record, from a pipeline fault, which wants fixing. The decision is made here and tested; `sync`
+    applies it. `open_issues` is `{title: number}`, matched to a work by the id in its title, since
+    a work's title may be spelled again. An issue whose work is no longer carried is closed: a
+    source answers for it again, or a person ruled on it.
+    """
+    want = {c["work"]: c for c in carried}
+    have = {}
+    for title, number in open_issues.items():
+        m = _TITLE_WORK.match(title)
+        if m:
+            have[m.group(1)] = number
+    out = []
+    for wid, c in sorted(want.items()):
+        if wid in have:
+            continue
+        out.append({"action": "open", "title": TITLE.format(work=wid, title=c["title"]),
+                    "body": (f"{c['title']} ({wid}) is in no capture any more and was carried "
+                             f"forward from the last published store on {c['carried_since']}. "
+                             f"A source last confirmed it on {c['last_confirmed']}.\n\n"
+                             "Nothing was lost: the work is published as it last stood. Somebody "
+                             "is owed one of two answers. If its platform withdrew it or the work "
+                             "is out of scope, record that (a takedown, a scope ruling or a merge) "
+                             "and the carry stops. If a route stopped reading it, that route is the "
+                             "fault to fix. This issue closes itself when a source answers for the "
+                             "work again or a ruling covers it.")})
+    for wid, number in sorted(have.items()):
+        if wid not in want:
+            out.append({"action": "close", "number": number, "work": wid,
+                        "body": "No longer carried forward: a source answers for this work again, "
+                                "or a ruling covers it."})
+    return out
+
+
+def sync(store_path=STORE):
+    """Apply `issue_plan` with gh. The one part of this that touches the network."""
+    with _open(store_path) as db:
+        carried = carried_works(db)
+    got = json.loads(_gh("issue", "list", "--label", LABEL, "--state", "open",
+                         "--json", "number,title", "--limit", "500") or "[]")
+    actions = issue_plan(carried, {i["title"]: i["number"] for i in got})
+    try:
+        _gh("label", "create", LABEL, "--color", "0E8A16",
+            "--description", "a work no source answers for, carried forward until somebody rules")
+    except subprocess.CalledProcessError:
+        pass                                    # it exists already
+    for x in actions:
+        if x["action"] == "open":
+            _gh("issue", "create", "--title", x["title"], "--body", x["body"], "--label", LABEL)
+        else:
+            _gh("issue", "close", str(x["number"]), "--comment", x["body"])
+        print(f"  {x['action']:5} {x.get('title') or x['work']}")
+    print(f"{len(carried)} work(s) carried forward; {len(actions)} issue action(s)")
+    return actions
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--issues", choices=("plan", "sync"),
+                    help="the carried-forward issues: print what would be opened with none open, "
+                         "or compare with the open ones and apply it with gh")
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--prev", default=str(BASELINE))
     ap.add_argument("--store", default=str(STORE))
     ap.add_argument("--json", action="store_true", help="print the losses as JSON")
     a = ap.parse_args(argv)
+    if a.issues == "plan":
+        # OFFLINE, SO AGAINST NO OPEN ISSUES: what `sync` would open on a repository with none. It
+        # asks GitHub nothing and so cannot show the closes.
+        with _open(a.store) as db:
+            print("# as if no carried-forward issue were open; `sync` compares with the open ones")
+            print(json.dumps(issue_plan(carried_works(db), {}), ensure_ascii=False, indent=1))
+        return 0
+    if a.issues == "sync":
+        sync(a.store)
+        return 0
     if a.fetch:
         print(f"fetched {fetch(pathlib.Path(a.prev))} into {a.prev}")
     if a.check:

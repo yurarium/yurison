@@ -706,3 +706,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 adapters/runhealth.py sync
+
+      # ONE ISSUE PER WORK CARRIED FORWARD (PERSISTENCE-PLAN step 6), opened once and closed when a
+      # source answers for the work again or a ruling covers it, so a person can tell a withdrawal
+      # from a pipeline fault. Read from the store this run compiled; a failure costs the issues and
+      # not the run. ONLY WHERE THE PERSISTENCE CHECK PASSED: a night the carry could not run leaves
+      # no work carried, and read as an answer that would close every issue as answered for again.
+      - name: Raise or close an issue for each work carried forward
+        if: always() && steps.persist.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 adapters/relational/persistence.py --issues sync

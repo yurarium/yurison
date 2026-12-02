@@ -125,11 +125,32 @@ hooks. The site's generated pages are data, and a data-only commit needs no revi
    repository and returns findings in the rubric's shape. Its output is kept as it came.
 3. **Answer every finding.** A fix is the usual answer; where there is none, the answered copy says
    why (`not-a-fault` or `deferred`). A record names one change and a fix makes another, so the
-   fixed change goes back to step 1 for its own brief and review.
+   fixed change goes back to step 1 for its own brief and review, with `--prior <key>` naming each
+   earlier review of it. The brief then carries every earlier finding and its answer, so the next
+   reviewer can challenge an answer rather than raise the point again.
 4. **Record it.** `./review.py record --repo <dir> --raw <reviewer's output> --report <answered>`
    refuses a finding left unanswered or dropped, and a review of any change but the staged one.
 5. **Maintain the rubric.** A fault the review found that no rubric item covers is added to the
    rubric in the same commit, as §8 adds an invariant for a shipped bug.
+
+**Only a fault the change brings stops it.** The reviewer marks each finding `blocking: true`
+where this diff introduces the fault or makes it worse, and `blocking: false` where it was there
+before in the same form. A blocking finding is fixed or shown not to be a fault; `record`
+refuses one that is deferred, and refuses an answer that changes the reviewer's call. A finding
+that does not block is answered like any other and, when deferred, goes to the owner as backlog.
+*Why:* on 2026-12-02 the remaining route's fix took twelve rounds. Most findings were in code
+next to the change or in rules the author added mid-review, and with any real finding forcing
+another round the loop had no end.
+
+**Before the code, the policy.** Where a change decides something another module or document
+already decides (what a failed read means, or when a record may leave), find that
+owner first and follow it; the commit names which it followed. A change that needs a different answer
+changes the owner, with the owner's ruling where it is the owner's to make. The 2026-12-02 fix
+wrote its own rule for a failed read, against `net.py` and REQUIREMENTS §4, and three review
+rounds went to undoing it.
+
+Each task goes in a commit of its own. A data ruling made beside a code change is committed apart
+from it, so it is not held behind the code's review and each review reads one change.
 
 A review is keyed on the code change, a patch-id of the code files' diff against the commit's
 parent. A rebase keeps it wherever the diff comes out the same, and a diff that changes on the new

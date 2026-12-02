@@ -287,6 +287,9 @@ data is not changed without saying so; comments and docs follow §11.
 ## What the reviewer returns
 
 For each finding: the rubric item, `file:line`, what goes wrong, a concrete input or state that
-makes it go wrong, and how sure the reviewer is. Then the rubric items checked and found clean,
+makes it go wrong, how sure the reviewer is, and `blocking`: `true` where this diff introduces the
+fault or makes it worse, `false` where it was there before in the same form, with a line saying
+which. Only a blocking finding stops the commit. Where the brief lists earlier reviews of the
+change, an answered point is raised again only with a reason the answer is wrong. Then the rubric items checked and found clean,
 and the items not applicable to this change. Then separately any fault the reviewer found that
 no item covers: that is a proposed rubric addition, and it is added in the same commit.

@@ -189,8 +189,17 @@ def _write(path, text):
     os.replace(tmp, path)
 
 
-def problems(report):
-    """What is wrong with a reviewer's report as answered by the author. Empty means recordable."""
+#: THE RECORD FORMAT THIS COPY WRITES. Format 2 is the one whose findings say whether they block.
+#: A record with no `format` was written by a copy before that, and it was sound under the rule it
+#: was written under: a reviewed commit not yet pushed, or a rebase that keeps its patch-id, would
+#: otherwise be refused as unreviewed. Told by what the writer wrote, not by when, because an older
+#: copy goes on writing the old shape wherever it is still checked out.
+RECORD_FORMAT = 2
+
+
+def problems(report, before_blocking=False):
+    """What is wrong with a reviewer's report as answered by the author. Empty means recordable.
+    `before_blocking` reads a record of a format before 2, whose findings need not say."""
     out = []
     if not isinstance(report, dict):
         return ["the report is not a mapping"]
@@ -209,25 +218,35 @@ def problems(report):
         for k in ("rubric", "where", "problem"):
             if not str(f.get(k) or "").strip():
                 out.append(f"{where} has no `{k}`")
+        if not isinstance(f.get("blocking"), bool) and not (before_blocking
+                                                            and "blocking" not in f):
+            out.append(f"{where} does not say whether it blocks (`blocking: true` where this "
+                       "change introduces or worsens the fault, `false` where it was there before)")
         d = f.get("disposition")
         if d not in DISPOSITIONS:
             out.append(f"{where} has disposition {d!r}; it must be one of {DISPOSITIONS}")
         elif d != "fixed" and not str(f.get("note") or "").strip():
             out.append(f"{where} is `{d}` and says nothing about why")
+        elif d == "deferred" and f.get("blocking") is True:
+            # A FAULT THIS CHANGE BRINGS IS NOT BACKLOG. Deferring is for what was there before.
+            out.append(f"{where} blocks and is deferred; a fault this change introduces is fixed, "
+                       "or shown not to be one")
     return out
 
 
 def _ids(report):
     """The findings of a report as a multiset of `(rubric, where, problem)`. WHOLE FINDINGS, COUNTED:
     keyed on (rubric, where) alone, two different findings at one place were one, and the answered
-    copy could drop either."""
+    copy could drop either. `blocking` is the reviewer's call and part of the finding, so an
+    answered copy that turns a blocking finding into a non-blocking one leaves it unanswered."""
     import collections
     return collections.Counter(
-        (str(f.get("rubric")).strip(), str(f.get("where")).strip(), str(f.get("problem")).strip())
+        (str(f.get("rubric")).strip(), str(f.get("where")).strip(), str(f.get("problem")).strip(),
+         f.get("blocking"))
         for f in (report.get("findings") or []) if isinstance(f, dict))
 
 
-def raw_problems(raw, key):
+def raw_problems(raw, key, before_blocking=False):
     """What is wrong with the reviewer's own report, before any answer is read against it."""
     if not isinstance(raw, dict):
         return ["the reviewer's own report is not a mapping"]
@@ -241,6 +260,9 @@ def raw_problems(raw, key):
             if not isinstance(f, dict) or not all(str(f.get(k) or "").strip()
                                                  for k in ("rubric", "where", "problem")):
                 out.append(f"the reviewer's finding {i + 1} has no rubric, place or problem")
+            elif not isinstance(f.get("blocking"), bool) and not (before_blocking
+                                                                and "blocking" not in f):
+                out.append(f"the reviewer's finding {i + 1} does not say whether it blocks")
     return out
 
 
@@ -253,14 +275,39 @@ def _spec(repo, commit=None):
     return commit_spec(repo, commit) if commit else staged_spec(repo)
 
 
-def brief(repo, commit=None):
+def earlier(repo, keys):
+    """The findings of earlier reviews of this change and how each was answered, as brief text.
+
+    A FRESH REVIEWER DOES NOT KNOW WHAT WAS DECIDED. Each round of the 2026-12-02 review of the
+    remaining route was a new agent, and one point, already answered with its reason, came back in
+    three rounds. Earlier rounds are the same change and are not the author's reasoning about it:
+    a reviewer may challenge an answer, and should say why rather than raise the point again.
+    A key with no record raises, so a brief cannot claim history it does not hold.
+    """
+    lines = []
+    for k in keys:
+        try:
+            held = json.loads((_store(repo) / f"{k}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raise ValueError(f"no record of an earlier review {k[:12]}; name a recorded key")
+        for f in (held.get("report") or {}).get("findings") or []:
+            lines.append(f"- {f.get('rubric')} at {f.get('where')}: "
+                         f"{' '.join(str(f.get('problem')).split())}")
+            lines.append(f"  answered `{f.get('disposition')}`"
+                         f"{' (blocking)' if f.get('blocking') else ''}: "
+                         f"{' '.join(str(f.get('note') or '').split()) or 'fixed'}")
+    return lines
+
+
+def brief(repo, commit=None, prior=()):
     """The reviewer's whole input for the staged change, or for `commit` against its parent, kept
     so a record can show it was given. A commit is briefed where it was made without one: an amend,
-    a cherry-pick, a merge."""
+    a cherry-pick, a merge. `prior` names earlier reviews of the same change by their keys."""
     spec = _spec(repo, commit)
     key, code = code_key(repo, spec)
     if not key:
         raise ValueError("the change touches no code, so it needs no review")
+    history = earlier(repo, prior)
     text = "\n".join([
         f"# Review brief for change {key} in {pathlib.Path(repo).name}",
         "",
@@ -268,11 +315,18 @@ def brief(repo, commit=None):
         "rubric and the diff and nothing of the author's reasoning, on purpose. Read the files the",
         "diff touches in the repository, and their callers, as far as you need to. Try to find what",
         "is wrong; do not confirm what looks right. Answer every rubric item the change could touch.",
+        "Mark each finding `blocking: true` where this diff introduces the fault or makes it worse,",
+        "and `blocking: false` where it was there before in the same form. Judge that honestly in",
+        "both directions. Only a blocking finding stops the commit; the others go to the backlog.",
         f"Return the findings in the shape the rubric's last section gives, with `key: {key}`.",
         "",
         f"Code files changed: {', '.join(code)}",
         f"All files changed: {', '.join(changed(repo, spec))}",
         "",
+        *(["## Earlier reviews of this change", "",
+           "What earlier rounds found and how each was answered. Challenge an answer you think is",
+           "wrong and say why; do not raise an answered point again without one.", "",
+           *history, ""] if history else []),
         "## Rubric",
         "",
         RUBRIC.read_text(encoding="utf-8"),
@@ -300,7 +354,7 @@ def record(repo, report, raw, commit=None):
         missing = _unanswered(raw, report)
         if missing:
             bad.append(f"{sum(missing.values())} finding(s) the reviewer returned are not answered: "
-                       + "; ".join(f"{r} at {w}" for r, w, _p in sorted(missing)))
+                       + "; ".join(f"{r} at {w}" for r, w, *_ in sorted(missing, key=str)))
     if bad:
         raise ValueError("; ".join(bad))
     key, code = code_key(repo, _spec(repo, commit))
@@ -312,7 +366,7 @@ def record(repo, report, raw, commit=None):
         raise ValueError(f"no brief was written for change {key[:12]}; run `review.py brief`")
     at = _store(repo) / f"{key}.json"
     _write(at, json.dumps({
-        "key": key, "paths": code,
+        "key": key, "format": RECORD_FORMAT, "paths": code,
         "rubric": _git(ROOT, "hash-object", str(RUBRIC)).strip(),
         "recorded": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "raw": raw, "report": report}, ensure_ascii=False, indent=1))
@@ -328,9 +382,10 @@ def is_reviewed(repo, key):
     except (OSError, ValueError):
         return False
     report, raw = held.get("report"), held.get("raw")
+    old = held.get("format", 1) < RECORD_FORMAT
     return (held.get("key") == key and isinstance(report, dict) and report.get("key") == key
             and (_store(repo) / "briefs" / f"{key}.md").exists()
-            and not problems(report) and not raw_problems(raw, key)
+            and not problems(report, old) and not raw_problems(raw, key, old)
             and not _unanswered(raw, report))
 
 
@@ -350,7 +405,8 @@ def reviewed(repo):
 INSTRUCTIONS = ("STANDING-INSTRUCTIONS §8a: every code change is reviewed against "
                 "docs/REVIEW-RUBRIC.md by an independent reviewer before it is committed. Stage the "
                 "change, run `review.py brief --repo <repo> --out <file>`, give that brief alone to "
-                "a fresh reviewer, answer every finding, then `review.py record --repo <repo> "
+                "a fresh reviewer (with `--prior <key>` for each earlier review of the same change), answer "
+                "every finding, then `review.py record --repo <repo> "
                 "--raw <reviewer's file> --report <answered file>` and commit the same change. "
                 "A commit made without that (an amend, a cherry-pick, a merge) is briefed and "
                 "recorded with `--commit <rev>`.")
@@ -569,6 +625,8 @@ def main(argv=None):
             p.add_argument("--report", required=True, help="the same, answered, as YAML")
         if name == "brief":
             p.add_argument("--out", default=None)
+            p.add_argument("--prior", action="append", default=[], metavar="KEY",
+                           help="an earlier review of this change, by its recorded key")
         if name in ("brief", "record"):
             p.add_argument("--commit", default=None,
                            help="review this commit against its parent instead of the staged change")
@@ -590,7 +648,7 @@ def main(argv=None):
     repo = _git(a.repo, "rev-parse", "--show-toplevel").strip()
     if a.cmd == "brief":
         try:
-            text = brief(repo, a.commit)
+            text = brief(repo, a.commit, a.prior)
         except ValueError as e:
             print(e)
             return 1

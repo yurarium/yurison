@@ -105,6 +105,24 @@ def main(s):
                                                    "problem": "p", "disposition": "deferred"}])),
             "a finding deferred without saying why is refused")
 
+    # ── a finding says whether it blocks, and only one that does not may wait ──────────────
+    f0 = {"rubric": "R1", "where": "a.py:1", "problem": "p", "note": "older than this change"}
+    s.check(review.problems(dict(clean, findings=[dict(f0, disposition="deferred")])),
+            "a finding that does not say whether it blocks is refused")
+    s.check(review.problems(dict(clean, findings=[dict(f0, disposition="deferred", blocking=True)])),
+            "a blocking finding cannot be deferred: what this change brings is fixed")
+    s.eq(review.problems(dict(clean, findings=[dict(f0, disposition="deferred", blocking=False)])),
+         [], "while one that was there before goes to the backlog with its reason")
+    s.eq(review.problems(dict(clean, findings=[dict(f0, disposition="fixed", blocking=True)])),
+         [], "and a blocking finding fixed is answered")
+    raw0 = dict(clean, findings=[dict(f0, blocking=True)])
+    s.check(review.raw_problems(dict(raw0, findings=[f0]), key0),
+            "the reviewer's own finding must say whether it blocks")
+    s.eq(sum(review._unanswered(raw0, dict(clean, findings=[dict(f0, blocking=False,
+                                                                 disposition="deferred")])).values()),
+         1, "an answer that turns the reviewer's blocking finding into a non-blocking one leaves it "
+         "unanswered")
+
     with tempfile.TemporaryDirectory() as d:
         repo = _repo(d)
         (repo / "data" / "d.yaml").write_text("a: 2\n")
@@ -124,7 +142,37 @@ def main(s):
 
         # ── the reviewed change goes through, and only that change ─────────────────────────
         _git(repo, "add", "-A")
-        _review(repo)
+        _review(repo, [{"rubric": "R4", "where": "a.py:1", "problem": "a guard after its exit",
+                        "blocking": True}])
+        key1, _ = review.code_key(repo, ["--cached"])
+        text = review.brief(repo, prior=[key1])
+        s.check("## Earlier reviews of this change" in text and "a guard after its exit" in text,
+                "a brief naming an earlier review carries its findings and their answers")
+        s.check("## Earlier reviews" not in review.brief(repo),
+                "and one naming none carries no such section")
+        s.raises(ValueError, lambda: review.brief(repo, prior=["f" * 40]),
+                 "an earlier review that was never recorded is refused, not left out")
+
+        # A RECORD FROM BEFORE THE RULE STILL COUNTS. Findings say whether they block from record
+        # format 2; a record an older copy wrote has no format and was sound when written.
+        import json as _json
+        at = review._store(repo) / f"{key1}.json"
+        held = _json.loads(at.read_text())
+        for side in ("raw", "report"):
+            for f in held[side]["findings"]:
+                f.pop("blocking")
+        at.write_text(_json.dumps(held))
+        s.check(not review.is_reviewed(repo, key1),
+                "a record of the current format whose findings do not say whether they block is not "
+                "a review")
+        held.pop("format")
+        held["recorded"] = "2026-12-04T12:00:00+00:00"
+        at.write_text(_json.dumps(held))
+        s.check(review.is_reviewed(repo, key1),
+                "while one an older copy wrote, with no format, is, whenever it was written")
+        _review(repo, [{"rubric": "R4", "where": "a.py:1", "problem": "a guard after its exit",
+                        "blocking": True}])
+        review.brief(repo)
         (repo / "a.py").write_text("x = 3\n")
         s.check(not _commit(repo, "git add -A && git commit -qm x"),
                 "an edit after the review, staged and committed in one command, is refused")
@@ -137,14 +185,21 @@ def main(s):
         _git(repo, "add", "-A")
         review.brief(repo)
         briefed, _ = review.code_key(repo, ["--cached"])
-        f1 = {"rubric": "R1", "where": "a.py:1", "problem": "p"}
-        f2 = {"rubric": "R2", "where": "a.py:1", "problem": "q"}
+        f1 = {"rubric": "R1", "where": "a.py:1", "problem": "p", "blocking": True}
+        f2 = {"rubric": "R2", "where": "a.py:1", "problem": "q", "blocking": False}
         raw = dict(clean, key=briefed, findings=[f1, f2])
-        try:
-            review.record(repo, dict(raw, findings=[dict(f1, disposition="fixed")]), raw)
-            s.check(False, "a finding the reviewer returned cannot be dropped from the answers")
-        except ValueError:
-            s.check(True, "a finding the reviewer returned cannot be dropped from the answers")
+        # WELL-FORMED, SO THE REFUSAL IS FOR THE DROP. With findings that failed an earlier check
+        # this passed while the message it builds raised on the finding's shape.
+        for answered, what in (([dict(f1, disposition="fixed")], "dropped from the answers"),
+                               ([dict(f1, disposition="fixed"),
+                                 dict(f2, blocking=True, disposition="fixed")],
+                                "answered as though the reviewer had called it blocking")):
+            try:
+                review.record(repo, dict(raw, findings=answered), raw)
+                s.check(False, f"a finding the reviewer returned cannot be {what}")
+            except ValueError as e:
+                s.check("not answered: R2 at a.py:1" in str(e),
+                        f"a finding the reviewer returned cannot be {what}, and the refusal names it")
         (repo / "a.py").write_text("x = 5\n")
         _git(repo, "add", "-A")
         try:

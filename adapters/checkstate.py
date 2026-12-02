@@ -156,7 +156,11 @@ def standing(row, closed_on=None):
     if closed_on:
         return "withdrawn", str(closed_on)[:10]
     row = row or {}
-    r, since, last = row.get("result"), row.get("since"), row.get("last_checked")
+    # READ THROUGH THE RUN, NOT THE LAST ANSWER. A fault keeps the run (`record`), and reading the
+    # last answer published nothing on any night a route faulted, so a withdrawal vanished from a
+    # work's page for a night. A row written before runs were kept is read by its last answer.
+    r = row.get("run_of") or row.get("result")
+    since, last = row.get("since"), row.get("run_last") or row.get("last_checked")
     if r in ("ok", "empty"):
         return "reachable", row.get("last_reached") or last
     if r == "blocked":
@@ -287,8 +291,10 @@ def _self_test():
             ("2026-09-01", 3, ("refused", "2026-09-01")):
         print(f"  FAIL: a nightly fault restarted the run: {row}"); ok = False
     row = record(f, "p", "w", "error", when="2026-09-04", route="render")
-    if standing(row) != (None, None) or row.get("since") != "2026-09-01":
-        print("  FAIL: a fault night said something, or broke the run"); ok = False
+    if standing(row) != ("refused", "2026-09-01") or row.get("since") != "2026-09-01":
+        print("  FAIL: a fault night blanked the run's standing, or broke the run"); ok = False
+    if standing(record({}, "p", "new", "error", when="2026-09-04")) != (None, None):
+        print("  FAIL: a fault with no run behind it said something"); ok = False
     two = {"P(更新終了)|W": {"last_checked": "2026-09-01", "x": "old"},
            "P|W2": {"last_checked": "2026-12-01", "x": "new"}}
     if (find(two, "P", "W", fold=lambda x: x.replace("(更新終了)", "").replace("W2", "W"))

@@ -204,6 +204,20 @@ compare with the date the state was read from, or with an earlier date a lagging
 the home platform, before the skipped-slot notices.
 *Check:* give the other platform a date between the row's latest chapter and its newest notice.
 
+**R53. A state held at a stopped clock stops everything that reads it as live.** Where a change
+freezes a state that used to age, does every reader that relied on the ageing to stop it
+(predictions, cadence projection, overdue notices) also stop or say the count stopped?
+*Found in review:* a work held `slow` at its last look would have stayed in the coming-soon tab as
+overdue for good, where before it aged into `dormant` and left.
+*Check:* hold a work at a look more than a year after its last chapter and read every view that
+filters on the state.
+
+**R54. A gate that restates the build's derivation reads the same rows.** Where an invariant
+recomputes a value the build derived, does it read the set the build read, not a thinned subset?
+*Found in review:* the state invariant took the newest look over the emitted sources, which drop a
+second row at one address, while the build took it over every row.
+*Check:* give a dropped duplicate row the newest date and run both.
+
 ## Remembered answers and keys
 
 **R5. A remembered answer is keyed on everything it read.** Does a cache, a fingerprint, a remembered

@@ -119,6 +119,34 @@ def _unit(s):
     s.eq([(x["platform"], x.get("standing"), x.get("standing_since")) for x in row["sources"]],
          [("マンガワン", None, None), ("裏サンデー", "withdrawn", "2026-12-02")],
          "and only the withdrawn source states where it stands")
+    # WHERE NOTHING ELSE CARRIES IT, the withdrawn offer stays the headline; a refusal never moves it.
+    for wid, plat, url, st in (("w09002", "裏サンデー", "https://u.example/2", "withdrawn"),
+                               ("w09003", "コミックX", "https://x.example/3", "refused")):
+        rel.execute("INSERT INTO work (id, title) VALUES (?, ?)", (wid, wid))
+        rel.execute("INSERT OR IGNORE INTO platform (name) VALUES (?)", (plat,))
+        rel.execute("INSERT INTO offer (work, platform, url, instalments, free, standing)"
+                    " VALUES (?,?,?,5,2,?)", (wid, plat, url, st))
+        oid = rel.execute("SELECT id FROM offer WHERE url = ?", (url,)).fetchone()[0]
+        if st == "refused":
+            rel.execute("INSERT OR IGNORE INTO platform (name) VALUES ('Q')")
+            rel.execute("INSERT INTO offer (work, platform, url, instalments, free)"
+                        " VALUES (?, 'Q', 'https://q.example/3', 5, 0)", (wid,))
+        rel.execute("INSERT INTO serialisation (work, offer, chapters) VALUES (?, ?, 5)", (wid, oid))
+    by = {r["id"]: r for r in emit.series(rel, "2026-12-02")["series"]}
+    s.eq([(by[w]["url"], by[w]["free"]) for w in ("w09002", "w09003")],
+         [("https://u.example/2", 2), ("https://x.example/3", 2)],
+         "a work every source withdrew keeps its own headline, and a refused one stays the headline")
+    rel.execute("INSERT INTO work (id, title) VALUES ('w09004', '見えない')")
+    rel.execute("INSERT INTO offer (work, platform, url, instalments, retrieved)"
+                " VALUES ('w09004', 'Q', 'https://q.example/4', 3, '2026-08-02')")
+    o4 = rel.execute("SELECT id FROM offer WHERE url = 'https://q.example/4'").fetchone()[0]
+    rel.execute("INSERT INTO serialisation (work, offer, chapters, latest)"
+                " VALUES ('w09004', ?, 3, '2026-06-15')", (o4,))
+    rel.execute("INSERT INTO work_state (work, state) VALUES ('w09004', 'slow')")
+    by = {r["id"]: r for r in emit.series(rel, "2026-12-02")["series"]}
+    s.eq((by["w09004"].get("held_since"), "held_since" in by["w09001"]), ("2026-08-02", False),
+         "a work no platform has shown us for two weeks says the day it is held at, on the build's "
+         "day; a work read today says nothing of the kind")
     try:
         rel.execute("INSERT INTO work_relation (a, b, kind) VALUES ('w00336','w02460','sequel')")
         s.check(False, "a kind the schema does not name must be refused")

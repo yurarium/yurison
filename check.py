@@ -973,17 +973,27 @@ def inv_state_agrees_with_its_own_date(ctx):
     sys.path.insert(0, str(ROOT / "adapters"))
     import datetime
     from facts import dating as _dating
+    from facts import serialisation as _ser
     today = _dating.today()
     bad = []
     for r in ctx["series"]:
         st, lat = r.get("state"), r.get("latest")
         if st not in ("active", "slow", "dormant") or not lat:
             continue
+        # COUNTED TO THE DAY THE BUILD HELD THE WORK AT, where it did (PERSISTENCE-PLAN §5b): days
+        # nobody could look are not days without a chapter. Read from the row, not worked out again.
+        upto = today
+        if r.get("held_since"):
+            try:
+                upto = datetime.date.fromisoformat(str(r["held_since"])[:10])
+            except ValueError:
+                pass
         try:
-            age = (today - datetime.date.fromisoformat(str(lat)[:10])).days
+            age = max(0, (upto - datetime.date.fromisoformat(str(lat)[:10])).days)
         except ValueError:
             continue
-        want = "active" if age <= 45 else ("slow" if age <= 365 else "dormant")
+        want = ("active" if age <= _ser.ACTIVE_DAYS else
+                "slow" if age <= _ser.SLOW_DAYS else "dormant")
         if want == st:
             continue
         # A STATE THAT SAYS WHY IS NOT A CONTRADICTION. `state_basis` carries the reason the
@@ -5721,6 +5731,14 @@ def self_test():
              names_shipped=dict(c.get("names_shipped") or {}, titles=dict(
                  (c.get("names_shipped") or {}).get("titles") or {},
                  **{"カナリア:歌": {"en": "CANARY SONG", "basis": "official-jp"}})))), 1),
+        # COUNTED TO THE DAY IT IS HELD AT, planted so only that rule can catch it: a work held at
+        # 2026-01-15, published `dormant` beside a chapter of 2025-12-01. To today that is over a
+        # year and agrees; to the held day it is 45 days, which is active.
+        ("state agrees with its own date", inv_state_agrees_with_its_own_date,
+         lambda c: c.update(series=list(c["series"]) + [
+             {"id": "CANARY", "work": "カナリア", "state": "dormant", "latest": "2025-12-01",
+              "held_since": "2026-01-15",
+              "sources": [{"platform": "P", "retrieved": "2026-01-15"}]}])),
         ("no work leaves without a ruling", inv_no_work_leaves_without_a_ruling,
          lambda c: c.update(persistence_lost=list(c.get("persistence_lost") or [])
                             + [("w99999", "カナリア")])),

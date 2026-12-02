@@ -148,13 +148,41 @@ which closes the main loss path. Steps 4 to 6 belong together and wait on §4.
   fault neither starts nor breaks a run of nights. The site (`021d62c14`) draws a withdrawn source
   as "No longer on <platform> (last seen <date>)", unlinked, leaves it out of predicted chapters,
   and lists the platforms refusing us on the status page.
-  **Not yet done: silence counted to the last look.** A refused source's work still ages toward
-  `slow` and `dormant` as if we were watching (§3e). Nine review rounds of a first version kept
-  finding cases in how a work's status sentence is reworded once its count stops (a hiatus, a
-  chapter on the day of the last look, a late syndicated copy, a reviewer's verdict), so it is set
-  aside to be designed on paper, case by case, before it is written again.
+  **Silence counted to the last look** follows the design in §5b: a work no platform has shown
+  us for two weeks is held as it stood at the newest look, its sentence written once, at the work.
+  A source's standing is read through its run of answers, so one night of faults blanks nothing.
 - **6. Corpus-level carry.** Done (`65a255a9f`). The issue per carried work is not opened yet; the
   run log names each one.
+
+## 5b. Silence counted to the last look: the design
+
+The first version capped each source's count at its own last look and reworded each row's
+sentence, then corrected the work's sentence from its rows. Every review round found another
+sentence that came out wrong, because two passes were each editing prose the other had written.
+This design touches the prose once, at the work, and only where every source is out of sight.
+
+**Where it applies.** Only to a work whose every source was last read more than two weeks ago
+(`STALE_LOOK_DAYS`), counted from the newest look across them. A work any platform answered within
+two weeks is computed exactly as before, row by row and to today. So a refused source beside a
+live one changes nothing; a work we can no longer see at all is held where it stood.
+
+**What is held.** The work's state is worked out as of that newest look, by the same rules as a
+row: two or more skipped-slot notices after the best row's latest chapter, the newest within
+`HIATUS_FRESH_DAYS` of the look, is `hiatus`; otherwise the age of the newest chapter on any platform
+at the look decides `active`, `slow` or `dormant`. Only a work in one of those four states is
+touched: an ending, a one-shot, print and `unknown` are statements no look changes. Another
+platform's later date never ends a hiatus, since no date tells a late copy from a new chapter.
+
+**What a reader is told.** Where the held state is the state the work already had, its sentence is
+kept as it is, a reviewer's verdict or a platform's running claim included, and "; not checked
+since <look>" is added to it, in Japanese too where there is a Japanese sentence. Where the held
+state differs, the sentence is the held state's own and names the look itself: "the newest chapter
+we hold is from <date>, and no platform has been read since <look>" (最新話は<date>で、<look>以降は
+どのプラットフォームも未確認), or for a hiatus the skipped-slot sentence with the clause. No count of
+days is written in either, so nothing has to be corrected after.
+
+**Reading a standing through faults.** A source's standing is read from its run of answers, not its
+last answer, so one night of faults does not blank a withdrawal or a refusal on the site.
 
 ## 6. Not in this plan
 

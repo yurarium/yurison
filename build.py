@@ -510,6 +510,58 @@ CHAPTER_NUM_RE = re.compile(r"第[0-9０-９]+[話回]|[0-9０-９]+話|#[0-9０
 HIATUS_FRESH_DAYS = 180
 
 
+#: How a person's review that a work is still running opens its sentence. One spelling, because
+#: `held_at_last_look` keeps the verdict when it replaces the rest of a sentence.
+REVIEWED_RUNNING = "reviewed and found still running: "
+
+
+def held_at_last_look(state, basis, basis_ja, merged_latest, best_latest, skips, look, today):
+    """`(state, basis, basis_ja)` for a work no platform has shown us for STALE_LOOK_DAYS (from
+    facts/serialisation), or None.
+
+    SILENCE IS COUNTED TO THE LAST LOOK, NOT TO TODAY (PERSISTENCE-PLAN §3e, §5b; REQUIREMENTS §6).
+    Days we could not look are not days without a chapter, so a work whose every source is out of
+    sight is held as it stood at `look`, the newest day any platform answered. A work any platform
+    answered within STALE_LOOK_DAYS gets None and is computed as before.
+
+    THE STATE AT THE LOOK, by the rules a row uses: two or more skipped-slot notices after the best
+    row's latest chapter, the newest within HIATUS_FRESH_DAYS of the look, is a hiatus; otherwise
+    the newest chapter on any platform, aged to the look, decides active, slow or dormant. Only those
+    four states are held. Another platform's later date never ends a hiatus: no date tells a late
+    syndicated copy of the last chapter from a new one.
+
+    THE SENTENCE IS WRITTEN ONCE, HERE. Where the held state is the work's own, its sentence is kept
+    whole (a reviewer's verdict, a platform's running claim) and says it was not checked since the
+    look. Where it differs, the sentence is the held state's and names the look; neither carries a
+    count of days, so nothing has to be corrected after.
+    """
+    look = _ser.held_since(state, merged_latest, [look], today)
+    if not look:
+        return None
+    at = datetime.date.fromisoformat(look)
+    after = sorted(str(d)[:10] for d in skips if d and str(d)[:10] > str(best_latest or ""))
+    if len(after) >= 2 and (at - datetime.date.fromisoformat(after[-1])).days <= HIATUS_FRESH_DAYS:
+        held = _ser.HIATUS
+    else:
+        age = max(0, (at - datetime.date.fromisoformat(str(merged_latest)[:10])).days)
+        held = (_ser.ACTIVE if age <= _ser.ACTIVE_DAYS else
+                _ser.SLOW if age <= _ser.SLOW_DAYS else _ser.DORMANT)
+    if held == state:
+        return (state,
+                f"{basis}; not checked since {look}" if basis else f"not checked since {look}",
+                f"{basis_ja}。{look}以降は未確認" if basis_ja else None)
+    # A PERSON'S VERDICT IS KEPT where the rest of the sentence is replaced: it is published nowhere
+    # else. A platform's running claim needs no keeping here; it travels as a `state_claims` row.
+    verdict = f"; {basis}" if basis and basis.startswith(REVIEWED_RUNNING) else ""
+    if held == _ser.HIATUS:
+        return (held, f"{len(after)} consecutive skipped slots since the last chapter, newest "
+                      f"{after[-1]}; not checked since {look}{verdict}",
+                f"最新話以降{len(after)}回の休載告知があり、最新は{after[-1]}。{look}以降は未確認")
+    return (held, f"the newest chapter we hold is from {merged_latest}, and no platform has been "
+                  f"read since {look}{verdict}",
+            f"最新話は{merged_latest}で、{look}以降はどのプラットフォームも未確認")
+
+
 def read_on(work, doc):
     """The day a capture row was last read: its own `read` where it carries one, else its file's.
 
@@ -7154,7 +7206,7 @@ def main():
                 if _rev and _rev.get("verdict") == "continuing":
                     # Looking showed the opposite. Kept, so the next pass does not pay to find it
                     # again, and so the state says a person checked rather than that nobody had.
-                    row["state_basis"] = f"reviewed and found still running: {_rev['basis']}"
+                    row["state_basis"] = f"{REVIEWED_RUNNING}{_rev['basis']}"
                     continue
                 _shop = shop_completed.get(norm_work(row.get("work") or ""))
                 if _shop:
@@ -7424,8 +7476,8 @@ def main():
 
     # WHAT EACH SOURCE LAST ANSWERED, read once for every work's sources below: the per-address
     # check ledger, the per-platform refusal ledger, and the owner's closure rulings.
-    _src_checks = checkstate.load()
-    _src_access = platform_access.load()
+    _src_checks = claim_checks
+    _src_access = _access
     _src_closed = {norm_work(x["name"]): str(x["closed"])[:10] for x in
                    (yaml.safe_load(pathlib.Path("data/platforms.yaml").read_text()) or {})
                    .get("platforms", []) if x.get("name") and x.get("closed")}
@@ -7481,7 +7533,20 @@ def main():
                         state_basis=_ended_row.get("state_basis") or _ended_row["completed_basis"],
                         state_basis_ja=_ended_row.get("state_basis_ja"))
             _state, _state_basis = best["state"], best["state_basis"]
-        if _state in ("active", "slow", "dormant") and _merged_latest:
+        # A WORK NO PLATFORM HAS SHOWN US FOR TWO WEEKS is held as it stood at the last look
+        # (PERSISTENCE-PLAN §5b): `held_at_last_look` decides its state and its sentences, once.
+        # THE NEWEST LOOK OVER THE SOURCES THIS WORK PUBLISHES, the set the site and the gate read
+        # it back from (R54), so all three agree on whether the work is held.
+        _look = max((str(r.get("retrieved") or "")[:10] for r in one_source_per_address(rows)),
+                    default="")
+        _held_work = held_at_last_look(
+            _state, _basis_of(best, rows, "state_basis"), _basis_of(best, rows, "state_basis_ja"),
+            _merged_latest, best.get("latest"),
+            [x.get("date") for x in (best.get("skipped") or [])], _look, _dating.today())
+        _held_ja = None
+        if _held_work:
+            _state, _state_basis, _held_ja = _held_work
+        elif _state in ("active", "slow", "dormant") and _merged_latest:
             _age = (_dating.today()
                     - datetime.date.fromisoformat(_merged_latest)).days
             _recomputed = "active" if _age <= 45 else ("slow" if _age <= 365 else "dormant")
@@ -7528,9 +7593,10 @@ def main():
             # the skipped slots themselves are kept as dated evidence rather than summarised away.
             # A recomputed state brings its own reason. Taking the row's would publish one
             # platform's explanation for a state that platform did not decide.
-            "state_basis": (_state_basis if _state != best["state"]
+            "state_basis": (_state_basis if _state != best["state"] or _held_work
                             else _basis_of(best, rows, "state_basis")),
-            "state_basis_ja": (None if _state != best["state"]
+            "state_basis_ja": (_held_ja if _held_work
+                               else None if _state != best["state"]
                                else _basis_of(best, rows, "state_basis_ja")),
             "skipped": sorted(
                 {(x.get("date"), x.get("title")) for r in rows for x in (r.get("skipped") or [])},
@@ -7587,8 +7653,12 @@ def main():
                 # And only where the work might still be running. A cadence is a statement about a
                 # live serialisation, and a work silent for 1727 days is not one, whatever the
                 # platform's page still says.
+                #
+                # NOR A WORK NOBODY CAN SEE (PERSISTENCE-PLAN §5b). Its state is held at the last
+                # look and no longer ages, so a cadence projected from it would announce a chapter
+                # and then report it overdue on days nobody looked, for as long as the hold lasts.
                 _merged_latest
-                if _state in ("active", "slow") else None),
+                if _state in ("active", "slow") and not _held_work else None),
         })
     # The works list is assembled from the source records rather than from the feed, so filtering
     # releases does not reach it. Both paths need the register, which is why dropping it in one

@@ -1006,6 +1006,11 @@ def series(db, generated):
             " WHERE work = ?", (wid,)).fetchone() or (None, None, None, None, None)
         row = {"chapters": chapters, "partial": bool(sources) and all(s["partial"] for s in sources),
                "latest": latest, "latest_ep": latest_ep or "", "first": first,
+               # THE DAY THE BUILD HELD THIS WORK AT, where no platform has shown it to us for two
+               # weeks (PERSISTENCE-PLAN §5b): its state is as of that day. One producer,
+               # facts/serialisation, asked of the published sources and the build's own day.
+               **({"held_since": _h} if (_h := _ser.held_since(
+                   state[0], latest, [x["retrieved"] for x in sources], generated)) else {}),
                "state": state[0], "oneshot": bool(oneshot),
                "completed_basis": state[3], "state_basis": state[1],
                "free": best["free"] if best else 0,

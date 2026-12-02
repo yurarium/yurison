@@ -9,7 +9,6 @@ are the parts that classify: a wrong answer here mislabels a work in the reader'
 than crashing anything, so nothing else would catch it.
 """
 import importlib.util
-import re
 import pathlib
 import sys
 
@@ -25,6 +24,7 @@ spec.loader.exec_module(b)
 def main(s):
     load_names_degrades_whole(s)
     sources_say_where_they_stand(s)
+    a_work_out_of_sight_is_held(s)
     # ── A COMPLETE SERIES DOES NOT MAKE THE TRAILING PLATFORM'S CHAPTER THE FINALE ────────────
     #
     # 彼氏の女友達がぐいぐい来る(私に) is carried to 第20話 on カドコミ, whose capture says
@@ -1277,6 +1277,64 @@ def oneshot_sentences(s):
                           {}, {"1": "X -A-", "2": "X -B-"})
     s.eq([v.get("designation") for v in held], ["上", "B", None],
          "a record's own name is never replaced, and an ISBN nobody names stays as it was")
+
+
+def a_work_out_of_sight_is_held(s):
+    """PERSISTENCE-PLAN §5b: a work no platform has shown us for two weeks, held at the last look."""
+    import datetime
+    today = datetime.date(2026, 12, 2)
+    held = b.held_at_last_look
+    s.eq(held("slow", "x", "y", "2026-08-01", "2026-08-01", [], "2026-11-25", today), None,
+         "a work a platform answered within two weeks is computed as before")
+    s.eq(held("completed", "x", "y", "2026-08-01", "2026-08-01", [], "2026-10-22", today), None,
+         "and an ending is a statement no look changes")
+    s.eq(held("dormant", "no chapter for 400 days, and nothing states it has ended", "400日間…",
+              "2025-10-01", "2025-10-01", [], "2026-10-22", today),
+         ("dormant", "no chapter for 400 days, and nothing states it has ended; not checked since "
+                     "2026-10-22", "400日間…。2026-10-22以降は未確認"),
+         "where the held state is the work's own, its sentence is kept and says the count stopped")
+    s.eq(held("slow", "reviewed and found still running: 連載中", None, "2026-08-01", "2026-08-01",
+              [], "2026-10-22", today)[1],
+         "reviewed and found still running: 連載中; not checked since 2026-10-22",
+         "a reviewer's verdict is kept whole")
+    s.eq(held("dormant", "reviewed and found still running: 連載中", None, "2025-11-01",
+              "2025-11-01", [], "2026-10-01", today)[:2],
+         ("slow", "the newest chapter we hold is from 2025-11-01, and no platform has been read "
+                  "since 2026-10-01; reviewed and found still running: 連載中"),
+         "and kept where the held state's sentence replaces the rest")
+    s.check('f"{REVIEWED_RUNNING}{_rev[\'basis\']}"' in pathlib.Path(__file__).resolve().parent
+            .joinpath("build.py").read_text(encoding="utf-8"),
+            "the verdict is written with the spelling the hold looks for")
+    s.eq(held("slow", "no chapter for 123 days", "123日間", "2026-08-01", "2026-08-01", [],
+              "2026-09-01", today),
+         ("active", "the newest chapter we hold is from 2026-08-01, and no platform has been read "
+                    "since 2026-09-01", "最新話は2026-08-01で、2026-09-01以降はどのプラットフォームも未確認"),
+         "silence after the last look does not age the work, and the sentence names the look "
+         "with no count to correct")
+    s.eq(held("dormant", "x", None, "2026-07-01", "2026-07-01", ["2026-08-01", "2026-09-01"],
+              "2026-09-20", today)[0], "hiatus",
+         "two fresh notices at the last look hold a hiatus that today's count would have let lapse")
+    s.eq(held("hiatus", "2 skipped", None, "2026-07-10", "2026-07-01", ["2026-08-01", "2026-09-01"],
+              "2026-09-20", today), ("hiatus", "2 skipped; not checked since 2026-09-20", None),
+         "and another platform's later date does not end it")
+    s.eq(held("hiatus", "2 skipped", None, "2025-12-01", "2025-12-01", ["2026-01-10", "2026-02-10"],
+              "2026-10-22", today)[0], "slow",
+         "a notice stale at the last look lapses to the age at that look")
+    s.eq(held("active", "a chapter arrived today, and nothing states it has ended", None,
+              "2026-10-22", "2026-10-22", [], "2026-10-22", today)[0], "active",
+         "a chapter on the day of the last look is active, held")
+    s.eq(held("slow", "x", None, "2026-08-01", "2026-08-01", [], True, today), None,
+         "and a look that is not a date holds nothing")
+    # main() is not run here, so the wiring is read from the source: the newest look across the
+    # work's rows decides, and the held sentences are published in both fields.
+    src = pathlib.Path(__file__).resolve().parent.joinpath("build.py").read_text(encoding="utf-8")
+    s.check('for r in one_source_per_address(rows)),' in src
+            and "_held_work = held_at_last_look(" in src
+            and '_state_basis if _state != best["state"] or _held_work' in src
+            and '"state_basis_ja": (_held_ja if _held_work' in src
+            and 'if _state in ("active", "slow") and not _held_work else None' in src,
+            "the work's newest look decides, the held sentences are what is published, and a held "
+            "work projects no next chapter")
 
 
 def sources_say_where_they_stand(s):

@@ -346,6 +346,7 @@ STORE_ANSWERS = (
     "series.json:series[].credits", "series.json:series[].evidence",
     "series.json:series[].free", "series.json:series[].free_timed",
     "series.json:series[].latest", "series.json:series[].latest_any",
+    "series.json:series[].held_since",
     "series.json:series[].latest_any_kind", "series.json:series[].latest_ep",
     "series.json:series[].oneshot", "series.json:series[].partial",
     "series.json:series[].priced", "series.json:series[].series_url",

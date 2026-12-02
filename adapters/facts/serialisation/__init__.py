@@ -89,6 +89,31 @@ def release_kinds():
 #: the states. `build.py` applies these numbers over the release feed and this is where they are
 #: stated, because a threshold written in two places is two thresholds the day either moves.
 ACTIVE_DAYS, SLOW_DAYS = 45, 365
+#: A work no platform has answered for longer than this is held as it stood at the newest look
+#: (PERSISTENCE-PLAN §5b). Two weeks covers the weekly routes, whose ordinary gap is not a lapse.
+STALE_LOOK_DAYS = 14
+
+
+def held_since(state, latest, looks, today):
+    """The day a work is held at, where no platform has shown it to us for STALE_LOOK_DAYS, or None.
+
+    THE ONE PRODUCER OF THIS DECISION (PERSISTENCE-PLAN §5b). The build holds a work here, the store's
+    emitter publishes the answer per work, and the site and the gate read it rather than working it
+    out again. Only a work whose state ages is held (active, slow, dormant, hiatus) and only where it
+    has a latest chapter; an ending or a one-shot is a statement no look changes. `looks` are the
+    days its published sources were last read; `today` is the build's day, a date or ISO text.
+    """
+    import datetime
+    if state not in ("active", "slow", "dormant", "hiatus") or not latest:
+        return None
+    look = max((str(x)[:10] for x in looks or ()
+                if x and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x)[:10])), default=None)
+    if not look:
+        return None
+    day = datetime.date.fromisoformat(str(today)[:10])
+    return look if (day - datetime.date.fromisoformat(look)).days > STALE_LOOK_DAYS else None
+
+
 THRESHOLDS = {"active": f"latest chapter within {ACTIVE_DAYS} days",
               "slow": "within a year", "dormant": "older than a year"}
 

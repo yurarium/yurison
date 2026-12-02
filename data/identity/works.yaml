@@ -22713,6 +22713,7 @@ works:
     title: "きっと、彼女が好きだから"
     anchors:
       - "web:https://g-comi.jp/series/74403f9e30641"
+      - "web:https://g-comi.jp/episodes/733105e64bf91"
   - id: w03444
     title: "転性魔王さまは勇者に勝てない!"
     anchors:
@@ -23106,6 +23107,8 @@ works:
       - "web:https://g-comi.jp/episodes/de67c6535ad59"
   - id: w03529
     title: "きっと、彼女が好きだから"
+    merged_into: w03443
+    merge_basis: "One work held twice by Gコミ's capture: once at its series page https://g-comi.jp/series/74403f9e30641 (w03443, shipped from 2026-10-18) and once at a chapter address https://g-comi.jp/episodes/733105e64bf91 (w03529), both titled きっと、彼女が好きだから and credited to ヒロアキ. A chapter address moves as the work publishes, so the series page is the anchor that holds, and w03443's published address resolves again. Ruled by the owner 2026-12-02."
     anchors:
       - "web:https://g-comi.jp/episodes/733105e64bf91"
   - id: w03530

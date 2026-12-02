@@ -12,6 +12,28 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import testkit
 import releases as rm
 
+# WHICH OTHER CAPTURE HOLDS A WORK is read from a registry and a capture tree of the test's own,
+# never from the checkout's, which would make an answer here depend on today's data.
+import tempfile as _tempfile
+# ONE TREE, IN A KNOWN ORDER: the holders under `source/` sort before each test's own directory,
+# which is made inside it as `zz-…`, so the file under test is in view and the tie-break in
+# `captures.held_elsewhere` gives the same answer on every run.
+_HERE = pathlib.Path(_tempfile.mkdtemp())
+rm.captures.SOURCES, rm.captures.REGISTRY = str(_HERE), str(_HERE / "works.yaml")
+
+
+def _own_dir():
+    return pathlib.Path(_tempfile.mkdtemp(dir=_HERE, prefix="zz-"))
+
+
+def _held(urls):
+    """Register each of `urls` as a work and have another capture hold it."""
+    (_HERE / "source" / "webpages").mkdir(parents=True, exist_ok=True)
+    (_HERE / "works.yaml").write_text("works:\n" + "".join(
+        f"  - id: w{i:05d}\n    anchors: ['web:{u}']\n" for i, u in enumerate(urls, 1)))
+    (_HERE / "source" / "webpages" / "other.yaml").write_text("works:\n" + "".join(
+        f'  - url: "{u}"\n    chapters: [{{title: 第1話, updated: 2026-08-01}}]\n' for u in urls))
+
 
 def main(s):
     # The HOST comes from the page fetched, not from the link. Some installs write the feed link
@@ -216,10 +238,11 @@ def a_one_shot_states_one_date(s):
 def a_failed_read_keeps_the_last_one(s):
     # バトル・ウィッチーズ left the corpus on 2026-11-20 because one render of 新都社's page came
     # back empty and the writer kept only what the run reached. A target that fails is written
-    # back as it was last read; a work no longer targeted is not, since another capture holds it.
+    # back as it was last read. A work no longer targeted is kept too, unless another capture
+    # holds the same work (PERSISTENCE-PLAN step 3).
     import tempfile
     import yaml
-    d = pathlib.Path(tempfile.mkdtemp())
+    d = _own_dir()
     (d / "remaining.yaml").write_text("\n".join([
         "source: webpages", "platform: remaining", "retrieved: 2026-11-19", "works:",
         '  - work_title: "失敗する作品"', '    url: "http://x.jp/fails"', '    platform_name: "新都社"',
@@ -232,6 +255,30 @@ def a_failed_read_keeps_the_last_one(s):
     s.eq([r["work_title"] for r in got], ["失敗する作品"], "only a target that failed this run is carried")
     s.eq(got[0]["read"], "2026-11-19", "and it keeps the day it was read, not the new file's")
     s.eq(got[0]["platform"], "新都社", "with the platform it was read under")
+    (d / "gigaviewer").mkdir(parents=True)
+    (d / "works.yaml").write_text("works:\n  - id: w00001\n    anchors: ['web:http://x.jp/dropped']"
+                                  "\n  - id: w00002\n    anchors: ['web:http://x.jp/fails']\n")
+
+    def kept(done):
+        # THE FILE UNDER TEST IS INSIDE THE TREE SEARCHED, its own rows in view (R36).
+        return [r["work_title"] for r in rm.carried(d / "remaining.yaml", ["http://x.jp/fails"],
+                                                    done=done, root=d,
+                                                    registry=d / "works.yaml")]
+    s.eq(kept(set()), ["失敗する作品", "外れた作品"],
+         "a work that left the target list is kept while no other capture holds it")
+    s.eq(kept({"http://x.jp/dropped"}), ["失敗する作品"], "a work this run read is the run's to write")
+    (d / "gigaviewer" / "bylines.yaml").write_text(
+        'works:\n  - url: "http://x.jp/dropped"\n    author: "誰か"\n')
+    s.eq(kept(set()), ["失敗する作品", "外れた作品"],
+         "a file that names the work and holds none of its chapters does not hold it")
+    (d / "nicovideo").mkdir()
+    (d / "nicovideo" / "works.yaml").write_text(
+        'works:\n  - url: "http://x.jp/dropped"\n    chapters: [{title: 第1話}]\n')
+    s.eq(kept(set()), ["失敗する作品", "外れた作品"],
+         "nor does a file rebuilt each run with nothing carried")
+    (d / "gigaviewer" / "other.yaml").write_text(
+        'works:\n  - url: "http://x.jp/dropped"\n    chapters: [{title: 第1話}]\n')
+    s.eq(kept(set()), ["失敗する作品"], "and let go once another capture holds its chapters")
     got = rm.carried(d / "remaining.yaml", ["http://x.jp/dropped"])
     s.check(got[0]["episodes"][0].get("read") is True,
             "a chapter dated by the reading stays marked as one")
@@ -255,8 +302,23 @@ def a_failed_read_keeps_the_last_one(s):
     finally:
         rm.fetch, rm.render, sys.argv = real
     doc = yaml.safe_load((d / "remaining.yaml").read_text())
+    s.eq([w["work_title"] for w in doc["works"]], ["失敗する作品", "外れた作品"],
+         "the failed target is written back, and so is the untargeted work no other capture holds")
+    _held(["http://x.jp/dropped"])
+    (d / "remaining.yaml").write_text(yaml.safe_dump(dict(doc, works=[
+        dict(w, chapters=w["chapters"]) for w in doc["works"]]), allow_unicode=True))
+    sys.argv = ["releases.py", "--works", str(d / "targets.yaml"), "--out", str(d),
+                "--cache", str(d / "cache"), "--retrieved", "2026-11-21"]
+    rm.fetch, rm.render = (lambda u: ("", u)), (lambda *a, **k: None)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            rm.main()
+    finally:
+        rm.fetch, rm.render, sys.argv = real
+        _held([])
+    doc = yaml.safe_load((d / "remaining.yaml").read_text())
     s.eq([w["work_title"] for w in doc["works"]], ["失敗する作品"],
-         "the failed target is written back and the untargeted work is not")
+         "and the untargeted work is let go once another capture holds the same work")
     w = doc["works"][0]
     s.eq((str(w.get("read")), str(doc["retrieved"])), ("2026-11-19", "2026-11-21"),
          "under its own read date beside the file's new one")
@@ -293,7 +355,7 @@ def a_page_that_does_not_name_the_work_is_not_read(s):
     s.eq(rm.sent_to_a_front_page("https://neetsha.jp/", "https://neetsha.jp/"), None,
          "nor a front page asked for as one")
 
-    d = pathlib.Path(tempfile.mkdtemp())
+    d = _own_dir()
     old = ["source: webpages", "platform: remaining", "retrieved: 2026-12-01", "works:"]
     # 宙-CHUU-'s last reading is the one that shipped, made before pages were asked for the work's
     # name, so it carries no mark; the other two were read as their works' own pages.
@@ -348,8 +410,10 @@ def a_page_that_does_not_name_the_work_is_not_read(s):
     s.check("manga-one.com/?from_redirect=true" in said.getvalue(),
             "the run says where the address went")
 
-    # A RUN THAT READS NOTHING STILL REWRITES THE FILE. Only 宙-CHUU- is asked, so the rows of the
-    # two works no longer targeted leave, and 宙-CHUU-'s unread row stays.
+    # A RUN THAT READS NOTHING STILL REWRITES THE FILE. Only 宙-CHUU- is asked, and the two works
+    # no longer targeted are held by another capture, so their rows leave and 宙-CHUU-'s unread
+    # row stays.
+    _held(["http://x.jp/refused", "http://x.jp/gone"])
     (d / "targets.yaml").write_text(f'works:\n  - title: "宙-CHUU-"\n    url: "{ura}"\n')
     (d / "remaining.yaml").write_text("\n".join(old + [""]))
     rm.fetch = lambda u: fetched.get(u, ("", u))
@@ -363,6 +427,7 @@ def a_page_that_does_not_name_the_work_is_not_read(s):
         rm.fetch, rm.render, sys.argv = real
     s.eq([w["work_title"] for w in yaml.safe_load((d / "remaining.yaml").read_text())["works"]],
          ["宙-CHUU-"], "a run that reached nothing rewrites the file without the rows it let go")
+    _held([ura, "http://x.jp/refused", "http://x.jp/gone"])
 
     # AND A RUN WITH NO ROW TO WRITE AT ALL still rewrites the file. Its one target is new, so there
     # is no old reading to carry, and every row the file held is for a work no longer asked.
@@ -379,6 +444,7 @@ def a_page_that_does_not_name_the_work_is_not_read(s):
         rm.fetch, rm.render, sys.argv = real
     s.eq(yaml.safe_load((d / "remaining.yaml").read_text())["works"], [],
          "a run that reached nothing and carried nothing writes the file empty")
+    _held([])
 
     # BUT A SHELL POINTING AT THE FRONT PAGE IS NOT A STATEMENT. A single-page app's first
     # response links the site's root before it draws; with the render come back empty that shell
@@ -395,7 +461,9 @@ def a_page_that_does_not_name_the_work_is_not_read(s):
     finally:
         rm.fetch, rm.render, sys.argv = real
     s.eq([w["work_title"] for w in yaml.safe_load((d / "remaining.yaml").read_text())["works"]],
-         ["消えた作品"], "a page shell linking the front page keeps the work's last reading")
+         ["宙-CHUU-", "断られた作品", "消えた作品"],
+         "a page shell linking the front page keeps the work's last reading, beside the works no "
+         "longer asked about that no other capture holds")
 
     # A REFUSAL WITH NOTHING ON IT IS ASKED AGAIN. Its cached render is dropped as one with
     # chapters is, or the next run reads the copy for the rest of its week.

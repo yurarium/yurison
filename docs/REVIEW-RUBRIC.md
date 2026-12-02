@@ -69,6 +69,39 @@ half-copied work that answered the loss check.
 *Check:* run the copy against real data with the target's integer keys renumbered, and with a
 failure injected halfway.
 
+**R35. A row let go because another source holds it is held there in the same way.** Where code
+drops a row on the ground that some other file or source has the work, does that other source
+record the same fact (chapters, for a release capture), and does it keep it from run to run? A file
+that only names the work, a list rebuilt each night, or a print record is not holding it.
+*Found in review:* a capture let a work go when any file under `data/source` mentioned its address,
+and `bylines.yaml`, which attests no chapter, was the only other file for 13 of the 31 works the
+remaining route carries.
+*Check:* the holder test. Name each kind of file it counts and ask whether losing this row and
+keeping that one loses a fact.
+
+**R36. A test of "another file" puts the file under test where the rule looks.** Where code
+excludes the caller's own file from a scan, does a test place that file inside the scanned tree,
+with the content that would otherwise count?
+*Found in review:* both suites testing which other capture holds a work kept the capture outside
+the scanned directory, so removing the self-exclusion passed every test, and in production it
+would let every untargeted work go.
+*Check:* delete the exclusion and run the test.
+
+**R37. A rule that lets one writer drop a row because another has it holds when they run at once.**
+Where two writers each drop a shared row on the evidence of the other's file, and a stage runs them
+side by side, can both read before either writes, so that both drop it?
+*Found in review:* six adapters in one parallel stage let a work go where another capture held it,
+and two of them held one work today, each on the strength of the other.
+*Check:* list the writers that apply the rule in each parallel stage, and either break the tie in a
+fixed order or show they cannot hold the same row.
+
+**R38. A test whose verdict turns on how two paths sort makes both paths in one tree, in a known
+order.** Does a test compare or order paths made by separate `mkdtemp()` calls, whose names sort at
+random?
+*Found in review:* a suite of the rule that lets the later of two holders go put the holder and the
+file under test in two temporary directories, and failed in about half of eight runs.
+*Check:* run the suite ten times.
+
 ## Remembered answers and keys
 
 **R5. A remembered answer is keyed on everything it read.** Does a cache, a fingerprint, a remembered

@@ -102,13 +102,71 @@ def unreached_works_are_carried(s):
         f = pathlib.Path(d) / "p.yaml"
         f.write_text("retrieved: 2026-11-30\nworks:\n"
                      "  - work_title: A\n    url: https://x/a\n    chapters: [{title: 1}]\n"
-                     "  - work_title: B\n    url: https://x/b\n    chapters: []\n"
+                     "  - work_title: B\n    url: https://x/b\n    chapters: [{title: 2}]\n"
                      "  - work_title: C\n    url: https://x/c\n    read: '2026-10-01'\n")
-        captures._MEMO.clear()
-        got = captures.carried_works(f, done={"https://x/a"}, wanted={"https://x/a", "https://x/c"})
-        s.eq([w["url"] for w in got], ["https://x/c"],
-             "an answered work is replaced and an untargeted one is let go")
-        s.eq(got[0]["read"], "2026-10-01", "a carried work keeps the day it was really read")
+        # B LEFT THE TARGET LIST. Whether it is let go is the registry's answer, not the list's.
+        # The capture under test sits INSIDE the tree that is searched for holders, as it does in
+        # the checkout, so its own copy of B is in view and must not count.
+        root = pathlib.Path(d) / "source"
+        (root / "webpages").mkdir(parents=True)
+        f = root / "webpages" / "p.yaml"
+        f.write_text(pathlib.Path(d, "p.yaml").read_text())
+        reg = pathlib.Path(d) / "works.yaml"
+        one = ("works:\n  - id: w00001\n    anchors: ['web:https://x/b', 'web:https://y/b2']\n"
+               "  - id: w00002\n    anchors: ['web:https://z/other']\n")
+        reg.write_text(one)
+
+        def run():
+            captures._MEMO.clear()
+            return [w["url"] for w in captures.carried_works(
+                f, done={"https://x/a"}, wanted={"https://x/a", "https://x/c"},
+                root=root, registry=reg)]
+        s.eq(run(), ["https://x/b", "https://x/c"],
+             "an answered work is replaced, and an untargeted one no other capture holds is kept, "
+             "the file's own copy not counting (PERSISTENCE-PLAN step 3)")
+        got = captures.carried_works(f, done={"https://x/a"}, wanted={"https://x/a"},
+                                     root=root, registry=reg)
+        s.eq(got[1]["read"], "2026-10-01", "a carried work keeps the day it was really read")
+        (root / "comparators").mkdir()
+        (root / "comparators" / "list.yaml").write_text(
+            "works:\n  - url: https://y/b2\n    chapters: [{title: 1}]\n")
+        s.eq(run(), ["https://x/b", "https://x/c"], "a comparator naming the work does not hold it")
+        (root / "webpages" / "bylines.yaml").write_text(
+            "works:\n  - url: https://y/b2\n    author: 誰か\n")
+        s.eq(run(), ["https://x/b", "https://x/c"],
+             "nor does a file that names it and records none of its chapters")
+        (root / "webpages" / "backfill.yaml").write_text(
+            "works:\n  - url: https://y/b2\n    chapters: [{title: 1}]\n")
+        s.eq(run(), ["https://x/b", "https://x/c"], "nor a file rebuilt each run")
+        (root / "gigaviewer").mkdir()
+        (root / "gigaviewer" / "z.yaml").write_text(
+            "works:\n  - url: https://z/other\n    chapters: [{title: 1}]\n")
+        s.eq(run(), ["https://x/b", "https://x/c"], "nor another work's capture")
+        (root / "gigaviewer" / "y.yaml").write_text(
+            "works:\n  - url: https://y/b2\n    chapters: [{title: 1}]\n")
+        s.eq(run(), ["https://x/c"],
+             "and a capture holding the same work's chapters, at another address, lets it go")
+        (root / "gigaviewer" / "y.yaml").write_text("works: []\n")
+        s.eq(run(), ["https://x/b", "https://x/c"],
+             "and a holder rewritten in the same process without it is seen at once, a holder "
+             "sorting after this file not counting")
+        # TWO FILES HOLDING ONE WORK, read before either is written, as Stage A runs them: exactly
+        # one of them lets it go.
+        mine = root / "webpages" / "p.yaml"
+        later = root / "zz" / "q.yaml"
+        later.parent.mkdir()
+        later.write_text("works:\n  - url: https://y/b2\n    chapters: [{title: 1}]\n")
+        held = captures.holders(root, reg)
+        s.eq([captures.held_elsewhere(mine, "https://x/b", root, reg, _held=held),
+              captures.held_elsewhere(later, "https://y/b2", root, reg, _held=held)],
+             [False, True],
+             "of two files holding one work, the earlier in a fixed order keeps it and the "
+             "later lets it go, whichever runs first")
+        later.unlink()
+        (root / "gigaviewer" / "y.yaml").write_text("works: [{url: https://y/b2, chapters: [")
+        s.eq(run(), ["https://x/b", "https://x/c"],
+             "a file caught halfway through another adapter's write holds nothing")
+        f = pathlib.Path(d) / "p.yaml"
         captures._MEMO.clear()
         got = captures.carried_works(f, done=set())
         s.eq([(w["url"], w["read"]) for w in got][:2],

@@ -35,6 +35,7 @@ from collections import Counter
 import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import captures  # noqa: E402
 import comici  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "recon"))
 from extract import CHAPTERISH, norm_date, try_jsonld, try_markup, try_next, try_pairs  # noqa: E402
@@ -371,7 +372,7 @@ def from_oneshot(html, title=None):
     return [{"title": "読み切り", "updated": TODAY, "oneshot": True, "read": True}]
 
 
-def carried(path, urls):
+def carried(path, urls, done=None, root=None, registry=None):
     """The rows this file already holds for targets that failed this run, in the run's shape.
 
     A WORK THIS ROUTE FAILED TO READ WAS DROPPED FROM THE FILE. バトル・ウィッチーズ is held only
@@ -380,9 +381,12 @@ def carried(path, urls):
     curated English was left naming a title nothing held. Failing to read a page is not a finding
     about it, which is the rule `webpages/releases.carry_over` already follows.
 
-    ONLY A TARGET STILL ASKED FOR AND STILL FAILING. `urls` is the addresses this run tried and
-    could not read; a work that left the target list was left because another capture holds it,
-    and carrying it would put a second, older answer beside that one.
+    A TARGET THAT FAILED, AND A WORK NO LONGER ASKED ABOUT. `urls` is the addresses this run tried
+    and could not read. `done`, where given, is the addresses it read; any other row the file holds
+    left the target list or was skipped for a dedicated adapter, and it is let go only where
+    another capture holds the same work (`captures.held_elsewhere`), since carrying it then would
+    put a second, older answer beside that one. Otherwise this file may be the work's last record
+    (PERSISTENCE-PLAN step 3).
 
     AND IT KEEPS THE DAY IT WAS READ, as `read`, so a carried row does not sit under the file's
     newer `retrieved` looking freshly read.
@@ -392,10 +396,15 @@ def carried(path, urls):
         return []
     old = yaml.safe_load(p.read_text()) or {}
     urls = set(urls)
-    keep = []
+    keep, held = [], None
+    root, registry = root or captures.SOURCES, registry or captures.REGISTRY
     for w in old.get("works") or []:
         if w.get("url") not in urls:
-            continue
+            if done is None or w.get("url") in done:
+                continue
+            held = captures.holders(root, registry) if held is None else held
+            if captures.held_elsewhere(p, w.get("url"), root, registry, _held=held):
+                continue
         # A READING NEVER CHECKED FOR THE WORK'S NAME IS KEPT AND LEFT UNMARKED. It may be a
         # reading of some other page, as 宙-CHUU-'s was, and it may be the only record of a work
         # whose page has gone. Which it is, REQUIREMENTS §4 leaves to a person: the row is carried
@@ -529,7 +538,9 @@ def main():
                      "named": route in PAGE_ROUTES})
 
     # Everything this run tried and could not read, written back as it was. See carried.
-    kept = carried(out / f"{a.name}.yaml", unread)
+    # AN EMPTY TARGET LIST IS A FAILURE UPSTREAM, not a list of works let go (see the writer).
+    kept = carried(out / f"{a.name}.yaml", unread,
+                   done={r["url"] for r in rows} if asked else None)
     rows += kept
     # WRITTEN WHEREVER A FILE IS ALREADY HELD, even with nothing in it, so a row this run let go
     # leaves the file rather than standing in a file nothing rewrote. NOT WHEN NOTHING WAS ASKED:

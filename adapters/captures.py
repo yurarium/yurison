@@ -92,8 +92,101 @@ def load(path, root=None):
     return copy.deepcopy(doc)
 
 
+#: Where captures live, and the registry that says which work an address belongs to.
+SOURCES = "data/source"
+REGISTRY = "data/identity/works.yaml"
+#: Directories under SOURCES whose files name a work without holding it: a comparator's list is a
+#: claim that the work exists, and a reachability check is a fact about an address.
+NOT_HOLDERS = ("comparators", "reachable")
+#: Captures rebuilt from scratch each run with nothing carried, so a work there today may not be
+#: there tomorrow: holding in one of them is not holding. Paths under SOURCES. nicovideo's
+#: works.yaml is rewritten from whatever its run fetched, so one failed fetch takes a work out.
+TRANSIENT = ("webpages/backfill.yaml", "webpages/claim-resolved.yaml", "nicovideo/works.yaml")
+_REG = {}
+
+
+def _owner_of(registry):
+    """`({anchor: work id}, web_anchor)` from the registry, parsed once per version of the file."""
+    import sys
+    import yaml
+    here = str(pathlib.Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    from facts import identity as _identity
+    reg = pathlib.Path(registry)
+    k = (str(reg.resolve()), key(reg) if reg.exists() else None)
+    if k not in _REG:
+        entries = ((yaml.safe_load(reg.read_text(encoding="utf-8")) or {}).get("works") or []) \
+            if reg.exists() else []
+        _REG.clear()
+        _REG[k] = (_identity.index(entries), _identity.web_anchor)
+    return _REG[k]
+
+
+def _holds(row):
+    """Whether a capture row records the work's releases: dated chapters, or a dated update."""
+    return isinstance(row, dict) and bool(row.get("url")) and bool(
+        row.get("chapters") or row.get("episodes") or row.get("updated"))
+
+
+def holders(root=SOURCES, registry=REGISTRY):
+    """`{work id: {capture file}}` over every capture row that records a work's releases.
+
+    HOLDING IS RECORDING THE SAME FACT. A byline file, a title list, a print catalogue and a
+    comparator all name a work and hold none of its chapters, so a row is counted only where it
+    carries chapters or a dated update (`_holds`), in a file that keeps its rows from run to run
+    (not TRANSIENT). Which work a row is about is the registry's answer for its address; an address
+    the registry does not know answers nothing, so the test errs toward keeping a row.
+
+    READ FRESH ON EVERY CALL, through `load`, which is keyed on each file's size and modification
+    time. An adapter that writes several files in one run asks after each write, and a cached
+    answer would show a work held by a file this run had just let it go from.
+    """
+    owner_of, anchor = _owner_of(registry)
+    out = {}
+    base = pathlib.Path(root)
+    for f in sorted(base.rglob("*.yaml")) if base.exists() else []:
+        rel = f.relative_to(base)
+        if rel.parts[0] in NOT_HOLDERS or rel.as_posix() in TRANSIENT:
+            continue
+        try:
+            doc = load(f)
+        except Exception:                                         # noqa: BLE001
+            # A FILE ANOTHER ADAPTER IS WRITING AT THIS MOMENT may not parse. It holds nothing
+            # for this answer, which can only keep a row.
+            continue
+        if not isinstance(doc, dict):
+            continue
+        for rows in doc.values():
+            for w in rows if isinstance(rows, list) else ():
+                if _holds(w):
+                    wid = owner_of.get(anchor(str(w["url"])))
+                    if wid:
+                        out.setdefault(wid, set()).add(str(f.resolve()))
+    return out
+
+
+def held_elsewhere(path, url, root=SOURCES, registry=REGISTRY, _held=None):
+    """True where another capture than `path` records the releases of the work `url` belongs to.
+
+    ONLY A HOLDER WHOSE PATH SORTS BEFORE THIS ONE COUNTS. The adapters that apply this run side by
+    side in one stage, so two files holding one work can each be read before the other is written,
+    and each would let the work go on the strength of the other. In a fixed order exactly one of
+    them does, whenever and in whatever order they run.
+    """
+    if not url:
+        return False
+    owner_of, anchor = _owner_of(registry)
+    wid = owner_of.get(anchor(str(url)))
+    if not wid:
+        return False
+    held = holders(root, registry) if _held is None else _held
+    me = str(pathlib.Path(path).resolve())
+    return any(other < me for other in held.get(wid, set()))
+
+
 def carried_works(path, done, key="url", wanted=None, section="works",
-                  rename=(("chapters", "episodes"),)):
+                  rename=(("chapters", "episodes"),), root=SOURCES, registry=REGISTRY):
     """The works a capture's last run wrote that this run did not answer, each with `read`.
 
     A PASS KEEPS WHAT IT DID NOT LOOK AT. Six adapters rewrote their file from the works one run
@@ -101,19 +194,31 @@ def carried_works(path, done, key="url", wanted=None, section="works",
     21 and exited 0. Five others carried their unreached works forward, each with its own copy of
     this; these use one.
 
-    `done` holds the keys this run answered; `wanted`, where given, the keys it was asked about,
-    so a work no longer targeted is let go. Each kept work carries `read`, the day its rows were
-    last read, so a carried row cannot pass for a fresh one. `rename` maps a field as the file
-    spells it to the name the adapter's writer reads.
+    `done` holds the keys this run answered; `wanted`, where given, the keys it was asked about.
+    Each kept work carries `read`, the day its rows were last read, so a carried row cannot pass for
+    a fresh one. `rename` maps a field as the file spells it to the name the adapter's writer reads.
+
+    A TARGET LIST DECIDES WHAT IS READ, NOT WHAT IS KEPT (PERSISTENCE-PLAN step 3). A work left
+    the target list when its comparator stopped listing it, and a platform that deletes a work is
+    usually why, so this file may be the last record of it. A work outside `wanted` is let go only
+    where another capture holds the same work, read through the identity registry
+    (`held_elsewhere`); that was the reason for letting it go, and it is asked of each work instead
+    of assumed of all of them.
     """
     doc = load(path)
     prior = str(doc.get("retrieved") or "")
-    out = []
+    done = {str(x) for x in done}
+    wanted = None if wanted is None else {str(x) for x in wanted}
+    out, held = [], None
     for w in doc.get(section) or []:
         k = str(w.get(key) or "")
-        if not k or k in {str(x) for x in done} or (wanted is not None
-                                                    and k not in {str(x) for x in wanted}):
+        if not k or k in done:
             continue
+        if wanted is not None and k not in wanted:
+            held = holders(root, registry) if held is None else held
+            if held_elsewhere(path, w.get("url") or (k if k.startswith("http") else None),
+                              root, registry, _held=held):
+                continue
         w = dict(w)
         for was, now in rename:
             if was in w:

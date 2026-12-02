@@ -515,7 +515,7 @@ HIATUS_FRESH_DAYS = 180
 REVIEWED_RUNNING = "reviewed and found still running: "
 
 
-def held_at_last_look(state, basis, basis_ja, merged_latest, best_latest, skips, look, today):
+def held_at_last_look(state, basis, basis_ja, merged_latest, best_latest, skips, looks, today):
     """`(state, basis, basis_ja)` for a work no platform has shown us for STALE_LOOK_DAYS (from
     facts/serialisation), or None.
 
@@ -535,7 +535,9 @@ def held_at_last_look(state, basis, basis_ja, merged_latest, best_latest, skips,
     look. Where it differs, the sentence is the held state's and names the look; neither carries a
     count of days, so nothing has to be corrected after.
     """
-    look = _ser.held_since(state, merged_latest, [look], today)
+    # THE SAME INPUTS THE EMITTER GIVES IT, the looks of the published sources, reduced inside
+    # `held_since` alone, so the build and series.json cannot reduce them two ways.
+    look = _ser.held_since(state, merged_latest, looks, today)
     if not look:
         return None
     at = datetime.date.fromisoformat(look)
@@ -7537,12 +7539,11 @@ def main():
         # (PERSISTENCE-PLAN §5b): `held_at_last_look` decides its state and its sentences, once.
         # THE NEWEST LOOK OVER THE SOURCES THIS WORK PUBLISHES, the set the site and the gate read
         # it back from (R54), so all three agree on whether the work is held.
-        _look = max((str(r.get("retrieved") or "")[:10] for r in one_source_per_address(rows)),
-                    default="")
+        _looks = [r.get("retrieved") for r in one_source_per_address(rows)]
         _held_work = held_at_last_look(
             _state, _basis_of(best, rows, "state_basis"), _basis_of(best, rows, "state_basis_ja"),
             _merged_latest, best.get("latest"),
-            [x.get("date") for x in (best.get("skipped") or [])], _look, _dating.today())
+            [x.get("date") for x in (best.get("skipped") or [])], _looks, _dating.today())
         _held_ja = None
         if _held_work:
             _state, _state_basis, _held_ja = _held_work

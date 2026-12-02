@@ -110,7 +110,12 @@ def held_since(state, latest, looks, today):
                 if x and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x)[:10])), default=None)
     if not look:
         return None
-    day = datetime.date.fromisoformat(str(today)[:10])
+    # A BUILD DAY NOBODY KNOWS HOLDS NOTHING: a store written without its `generated` stamp is
+    # still emitted, as it was before this rule, with every state as the build left it.
+    try:
+        day = datetime.date.fromisoformat(str(today)[:10])
+    except ValueError:
+        return None
     return look if (day - datetime.date.fromisoformat(look)).days > STALE_LOOK_DAYS else None
 
 

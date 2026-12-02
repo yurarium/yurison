@@ -1283,7 +1283,9 @@ def a_work_out_of_sight_is_held(s):
     """PERSISTENCE-PLAN §5b: a work no platform has shown us for two weeks, held at the last look."""
     import datetime
     today = datetime.date(2026, 12, 2)
-    held = b.held_at_last_look
+    def held(*a):
+        """The function as the build calls it, with the one look the case names as its list."""
+        return b.held_at_last_look(*a[:6], [a[6]], a[7])
     s.eq(held("slow", "x", "y", "2026-08-01", "2026-08-01", [], "2026-11-25", today), None,
          "a work a platform answered within two weeks is computed as before")
     s.eq(held("completed", "x", "y", "2026-08-01", "2026-08-01", [], "2026-10-22", today), None,
@@ -1323,12 +1325,18 @@ def a_work_out_of_sight_is_held(s):
     s.eq(held("active", "a chapter arrived today, and nothing states it has ended", None,
               "2026-10-22", "2026-10-22", [], "2026-10-22", today)[0], "active",
          "a chapter on the day of the last look is active, held")
+    s.eq(b.held_at_last_look("slow", "x", None, "2026-08-01", "2026-08-01", [],
+                             ["2026-10-05", "2026-11"], today)[0:2],
+         ("slow", "x; not checked since 2026-10-05"),
+         "a look of month precision is set aside before the newest is taken, as the emitter does")
+    s.eq(b._ser.held_since("slow", "2026-08-01", ["2026-08-02"], ""), None,
+         "and a build day nobody knows holds nothing")
     s.eq(held("slow", "x", None, "2026-08-01", "2026-08-01", [], True, today), None,
          "and a look that is not a date holds nothing")
     # main() is not run here, so the wiring is read from the source: the newest look across the
     # work's rows decides, and the held sentences are published in both fields.
     src = pathlib.Path(__file__).resolve().parent.joinpath("build.py").read_text(encoding="utf-8")
-    s.check('for r in one_source_per_address(rows)),' in src
+    s.check('_looks = [r.get("retrieved") for r in one_source_per_address(rows)]' in src
             and "_held_work = held_at_last_look(" in src
             and '_state_basis if _state != best["state"] or _held_work' in src
             and '"state_basis_ja": (_held_ja if _held_work' in src

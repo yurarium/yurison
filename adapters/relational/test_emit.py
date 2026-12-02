@@ -143,7 +143,16 @@ def _unit(s):
     rel.execute("INSERT INTO serialisation (work, offer, chapters, latest)"
                 " VALUES ('w09004', ?, 3, '2026-06-15')", (o4,))
     rel.execute("INSERT INTO work_state (work, state) VALUES ('w09004', 'slow')")
+    rel.execute("INSERT INTO work (id, title) VALUES ('w09005', '見える')")
+    rel.execute("INSERT INTO offer (work, platform, url, instalments, retrieved)"
+                " VALUES ('w09005', 'Q', 'https://q.example/5', 3, '2026-11-25')")
+    o5 = rel.execute("SELECT id FROM offer WHERE url = 'https://q.example/5'").fetchone()[0]
+    rel.execute("INSERT INTO serialisation (work, offer, chapters, latest)"
+                " VALUES ('w09005', ?, 3, '2026-06-15')", (o5,))
+    rel.execute("INSERT INTO work_state (work, state) VALUES ('w09005', 'slow')")
     by = {r["id"]: r for r in emit.series(rel, "2026-12-02")["series"]}
+    s.eq("held_since" in by["w09005"], False,
+         "a slow work a platform read a week ago is not held")
     s.eq((by["w09004"].get("held_since"), "held_since" in by["w09001"]), ("2026-08-02", False),
          "a work no platform has shown us for two weeks says the day it is held at, on the build's "
          "day; a work read today says nothing of the kind")

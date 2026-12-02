@@ -260,6 +260,13 @@ re-versioned in the HTML (`cache_bust`).
 *Shipped:* three copies of the `works.json` fetch cached a rejected promise for the visit; the
 Works badge and its list counted different things.
 
+**R32. A list's mark that it needs drawing is cleared by a draw that happened.** Where the
+interface draws a list when its tab is shown, does a mark cleared before an asynchronous load stay
+cleared when that load fails or returns early, so that reopening the tab does nothing?
+*Shipped:* the Releases tab cleared its mark, then failed to load `works.json`, and every later
+visit found nothing to do; the failure stayed on screen for the visit.
+*Check:* make each list's load fail, then leave its tab and open it again.
+
 ## Project rules
 
 **R17. The standing rules hold.** Honest User-Agent and robots.txt in every fetcher; never NDL's

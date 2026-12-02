@@ -50,6 +50,15 @@ note as an answer?
 *Shipped:* `if not rows: break` above the webcomics health check; `editions/capture.py` counted
 "page not fetched" as an answered row, so its floor could never fire.
 
+**R33. A rule is applied on every path that reaches its state.** Where a change states what
+happens in some case (a page saying the work is gone is let go, a refusal is asked again), does
+every path that reaches that case apply it, and do two adapters reading the same page decide it the
+same way?
+*Found in review:* a change let a work go when its page said it was gone, but only where something
+on the page read as a chapter, and it decided a canonical link to the site's root three ways
+across two adapters, while `net.py` and the render route leave that judgement to a run of failures.
+*Check:* list each branch that ends at the stated case, and run the case through each.
+
 ## Remembered answers and keys
 
 **R5. A remembered answer is keyed on everything it read.** Does a cache, a fingerprint, a remembered

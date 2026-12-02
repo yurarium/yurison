@@ -35,6 +35,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import captures  # noqa: E402
 import dedicated  # noqa: E402
 import net  # noqa: E402
+# A page read for a work must name it: the render route's test of a page, as `remaining` asks it.
+from render.releases import names_work  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "recon"))
 from extract import (CHAPTERISH, norm_date, try_jsonld, try_labels,  # noqa: E402
                      try_markup, try_next, try_nuxt, try_pairs)
@@ -288,6 +290,17 @@ def main():
                         else fetch(t["url"], cache))
                 if page is None:        # the host says there is nothing at this address
                     failed += 1
+                    continue
+                if not names_work(page, t["title"]):
+                    # A PAGE THAT DOES NOT NAME THE WORK IS NOT A READING OF IT. 裏サンデー's
+                    # addresses forward to マンガワン, and one whose work マンガワン does not carry
+                    # lands on its front page, whose news list reads as a dated chapter. It is a
+                    # failure to read, and the work keeps its last answer as on any other.
+                    failed += 1
+                    if plan["strategy"] == RENDERED:
+                        # Asked again next run rather than read from its copy.
+                        from remaining import releases as _remaining
+                        _remaining.render_file(t["url"], cache).unlink(missing_ok=True)
                     continue
                 # A RENDERED PAGE IS READ BY THE ORDINARY EXTRACTORS. What the browser supplies is
                 # the markup that was never in the response, and `try_markup` is what reads markup.

@@ -15741,6 +15741,7 @@ works:
     title: null
     anchors:
       - "madb:bw-402263"
+      - "web:https://urasunday.com/title/2087"
   - id: w02101
     title: "おねロリキャバクラ（同人版）"
     anchors:
@@ -16392,10 +16393,14 @@ works:
     anchors:
       - "madb:bw-460777"
       - "web:https://urasunday.com/title/2335"
+      - "web:https://manga-one.com/title/2335"
     attached:
       - anchor: "web:https://urasunday.com/title/2335"
         basis: "The 裏サンデー serialisation and the book run are one work. manga-one.com/title/2335 credits 七路ゆうき and shows 42 chapters marked 完結 with a third collected volume dated 2025-02-19; the print record bw-460777 carries the same title, the same credit and three volumes. The title alone is not what this rests on."
         retrieved: 2026-09-01
+      - anchor: "web:https://manga-one.com/title/2335"
+        basis: "裏サンデー closed and https://urasunday.com/title/2335, this work's address, forwards to マンガワン under the same number; https://manga-one.com/title/2335 opens its chapter list there, read 2026-12-02 and titled 3分待って むぎ先輩."
+        retrieved: 2026-12-02
   - id: w02201
     title: "城下町のダンデライオン"
     anchors:
@@ -22501,6 +22506,8 @@ works:
       - "web:https://manga-one.com/title/27430"
   - id: w03416
     title: "宙-CHUU-"
+    merged_into: w02100
+    merge_basis: "The same work written in two widths: webcomics.jp lists 宙-CHUU- at 裏サンデー's https://urasunday.com/title/2087, and BOOK☆WALKER's series 402263 is 宙－CHUU－ by 手原和憲, four volumes from 小学館, which ran 裏サンデー and runs マンガワン. The serialisation search had already matched w02100 to that address on its title. 裏サンデー has since closed and the address now leads to マンガワン's front page, so this identifier held nothing but that address. Ruled by the owner 2026-12-02."
     anchors:
       - "web:https://urasunday.com/title/2087"
   - id: w03417
@@ -23388,18 +23395,6 @@ works:
       - anchor: "madb:madb-t-dc852b753d59"
         basis: "保健室とふたり lists no collected volume on its own platform page, and bookwalker.jp answers the author query with , whose credit shares a person with the credit this database holds. The bibliography's record for that title agrees on a person as well, so the serialisation and the book run are one work."
         retrieved: 2026-11-21
-
-# Related works. A relation and not a merge: whether a one-shot beside a
-# serialisation is a distinct work, an instalment the run absorbed, or a story a
-# later chapter retells differs case by case, and relating them says what the
-# evidence supports. Continuations belong here too, citrus and citrus+ among them.
-#
-# `precedes` is optional and is set by hand. It is NOT derived from the dates we
-# hold, because those carry import stamps in exactly the cases where order matters:
-# 超深宇宙より愛をこめて's 読み切り版 has one date, 2025-08-08, which is the day
-# 一迅プラス imported its catalogue, while the serialisation's real start of
-# 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
-# one-shot after the run it came before.
   - id: w03570
     title: "高嶺の花たれ 秘河白蓮"
     anchors:
@@ -23433,6 +23428,18 @@ works:
     title: "AMOR -恋するキューピッドアモル-"
     anchors:
       - "web:https://manga.nicovideo.jp/comic/85068"
+
+# Related works. A relation and not a merge: whether a one-shot beside a
+# serialisation is a distinct work, an instalment the run absorbed, or a story a
+# later chapter retells differs case by case, and relating them says what the
+# evidence supports. Continuations belong here too, citrus and citrus+ among them.
+#
+# `precedes` is optional and is set by hand. It is NOT derived from the dates we
+# hold, because those carry import stamps in exactly the cases where order matters:
+# 超深宇宙より愛をこめて's 読み切り版 has one date, 2025-08-08, which is the day
+# 一迅プラス imported its catalogue, while the serialisation's real start of
+# 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
+# one-shot after the run it came before.
 related:
   - a: w00156
     b: w00486

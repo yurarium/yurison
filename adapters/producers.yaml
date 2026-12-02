@@ -149,6 +149,9 @@ entries:
     status: run
     producer: stage-a:shogakukan
     max_age_days: 3
+  - paths: [data/source/webpages/generic-urasunday-com.yaml]
+    status: hand
+    note: the last reading of 裏サンデー, which closed by 2026-12-02; its works are read at マンガワン
   - paths: [data/source/webpages/generic-*.yaml]
     status: run
     producer: stage-a:generic

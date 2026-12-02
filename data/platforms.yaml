@@ -386,8 +386,9 @@ platforms:
   en: Ura Sunday
   publisher: 小学館
   host: urasunday.com
-  watched: true
-  notes: rendered strategy, read by adapters/generic through headless Chrome.
+  watched: false
+  notes: Closed by 2026-12-02. Its addresses forward to マンガワン under the same work number, and
+    its works are read there. The last reading of this host is data/source/webpages/generic-urasunday-com.yaml.
 - id: alphapolis
   name: アルファポリス
   en: Alphapolis

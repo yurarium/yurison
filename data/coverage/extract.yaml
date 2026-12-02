@@ -117,8 +117,13 @@ platforms:
   # ASKED AGAIN 2026-08-15 WITH A BROWSER: 7 chapters once Chrome has run the page, read by
   # `try_pairs` because the page puts a label beside a date and names neither element. The response
   # itself carries no list at all, which is what `none` was the answer to.
-  strategy: rendered
-  rendered_as: pairs
+  # CLOSED BY 2026-12-02. Every address forwards to マンガワン: /title/<n> opens マンガワン's
+  # viewer for the same work number, or its front page where マンガワン does not carry the work.
+  # The four works this host was read for are read there by the rendered route
+  # (render-targets.yaml, `mangaone`); their last reading here stays as
+  # data/source/webpages/generic-urasunday-com.yaml.
+  strategy: superseded
+  strategy_note: "closed by 2026-12-02: urasunday.com/title/<n> forwards to マンガワン under the same number, which the rendered route reads as manga-one.com"
 - platform: ちゃおプラス
   host: ciao.shogakukan.co.jp
   work_url: https://ciao.shogakukan.co.jp/comics/title/00039/episode/4363

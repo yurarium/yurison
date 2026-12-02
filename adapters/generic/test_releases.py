@@ -108,6 +108,7 @@ def titles(html):
 
 def main(s):
     _through_net(s)
+    a_page_that_does_not_name_the_work_is_not_read(s)
     # Leading and trailing space goes; internal runs are left, because a chapter label's own
     # spacing is content and the caller collapses it where it needs to.
     s.eq(gr.clean("  a  b  "), "a  b", "surrounding whitespace is stripped, internal is kept")
@@ -196,6 +197,75 @@ def _through_net(s):
              "and a 404 comes back as nothing there")
     finally:
         gr.net.fetch = real
+
+
+
+def a_page_that_does_not_name_the_work_is_not_read(s):
+    # 裏サンデー forwards to マンガワン by number, and a work マンガワン does not carry lands on the
+    # front page. Read as 宙-CHUU-'s page it gave a chapter a month; read here it would do the same.
+    import contextlib, io, os, tempfile
+    import yaml
+    from remaining import test_releases as _rt
+    front = _rt.FRONT_PAGE
+    s.check(gr.episodes(front, "pairs"), "the front page holds a dated chapter by this extractor too")
+    s.check(gr.episodes("<h1>名のある作品</h1>" + MANGA_PARK, "pairs"), "and a work's page holds its own")
+    d = pathlib.Path(tempfile.mkdtemp())
+    (d / "extract.yaml").write_text("platforms:\n  - platform: 試し\n    host: x.jp\n"
+                                    "    strategy: pairs\n")
+    urls = {t: f"https://x.jp/title/{i}" for i, t in
+            enumerate(("名のある作品", "断られた作品", "消えた作品", "宙-CHUU-"))}
+    (d / "works.yaml").write_text("candidates:\n" + "".join(
+        f'  - title: "{t}"\n    url: "{u}"\n' for t, u in urls.items()))
+    (d / "generic-x-jp.yaml").write_text("retrieved: 2026-11-30\nworks:\n" + "".join(
+        f'  - work_title: "{t}"\n    url: "{urls[t]}"\n    chapters:\n'
+        f'      - title: "第1話"\n        updated: 2026-08-01\n'
+        for t in ("断られた作品", "消えた作品")))
+    # THE PAGES THAT NAME NOTHING CARRY TWO DATED CHAPTERS, which this adapter's minimum would
+    # write: another work's list (manga-park's, with no title of ours on it), so only the name
+    # check stands between them and the capture.
+    s.eq(len(gr.episodes(MANGA_PARK, "pairs")), 2, "another work's page holds enough to be written")
+    other = MANGA_PARK + front
+    pages = {urls["名のある作品"]: "<h1>名のある作品</h1>" + MANGA_PARK,
+             urls["断られた作品"]: '<link rel="canonical" href="https://x.jp/">' + other,
+             urls["消えた作品"]: "<p>お探しのページは見つかりませんでした</p>" + other,
+             urls["宙-CHUU-"]: other}
+    real = gr.fetch, sys.argv
+    gr.fetch = lambda url, cache, **k: pages[url]
+    sys.argv = ["releases.py", "--works", str(d / "works.yaml"), "--extract", str(d / "extract.yaml"),
+                "--out", str(d), "--cache", str(d / "cache"), "--retrieved", "2026-12-02"]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            gr.main()
+    finally:
+        gr.fetch, sys.argv = real
+    got = {w["work_title"]: w for w in yaml.safe_load((d / "generic-x-jp.yaml").read_text())["works"]}
+    s.eq(sorted(got), ["名のある作品", "断られた作品", "消えた作品"],
+         "a page naming the work is read, one naming nothing keeps its last answer, even one saying "
+         "the work is gone, which one night's maintenance page says too, and a front page read for "
+         "a work with no reading of its own leaves no row")
+    s.eq([[str(c["updated"]) for c in got[t]["chapters"]] for t in ("断られた作品", "消えた作品")],
+         [["2026-08-01"], ["2026-08-01"]],
+         "and the kept answer is the last reading, not the page that named nothing")
+
+    # A RENDERED PAGE THAT NAMES NOTHING IS ASKED AGAIN NEXT RUN, not read from its copy.
+    (d / "extract.yaml").write_text("platforms:\n  - platform: 試し\n    host: x.jp\n"
+                                    "    strategy: rendered\n")
+    (d / "works.yaml").write_text(f'candidates:\n  - title: "断られた作品"\n    url: "{urls["断られた作品"]}"\n')
+    from remaining import releases as rem
+    copy = rem.render_file(urls["断られた作品"], d / "cache")
+    copy.parent.mkdir(parents=True, exist_ok=True)
+    copy.write_text(front)
+    real_render = gr.render_page
+    gr.render_page = lambda url, cache: pages[url]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            sys.argv = ["releases.py", "--works", str(d / "works.yaml"), "--extract",
+                        str(d / "extract.yaml"), "--out", str(d), "--cache", str(d / "cache"),
+                        "--retrieved", "2026-12-02"]
+            gr.main()
+    finally:
+        gr.render_page, sys.argv = real_render, real[1]
+    s.check(not copy.exists(), "and its cached render is dropped")
 
 
 if __name__ == "__main__":

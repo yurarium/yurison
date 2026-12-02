@@ -43,6 +43,8 @@ import dedicated  # noqa: E402
 import textnorm  # noqa: E402
 # The per-url age limit, so a batch rendered in one run does not expire in one run.
 from render.releases import max_age  # noqa: E402
+# A page read for a work must name it: the render route's test of a page, imported, not copied.
+from render.releases import _place, names_work, why_not_named  # noqa: E402
 
 UA = "Mozilla/5.0 (compatible; yurarium/0.1; +https://yurarium.github.io/)"
 CHROME = next((c for c in ("/snap/bin/chromium", "/usr/bin/chromium",
@@ -50,6 +52,10 @@ CHROME = next((c for c in ("/snap/bin/chromium", "/usr/bin/chromium",
                if pathlib.Path(c).exists()), None)
 PAUSE = 1.0
 MIN_EPISODES = 1
+#: The routes that read chapters off the work's page itself, where only the page's own words say
+#: which work it is. GigaViewer and ヤンジャン+ read a feed keyed by the work's id, and comici's
+#: list is the series page's own markup.
+PAGE_ROUTES = ("markup", "rendered")
 
 #: A CREDIT THE PAGE LABELS AS ONE. `著者：` and `作者：` name the field they hold, which is better
 #: evidence than the middle position of a `<title>` and is what a platform writes when its title
@@ -69,15 +75,39 @@ COMICI_ROW = re.compile(
     re.S)
 
 
-def get(url):
+def fetch(url):
+    """`(html, the address the fetch ended at)`, with `("", url)` for a page that did not load."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
         with urllib.request.urlopen(req, timeout=35) as r:
-            return r.read(3_000_000).decode("utf-8", "replace")
+            return r.read(3_000_000).decode("utf-8", "replace"), r.geturl()
     except (urllib.error.HTTPError, urllib.error.URLError, OSError):
-        return ""
+        return "", url
     finally:
         time.sleep(PAUSE)
+
+
+def get(url):
+    return fetch(url)[0]
+
+
+def sent_to_a_front_page(asked, landed):
+    """The note for a work's address that now opens a site's front page, else None.
+
+    裏サンデー CLOSED AND ITS ADDRESSES WENT ON TO マンガワン. A title it still carries goes to that
+    title's viewer; 宙-CHUU-, which マンガワン does not carry, goes to urasunday.com/ and on to
+    manga-one.com/. The render read that front page as the work's own and took a chapter from it:
+    `第91話` from another work's widget, the site's `マンガワンからの お知らせ` heading, and the
+    date of its monthly ranking post, so the "chapter" was new every month. The front page names
+    no address of its own, so `why_not_named` cannot tell it from a refusal; the fetch knows where
+    it ended, which is what the run's report says.
+
+    ANY HOST'S FRONT PAGE, not only the asked host's, because the move was to another site.
+    """
+    a, l = _place(asked), _place(landed)
+    if not a or not l or not a[1] or l[1]:
+        return None
+    return f"the address now opens {landed}, a front page, not the work's page"
 
 
 #: The same window `render/releases.py` uses, and for the same reason: a run that happens every few
@@ -85,9 +115,13 @@ def get(url):
 RENDER_AGE_DAYS = 7
 
 
+def render_file(url, cache):
+    """Where `render` keeps its copy of `url`'s DOM."""
+    return pathlib.Path(cache) / (re.sub(r"[^A-Za-z0-9]", "_", url)[-110:] + ".html")
+
+
 def render(url, cache):
-    key = re.sub(r"[^A-Za-z0-9]", "_", url)[-110:]
-    f = cache / f"{key}.html"
+    f = render_file(url, cache)
     if f.exists() and (time.time() - f.stat().st_mtime) / 86400 < max_age(url, RENDER_AGE_DAYS):
         return f.read_text()
     if not CHROME:
@@ -362,6 +396,11 @@ def carried(path, urls):
     for w in old.get("works") or []:
         if w.get("url") not in urls:
             continue
+        if w.get("route") in PAGE_ROUTES and w.get("named") is not True:
+            # ONLY A READING OF THE WORK'S OWN PAGE IS KEPT. A row read off a page before
+            # `names_work` was asked may be a reading of some other page, as 宙-CHUU-'s was, and
+            # carrying it would keep that reading for as long as the page went on failing.
+            continue
         eps = []
         for c in w.get("chapters") or []:
             e = {k: v for k, v in c.items() if k != "date_basis"}
@@ -370,7 +409,7 @@ def carried(path, urls):
             eps.append(e)
         keep.append({"work_title": w.get("work_title"), "url": w.get("url"),
                      "platform": w.get("platform_name"), "route": w.get("route"),
-                     "author": w.get("author"), "episodes": eps,
+                     "author": w.get("author"), "episodes": eps, "named": w.get("named"),
                      "read": str(w.get("read") or old.get("retrieved") or "")[:10] or None})
     return keep
 
@@ -396,7 +435,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     rows, how, failed, unread = [], Counter(), [], []
-    for w in (yaml.safe_load(open(a.works)) or {}).get("works") or []:
+    asked = (yaml.safe_load(open(a.works)) or {}).get("works") or []
+    for w in asked:
         url = w.get("url")
         if not url:
             failed.append((w.get("title"), "no URL"))
@@ -406,7 +446,7 @@ def main():
             failed.append((w.get("title"),
                            f"{host} is covered by a dedicated adapter, so it is not re-read here"))
             continue
-        html = get(url)
+        html, landed = fetch(url)
         eps, route, page_author = [], None, None
         if html:
             # comici states the author in the page title as "作品 - 作者 | プラットフォーム", the same
@@ -446,12 +486,35 @@ def main():
                 if len(eps) >= MIN_EPISODES:
                     route = name
                     break
+        page = html
         if not eps:
             rh = render(url, cache)
             if rh:
                 eps = from_generic(rh, w.get("title"))
                 route = "rendered" if eps else None
+                page = rh
+        if eps and route in PAGE_ROUTES and not names_work(page, w.get("title")):
+            # A PAGE THAT DOES NOT NAME THE WORK IS NOT A READING OF IT (see
+            # `sent_to_a_front_page`). It is a failure to read, carried as any other is, and only a
+            # reading that was itself checked for the work's name is carried (see `carried`).
+            # NOT LET GO ON ONE SIGHTING, even of a page saying the work is gone: one night's
+            # maintenance page says the same, and net.py holds that only a run of such answers is
+            # evidence. This route counts no run, so a work gone for good is carried, under its
+            # last `read:`, until someone retires the target; the run's report lists it each night.
+            note = why_not_named(page, url)[1]
+            # WHERE THE FETCH ENDED SAYS WHICH PAGE IT WAS, and only says it: a redirect can be one
+            # night's cookie wall, so it is reported and decides nothing.
+            note = (html and sent_to_a_front_page(url, landed)) or note
+            failed.append((w.get("title"), note))
+            unread.append(url)
+            # AND IT IS ASKED AGAIN, as the render route's `not_named` asks a refusal again: a
+            # cached copy would be read in place of the page for the rest of its week.
+            render_file(url, cache).unlink(missing_ok=True)
+            continue
         if not eps:
+            if page and not names_work(page, w.get("title")):
+                # Asked again too, where nothing on the page read as a chapter.
+                render_file(url, cache).unlink(missing_ok=True)
             failed.append((w.get("title"),
                            DIAG.get(url) or ("page did not load" if not html else
                                              "no route yielded a dated chapter list")))
@@ -462,12 +525,16 @@ def main():
             for e in eps:
                 e.setdefault("author", page_author)
         rows.append({"work_title": w.get("title"), "url": url, "platform": w.get("platform"),
-                     "route": route, "author": page_author, "episodes": eps})
+                     "route": route, "author": page_author, "episodes": eps,
+                     "named": route in PAGE_ROUTES})
 
     # Everything this run tried and could not read, written back as it was. See carried.
     kept = carried(out / f"{a.name}.yaml", unread)
     rows += kept
-    if rows:
+    # WRITTEN WHEREVER A FILE IS ALREADY HELD, even with nothing in it, so a row this run let go
+    # leaves the file rather than standing in a file nothing rewrote. NOT WHEN NOTHING WAS ASKED:
+    # an empty target list is a failure upstream, and would otherwise let every row go.
+    if rows or (asked and (out / f"{a.name}.yaml").exists()):
         L = ["# Series reached individually after every platform pass had left them out.",
              "#",
              "# Four routes tried per work, cheapest first: the GigaViewer per-series feed linked",
@@ -477,7 +544,7 @@ def main():
              "# No genre label is established here (DEFINITIONS §4).",
              "source: webpages", f"platform: {a.name}", "platform_name: \"\"",
              f"retrieved: {a.retrieved}", "record_type: web_work_chapters",
-             "identification_mode: discovery-candidate", "works:"]
+             "identification_mode: discovery-candidate", "works:" if rows else "works: []"]
         for r in rows:
             L.append(f"  - work_title: {js(r['work_title'])}")
             if r.get("author"):
@@ -486,6 +553,10 @@ def main():
             if r.get("platform"):
                 L.append(f"    platform_name: {js(r['platform'])}")
             L.append(f"    route: {js(r['route'])}")
+            if r.get("named"):
+                # THE PAGE NAMED THE WORK, checked by `names_work`. check.py refuses a row read off
+                # a page without it.
+                L.append("    named: true")
             if r.get("read"):
                 L.append(f"    read: {js(r['read'])}")
             L.append(f"    chapter_count: {len(r['episodes'])}")

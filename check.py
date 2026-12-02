@@ -609,6 +609,23 @@ def inv_a_withdrawn_source_stays_withdrawn(ctx):
             for f, here in ctx.get("withdrawn") or [] if here]
 
 
+def inv_a_page_read_for_a_work_named_it(ctx):
+    """Every row the remaining route read off a work's own page says the page named the work.
+
+    A PAGE THAT IS NOT THE WORK'S STILL HAS CHAPTERS ON IT. 裏サンデー closed and sent 宙-CHUU-'s
+    address on to マンガワン's front page, and the render read that page's widgets as the work's
+    list: another work's `第91話`, the news heading, and a ranking post's date, so the work showed a
+    new chapter every month. `remaining/releases.py` now reads a page only where `names_work`
+    finds the title on it and writes `named: true` on the row; a row without it was read by a
+    route that did not ask.
+    fallback: none available. A reading of the wrong page is a chapter like any other downstream.
+    """
+    return [f"{f}: {w.get('work_title')} was read off {w.get('url')} by the {w.get('route')} "
+            f"route and does not say the page named it"
+            for f, w in ctx.get("page_readings") or []
+            if w.get("route") in ctx["page_routes"] and w.get("named") is not True]
+
+
 def inv_a_disabled_platform_leaves_no_output(ctx):
     """No file under data/source/gigaviewer belongs to a platform `platforms.yaml` has disabled.
 
@@ -2118,6 +2135,7 @@ INVARIANTS = [
     ("no build-machine paths in published files", inv_no_absolute_paths_in_published_files),
     ("a withdrawn source stays withdrawn", inv_a_withdrawn_source_stays_withdrawn),
     ("a disabled platform leaves no output", inv_a_disabled_platform_leaves_no_output),
+    ("a page read for a work named it", inv_a_page_read_for_a_work_named_it),
     ("content flags are accounted for", inv_content_flags_are_accounted_for),
     ("scope rulings are accounted for", inv_scope_rulings_are_accounted_for),
     ("state agrees with its own date", inv_state_agrees_with_its_own_date),
@@ -5262,11 +5280,46 @@ def context():
         # bytes nobody has re-serialised on the way in.
         "fixtures": _fixture_files(),
         "disabled_outputs": _disabled_outputs(),
+        # THE ROUTES THAT READ A WORK'S OWN PAGE, as the adapter that marks their rows names them.
+        "page_routes": _page_routes(),
+        # THE REMAINING ROUTE'S ROWS, each with its file, so a canary can plant one.
+        "page_readings": _page_readings(),
         # EACH WITHDRAWN FILE AND WHETHER IT IS BACK, held as the pair so a canary can plant one.
         "withdrawn": [(w["file"], (ROOT / w["file"]).exists()) for w in
                       (_yaml(ROOT / "data" / "coverage" / "withdrawn-sources.yaml", {}) or {})
                       .get("sources") or [] if w.get("file")],
     }
+
+
+def _page_readings():
+    """`[(file, row)]` for the remaining route's capture, read so that a file it cannot parse fails.
+
+    NOT THROUGH `_yaml`, which answers a parse error with its default: a capture cut off mid-row
+    would then read as no rows, and the check would pass on a file it never read. A file that is
+    not there holds no rows, which is the truth.
+    """
+    import yaml as _y
+    f = ROOT / "data" / "source" / "webpages" / "remaining.yaml"
+    if not f.exists():
+        return []
+    return [(str(f.relative_to(ROOT)), w)
+            for w in (_y.safe_load(f.read_text()) or {}).get("works") or []]
+
+
+def _page_routes():
+    """`PAGE_ROUTES` from adapters/remaining/releases.py, read without importing the adapter.
+
+    ONE LIST, the adapter's. A copy here would let the writer mark a new route's rows while this
+    check went on not asking for the mark. A file that no longer states it raises, so the check
+    cannot pass by reading nothing.
+    """
+    import ast
+    tree = ast.parse((ROOT / "adapters" / "remaining" / "releases.py").read_text())
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "PAGE_ROUTES"
+                                                for t in node.targets):
+            return tuple(ast.literal_eval(node.value))
+    raise RuntimeError("adapters/remaining/releases.py no longer states PAGE_ROUTES")
 
 
 def _disabled_outputs():
@@ -5610,6 +5663,10 @@ def self_test():
              names_shipped=dict(c.get("names_shipped") or {}, titles=dict(
                  (c.get("names_shipped") or {}).get("titles") or {},
                  **{"カナリア:歌": {"en": "CANARY SONG", "basis": "official-jp"}})))), 1),
+        ("a page read for a work named it", inv_a_page_read_for_a_work_named_it,
+         lambda c: c.update(page_readings=list(c.get("page_readings") or []) + [
+             ("CANARY.yaml", {"work_title": "宙-CHUU-", "url": "https://urasunday.com/title/2087",
+                              "route": "rendered"})])),
         ("a disabled platform leaves no output", inv_a_disabled_platform_leaves_no_output,
          lambda c: c.update(disabled_outputs=list(c.get("disabled_outputs") or [])
                             + [("canary", "data/source/gigaviewer/canary-series.yaml")])),

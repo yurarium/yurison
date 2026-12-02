@@ -1,5 +1,13 @@
 # 裏サンデー — chapters extracted heuristically from work pages.
 #
+# THE LAST READING. 裏サンデー closed by 2026-12-02 and its addresses forward to マンガワン under
+# the same work number, where the rendered route reads these works (render-targets.yaml,
+# `mangaone`). Nothing rewrites this file now. It is kept because it holds chapters that
+# マンガワン's ten-item list does not show: each work's first chapter, and 3分待って むぎ先輩's
+# 最終話. Its heuristic dates are kept as they were read, which includes 第1話 listed a second
+# time under a later date where the page re-listed it, and かわいい同盟's 第24話 under the day it
+# was due to open to paying readers. The build reads both as it did while the file was live.
+#
 # NOT a publisher-stated field. Blocks carrying a date and a chapter-like label were
 # matched in the page; the strategy was proven for this host in
 # data/coverage/extract.yaml before being run. Every release carries

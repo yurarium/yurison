@@ -78,6 +78,7 @@ def main(s):
 
     a_one_shot_states_one_date(s)
     a_failed_read_keeps_the_last_one(s)
+    a_page_that_does_not_name_the_work_is_not_read(s)
 
 
 def a_one_shot_states_one_date(s):
@@ -222,10 +223,10 @@ def a_failed_read_keeps_the_last_one(s):
     (d / "remaining.yaml").write_text("\n".join([
         "source: webpages", "platform: remaining", "retrieved: 2026-11-19", "works:",
         '  - work_title: "失敗する作品"', '    url: "http://x.jp/fails"', '    platform_name: "新都社"',
-        '    route: "rendered"', "    chapter_count: 1", "    chapters:",
+        '    route: "rendered"', "    named: true", "    chapter_count: 1", "    chapters:",
         '      - title: "第17話"', "        updated: 2026-08-13", "        date_basis: rendered",
         '  - work_title: "外れた作品"', '    url: "http://x.jp/dropped"', '    route: "markup"',
-        "    chapter_count: 1", "    chapters:",
+        "    named: true", "    chapter_count: 1", "    chapters:",
         '      - title: "第1話"', "        updated: 2026-08-01", "        date_basis: read", ""]))
     got = rm.carried(d / "remaining.yaml", ["http://x.jp/fails"])
     s.eq([r["work_title"] for r in got], ["失敗する作品"], "only a target that failed this run is carried")
@@ -235,11 +236,14 @@ def a_failed_read_keeps_the_last_one(s):
     s.check(got[0]["episodes"][0].get("read") is True,
             "a chapter dated by the reading stays marked as one")
     s.eq(rm.carried(d / "absent.yaml", ["http://x.jp/fails"]), [], "no file means nothing to carry")
+    (d / "unmarked.yaml").write_text((d / "remaining.yaml").read_text().replace("    named: true\n", ""))
+    s.eq(rm.carried(d / "unmarked.yaml", ["http://x.jp/fails"]), [],
+         "and a row read off a page without asking it for the work's name is not carried")
 
     # THROUGH THE WRITER: a run where every page fails still holds the failed target, and says when.
     (d / "targets.yaml").write_text('works:\n  - title: "失敗する作品"\n    url: "http://x.jp/fails"\n')
-    real = rm.get, rm.render, sys.argv
-    rm.get, rm.render = (lambda *a, **k: None), (lambda *a, **k: None)
+    real = rm.fetch, rm.render, sys.argv
+    rm.fetch, rm.render = (lambda u: ("", u)), (lambda *a, **k: None)
     sys.argv = ["releases.py", "--works", str(d / "targets.yaml"), "--out", str(d),
                 "--cache", str(d / "cache"), "--retrieved", "2026-11-21"]
     try:
@@ -247,7 +251,7 @@ def a_failed_read_keeps_the_last_one(s):
         with contextlib.redirect_stdout(io.StringIO()):
             rm.main()
     finally:
-        rm.get, rm.render, sys.argv = real
+        rm.fetch, rm.render, sys.argv = real
     doc = yaml.safe_load((d / "remaining.yaml").read_text())
     s.eq([w["work_title"] for w in doc["works"]], ["失敗する作品"],
          "the failed target is written back and the untargeted work is not")
@@ -256,6 +260,151 @@ def a_failed_read_keeps_the_last_one(s):
          "under its own read date beside the file's new one")
     s.eq([(c["title"], c["date_basis"]) for c in w["chapters"]], [("第17話", "rendered")],
          "with its chapters and their date basis unchanged")
+
+
+
+#: マンガワン's front page as 宙-CHUU-'s address rendered it on 2026-12-02, reduced to the three
+#: texts the generic extractor joined: another work's latest episode from one widget, the news
+#: heading, and the date of the ranking post below it. The whole page is 1.2 MB and every block
+#: that holds both ends of this carries the site's asset paths, so it is not a fixture.
+FRONT_PAGE = ("<div><p>姫奈in取調室withいちか</p><p>第91話</p></div><p><span>マンガワンからの</span>"
+              "<span>お知らせ</span></p><h2>2026年11月応援ランキング</h2><p>2026.12.01</p>")
+
+
+def a_page_that_does_not_name_the_work_is_not_read(s):
+    # 宙-CHUU- showed a new chapter every month from 2026-11: 裏サンデー closed, its address went on
+    # to マンガワン's front page, and the render read the page's news list as the work's chapters.
+    import contextlib, io, tempfile
+    import yaml
+    s.eq(rm.from_generic(FRONT_PAGE, "宙-CHUU-"),
+         [{"title": "第91話 マンガワンからの お知らせ", "updated": "2026-12-01"}],
+         "the front page yields the chapter that was published, so the extractor alone cannot tell")
+
+    ura = "https://urasunday.com/title/2087"
+    s.check(rm.sent_to_a_front_page(ura, "https://manga-one.com/?from_redirect=true"),
+            "a work's address that ends at another site's front page is gone")
+    s.check(rm.sent_to_a_front_page(ura, "https://urasunday.com/"), "and at its own site's")
+    s.eq(rm.sent_to_a_front_page("https://urasunday.com/title/26962",
+                                 "https://manga-one.com/viewer/290902"), None,
+         "a work's address that moved to the work's own page is not")
+    s.eq(rm.sent_to_a_front_page(ura, ura), None, "nor one that did not move")
+    s.eq(rm.sent_to_a_front_page("https://neetsha.jp/", "https://neetsha.jp/"), None,
+         "nor a front page asked for as one")
+
+    d = pathlib.Path(tempfile.mkdtemp())
+    old = ["source: webpages", "platform: remaining", "retrieved: 2026-12-01", "works:"]
+    # 宙-CHUU-'s last reading is the one that shipped, made before pages were asked for the work's
+    # name, so it carries no mark; the other two were read as their works' own pages.
+    for t, u, named in (("宙-CHUU-", ura, []), ("断られた作品", "http://x.jp/refused", ["    named: true"]),
+                        ("消えた作品", "http://x.jp/gone", ["    named: true"])):
+        old += [f'  - work_title: "{t}"', f'    url: "{u}"', '    route: "rendered"', *named,
+                "    chapter_count: 1", "    chapters:", '      - title: "第1話"',
+                "        updated: 2026-08-01", "        date_basis: rendered"]
+    (d / "remaining.yaml").write_text("\n".join(old + [""]))
+    targets = [("宙-CHUU-", ura), ("断られた作品", "http://x.jp/refused"),
+               ("消えた作品", "http://x.jp/gone"), ("名のある作品", "http://x.jp/named")]
+    (d / "targets.yaml").write_text("works:\n" + "".join(
+        f'  - title: "{t}"\n    url: "{u}"\n' for t, u in targets))
+    fetched = {ura: (FRONT_PAGE, "https://manga-one.com/?from_redirect=true")}
+    # The refused page links the site's root as its canonical address, as ガンガンONLINE's drawn
+    # work pages do: that link says nothing about the work, so the page stays a refusal.
+    drawn = {"http://x.jp/refused": '<link rel="canonical" href="http://x.jp/">' + FRONT_PAGE,
+             "http://x.jp/gone": "<p>お探しのページは見つかりませんでした</p>" + FRONT_PAGE,
+             "http://x.jp/named": "<h1>名のある作品</h1>" + FRONT_PAGE}
+    for u in ("http://x.jp/refused", "http://x.jp/gone"):
+        f = rm.render_file(u, d / "cache")
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(drawn[u])
+    real = rm.fetch, rm.render, sys.argv
+    rm.fetch = lambda u: fetched.get(u, ("", u))
+    rm.render = lambda u, c: drawn.get(u, "")
+    sys.argv = ["releases.py", "--works", str(d / "targets.yaml"), "--out", str(d),
+                "--cache", str(d / "cache"), "--retrieved", "2026-12-02"]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            rm.main()
+    finally:
+        rm.fetch, rm.render, sys.argv = real
+    doc = yaml.safe_load((d / "remaining.yaml").read_text())
+    got = {w["work_title"]: w for w in doc["works"]}
+    s.check("宙-CHUU-" not in got,
+            "a page that does not name the work is not read, and a last reading never checked for "
+            "the work's name is not kept for it")
+    s.eq([(c["title"], str(c["updated"])) for c in got.get("消えた作品", {}).get("chapters") or []],
+         [("第1話", "2026-08-01")],
+         "a page saying the work is gone is one sighting, which a maintenance page also gives, so "
+         "the work keeps its last reading as it would at the render route")
+    s.eq([(c["title"], str(c["updated"])) for c in got.get("断られた作品", {}).get("chapters") or []],
+         [("第1話", "2026-08-01")],
+         "a page that names nothing and says nothing of why is a refusal, so the last reading stays")
+    s.eq(got.get("断られた作品", {}).get("named"), True, "and keeps the mark it was read with")
+    s.eq(got.get("名のある作品", {}).get("named"), True,
+         "a page that names the work is read, and the row says the page named it")
+    s.eq([rm.render_file(u, d / "cache").exists() for u in ("http://x.jp/refused", "http://x.jp/gone")],
+         [False, False], "a cached render that named nothing is dropped so the next run asks again")
+    s.check("manga-one.com/?from_redirect=true" in said.getvalue(),
+            "the run says where the address went")
+
+    # A RUN THAT READS NOTHING STILL LETS GO. Only 宙-CHUU- asked, and its old row must leave.
+    (d / "targets.yaml").write_text(f'works:\n  - title: "宙-CHUU-"\n    url: "{ura}"\n')
+    (d / "remaining.yaml").write_text("\n".join(old + [""]))
+    rm.fetch = lambda u: fetched.get(u, ("", u))
+    rm.render = lambda u, c: drawn.get(u, "")
+    sys.argv = ["releases.py", "--works", str(d / "targets.yaml"), "--out", str(d),
+                "--cache", str(d / "cache"), "--retrieved", "2026-12-02"]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            rm.main()
+    finally:
+        rm.fetch, rm.render, sys.argv = real
+    s.eq(yaml.safe_load((d / "remaining.yaml").read_text())["works"], [],
+         "a run that reached nothing rewrites the file without the row it let go")
+
+    # BUT A SHELL POINTING AT THE FRONT PAGE IS NOT A STATEMENT. A single-page app's first
+    # response links the site's root before it draws; with the render come back empty that shell
+    # is all there is, and the work's last reading stays.
+    (d / "targets.yaml").write_text('works:\n  - title: "消えた作品"\n    url: "http://x.jp/gone"\n')
+    (d / "remaining.yaml").write_text("\n".join(old + [""]))
+    rm.fetch = lambda u: ('<title>SPA</title><link rel="canonical" href="http://x.jp/">', u)
+    rm.render = lambda u, c: ""
+    sys.argv = ["releases.py", "--works", str(d / "targets.yaml"), "--out", str(d),
+                "--cache", str(d / "cache"), "--retrieved", "2026-12-02"]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            rm.main()
+    finally:
+        rm.fetch, rm.render, sys.argv = real
+    s.eq([w["work_title"] for w in yaml.safe_load((d / "remaining.yaml").read_text())["works"]],
+         ["消えた作品"], "a page shell linking the front page keeps the work's last reading")
+
+    # A REFUSAL WITH NOTHING ON IT IS ASKED AGAIN. Its cached render is dropped as one with
+    # chapters is, or the next run reads the copy for the rest of its week.
+    shell = '<title>お待ちください</title>' + "<p>x</p>" * 400
+    copy = rm.render_file("http://x.jp/gone", d / "cache")
+    copy.write_text(shell)
+    rm.fetch = lambda u: ("", u)
+    rm.render = lambda u, c: shell
+    sys.argv = ["releases.py", "--works", str(d / "targets.yaml"), "--out", str(d),
+                "--cache", str(d / "cache"), "--retrieved", "2026-12-02"]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            rm.main()
+    finally:
+        rm.fetch, rm.render, sys.argv = real
+    s.check(not copy.exists(), "a rendered refusal with no chapters on it drops its cached copy")
+
+    # AND A RUN ASKED ABOUT NOTHING leaves the file as it was: an empty list is a failure upstream.
+    (d / "targets.yaml").write_text("works: []\n")
+    (d / "remaining.yaml").write_text("\n".join(old + [""]))
+    sys.argv = ["releases.py", "--works", str(d / "targets.yaml"), "--out", str(d),
+                "--cache", str(d / "cache"), "--retrieved", "2026-12-02"]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            rm.main()
+    finally:
+        sys.argv = real[2]
+    s.eq(len(yaml.safe_load((d / "remaining.yaml").read_text())["works"]), 3,
+         "and a run with no targets keeps every row the file held")
 
 
 if __name__ == "__main__":

@@ -102,6 +102,64 @@ random?
 file under test in two temporary directories, and failed in about half of eight runs.
 *Check:* run the suite ten times.
 
+**R39. A row that speaks for one source takes every field from a record that passed the same
+filter.** Where a change sets some of a work's sources aside (withdrawn, refused), does any field on
+the row still come from a record that did not pass: a statement keyed by platform name, or a headline
+field chosen before the filter?
+*Found in review:* the coming-soon tab left withdrawn sources out and still named and linked the
+withdrawn platform through its carried next-update date and the work's headline address.
+*Check:* for each filtered list, find every other field on the row that names a platform or an
+address, and run a case where that field names the one set aside.
+
+**R40. A fallback is tested with the field it falls back from absent.** Where a change alters a
+later term of an `a || b || c` chain, does a test make the earlier terms empty, so the changed term
+is the one that answers?
+*Found in review:* a predicted row's new address fallback was tested only on a source carrying its
+own address, so restoring the old fallback to a withdrawn platform's page passed every test.
+*Check:* revert the changed term and run the suite.
+
+**R41. A ledger several routes write keeps each observation for what it is.** Where two routes
+record the same key in one run under different rules, does the later overwrite the earlier and
+restart a run a standing is counted from?
+*Found in review:* the render and remaining routes both wrote one `platform|title` row for 14 works,
+each by its own rule, so a run of nights restarted every night it was meant to be counting.
+*Check:* list every writer of the key in one run, and run a case where they disagree.
+
+**R42. A state reached after N nights counts nights observed, not nights elapsed.** Does a run
+threshold read a date span that nights with no look at all fill in?
+*Found in review:* a work would have read as withdrawn on two sightings six days apart.
+*Check:* record the first and the seventh day only, and ask whether the threshold fires.
+
+**R43. A label in a slot that does not wrap fits a phone at its widest.** Where new text goes in an
+element styled `white-space:nowrap` (a chip, a badge, a cell), does it fit a 375px screen under 併記,
+where `T()` doubles it?
+*Found in review:* the withdrawn-source chip carried a two-language sentence and made the catalogue
+611px wide on a phone.
+*Check:* render the longest form at 375px under 併記 and compare the page's scrollWidth with the
+viewport.
+
+**R44. A renderer's failure is a failure in the shape of a page.** Does a caller treat the empty
+string a browser render returns on a timeout, a crash or a missing browser as what the page said?
+*Found in review:* the generic route's rendered path recorded a Chrome timeout as the platform
+refusing us.
+*Check:* feed each classifier of a rendered DOM an empty one and read what it records.
+
+**R45. A page that answered is not a refusal.** Where a route records a served page that does not
+show the work, does its fallback call that a refusal of us when the route's own reasoning says the
+page says nothing?
+*Found in review:* the generic route's fetched path recorded a front page with a canonical link to
+the root as `blocked`, which reads as refused from the first night.
+*Check:* feed each fetched-page classifier a 200 front page with and without a canonical link, and
+read the standing.
+
+**R46. A verdict overridden keeps no reason from the rule it overrode.** Where code takes a
+`(result, note)` from a shared classifier and replaces the result, does the note it records still
+describe the result it replaced?
+*Found in review:* the generic route's fetched path recorded `error` rows noted "not shown to us"
+and `missing` rows noted "the platform refused the page", and the build publishes that note as a
+claim's reason.
+*Check:* for each override, print the stored pairs and read each note against its result.
+
 ## Remembered answers and keys
 
 **R5. A remembered answer is keyed on everything it read.** Does a cache, a fingerprint, a remembered

@@ -43,6 +43,9 @@ import yaml
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 import checkstate  # noqa: E402
+import functools  # noqa: E402
+#: Every observation this route writes names it (checkstate.record).
+_record = functools.partial(checkstate.record, route="trace")
 import comici  # noqa: E402
 import net  # noqa: E402
 import paths  # noqa: E402
@@ -207,20 +210,20 @@ def main(argv=None):
         bad = unreachable(res.status, res.text)
         if bad:
             tally[f"unreachable ({res.status or res.error})"] += 1
-            checkstate.record(checks, plat, t["work_title"], bad,
+            _record(checks, plat, t["work_title"], bad,
                               note=f"HTTP {res.status}" if res.status else res.error)
             continue
         try:
             eng, chs = read_page(t["url"], res.text, cache)
         except Unreachable as e:
             tally[f"a page it links to was unreachable ({e.note})"] += 1
-            checkstate.record(checks, plat, t["work_title"], e.kind,
+            _record(checks, plat, t["work_title"], e.kind,
                               note=f"{e.note} on {e.url}, which this page's history needs")
             continue
         if not eng:
             tally["no reader for this site"] += 1
             # Reached, and unreadable by anything here. That is an adapter owed, not a finding.
-            checkstate.record(checks, plat, t["work_title"], "error",
+            _record(checks, plat, t["work_title"], "error",
                               note="fetched, but no reader here can parse this site")
             continue
         dated = [c for c in chs if c.get("updated")]
@@ -228,10 +231,10 @@ def main(argv=None):
             tally[f"{eng}: read, but the page dates nothing"] += 1
             # A FINDING, not a failure. The platform's own list, read successfully, carries nothing
             # dated for this work. It cannot confirm the claim and cannot refute it either.
-            checkstate.record(checks, plat, t["work_title"], "empty",
+            _record(checks, plat, t["work_title"], "empty",
                               note=f"{eng}: read; the platform lists nothing dated here")
             continue
-        checkstate.record(checks, plat, t["work_title"], "ok",
+        _record(checks, plat, t["work_title"], "ok",
                           note=f"{eng}: {len(dated)} dated chapter(s)")
         tally[f"{eng}: {len(dated)} chapter(s)"] += 0     # keep the key stable below
         tally[eng] += 1

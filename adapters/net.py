@@ -123,7 +123,15 @@ _locks_guard = threading.Lock()
 
 
 class Refused(Exception):
-    """The host declined to answer. Says nothing about the thing that was asked for."""
+    """The host declined to answer. Says nothing about the thing that was asked for.
+
+    `status` is the HTTP status where there was one, so a caller can tell a refusal of us (401,
+    403, 429) from a server fault or a timeout, which this also covers and which mean nothing.
+    """
+
+    def __init__(self, message="", status=None):
+        super().__init__(message)
+        self.status = status
 
 
 def set_pause(host, seconds):
@@ -285,7 +293,8 @@ def body(result):
     """
     if outcome(result) == REFUSED:
         raise Refused(f"{result.host} refused {result.final_url}: "
-                      f"{result.error or result.status} after {result.attempts} attempt(s)")
+                      f"{result.error or result.status} after {result.attempts} attempt(s)",
+                      status=result.status)
     return result.text
 
 

@@ -11,6 +11,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import testkit
 import releases as gr
 
+# THE CHECK LEDGER IS THE TEST'S OWN. A run of `main` records what each address answered, and the
+# checkout's data/state/checks.yaml is not a test's to write.
+import tempfile as _tempfile
+gr.checkstate.STORE = pathlib.Path(_tempfile.mkdtemp()) / "checks.yaml"
+
 # Quoted from https://manga-park.com/title/91107, two chapters, with the thumbnail and tracking
 # attributes dropped. The like count and the comment count are <span>s of their own in info-footer,
 # and the chapter's name has an element of its own in info-body. Flattening the <li> ran the three
@@ -109,6 +114,7 @@ def titles(html):
 def main(s):
     _through_net(s)
     a_page_that_does_not_name_the_work_is_not_read(s)
+    each_answer_is_recorded_for_what_it_is(s)
     # Leading and trailing space goes; internal runs are left, because a chapter label's own
     # spacing is content and the caller collapses it where it needs to.
     s.eq(gr.clean("  a  b  "), "a  b", "surrounding whitespace is stripped, internal is kept")
@@ -200,6 +206,66 @@ def _through_net(s):
 
 
 
+def each_answer_is_recorded_for_what_it_is(s):
+    """A 404 is the platform's word, a 403 a refusal of us, and a 503 says nothing (step 4)."""
+    import contextlib, io, tempfile
+    d = pathlib.Path(tempfile.mkdtemp())
+    (d / "extract.yaml").write_text("platforms:\n  - platform: 答え\n    host: y.jp\n"
+                                    "    strategy: pairs\n")
+    urls = {t: f"https://y.jp/title/{i}" for i, t in enumerate(("無い", "断る", "落ちた"))}
+    (d / "works.yaml").write_text("candidates:\n" + "".join(
+        f'  - title: "{t}"\n    url: "{u}"\n' for t, u in urls.items()))
+    statuses = {urls["断る"]: 403, urls["落ちた"]: 503}
+
+    def fetch(url, cache, **k):
+        if url in statuses:
+            raise gr.net.Refused(f"y.jp refused {url}", status=statuses[url])
+        return None                     # the host answered 404: nothing at this address
+    real = gr.fetch, sys.argv
+    gr.fetch = fetch
+    sys.argv = ["releases.py", "--works", str(d / "works.yaml"), "--extract", str(d / "extract.yaml"),
+                "--out", str(d), "--cache", str(d / "cache"), "--retrieved", "2026-12-02",
+                "--checks", str(d / "checks.yaml")]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            try:
+                gr.main()
+            except SystemExit:
+                pass
+    finally:
+        gr.fetch, sys.argv = real
+    led = gr.checkstate.load(d / "checks.yaml")
+    s.eq({t: (led.get(f"答え|{t}") or {}).get("result") for t in urls},
+         {"無い": "missing", "断る": "blocked", "落ちた": "error"},
+         "a 404 is recorded as the platform saying the work is not there, a 403 as a refusal, and a "
+         "503 as a fault")
+    s.eq(gr.checkstate.standing(led.get("答え|落ちた")), (None, None),
+         "and a server fault is no refusal of us, so it says nothing about the source")
+    s.eq(gr.checkstate.standing(led.get("答え|断る")), ("refused", "2026-12-02"),
+         "while a 403 is a refusal from its first night")
+
+    # A RENDER THAT CAME BACK EMPTY is a browser that timed out or is missing, not a page.
+    (d / "extract.yaml").write_text("platforms:\n  - platform: 描く\n    host: z.jp\n"
+                                    "    strategy: rendered\n")
+    (d / "works.yaml").write_text('candidates:\n  - title: "空"\n    url: "https://z.jp/t/1"\n')
+    real = gr.render_page, sys.argv
+    gr.render_page = lambda url, cache: ""
+    sys.argv = ["releases.py", "--works", str(d / "works.yaml"), "--extract", str(d / "extract.yaml"),
+                "--out", str(d), "--cache", str(d / "cache"), "--retrieved", "2026-12-02",
+                "--checks", str(d / "checks.yaml")]
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            try:
+                gr.main()
+            except SystemExit:
+                pass
+    finally:
+        gr.render_page, sys.argv = real
+    row = gr.checkstate.load(d / "checks.yaml").get("描く|空") or {}
+    s.eq((row.get("result"), gr.checkstate.standing(row)), ("error", (None, None)),
+         "an empty render is recorded as a fault, which says nothing about the source")
+
+
 def a_page_that_does_not_name_the_work_is_not_read(s):
     # 裏サンデー forwards to マンガワン by number, and a work マンガワン does not carry lands on the
     # front page. Read as 宙-CHUU-'s page it gave a chapter a month; read here it would do the same.
@@ -213,7 +279,7 @@ def a_page_that_does_not_name_the_work_is_not_read(s):
     (d / "extract.yaml").write_text("platforms:\n  - platform: 試し\n    host: x.jp\n"
                                     "    strategy: pairs\n")
     urls = {t: f"https://x.jp/title/{i}" for i, t in
-            enumerate(("名のある作品", "断られた作品", "消えた作品", "宙-CHUU-"))}
+            enumerate(("名のある作品", "断られた作品", "消えた作品", "宙-CHUU-", "両方"))}
     (d / "works.yaml").write_text("candidates:\n" + "".join(
         f'  - title: "{t}"\n    url: "{u}"\n' for t, u in urls.items()))
     (d / "generic-x-jp.yaml").write_text("retrieved: 2026-11-30\nworks:\n" + "".join(
@@ -228,7 +294,8 @@ def a_page_that_does_not_name_the_work_is_not_read(s):
     pages = {urls["名のある作品"]: "<h1>名のある作品</h1>" + MANGA_PARK,
              urls["断られた作品"]: '<link rel="canonical" href="https://x.jp/">' + other,
              urls["消えた作品"]: "<p>お探しのページは見つかりませんでした</p>" + other,
-             urls["宙-CHUU-"]: other}
+             urls["宙-CHUU-"]: other,
+             urls["両方"]: "<p>403 Forbidden</p><p>ページが見つかりません</p>" + other}
     real = gr.fetch, sys.argv
     gr.fetch = lambda url, cache, **k: pages[url]
     sys.argv = ["releases.py", "--works", str(d / "works.yaml"), "--extract", str(d / "extract.yaml"),
@@ -246,6 +313,25 @@ def a_page_that_does_not_name_the_work_is_not_read(s):
     s.eq([[str(c["updated"]) for c in got[t]["chapters"]] for t in ("断られた作品", "消えた作品")],
          [["2026-08-01"], ["2026-08-01"]],
          "and the kept answer is the last reading, not the page that named nothing")
+    led = gr.checkstate.load(gr.checkstate.STORE)
+    s.eq([(led.get(f"試し|{t}") or {}).get("result") for t in ("名のある作品", "断られた作品", "消えた作品")],
+         ["ok", "error", "missing"],
+         "each address's answer is recorded: read, the platform saying it is gone, and a served "
+         "page that names nothing and says why nothing, which is a fault and not a refusal of us "
+         "(PERSISTENCE-PLAN step 4)")
+    s.eq(gr.checkstate.standing(led.get("試し|断られた作品")), (None, None),
+         "so a fetched page whose only hint is a canonical link to the root reads as nothing")
+    s.eq([(led.get(f"試し|{t}") or {}).get("note") for t in ("断られた作品", "消えた作品")],
+         ["fetched; the page does not name this work and says nothing of why",
+          "fetched; the platform's page says this address leads nowhere"],
+         "and each row's reason is its own result's, not the shared rule's it replaced")
+    s.eq(((led.get("試し|両方") or {}).get("result"),
+          gr.why_not_named("<p>403 Forbidden</p><p>ページが見つかりません</p>", "https://x.jp/a")[0]),
+         ("blocked", "blocked"),
+         "a fetched page carrying both a refusal and a not-there reads as a refusal, as the render "
+         "route reads it")
+    s.eq(gr.checkstate.standing(led.get("試し|消えた作品")), (None, None),
+         "and one night of the platform saying so does not withdraw the work")
 
     # A RENDERED PAGE THAT NAMES NOTHING IS ASKED AGAIN NEXT RUN, not read from its copy.
     (d / "extract.yaml").write_text("platforms:\n  - platform: 試し\n    host: x.jp\n"

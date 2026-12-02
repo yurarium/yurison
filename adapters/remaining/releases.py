@@ -444,6 +444,9 @@ def main():
 
     rows, how, failed, unread = [], Counter(), [], []
     asked = (yaml.safe_load(open(a.works)) or {}).get("works") or []
+    # NOTHING HERE WRITES TO THE CHECK LEDGER (PERSISTENCE-PLAN §5a). `fetch` answers a 403, a 404
+    # and a timeout alike with an empty page, so this route cannot tell a refusal from a
+    # withdrawal, and the render route already records the pages the two share.
     for w in asked:
         url = w.get("url")
         if not url:

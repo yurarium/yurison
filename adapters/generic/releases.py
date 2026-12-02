@@ -33,10 +33,14 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import captures  # noqa: E402
+import checkstate  # noqa: E402
+import functools  # noqa: E402
+#: Every observation this route writes names it (checkstate.record).
+_record = functools.partial(checkstate.record, route="generic")
 import dedicated  # noqa: E402
 import net  # noqa: E402
 # A page read for a work must name it: the render route's test of a page, as `remaining` asks it.
-from render.releases import names_work  # noqa: E402
+from render.releases import NOT_THERE, REFUSED, names_work, text_of, why_not_named  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "recon"))
 from extract import (CHAPTERISH, norm_date, try_jsonld, try_labels,  # noqa: E402
                      try_markup, try_next, try_nuxt, try_pairs)
@@ -222,6 +226,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--cache", required=True)
     ap.add_argument("--retrieved", required=True)
+    ap.add_argument("--checks", default=None,
+                    help="the per-work check ledger; see adapters/checkstate.py")
     ap.add_argument("--limit-per-host", type=int, default=40)
     # WHICH HALF OF THE PLATFORMS TO READ, because a browser belongs in one stage and a fetch in
     # another. `update.yml` runs stage A without a browser at all and stage C with one, under a
@@ -281,6 +287,11 @@ def main():
                 break
 
     written, refusing = [], []
+    # WHAT EACH ADDRESS ANSWERED, kept across runs in the one ledger every reader of a source
+    # writes to (PERSISTENCE-PLAN step 4), so a refusal and a withdrawal are told apart by the
+    # same rule wherever the work was read.
+    checks_path = a.checks or checkstate.STORE
+    checks = checkstate.load(checks_path)
     for host, plan in plans.items():
         net.set_pause(host, PAUSE)
         rows, failed, refused = [], 0, 0
@@ -290,8 +301,35 @@ def main():
                         else fetch(t["url"], cache))
                 if page is None:        # the host says there is nothing at this address
                     failed += 1
+                    _record(checks, plan["platform"], t["title"], "missing",
+                                      when=a.retrieved, note="the host answered 404 or 410")
                     continue
                 if not names_work(page, t["title"]):
+                    result, note = why_not_named(page, t["url"])
+                    if not page:
+                        # AN EMPTY RENDER IS A FAULT, NOT A PAGE: the browser timed out, crashed
+                        # or is missing, and that says nothing about the work or about us.
+                        result, note = "error", "the render returned nothing"
+                    elif plan["strategy"] != RENDERED:
+                        # A FETCHED PAGE IS READ FOR THE PLATFORM'S OWN WORDS AND NOTHING ELSE. Its
+                        # canonical link is not what it says of itself (a single-page app's first
+                        # response links the site's root before anything is drawn), and a served
+                        # page that names nothing refused nobody. So: its text saying the work is
+                        # not there, its text refusing us, or a fault that says nothing. A page
+                        # drawn in a browser is read by the render route's rule, unchanged.
+                        # Each outcome carries its own reason, tested in `why_not_named`'s order
+                        # (a refusal first), because a build publishes the note as a claim's.
+                        text = text_of(page)
+                        result, note = (
+                            ("blocked", "fetched; the platform refused the page")
+                            if any(m in text for m in REFUSED) else
+                            ("missing", "fetched; the platform's page says this address leads "
+                                        "nowhere")
+                            if any(m in text for m in NOT_THERE) else
+                            ("error", "fetched; the page does not name this work and says "
+                                      "nothing of why"))
+                    _record(checks, plan["platform"], t["title"], result,
+                                      when=a.retrieved, note=note)
                     # A PAGE THAT DOES NOT NAME THE WORK IS NOT A READING OF IT. 裏サンデー's
                     # addresses forward to マンガワン, and one whose work マンガワン does not carry
                     # lands on its front page, whose news list reads as a dated chapter. It is a
@@ -310,10 +348,21 @@ def main():
             except net.Refused as e:
                 refused += 1
                 why = str(e)
+                # A REFUSAL OF US IS 401, 403 OR 429. A 503, a timeout or a DNS failure raises the
+                # same exception and says nothing, so it is `error`, which no standing is read from.
+                _record(checks, plan["platform"], t["title"],
+                                  "blocked" if getattr(e, "status", None) in (401, 403, 429)
+                                  else "error", when=a.retrieved, note=why[:200])
                 continue
-            except OSError:
+            except OSError as e:
                 failed += 1
+                _record(checks, plan["platform"], t["title"], "error",
+                                  when=a.retrieved, note=str(e)[:200])
                 continue
+            _record(checks, plan["platform"], t["title"],
+                              "ok" if len(eps) >= MIN_EPISODES else "error", when=a.retrieved,
+                              note=None if len(eps) >= MIN_EPISODES
+                              else "the page named the work and no dated chapter list was read")
             if len(eps) >= MIN_EPISODES:
                 who = page_author(page, plan.get(AUTHOR_FROM))
                 if who:
@@ -378,6 +427,7 @@ def main():
     print(f"\n{len(written)} platform(s), {sum(w for _, w, _ in written)} works, "
           f"{sum(c for _, _, c in written)} chapters -> {out}")
     # Last, and to stderr through sys.exit, because the stage runner reports a command's last line.
+    checkstate.save(checks, checks_path)
     if refusing:
         sys.exit("refused: " + "; ".join(refusing))
 

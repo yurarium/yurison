@@ -30,6 +30,9 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import checkstate  # noqa: E402
+import functools  # noqa: E402
+#: Every observation this route writes names it (checkstate.record).
+_record = functools.partial(checkstate.record, route="render")
 from facts import platform  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import schedule_text  # noqa: E402
@@ -408,7 +411,7 @@ def not_named(checks, plat_name, target, html, cache):
     kept for its week like any other render.
     """
     result, note = why_not_named(html, target["url"])
-    checkstate.record(checks, plat_name, target.get("title") or "", result, note=note)
+    _record(checks, plat_name, target.get("title") or "", result, note=note)
     if result == "blocked":
         cache_file(target["url"], cache).unlink(missing_ok=True)
         return "refused"
@@ -579,7 +582,7 @@ def main():
                 failed['empty render'] += 1
                 # Chromium ran the page and it produced nothing. Recorded as a look, because it is one:
                 # a claim on this work is not waiting for somebody to go and check.
-                checkstate.record(CHECKS, plat['name'], t.get('title') or '', 'blocked',
+                _record(CHECKS, plat['name'], t.get('title') or '', 'blocked',
                                   note='rendered; the page yielded no DOM to read')
                 continue
             spec = STRUCTURED.get(plat["id"])
@@ -625,7 +628,7 @@ def main():
                 # work we read cleanly looked maximally stale and every work that failed looked
                 # freshly seen. アイ・ヘイ・チュー published on 2026-08-07, was read without trouble,
                 # and was still listed overdue on the 8th because success left no trace.
-                checkstate.record(CHECKS, plat['name'], t.get('title') or '', 'ok',
+                _record(CHECKS, plat['name'], t.get('title') or '', 'ok',
                                   note=f'rendered; {len(eps)} episode(s) read')
             elif not names_work(html, t.get("title")):
                 failed[not_named(CHECKS, plat['name'], t, html, cache)] += 1
@@ -634,7 +637,7 @@ def main():
                 # A FINDING, not a failure. The page rendered and the platform drew no dates on it,
                 # so a reader on the site cannot see when a chapter appeared either. Recorded, or a
                 # claim against this work reads as one nobody has looked at.
-                checkstate.record(CHECKS, plat['name'], t.get('title') or '', 'empty',
+                _record(CHECKS, plat['name'], t.get('title') or '', 'empty',
                                   note='rendered; the platform draws no dates on this page')
 
         if not rows:

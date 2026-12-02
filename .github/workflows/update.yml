@@ -304,9 +304,6 @@ jobs:
             --retrieved "$R" --cache "$CACHE" --report "$REPORT"
 
       # ── Stage D — compile. This one is allowed to fail the run. ───────────────────────────────
-      - name: Compile
-        run: python3 build.py --unattended
-
       # THE LAST PUBLISHED STORE, which `no work leaves without a ruling` compares this build with
       # (PERSISTENCE-PLAN step 1). Fetched rather than skipped: with no baseline the check fails,
       # because a comparison that was not made has not passed.
@@ -316,6 +313,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 adapters/relational/persistence.py --fetch
         continue-on-error: true
+
+      - name: Compile
+        run: python3 build.py --unattended
 
       # ── WHAT THE COMPILED DATABASE IS MISSING, which only a compile can say ────────────────
       #
@@ -644,11 +644,12 @@ jobs:
       # because the release is on this repository; no cross-repository credential exists any more.
       # NO WORK LEAVES WITHOUT A RULING (REQUIREMENTS §4, PERSISTENCE-PLAN step 1). Every work the
       # last published store answered for must still be held, forwarded or ruled out.
+      # THE COMPILE HAS ALREADY CARRIED ANY MISSING WORK FORWARD (PERSISTENCE-PLAN step 6, the
+      # owner's ruling of 2026-12-02), so a loss here means the carry failed or had no baseline.
       # A LOSS HOLDS THE PUBLISH. The next run compares with the store this one publishes, so a store
       # published without the work would make the loss invisible from tomorrow on: reported once and
-      # accepted for good, as w03443 was. The owner ruled on 2026-12-02 that a missing work is
-      # carried forward (PERSISTENCE-PLAN step 6), which replaces this hold. A comparison that could
-      # not be made holds it too, since it has not passed.
+      # accepted for good, as w03443 was. A comparison that could not be made holds it too, since it
+      # has not passed.
       - name: No work leaves without a ruling
         id: persist
         continue-on-error: true

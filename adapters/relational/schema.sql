@@ -462,6 +462,20 @@ CREATE TABLE superseded (
   CHECK (((work IS NOT NULL) + (credit IS NOT NULL) + (publisher IS NOT NULL)) = 1)
 );
 
+-- A WORK NO SOURCE CARRIES ANY MORE, KEPT AS THE LAST PUBLISHED STORE HELD IT. REQUIREMENTS §4: a
+-- work leaves only by a takedown a person writes, and the owner ruled on 2026-12-02 that a work
+-- missing from a compile is carried forward rather than lost (PERSISTENCE-PLAN step 6). Its rows
+-- are copied from the previous store; this row says that is what they are.
+--
+-- `last_confirmed` is the date of the last store a source still answered for it in, and stays put
+-- however many runs carry it. `carried_since` is the first run that carried it.
+CREATE TABLE work_carried (
+  work           TEXT PRIMARY KEY REFERENCES work(id) ON DELETE CASCADE,
+  last_confirmed TEXT NOT NULL CHECK (last_confirmed GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+  carried_since  TEXT NOT NULL CHECK (carried_since GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+  CHECK (carried_since >= last_confirmed)
+);
+
 -- WHERE A WORK WAS FOUND, which is how this project identifies one. `works.yaml` holds 5,400 of
 -- these across 3,240 works, `madb:` and `web:`, and 1,308 works carry more than one.
 --

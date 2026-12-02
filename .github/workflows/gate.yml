@@ -47,6 +47,7 @@ jobs:
       # THE SITE IS NOT CLONED ANY MORE, §11. Four suites used to read `../yurarium.github.io`
       # and this job had to fetch it; what a reader is SHOWN is checked in the repository that
       # renders it now, and nothing here names that repository at all.
+
       - name: Build
         run: python3 build.py
 
@@ -81,7 +82,10 @@ jobs:
       # load from the emitted files, and that comparison stopped existing when the files did.
 
       # THE LAST PUBLISHED STORE, which `no work leaves without a ruling` compares this build with
-      # (PERSISTENCE-PLAN step 1). Fetched rather than skipped: with no baseline the check fails,
+      # (PERSISTENCE-PLAN step 1). FETCHED AFTER THE BUILD, ON PURPOSE: a build that finds it
+      # carries every missing work forward (step 6), and the check then passes. The update run
+      # wants that; a push does not, because a change that drops works must be refused here where a
+      # person is present to say why. Fetched rather than skipped: with no baseline the check fails,
       # because a comparison that was not made has not passed.
       - name: Fetch the last published store
         timeout-minutes: 8

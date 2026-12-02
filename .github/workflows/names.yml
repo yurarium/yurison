@@ -51,6 +51,16 @@ jobs:
             echo "::warning::no published store to start from; this run names and does not publish"
           fi
 
+      # NO WORK LEAVES WITHOUT A RULING, here as in update.yml: this run publishes a store too, and
+      # the next run compares with whichever store was published last. A loss, or a comparison that
+      # could not be made, holds the publish (PERSISTENCE-PLAN step 1).
+      - name: Fetch the last published store
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 adapters/relational/persistence.py --fetch
+
       - name: Compile
         run: python3 build.py --unattended
 
@@ -64,16 +74,6 @@ jobs:
           max-turns: ${{ vars.NAMING_MAX_TURNS || '60' }}
           limit: ${{ vars.NAMING_LIMIT || '12' }}
           claude-version: ${{ vars.CLAUDE_CODE_VERSION || 'latest' }}
-
-      # NO WORK LEAVES WITHOUT A RULING, here as in update.yml: this run publishes a store too, and
-      # the next run compares with whichever store was published last. A loss, or a comparison that
-      # could not be made, holds the publish (PERSISTENCE-PLAN step 1).
-      - name: Fetch the last published store
-        timeout-minutes: 8
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 adapters/relational/persistence.py --fetch
 
       - name: No work leaves without a ruling
         id: persist

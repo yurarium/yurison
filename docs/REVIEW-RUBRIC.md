@@ -59,6 +59,16 @@ on the page read as a chapter, and it decided a canonical link to the site's roo
 across two adapters, while `net.py` and the render route leave that judgement to a run of failures.
 *Check:* list each branch that ends at the stated case, and run the case through each.
 
+**R34. A row copied between stores is found by what identifies it, and the copy is whole.** Where
+code moves rows from one database into another, is every reference rewritten to the row it named,
+found by its natural key, rather than kept by number? Is each row placed once, however it is
+reached? Does a failure partway roll back what was copied?
+*Found in review:* carrying a lost work forward linked its serialisation to another work's offer,
+because a fresh compile had given that number to a different row; a failure partway left a
+half-copied work that answered the loss check.
+*Check:* run the copy against real data with the target's integer keys renumbered, and with a
+failure injected halfway.
+
 ## Remembered answers and keys
 
 **R5. A remembered answer is keyed on everything it read.** Does a cache, a fingerprint, a remembered

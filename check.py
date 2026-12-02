@@ -619,14 +619,17 @@ def inv_no_work_leaves_without_a_ruling(ctx):
     forwarded to a work that is, or taken out by a scope ruling. The baseline is the last
     published store, fetched by `adapters/relational/persistence.py --fetch`; with none the check
     fails, since a comparison that was not made has not passed.
-    fallback: none at check-in, where a person can answer it. The update run reports the loss and
-    publishes without the work, until PERSISTENCE-PLAN step 6 carries it forward.
+    fallback: none at check-in, where a person can answer it. The push gate fetches the baseline
+    after its build, so nothing is carried there and a change that drops a work fails here. A build
+    that has the baseline carries a missing work forward instead (PERSISTENCE-PLAN step 6): the
+    update run publishes it and holds the publish only where the carry failed, and a local gate
+    counts it in `works carried forward`, a data budget whose rise has to be accepted with a reason.
     """
     if ctx.get("persistence_error"):
         return [ctx["persistence_error"]]
     return [f"{wid} {title} was in the last published store and nothing answers for it now: no "
-            f"work, no merge and no scope ruling. If the published store is newer than this tree, "
-            f"pull first; otherwise merge it, rule it out of scope, or restore what dropped it"
+            f"work, no merge, no scope ruling and no withholding. If the published store is newer than "
+            f"this tree, pull first; otherwise merge it, rule on it, or restore what dropped it"
             for wid, title in ctx.get("persistence_lost") or []]
 
 
@@ -2304,6 +2307,18 @@ def budget_works_without_an_english_name(ctx):
     return sum(1 for r in ctx["series"]
                if (r.get("work_en") or {}).get("basis") not in ("official-jp", "licensed",
                                                                 "translated"))
+
+
+def budget_works_carried_forward(ctx):
+    """Works no source answers for, kept as the last published store held them.
+
+    PERSISTENCE-PLAN step 6: a work missing from a compile is carried forward rather than lost
+    (REQUIREMENTS §4, the owner's ruling of 2026-12-02), and `work_carried` says which. Carrying is
+    the right handling and still a thing a person should see: a work can drop out because its
+    platform took it down, or because the pipeline stopped reading it. A rise is one more of either,
+    and accepting it is where somebody says which.
+    """
+    return ctx["store"].execute("SELECT count(*) FROM work_carried").fetchone()[0]
 
 
 def budget_works_shown_under_an_outranked_spelling(ctx):
@@ -4876,6 +4891,10 @@ BUDGETS_DEF = [
      "works with no English name, showing a romanisation instead. Distinct from the budget above, "
      "which a romanisation satisfies: this is the one that answers 'can a reader tell what this "
      "is'. Never reaches zero, because romanising is right for a coinage."),
+    ("works carried forward", budget_works_carried_forward,
+     "works no source answers for, carried forward from the last published store (REQUIREMENTS §4, "
+     "PERSISTENCE-PLAN step 6). A rise is a work its platform took down or one the pipeline "
+     "stopped reading; accept it once you know which."),
     ("works shown under an outranked spelling", budget_works_shown_under_an_outranked_spelling,
      "works whose shown English ranks below the English another spelling of the same title holds: "
      "the publisher's name filed under a catalogue's spelling while the work is shown by its web "

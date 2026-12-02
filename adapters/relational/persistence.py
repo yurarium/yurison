@@ -10,12 +10,14 @@ anything noticing.
 
 THIS COMPARES IDENTIFIERS. Every work the last published store holds, and every identifier it
 forwards, must still resolve in the new one: to a work it holds, through `superseded` to one it
-holds, or to a scope ruling that took the work out. Anything else is a loss.
+holds, or to a ruling that took the work out: a scope ruling, or a person withholding it.
+Anything else is a loss.
 
     relational/persistence.py --fetch                 the latest published store, into the baseline path
     relational/persistence.py --check [--prev P] [--store S]
 """
 import argparse
+import collections
 import json
 import os
 import pathlib
@@ -26,6 +28,8 @@ import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import relational                                                       # noqa: E402
+from facts.worktitle import norm_work                                   # noqa: E402
+from facts.namekey import fold                                          # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 #: WHERE THE LAST PUBLISHED STORE IS KEPT for a check run by hand. Under data/cache, which git
@@ -43,16 +47,20 @@ def _open(path):
 
 
 def held(db):
-    """What a store says about its identifiers: `(works, forwards, ruled_out)`.
+    """What a store says about its identifiers: `(works, forwards, ruled_out, withheld)`.
 
-    `works` maps each id to its title, `forwards` maps a retired id to the one it became, and
-    `ruled_out` is the set a scope ruling took out of the corpus.
+    `works` maps each id to its title, `forwards` maps a retired id to the one it became,
+    `ruled_out` is the set a scope ruling took out of the corpus, and `withheld` is the set of
+    TITLES a person withheld: `withhold: true` in a content review (`content_flag`) or a per-work
+    out-of-scope ruling (`withheld`). Those are keyed by title, as the compile keys them.
     """
     works = dict(db.execute("SELECT id, title FROM work"))
     forwards = {i: w for i, w in db.execute("SELECT id, work FROM superseded WHERE work IS NOT NULL")}
     ruled = {w for (w,) in db.execute(
         f"SELECT work FROM scope_ruling WHERE disposition IN ({','.join('?' * len(OUT))})", OUT)}
-    return works, forwards, ruled
+    withheld = {t for (t,) in db.execute("SELECT title FROM content_flag WHERE withhold = 1")}
+    withheld |= {t for (t,) in db.execute("SELECT title FROM withheld")}
+    return works, forwards, ruled, withheld
 
 
 def resolves(wid, works, forwards, ruled):
@@ -79,12 +87,287 @@ def lost(prev, new):
     THE PREVIOUS STORE'S FORWARDS COUNT TOO. An id it already forwarded was published once, as
     a page that sends a reader on, and has to keep doing so.
     """
-    p_works, p_forwards, _ = held(prev)
-    n = held(new)
+    p_works, p_forwards, _, _ = held(prev)
+    n_works, n_forwards, n_ruled, n_withheld = held(new)
+    # A WORK A PERSON WITHHELD HAS LEFT BY A RULING. Its title is what the ruling names, so a work
+    # the previous store held under a title the new store withholds is answered for; carrying it
+    # forward would undo the decision (REQUIREMENTS §4: persistence does not override a takedown).
+    # FOLDED AS THE COMPILE FOLDS, by `facts/worktitle.norm_work`: build.py drops a work whose
+    # folded title the register names, so a platform's spelling (width, spacing, punctuation) that
+    # differs from the register's is still the withheld work.
+    folded = {norm_work(t) for t in n_withheld}
+    ruled = n_ruled | {i for i, t in p_works.items() if norm_work(t) in folded}
     asked = dict(p_works)
     for old, became in p_forwards.items():
         asked.setdefault(old, p_works.get(became, ""))
-    return sorted((i, t) for i, t in asked.items() if not resolves(i, *n))
+
+    def ends(wid):
+        """The work a previous id finally reached through the previous store's forwards."""
+        seen = set()
+        while wid in p_forwards and wid not in seen:
+            seen.add(wid)
+            wid = p_forwards[wid]
+        return wid
+
+    # AN ID FORWARDED TO A WORK THAT LEFT BY A RULING LEFT WITH IT. The new store cannot forward to
+    # a work it no longer holds, so the retired id would read as lost, and the carry, which is all
+    # or nothing, would fail on it and carry nothing else.
+    return sorted((i, t) for i, t in asked.items()
+                  if not resolves(i, n_works, n_forwards, ruled) and ends(i) not in ruled)
+
+
+def _fks(db):
+    """`{child: [(parent, [(child_col, parent_col)])]}`, read from the schema itself."""
+    out = collections.defaultdict(list)
+    for (t,) in db.execute("SELECT name FROM sqlite_master WHERE type='table'"):
+        groups, parents = collections.defaultdict(list), {}
+        for row in db.execute(f"PRAGMA foreign_key_list({t})"):
+            groups[row[0]].append((row[3], row[4]))
+            parents[row[0]] = row[2]
+        out[t] = [(parents[i], cols) for i, cols in groups.items()]
+    return out
+
+
+def _rows(db, sql, args=()):
+    cur = db.execute(sql, args)
+    names = [d[0] for d in cur.description]
+    return [dict(zip(names, r)) for r in cur.fetchall()]
+
+
+def _where(cols):
+    return " AND ".join(f"{c} IS ?" for c in cols)
+
+
+class _Copier:
+    """Copies rows from one store into another, by what identifies them and never by their number.
+
+    A ROW IS FOUND BY ITS NATURAL KEY, `relational.natural_key`, the same identity the store's own
+    reconcile writes against. An INTEGER primary key is handed out by insertion order, so the number
+    a row had in the previous store addresses some other row in this one: a carried
+    `serialisation.offer` was linked to another work's offer in review, and every key still held.
+    So each reference is followed to the row it named in the previous store, that row is found here
+    by its natural key or copied, and the reference is rewritten to the number it has here.
+
+    EACH ROW IS PLACED ONCE, whether it was reached from below as something a row names or from
+    above while descending, so an offer copied up for a serialisation is not inserted again when
+    the descent reaches it.
+    """
+
+    def __init__(self, prev, new, carrying):
+        self.prev, self.new, self.carrying = prev, new, set(carrying)
+        self.fks = _fks(new)
+        self.children = collections.defaultdict(list)
+        for child, lst in self.fks.items():
+            for parent, cols in lst:
+                self.children[parent].append((child, cols))
+        self.prev_tables = {t for (t,) in prev.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'")}
+        self.placed, self.descended = {}, set()
+        # WHAT ALWAYS BELONGS TO SOME WORK: `work`, and every table whose rows must name it, directly
+        # or through such a table, by a reference that cannot be empty. `names` and `superseded`
+        # are NOT among them: each row there names a work OR a credit OR a publisher, and a row
+        # naming a credit is about the credit. Whether a row is about a work is asked of the row,
+        # by `about_a_work`, since a table cannot answer it for those two.
+        notnull = {t: {r[1] for r in new.execute(f"PRAGMA table_info({t})") if r[3]}
+                   for t in self.fks}
+        self.owned = {"work"}
+        while True:
+            more = {c for c, lst in self.fks.items() if c not in self.owned
+                    and any(parent in self.owned and all(cc in notnull[c] for cc, _ in cols)
+                            for parent, cols in lst)}
+            if not more:
+                break
+            self.owned |= more
+        self.copied = collections.Counter()
+        self._meta = {}
+
+    def meta(self, table):
+        """`(columns here, rowid column or None, natural key less the rowid column)`."""
+        if table not in self._meta:
+            info = list(self.new.execute(f"PRAGMA table_info({table})"))
+            pk = [r[1] for r in sorted((r for r in info if r[5]), key=lambda r: r[5])]
+            ipk = pk[0] if relational._is_rowid_alias(self.new, table, info, pk) else None
+            key = [c for c in relational.natural_key(self.new, table) if c != ipk]
+            self._meta[table] = ({r[1] for r in info}, ipk, key)
+        return self._meta[table]
+
+    def about_a_work(self, table, prow):
+        """Whether this row of `prev` is about a particular work: one of its references that is
+        filled in names `work` or a table whose rows always belong to one."""
+        return table in self.owned or any(
+            parent in self.owned and all(prow.get(c) is not None for c, _ in cols)
+            for parent, cols in self.fks.get(table, []))
+
+    def place(self, table, prow, descend):
+        """The row `prow` of `prev` as it stands in `new`, copying it there where it is absent.
+        None where it names another work this store does not hold, which is then not brought."""
+        memo = (table, tuple(sorted(prow.items())))
+        if memo in self.placed:
+            here = self.placed[memo]
+            # PLACED ONCE, DESCENDED ONCE, AND THE TWO ARE SEPARATE. A carried work reached first as
+            # what another carried work's relation names was placed bare; when its own turn came the
+            # memo answered and its releases, offers and names were never copied.
+            if descend and here is not None and (memo, False) not in self.descended:
+                self.descend(table, prow, memo)
+            return here
+        cols, ipk, key = self.meta(table)
+        row = {k: v for k, v in prow.items() if k in cols}
+        for parent, pairs in self.fks.get(table, []):
+            vals = [prow.get(c) for c, _ in pairs]
+            if any(v is None for v in vals) or parent not in self.prev_tables:
+                continue
+            found = _rows(self.prev, f"SELECT * FROM {parent} WHERE {_where([p for _, p in pairs])}",
+                          vals)
+            if not found:
+                raise LookupError(f"{table} names {parent} {vals}, which the previous store lacks")
+            if parent == "work" and found[0]["id"] not in self.carrying and not self.new.execute(
+                    "SELECT 1 FROM work WHERE id = ?", (found[0]["id"],)).fetchone():
+                # ANOTHER WORK THE NEW STORE DOES NOT HOLD is not copied up as a parent: a work is
+                # carried whole, with its own rows, or not at all.
+                self.placed[memo] = None
+                return None
+            there = self.place(parent, found[0], descend=False)
+            if there is None:
+                self.placed[memo] = None
+                return None
+            for c, p in pairs:
+                row[c] = there[p]
+        here = None
+        if key:
+            hit = _rows(self.new, f"SELECT * FROM {table} WHERE {_where(key)}",
+                        [row.get(c) for c in key])
+            here = hit[0] if hit else None
+        if here is None:
+            # ONLY THE COLUMNS AN INSERT MAY NAME. A composite key can run through a GENERATED
+            # column (`surface.wants`), which the rewrite above fills and an INSERT refuses.
+            fresh = {k: v for k, v in row.items() if k != ipk and k in cols}
+            names = list(fresh)
+            cur = self.new.execute(f"INSERT INTO {table} ({','.join(names)}) VALUES "
+                                   f"({','.join('?' * len(names))})", [fresh[n] for n in names])
+            self.copied[table] += 1
+            inserted = True
+            if ipk:
+                here = _rows(self.new, f"SELECT * FROM {table} WHERE {ipk} = ?", (cur.lastrowid,))[0]
+            else:
+                look = key or names
+                here = _rows(self.new, f"SELECT * FROM {table} WHERE {_where(look)}",
+                             [fresh.get(c) for c in look])[0]
+        else:
+            inserted = False
+            if table != "work" and self.about_a_work(table, prow):
+                # A ROW ABOUT SOME WORK THAT THIS STORE ALREADY HOLDS BELONGS TO A WORK IT KEEPS.
+                # Several of these tables are keyed without the work (`record` by its catalogue id,
+                # `volume` by record and number, `work_anchor` by address), so a record the compile
+                # moved to another work is found here under that work. Adopting it would copy the
+                # old rows under it, a volume the compile dropped among them, attached to the
+                # carried work. It is left to the work that holds it, and nothing below it is copied.
+                self.placed[memo] = None
+                return None
+        self.placed[memo] = here
+        if descend:
+            self.descend(table, prow, memo)
+        elif inserted:
+            # A ROW BROUGHT IN BECAUSE A CARRIED WORK NAMES IT, a credit or a name's surface no other
+            # work in this store still names, comes with what is said about it: its spellings, its
+            # readings and romanisations, its division. Copied bare, the carried work's people were
+            # drawn in Japanese where the last store had romanised them. Only rows about the thing
+            # itself follow it; a row tying it to another work (`work_credit`, `record_credit`) is in
+            # `owned` and stays out, since this compile dropped that tie for a reason.
+            self.descend(table, prow, memo, about_itself=True)
+        return here
+
+    def bring_renderings(self, works, kinds=("floor", "phrase")):
+        """Bring each `floor` and `phrase` surface the new store lacks that the carried works'
+        text uses, as a whole string or as a run inside one, each keyed by `namekey.fold`."""
+        if "surface" not in self.prev_tables or "surface" not in self.fks:
+            return
+        texts = []
+        for table in self.prev_tables:
+            cols = [r[1] for r in self.prev.execute(f"PRAGMA table_info({table})")]
+            if "work" not in cols:
+                continue
+            ph = ",".join("?" * len(works))
+            for row in self.prev.execute(f"SELECT * FROM {table} WHERE work IN ({ph})", works):
+                texts.extend(fold(v) for v in row if isinstance(v, str) and v)
+        hay = "\x00".join(texts)
+        kph = ",".join("?" * len(kinds))
+        have = set(self.new.execute(f"SELECT kind, folded FROM surface WHERE kind IN ({kph})", kinds))
+        for row in _rows(self.prev, f"SELECT * FROM surface WHERE kind IN ({kph})", kinds):
+            if (row["kind"], row["folded"]) not in have and row["folded"] and row["folded"] in hay:
+                self.place("surface", row, descend=False)
+
+    def descend(self, table, prow, memo, about_itself=False):
+        """Copy every row of `prev` that hangs from `prow`; with `about_itself`, only those rows that
+        belong to no work, each of which brings what is said about it in turn."""
+        # THE TWO DESCENTS ARE KEPT APART: a carried work first reached as a parent gets the light
+        # one, and must still get the whole one when its own turn comes.
+        if (memo, about_itself) in self.descended:
+            return
+        self.descended.add((memo, about_itself))
+        for child, pairs in self.children.get(table, []):
+            if child == table or child not in self.prev_tables:
+                continue
+            if about_itself and child in self.owned:
+                continue
+            vals = [prow.get(p) for _, p in pairs]
+            for crow in _rows(self.prev, f"SELECT * FROM {child} WHERE "
+                                         f"{_where([c for c, _ in pairs])}", vals):
+                # A ROW TYING THIS CREDIT OR SURFACE TO ANOTHER WORK stays out; a row about the
+                # thing itself (its own `names` entry, a forward from its old id) comes with it.
+                if about_itself and self.about_a_work(child, crow):
+                    continue
+                self.place(child, crow, descend=not about_itself)
+
+
+def carry(prev, new, today):
+    """Carry into `new` every work and forward `prev` answered for and `new` does not.
+
+    Returns the ids carried. Each carried work gains a `work_carried` row unless it brought its own
+    from `prev`, which it does when it was already being carried: `last_confirmed` is then the day
+    a source last answered for it, kept however many runs carry it.
+
+    ALL OR NOTHING. A failure partway left a half-copied work behind in review: its `work` row
+    answered the loss check, nothing counted it as carried, and the publish went out with it. The
+    copy runs inside a savepoint and a failure rolls every row of it back before raising.
+    """
+    gone = [i for i, _t in lost(prev, new)]
+    if not gone:
+        return []
+    p_works = {i for (i,) in prev.execute("SELECT id FROM work")}
+    as_work = [i for i in gone if i in p_works]
+    stamp = dict(prev.execute("SELECT key, value FROM store_stamp"))
+    confirmed = str(stamp.get("generated") or today)[:10]
+    new.execute("SAVEPOINT carry_forward")
+    try:
+        copier = _Copier(prev, new, as_work)
+        for wid in as_work:
+            for row in _rows(prev, "SELECT * FROM work WHERE id = ?", (wid,)):
+                copier.place("work", row, descend=True)
+            new.execute("INSERT OR IGNORE INTO work_carried (work, last_confirmed, carried_since)"
+                        " VALUES (?, ?, ?)", (wid, confirmed, str(today)[:10]))
+        # AND THE RENDERINGS ITS STRINGS ARE SHOWN THROUGH. A chapter name or a credit string is
+        # rendered by a `floor` or `phrase` surface keyed by its fold, which no row of the work
+        # names by key, so the descent cannot reach it. This compile built its floor from the works
+        # it holds, so a string only a carried work used has none, and the site would draw its
+        # Japanese. Every such surface the new store lacks whose key occurs in the carried works'
+        # own text is brought, with its romanisations.
+        if as_work:
+            copier.bring_renderings(as_work)
+        # A FORWARD THE NEW STORE DROPPED, to a work it still holds or has just carried: the
+        # address was published and has to keep sending a reader on.
+        for fid in [i for i in gone if i not in p_works]:
+            for row in _rows(prev, "SELECT * FROM superseded WHERE id = ?", (fid,)):
+                copier.place("superseded", row, descend=False)
+        still = [i for i, _t in lost(prev, new)]
+        if still:
+            raise RuntimeError(f"carried {len(gone)} and {len(still)} still do not resolve: "
+                               f"{still[:5]}")
+    except BaseException:
+        new.execute("ROLLBACK TO carry_forward")
+        new.execute("RELEASE carry_forward")
+        raise
+    new.execute("RELEASE carry_forward")
+    return gone
 
 
 def repo_slug():

@@ -8726,6 +8726,32 @@ def main():
     _rendering_counts, _rendering_refused = _rel.renderings(
         _store_db, _names_doc, quarantine=ARGS.unattended, at=str(_today))
     _store_refused = list(_store_refused) + list(_rendering_refused)
+
+    # ── A WORK NO SOURCE CARRIES ANY MORE IS CARRIED FORWARD, PERSISTENCE-PLAN step 6 ───────────
+    #
+    # REQUIREMENTS §4: a work leaves only by a takedown a person writes, and the owner ruled on
+    # 2026-12-02 that one missing from a compile is carried forward from the last published store,
+    # marked in `work_carried`, rather than lost. Into the scratch, before `apply`, so the live store
+    # and the store this run publishes hold the carried rows the way they hold any other. The JSON
+    # written under `--emit-json` (credits, index, publishers) was computed above and does not.
+    # A FAILURE HERE DOES NOT COST THE NIGHT, §7: it is reported, nothing is carried, and the check
+    # that follows finds the loss and holds the publish.
+    _carried_ids = []
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "adapters" / "relational"))
+        import persistence as _persistence
+        if _persistence.BASELINE.exists():
+            _carried_ids = _persistence.carry(_rel.open_db(_persistence.BASELINE), _store_db,
+                                              str(_today))
+            print(f"carried forward : {len(_carried_ids)} work(s) no source answered for "
+                  f"{', '.join(_carried_ids[:8])}{' and more' if len(_carried_ids) > 8 else ''}"
+                  if _carried_ids else "carried forward : none; every work the last store held is answered for")
+        else:
+            print(f"carried forward : nothing; no published store at {_persistence.BASELINE} to "
+                  f"compare with (`adapters/relational/persistence.py --fetch`)")
+    except Exception as _carry_failed:                                      # noqa: BLE001
+        print(f"carried forward : FAILED ({_carry_failed.__class__.__name__}: {_carry_failed}); "
+              f"nothing was carried, and the persistence check will hold the publish")
     if _rendering_refused:
         print(f"store refused {len(_rendering_refused)} rendering row(s): "
               f"{_rendering_refused[0][0]}: {_rendering_refused[0][1]}")

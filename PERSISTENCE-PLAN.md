@@ -1,7 +1,9 @@
 # Persistence plan: a work outlives its sources
 
-Written 2026-12-02. Nothing here is built yet. Steps 1, 2 and 6 can start now. Steps 3 to 5 wait
-on the decisions in §4.
+Written 2026-12-02. The owner ruled on all three questions in §4 the same day, accepting each
+recommendation: a missing work is carried forward at the corpus level, a source has withdrawn a
+work after seven nights of the platform saying so or on the owner's ruling that it closed, and a
+reader sees "No longer on <platform> (last seen <date>)". The steps in §5 are being built in order.
 
 ## 1. The rule
 

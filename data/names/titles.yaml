@@ -8602,11 +8602,23 @@ names:
       does not quite carry.
     verified: false
   あくまじょグリモワール:
-    reading: アクマジョグリモワール
-    reading_at: '2026-11-26'
+    basis: translated
+    en: Demon Witch Grimoire
+    en_at: '2026-12-03'
+    en_reviewed: '2026-12-03'
+    en_source: yurarium
+    en_source_kind: derived
+    note: あくまじょ blends 悪魔 (demon) and 魔女 (witch), and グリモワール is the grimoire, a spellbook. The ニコニコ漫画
+      page shows no English title. Its synopsis follows an apprentice witch whose spells all turn into
+      black magic and who lives with summoned demons, so 'Demon Witch Grimoire' fits.
+    reading: アクマジョ グリモワール
+    reading_at: '2026-12-03'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title splits into the blended word あくまじょ and the loanword グリモワール (grimoire).
+    reading_reviewed: '2026-12-03'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   あくまで!アットホームな職場です。:
     basis: translated
@@ -10082,12 +10094,14 @@ names:
     en_source_kind: derived
     note: あまねく is an adverb meaning across the whole of something, which has no adjective form in English,
       so it moves after the noun.
-    reading: アマネクシグナル
-    reading_at: '2026-08-12'
+    reading: アマネク シグナル
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: あまねく (everywhere, universally) modifies the loanword シグナル (signal).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   あまゆる。:
     basis: translated
@@ -12603,12 +12617,13 @@ names:
       1」 with the parallel title after an equals sign and the volume after a full stop. A cataloguer flattening
       two lines into one is not the work setting a comma closed up, and openBD cannot say how a title
       page prints anything.
-    reading: オヤスミシェヘラザード
-    reading_at: '2026-08-12'
+    reading: オヤスミ シェヘラザード
+    reading_at: '2026-08-10'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: おやすみ (good night) is followed by the name Sheherazade.
+    reading_reviewed: '2026-08-10'
+    reading_source_kind: derived
     translation_note: The publisher's own English spells the storyteller of the Thousand and One Nights
       without the c that English usually gives her, and sets the greeting in lower case.
     verified: true
@@ -17330,12 +17345,14 @@ names:
     note: All kana, and the automatic reading takes とりお as the word trio. The publisher's own listing
       names the two leads Sazame and Rio, so the と is the particle joining them and the title is a pair
       of names.
-    reading: サザメトリオ
-    reading_at: '2026-08-12'
+    reading: サザメ ト リオ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title joins two names with と, matching the English 'Sazame and Rio'.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   さようならむつきちゃん:
     basis: translated
@@ -21139,12 +21156,15 @@ names:
     en_source_kind: derived
     note: など is and so forth, doubled, with the name 七 inside the first one, which the English cannot
       keep.
-    reading: ナナドナドナド
-    reading_at: '2026-08-12'
+    reading: ナナド ナド ナド
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title seems to play on なんど or など ('and so on') repeated, with a leading name-like
+      ナナド. The page gave no explicit breakdown, so the split is a best reading.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   なんで私の安息の地で見知らぬギャルが泣いてるの:
     basis: translated
@@ -27650,10 +27670,13 @@ names:
     en_source_kind: derived
     note: The Japanese is the English word, and the pun on アイドル is the same pun in both languages.
     reading: アイドラトリィ
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-03'
     reading_basis: surface
+    reading_note: It is the single English word 'idolatry', so it is returned as it arrived.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-03'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   アイドルが甘いモノを食べるお話:
     basis: translated
@@ -27865,11 +27888,13 @@ names:
     en_url: https://cdn-img.comic-action.com/public/series-thumbnail/14079602755364365918-674c0be82b3dd5e93e03f226325be77f?1698125231
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: アウトサイダーパラダイス
-    reading_at: '2026-08-02'
+    reading: アウトサイダー パラダイス
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words 'Outsider' and 'Paradise' in katakana.
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_refused: Our rendering was Outsider Paradise, which is the publisher's name in different
       letters, spacing or punctuation rather than a second form.
     verified: true
@@ -28813,11 +28838,15 @@ names:
     en_source_kind: derived
     note: 'Active and passive of the same verb, which English can only do with a participle pair. Not
       teasing: the synopsis says 嫌がらせ, and the relationship it becomes is 同意の上のイジメ愛.'
-    reading: イジメテイジラレテ
-    reading_at: '2026-08-02'
+    reading: イジメテ イジラレテ
+    reading_at: '2026-08-03'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title pairs the verb イジめて (bullying) with its passive イジられて (being teased), written
+      partly in kanji-kana mix.
+    reading_reviewed: '2026-08-03'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   イチャつきたくなりました:
     basis: translated
@@ -29164,11 +29193,12 @@ names:
       with the author's name beneath it. The work's own English name, brackets included. The page's own
       description confirms the sense, calling the espers 超能力者たち（ウェイバーズ）.
     reading: ウェイバーズ
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-07'
     reading_basis: surface
+    reading_note: It is the single word 'wavers', so it is returned as it arrived.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-07'
+    reading_source_kind: derived
     translation_note: The kana are the English word for something that wavers. The publisher's bracketed
       plural is a typographic choice rather than a second reading.
     verified: true
@@ -32080,12 +32110,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: English written in katakana, so the English is recovery.
-    reading: キルミーベイベー
-    reading_at: '2026-08-12'
+    reading: キル ミー ベイベー
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are the English phrase 'Kill me, baby' written in katakana.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ギミーアグリー:
     basis: official-jp
@@ -36262,12 +36294,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: English in katakana, and a slow loop is a fly-fishing cast, which is what the work is about.
-    reading: スローループ
-    reading_at: '2026-08-12'
+    reading: スロー ループ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words 'slow' and 'loop' in katakana.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   スロー・ステップ!:
     basis: romaji
@@ -42203,10 +42237,13 @@ names:
       school, each competing to be the other''s yuri harem topper. Nothing settles what the doubled ボイ...ボイ
       is supposed to say beyond that root, so it stays as sound rather than an invented translation.'
     reading: ボイタボイネ
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-03'
     reading_basis: surface
+    reading_note: It looks like a coinage with no clear word boundary, so it is returned as it arrived.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-03'
+    reading_source: yurarium
+    reading_source_kind: derived
     translation_refused: A coined name in kana. マグコミ's synopsis sets two ボーイッシュ leads against each other,
       羽衣音 and 雫佳, and glosses the title nowhere, so the doubled ボイ is as far as the page takes it and
       nothing under it is a word to render. Our rendering is the romanisation already held. Checked 2026-09-04.
@@ -44489,12 +44526,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: 唄 written in hiragana, which is the softer of the two words for a song.
-    reading: ララノウタ
-    reading_at: '2026-08-12'
+    reading: ララ ノ ウタ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The name ララ is followed by the particle の and うた (song).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ラララボ☆ ～ギャルと科学と青春と！～:
     basis: translated

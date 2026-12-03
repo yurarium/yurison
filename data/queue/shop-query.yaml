@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 273
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 223
-  works_asked: 984
+  works_asked: 986
   works_with_a_hit: 294
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -9778,6 +9778,16 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
+  - work_url: "https://tonarinoyj.jp/episode/12207421984544056532"
+    id: "w03578"
+    work: "陽菜ちゃんとチィ"
+    author: "秋津貴央"
+    platform: "となりのヤングジャンプ"
+    retrieved: "2026-12-03"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query answered nothing"
   - work_url: "https://tonarinoyj.jp/episode/12207421984570878731"
     id: "w00130"
     work: "英雄少女と呪われの銀姫"
@@ -11191,6 +11201,16 @@ works:
     hits: []
     notes:
       - "author query answered nothing"
+      - "title query returned no title this database recognises"
+  - work_url: "https://www.ganganonline.com/title/2768"
+    id: "w03577"
+    work: "エデンの塔 ルルチカクーニャと塔の迷宮"
+    author: "matoba"
+    platform: "ガンガンONLINE"
+    retrieved: "2026-12-03"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
   - work_url: "https://www.ganganonline.com/title/29"
     id: "w00197"

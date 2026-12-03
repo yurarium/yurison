@@ -8,11 +8,24 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-03
+retrieved: 2026-12-04
 record_type: update_claims
 window_days: 60
-claims: 437
+claims: 435
 updates:
+  - work: "弟子入り厨娘ごはん日記 米湯/みみ"
+    platform: "カドコミ"
+    date: 2026-12-04
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "香り屋さんの纏さん"
+    platform: "ガンガンONLINE"
+    date: 2026-12-03
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.ganganonline.com/title/2286"
+    listing_tags: ["百合", "読み切り", "サトリ"]
   - work: "陰キャギャルでもイキがりたい！ かしわぎつきこ"
     platform: "一迅プラス"
     date: 2026-12-03
@@ -47,6 +60,13 @@ updates:
     provenance: claimed
     url: "https://g-comi.jp/series/7e3c698bca968"
     listing_tags: ["百合", "エロ"]
+  - work: "球詠"
+    platform: "COMIC FUZ"
+    date: 2026-12-03
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/441"
+    listing_tags: ["野球", "女子高生", "アニメ化", "百合"]
   - work: "無力聖女と無能王女～魔力ゼロで召喚された聖女の異世界救国記～ 玉崎たま"
     platform: "一迅プラス"
     date: 2026-12-03
@@ -60,6 +80,13 @@ updates:
     provenance: claimed
     url: "https://ichicomi.com/episode/2550912965923204144"
     listing_tags: ["百合", "聖女", "王女・姫", "異世界", "ファンタジー"]
+  - work: "春雷卓球"
+    platform: "少年ジャンプ+"
+    date: 2026-12-03
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://shonenjumpplus.com/episode/17107094912913096422"
+    listing_tags: ["女子高生", "運動系部活", "百合", "スポーツ", "卓球"]
   - work: "映しちゃダメな顔 FLOWERCHILD"
     platform: "一迅プラス"
     date: 2026-12-03
@@ -120,6 +147,20 @@ updates:
     provenance: claimed
     url: "https://ichicomi.com/episode/2550912965923203479"
     listing_tags: ["百合", "音楽", "青春"]
+  - work: "はぐれアイドル地獄変"
+    platform: "ゴラクエッグ"
+    date: 2026-12-03
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://gorakuweb.com/episode/4632579990158199795"
+    listing_tags: ["アニメ化", "百合", "格闘技"]
+  - work: "てくのぱにっくゆにばーす"
+    platform: "サンデーうぇぶり"
+    date: 2026-12-03
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.sunday-webry.com/episode/2551460909679507683"
+    listing_tags: ["百合", "SF", "ギャグ・コメディ", "ロボ・人造人間", "発明", "大学生", "教師"]
   - work: "ぎるてぃらいぶらり"
     platform: "マガポケ"
     date: 2026-12-03
@@ -127,6 +168,20 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/03349"
     listing_tags: ["最近のコメント数"]
+  - work: "かわいい同盟"
+    platform: "マンガワン"
+    date: 2026-12-03
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga-one.com/viewer/290902"
+    listing_tags: ["百合", "学園", "女子高生", "女装", "ルッキズム"]
+  - work: "うさぎはかく語りき"
+    platform: "COMIC FUZ"
+    date: 2026-12-03
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/3572"
+    listing_tags: ["現代ファンタジー", "バトル", "獣人", "百合"]
   - work: "いばら姫とおやすみ。"
     platform: "カドコミ"
     date: 2026-12-03
@@ -160,7 +215,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-days.com/episode/12207421984407366672"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "妖怪", "サキュバス"]
   - work: "怨霊日和"
     platform: "マガポケ"
     date: 2026-12-02
@@ -681,13 +736,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "春雷卓球"
-    platform: "少年ジャンプ+"
-    date: 2026-11-27
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://shonenjumpplus.com/episode/17107094912913096422"
-    listing_tags: ["女子高生", "運動系部活", "百合", "スポーツ", "卓球"]
   - work: "悪役令嬢のお嫁さま"
     platform: "Seasons"
     date: 2026-11-27
@@ -802,20 +850,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_008613_S"
     listing_tags: ["百合", "ギャグ・コメディ", "お色気・微エロ"]
-  - work: "はぐれアイドル地獄変"
-    platform: "ゴラクエッグ"
-    date: 2026-11-27
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://gorakuweb.com/episode/4632579990158199795"
-    listing_tags: ["アニメ化", "百合", "格闘技"]
-  - work: "てくのぱにっくゆにばーす"
-    platform: "サンデーうぇぶり"
-    date: 2026-11-27
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://www.sunday-webry.com/episode/2551460909679507683"
-    listing_tags: ["百合", "SF", "ギャグ・コメディ", "ロボ・人造人間", "発明", "大学生", "教師"]
   - work: "さざめとりお"
     platform: "カドコミ"
     date: 2026-11-27
@@ -1312,13 +1346,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "香り屋さんの纏さん"
-    platform: "ガンガンONLINE"
-    date: 2026-11-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://www.ganganonline.com/title/2286"
-    listing_tags: ["百合", "読み切り", "サトリ"]
   - work: "血も涙もある‼︎"
     platform: "となりのヤングジャンプ"
     date: 2026-11-20
@@ -1333,13 +1360,6 @@ updates:
     provenance: claimed
     url: "https://tonarinoyj.jp/episode/12207421984537962117"
     listing_tags: ["百合", "読み切り"]
-  - work: "球詠"
-    platform: "COMIC FUZ"
-    date: 2026-11-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/441"
-    listing_tags: ["野球", "女子高生", "アニメ化", "百合"]
   - work: "王子はさけて通れない！ ひのえだみやこ"
     platform: "カドコミ"
     date: 2026-11-20
@@ -1421,13 +1441,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_008419_S"
     listing_tags: ["現代ファンタジー", "タイムループ", "ギャグ・コメディ", "百合"]
-  - work: "かわいい同盟"
-    platform: "マンガワン"
-    date: 2026-11-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga-one.com/viewer/290902"
-    listing_tags: ["百合", "学園", "女子高生", "女装", "ルッキズム"]
   - work: "お姉さまと巨人 ～お嬢さまが異世界転生～"
     platform: "カドコミ"
     date: 2026-11-20
@@ -1441,13 +1454,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "うさぎはかく語りき"
-    platform: "COMIC FUZ"
-    date: 2026-11-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3572"
-    listing_tags: ["現代ファンタジー", "バトル", "獣人", "百合"]
   - work: "あめのひもがも～八百屋お七炎上図 葛飾応為筆～"
     platform: "カドコミ"
     date: 2026-11-20
@@ -2934,24 +2940,3 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_007121_S"
     listing_tags: ["百合", "SF", "動画配信者", "シュール", "現代", "同居人・居候", "ギャグ・コメディ", "コミカライズ"]
-  - work: "ペアリングギア"
-    platform: "竹コミ‎‏‎"
-    date: 2026-10-04
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://takecomic.jp/series/f6b42b56cc099"
-    listing_tags: ["百合", "SF", "ロボ・人造人間", "ディストピア", "逆転世界"]
-  - work: "「触れたい」は恋の始まり"
-    platform: "竹コミ‎‏‎"
-    date: 2026-10-04
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://takecomic.jp/series/5a87d01128492"
-    listing_tags: ["百合", "学園"]
-  - work: "JKのストレス発散方法"
-    platform: "カドコミ"
-    date: 2026-10-04
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_020962_S"
-    listing_tags: ["百合", "読み切り"]

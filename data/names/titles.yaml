@@ -15279,19 +15279,30 @@ names:
     verified: true
   ぐがぐもぐるてん:
     basis: romaji
-    en: Gugagumoguruten
-    en_at: '2026-08-04'
-    en_reviewed: '2026-08-04'
+    en: Gugagumo Guruten
+    en_at: '2026-12-03'
+    en_conflicts:
+    - basis: romaji
+      source: yurarium
+      value: Gugagumoguruten
+    en_reviewed: '2026-12-03'
     en_source: yurarium
     en_source_kind: derived
     note: Opens with 具我, Guga, the protagonist's own surname, but the rest doesn't resolve into anything
-      attested about this invented-folklore setting; kept in transliteration rather than guessed at.
+      attested about this invented-folklore setting; kept in transliteration rather than guessed at. The
+      volume cover also sets a line of English beginning "The Girl in the Corner.", which reads as a tagline
+      describing the heroine rather than as a title, and nothing else online repeats it, so it is not
+      taken as the work's English. Checked 2026-12-03.
     reading: グガグモ グルテン
-    reading_at: '2026-08-02'
+    reading_at: '2026-12-03'
     reading_basis: surface
-    reading_boundary: the media-arts database's yomi on record madb-t-49054833992d
+    reading_boundary: the media-arts database's yomi, and the volume cover
+    reading_note: The kana are the title's own. The media-arts database files the book グガグモ グルテン, and
+      the volume cover's lettering supports the same break, as the owner read it.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-12-03'
+    reading_source: yurarium
+    reading_source_kind: derived
     translation_refused: 'ぐが is the heroine, which the publisher''s synopsis settles: 具我山依姫（ぐがやまよりひめ）,
       a girl of fifteen called to become 大角様 at 産角神社. So the title opens on a name and the rest answers
       to no word either, and our rendering is the romanisation over again. Checked 2026-09-04.'
@@ -21160,8 +21171,9 @@ names:
     reading_at: '2026-08-06'
     reading_basis: surface
     reading_boundary: a reviewer's reading of the title's words, argued in reading_note
-    reading_note: The title seems to play on なんど or など ('and so on') repeated, with a leading name-like
-      ナナド. The page gave no explicit breakdown, so the split is a best reading.
+    reading_note: Kept whole. The English reads it as なな and など twice, but seven kana do not split evenly
+      into those words, and nothing read so far shows where the title breaks. The naming job offered ナナド
+      ナド ナド and called it a best guess, which is not a division to publish.
     reading_reviewed: '2026-08-06'
     reading_source: yurarium
     reading_source_kind: derived
@@ -27984,6 +27996,8 @@ names:
       writes the two names in kanji, which states where the words fall: アオバ, the particle と, and カノン.'
     reading_reviewed: '2026-12-03'
     reading_source_kind: derived
+    translation_refused: 'Our own rendering would be Aoba and Kanon too: two given names joined by と,
+      the ordinary and.'
     verified: true
   アクアリウムは踊らない:
     basis: official-jp

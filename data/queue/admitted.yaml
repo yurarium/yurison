@@ -9,9 +9,9 @@
 #
 # Still data/queue/: these are candidates. Admission into data/source/ needs the joins
 # and the volume histories that give a work its dates.
-retrieved: 2026-11-26
-admitted: 4529
-by_shop: {"bookwalker.jp": 2685, "cmoa.jp": 1844}
+retrieved: 2026-12-03
+admitted: 4537
+by_shop: {"bookwalker.jp": 2693, "cmoa.jp": 1844}
 excluded: {"published on ヤングアンリアルコミックス, an adult imprint": 5, "published on 秋水社ORIGINAL, an adult imprint": 16}
 works:
   - title: "#ふれない"
@@ -2680,6 +2680,17 @@ works:
     doujin: false
     explicit_content: false
     age_gated: {"shop": "bookwalker.jp", "state": "open"}
+  - title: "「転性魔王さまは勇者に勝てない!【単話版】」シリーズ"
+    authors: ["ミルクセーキ 他"]
+    publisher: null
+    imprint: "コミックライド"
+    url: "https://bookwalker.jp/series/640515/"
+    shop: "bookwalker.jp"
+    shop_id: "640515"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "bookwalker.jp", "state": "open"}
   - title: "「転生少女の底辺から始める幸せスローライフ 【単話版】」シリーズ"
     authors: ["梅原うめ 他"]
     publisher: null
@@ -3083,6 +3094,83 @@ works:
     url: "https://bookwalker.jp/series/468816/"
     shop: "bookwalker.jp"
     shop_id: "468816"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "bookwalker.jp", "state": "open"}
+  - title: "【単話】お酒のせいにはしませんから 百合×飲酒 『ほろ酔いアイドル日和』"
+    authors: ["くみちょう"]
+    publisher: null
+    imprint: "カドカワデジタルコミックス"
+    url: "https://bookwalker.jp/series/639863/"
+    shop: "bookwalker.jp"
+    shop_id: "639863"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "bookwalker.jp", "state": "open"}
+  - title: "【単話】お酒のせいにはしませんから 百合×飲酒 『ワンターンスリーキスゥ』"
+    authors: ["ぼるしち"]
+    publisher: null
+    imprint: "カドカワデジタルコミックス"
+    url: "https://bookwalker.jp/series/639864/"
+    shop: "bookwalker.jp"
+    shop_id: "639864"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "bookwalker.jp", "state": "open"}
+  - title: "【単話】お酒のせいにはしませんから 百合×飲酒 『君のせい』"
+    authors: ["きぃやん"]
+    publisher: null
+    imprint: "カドカワデジタルコミックス"
+    url: "https://bookwalker.jp/series/639865/"
+    shop: "bookwalker.jp"
+    shop_id: "639865"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "bookwalker.jp", "state": "open"}
+  - title: "【単話】お酒のせいにはしませんから 百合×飲酒 『梅干しもある。』"
+    authors: ["三巷 文"]
+    publisher: null
+    imprint: "カドカワデジタルコミックス"
+    url: "https://bookwalker.jp/series/639866/"
+    shop: "bookwalker.jp"
+    shop_id: "639866"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "bookwalker.jp", "state": "open"}
+  - title: "【単話】お酒のせいにはしませんから 百合×飲酒 『犬系後輩に懐かれて。』"
+    authors: ["紅野あつ"]
+    publisher: null
+    imprint: "カドカワデジタルコミックス"
+    url: "https://bookwalker.jp/series/639867/"
+    shop: "bookwalker.jp"
+    shop_id: "639867"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "bookwalker.jp", "state": "open"}
+  - title: "【単話】お酒のせいにはしませんから 百合×飲酒 『運命ってことにする』"
+    authors: ["達磨"]
+    publisher: null
+    imprint: "カドカワデジタルコミックス"
+    url: "https://bookwalker.jp/series/639868/"
+    shop: "bookwalker.jp"
+    shop_id: "639868"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "bookwalker.jp", "state": "open"}
+  - title: "【単話】お酒のせいにはしませんから 百合×飲酒 『酔うとキス魔になる友人』"
+    authors: ["あまね"]
+    publisher: null
+    imprint: "カドカワデジタルコミックス"
+    url: "https://bookwalker.jp/series/639869/"
+    shop: "bookwalker.jp"
+    shop_id: "639869"
     completed: false
     doujin: false
     explicit_content: false

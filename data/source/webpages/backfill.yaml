@@ -12,7 +12,7 @@
 source: webpages
 platform: backfill
 platform_name: ""
-retrieved: 2026-12-03
+retrieved: 2026-12-04
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
@@ -1586,6 +1586,9 @@ works:
     route: "gigaviewer-feed"
     chapter_count: 48
     chapters:
+      - title: "第１８話 魔法少女も楽じゃない"
+        updated: 2026-12-04
+        access_modes: ["free"]
       - title: "ショートショート 知られざるセミの生態"
         updated: 2026-11-27
         access_modes: ["free"]
@@ -1594,9 +1597,6 @@ works:
         access_modes: ["free"]
       - title: "ショートショート 阿久津君の怖い話"
         updated: 2026-11-13
-        access_modes: ["free"]
-      - title: "第１７話 真夏の怪"
-        updated: 2026-11-06
         access_modes: ["free"]
       - title: "ショートショート 画期的な収納術"
         updated: 2026-10-30
@@ -1735,8 +1735,11 @@ works:
     url: "https://shonenjumpplus.com/episode/9253191257982514141"
     platform_name: "少年ジャンプ+"
     route: "gigaviewer-feed"
-    chapter_count: 49
+    chapter_count: 50
     chapters:
+      - title: "[おまけ21]春雷卓球"
+        updated: 2026-12-04
+        access_modes: ["free"]
       - title: "[第29打]春雷卓球"
         updated: 2026-11-27
         access_modes: ["free"]

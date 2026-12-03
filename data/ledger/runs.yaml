@@ -113,74 +113,8 @@ days:
 - '2026-12-01'
 - '2026-12-02'
 - '2026-12-03'
+- '2026-12-04'
 runs:
-- at: '2026-11-14T10:37:05+00:00'
-  sources:
-    bookwalker:
-      files: 1799
-      works: 0
-      rows: 0
-      retrieved: '2026-11-12'
-    comicfuz:
-      files: 2
-      works: 130
-      rows: 6303
-      retrieved: '2026-11-14'
-    comparators:
-      files: 6
-      works: 8
-      rows: 0
-      retrieved: '2026-11-14'
-    editions:
-      files: 1
-      works: 4
-      rows: 0
-      retrieved: '2026-11-01'
-    gigaviewer:
-      files: 86
-      works: 1291
-      rows: 17335
-      retrieved: '2026-11-14'
-    ichijinsha:
-      files: 364
-      works: 0
-      rows: 0
-      retrieved: '2026-08-08'
-    kadokomi:
-      files: 5
-      works: 1026
-      rows: 7189
-      retrieved: '2026-11-14'
-    madb:
-      files: 983
-      works: 0
-      rows: 0
-      retrieved: '2026-11-01'
-    madb-title:
-      files: 68
-      works: 0
-      rows: 0
-      retrieved: '2026-11-07'
-    nicovideo:
-      files: 3
-      works: 1343
-      rows: 10780
-      retrieved: '2026-11-14'
-    openbd:
-      files: 881
-      works: 0
-      rows: 0
-      retrieved: '2026-11-14'
-    reachable:
-      files: 1
-      works: 246
-      rows: 0
-      retrieved: '2026-08-02'
-    webpages:
-      files: 52
-      works: 699
-      rows: 10146
-      retrieved: '2026-11-14'
 - at: '2026-11-14T20:50:26+00:00'
   sources:
     bookwalker:
@@ -2827,3 +2761,71 @@ runs:
       works: 724
       rows: 10772
       retrieved: '2026-12-03'
+- at: '2026-12-03T19:01:18+00:00'
+  started: '2026-12-03T17:27:09+00:00'
+  sources:
+    bookwalker:
+      files: 1801
+      works: 0
+      rows: 0
+      retrieved: '2026-11-26'
+    comicfuz:
+      files: 2
+      works: 130
+      rows: 6326
+      retrieved: '2026-12-04'
+    comparators:
+      files: 6
+      works: 8
+      rows: 0
+      retrieved: '2026-12-04'
+    editions:
+      files: 1
+      works: 4
+      rows: 0
+      retrieved: '2026-11-21'
+    gigaviewer:
+      files: 86
+      works: 1311
+      rows: 17538
+      retrieved: '2026-12-04'
+    ichijinsha:
+      files: 364
+      works: 0
+      rows: 0
+      retrieved: '2026-08-08'
+    kadokomi:
+      files: 5
+      works: 1042
+      rows: 7298
+      retrieved: '2026-12-04'
+    madb:
+      files: 990
+      works: 0
+      rows: 0
+      retrieved: '2026-11-21'
+    madb-title:
+      files: 69
+      works: 0
+      rows: 0
+      retrieved: '2026-11-28'
+    nicovideo:
+      files: 3
+      works: 1353
+      rows: 10843
+      retrieved: '2026-12-04'
+    openbd:
+      files: 888
+      works: 0
+      rows: 0
+      retrieved: '2026-12-04'
+    reachable:
+      files: 1
+      works: 246
+      rows: 0
+      retrieved: '2026-08-02'
+    webpages:
+      files: 52
+      works: 724
+      rows: 10776
+      retrieved: '2026-12-04'

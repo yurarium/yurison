@@ -23368,19 +23368,27 @@ works:
     anchors:
       - "web:https://shonenjumpplus.com/episode/9253191257982514778"
       - "web:https://shonenjumpplus.com/atom/series/9253191257982298110"
+      - "web:https://shonenjumpplus.com/series/9253191257982298110/first_episode"
     attached:
       - anchor: "web:https://shonenjumpplus.com/atom/series/9253191257982298110"
         basis: "the chapter page at https://shonenjumpplus.com/episode/9253191257982514778 links its own series feed at https://shonenjumpplus.com/atom/series/9253191257982298110, so the platform places this chapter in series 9253191257982298110"
         retrieved: 2026-11-26
+      - anchor: "web:https://shonenjumpplus.com/series/9253191257982298110/first_episode"
+        basis: "the chapter page at https://shonenjumpplus.com/episode/9253191257982514778 links its own series feed at https://shonenjumpplus.com/atom/series/9253191257982298110, so the platform places this chapter in series 9253191257982298110, and the og:title there names the work: 不倫男殺す同盟 - はまち乃藍 | 少年ジャンプ＋. https://shonenjumpplus.com/series/9253191257982298110/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+        retrieved: 2026-12-03
   - id: w03566
     title: "春はめぐる"
     anchors:
       - "web:https://tonarinoyj.jp/episode/12207421984544056504"
       - "web:https://tonarinoyj.jp/atom/series/12207421984544055922"
+      - "web:https://tonarinoyj.jp/series/12207421984544055922/first_episode"
     attached:
       - anchor: "web:https://tonarinoyj.jp/atom/series/12207421984544055922"
         basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984544056504 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984544055922, so the platform places this chapter in series 12207421984544055922"
         retrieved: 2026-11-26
+      - anchor: "web:https://tonarinoyj.jp/series/12207421984544055922/first_episode"
+        basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984544056504 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984544055922, so the platform places this chapter in series 12207421984544055922, and the og:title there names the work: [テーマ読切：おねえさん] 春はめぐる - 篠崎もちめ | となりのヤングジャンプ. https://tonarinoyj.jp/series/12207421984544055922/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+        retrieved: 2026-12-03
   - id: w03567
     title: "あくまじょグリモワール"
     anchors:
@@ -23407,10 +23415,14 @@ works:
     anchors:
       - "web:https://tonarinoyj.jp/episode/12207421984454510603"
       - "web:https://tonarinoyj.jp/atom/series/12207421984454507527"
+      - "web:https://tonarinoyj.jp/series/12207421984454507527/first_episode"
     attached:
       - anchor: "web:https://tonarinoyj.jp/atom/series/12207421984454507527"
         basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984454510603 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984454507527, so the platform places this chapter in series 12207421984454507527"
         retrieved: 2026-11-30
+      - anchor: "web:https://tonarinoyj.jp/series/12207421984454507527/first_episode"
+        basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984454510603 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984454507527, so the platform places this chapter in series 12207421984454507527, and the og:title there names the work: [特別読切] 高嶺の花たれ 秘河白蓮 - せうゆプリン | となりのヤングジャンプ. https://tonarinoyj.jp/series/12207421984454507527/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+        retrieved: 2026-12-03
   - id: w03572
     title: "ふたりの距離の測りかた"
     anchors:
@@ -23431,6 +23443,23 @@ works:
     title: "AMOR -恋するキューピッドアモル-"
     anchors:
       - "web:https://manga.nicovideo.jp/comic/85068"
+  - id: w03577
+    title: "エデンの塔 ルルチカクーニャと塔の迷宮"
+    anchors:
+      - "web:https://www.ganganonline.com/title/2768"
+  - id: w03578
+    title: "陽菜ちゃんとチィ"
+    anchors:
+      - "web:https://tonarinoyj.jp/episode/12207421984544056532"
+      - "web:https://tonarinoyj.jp/atom/series/12207421984544055934"
+      - "web:https://tonarinoyj.jp/series/12207421984544055934/first_episode"
+    attached:
+      - anchor: "web:https://tonarinoyj.jp/atom/series/12207421984544055934"
+        basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984544056532 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984544055934, so the platform places this chapter in series 12207421984544055934"
+        retrieved: 2026-12-02
+      - anchor: "web:https://tonarinoyj.jp/series/12207421984544055934/first_episode"
+        basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984544056532 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984544055934, so the platform places this chapter in series 12207421984544055934, and the og:title there names the work: [テーマ読切：おねえさん] 陽菜ちゃんとチィ - 秋津貴央 | となりのヤングジャンプ. https://tonarinoyj.jp/series/12207421984544055934/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+        retrieved: 2026-12-03
 
 # Related works. A relation and not a merge: whether a one-shot beside a
 # serialisation is a distinct work, an instalment the run absorbed, or a story a
@@ -23443,19 +23472,6 @@ works:
 # 一迅プラス imported its catalogue, while the serialisation's real start of
 # 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
 # one-shot after the run it came before.
-  - id: w03577
-    title: "エデンの塔 ルルチカクーニャと塔の迷宮"
-    anchors:
-      - "web:https://www.ganganonline.com/title/2768"
-  - id: w03578
-    title: "陽菜ちゃんとチィ"
-    anchors:
-      - "web:https://tonarinoyj.jp/episode/12207421984544056532"
-      - "web:https://tonarinoyj.jp/atom/series/12207421984544055934"
-    attached:
-      - anchor: "web:https://tonarinoyj.jp/atom/series/12207421984544055934"
-        basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984544056532 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984544055934, so the platform places this chapter in series 12207421984544055934"
-        retrieved: 2026-12-02
 related:
   - a: w00156
     b: w00486

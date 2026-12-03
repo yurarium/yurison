@@ -10,7 +10,7 @@ source: gigaviewer
 platform: comic-days
 platform_name: "コミックDAYS"
 publisher: "講談社"
-retrieved: 2026-12-03
+retrieved: 2026-12-04
 record_type: web_work_chapters
 identification_mode: platform-genre
 series_resolved: 114
@@ -7191,56 +7191,47 @@ works:
         updated: 2025-08-25
         author: "ばったん"
         url: "https://comic-days.com/episode/2551460909480449418"
-        free_from: 2025-11-24
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "４話　あたし以外の全部が灰色になっちゃうくらい（２）"
         updated: 2025-08-25
         author: "ばったん"
         url: "https://comic-days.com/episode/2551460909480449413"
-        free_from: 2025-11-24
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "４話　あたし以外の全部が灰色になっちゃうくらい（１）"
         updated: 2025-08-25
         author: "ばったん"
         url: "https://comic-days.com/episode/2551460909480449408"
-        free_from: 2025-11-24
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "３話　神様がわたしのために用意した人（３）"
         updated: 2025-07-25
         author: "ばったん"
         url: "https://comic-days.com/episode/2550912966007592924"
-        free_from: 2025-10-23
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "３話　神様がわたしのために用意した人（２）"
         updated: 2025-07-25
         author: "ばったん"
         url: "https://comic-days.com/episode/2550912966007592917"
-        free_from: 2025-10-23
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "３話　神様がわたしのために用意した人（１）"
         updated: 2025-07-25
         author: "ばったん"
         url: "https://comic-days.com/episode/2550912966007592912"
-        free_from: 2025-10-23
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "２話　友達よりも親密だけど恋人じゃない（３）"
         updated: 2025-06-25
         author: "ばったん"
         url: "https://comic-days.com/episode/2550912965862867553"
-        free_from: 2025-09-24
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "２話　友達よりも親密だけど恋人じゃない（２）"
         updated: 2025-06-25
         author: "ばったん"
         url: "https://comic-days.com/episode/2550912965862867541"
-        free_from: 2025-09-24
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "２話　友達よりも親密だけど恋人じゃない（１）"
         updated: 2025-06-25
         author: "ばったん"
         url: "https://comic-days.com/episode/2550912965862867532"
-        free_from: 2025-09-24
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "１話　地獄だっていけるんです（３）"
         updated: 2025-05-23
         author: "ばったん"
@@ -11806,14 +11797,20 @@ works:
   - work_title: "新刊100億冊ください"
     series_id: "2550912965415291249"
     url: "https://comic-days.com/atom/series/2550912965415291249"
-    chapter_count: 43
+    chapter_count: 44
     chapters:
+      - title: "４０冊目：誕プレという名の迷宮"
+        updated: 2026-12-03
+        author: "破賀ミチル"
+        url: "https://comic-days.com/episode/12207421983484134502"
+        free_from: 2026-12-17
+        access_modes: ["purchase"]
       - title: "３９冊目：計画的原稿進行のススメ"
         updated: 2026-11-19
         author: "破賀ミチル"
         url: "https://comic-days.com/episode/12207421983484134482"
         free_from: 2026-12-03
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "4巻発売記念描き下ろし"
         updated: 2026-11-19
         author: "破賀ミチル"
@@ -11830,8 +11827,7 @@ works:
         updated: 2026-10-15
         author: "破賀ミチル"
         url: "https://comic-days.com/episode/12207421983484134451"
-        free_from: 2026-11-05
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "３６冊目：禁忌の会話"
         updated: 2026-10-01
         author: "破賀ミチル"
@@ -16314,133 +16310,133 @@ works:
         author: "くずしろ"
         url: "https://comic-days.com/episode/13933686331681057472"
         free_from: 2021-04-17
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第２３話　いいことありますように"
         updated: 2021-02-20
         author: "くずしろ"
         url: "https://comic-days.com/episode/13933686331681057467"
         free_from: 2021-03-20
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第２２話　好きだから やってる"
         updated: 2021-01-16
         author: "くずしろ"
         url: "https://comic-days.com/episode/13933686331681057457"
         free_from: 2021-02-20
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第２１話　さっ 散歩の時間だ"
         updated: 2020-12-19
         author: "くずしろ"
         url: "https://comic-days.com/episode/13933686331681057450"
         free_from: 2021-01-16
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第２０話　まるでモテ期"
         updated: 2020-11-21
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156713777333"
         free_from: 2020-12-19
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第１９話　おいしいごはん食べるためには"
         updated: 2020-10-17
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156713777328"
         free_from: 2020-11-21
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第１８話　想定の範囲外です!!"
         updated: 2020-09-19
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156713777322"
         free_from: 2020-10-17
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第１７話　ぜんっぜん ねむくないわ"
         updated: 2020-08-15
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156713777316"
         free_from: 2020-09-19
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第１６話　あくまで個人的なことだから"
         updated: 2020-07-18
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156713777311"
         free_from: 2020-08-15
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第１５話　何で こうも色々うまくいかないんだ"
         updated: 2020-06-20
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156713777306"
         free_from: 2020-07-18
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第１４話　せめてネタにしないと"
         updated: 2020-05-30
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156713777301"
         free_from: 2021-06-14
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第１３話　ライバル関係"
         updated: 2020-05-09
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156713777296"
         free_from: 2021-06-13
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第１２話　どんな仕事でもプロって"
         updated: 2020-03-21
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156713777291"
         free_from: 2021-06-12
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第１１話　私だって嬉しい"
         updated: 2020-02-15
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156713777284"
         free_from: 2021-06-11
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第１０話　覚えてますよ"
         updated: 2020-01-18
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156652412360"
         free_from: 2021-06-10
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第９話　一人で成立する仕事なんてないよ"
         updated: 2019-12-28
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156652412355"
         free_from: 2021-06-09
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第８話　これからも頑張ろう"
         updated: 2019-11-16
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156652412350"
         free_from: 2021-06-08
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第７話　全力で私を応援するように"
         updated: 2019-10-19
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156652412345"
         free_from: 2021-06-07
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第６話　猫の手も借りたい"
         updated: 2019-09-21
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156652412340"
         free_from: 2021-06-06
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第５話　天才だと思っています"
         updated: 2019-08-24
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156652412335"
         free_from: 2021-06-05
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第４話　気づいたんですよね"
         updated: 2019-07-20
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156652412330"
         free_from: 2021-06-04
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第３話　はずかしい…"
         updated: 2019-06-15
         author: "くずしろ"
         url: "https://comic-days.com/episode/10834108156652412325"
         free_from: 2021-06-03
-        access_modes: ["free-timed"]
+        access_modes: ["free"]
       - title: "第２話　面倒くさいやつだと思われたくないだろ!!"
         updated: 2019-05-18
         author: "くずしろ"

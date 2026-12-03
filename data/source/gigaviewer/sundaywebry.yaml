@@ -6,12 +6,29 @@ source: gigaviewer
 platform: sundaywebry
 platform_name: "サンデーうぇぶり"
 publisher: "小学館"
-retrieved: 2026-12-03
+retrieved: 2026-12-04
 record_type: web_releases
 identification_mode: known-works
 yuri_series_count: 0
 releases:
+  - release_id: "sunday_webry:episode:12207421984606195096"
+    work_title: "てくのぱにっくゆにばーす"
+    web_status: "serialised"
+    identified_via: "discovery-candidate"
+    episode_title: "第１８話 魔法少女も楽じゃない"
+    release_type: "chapter"
+    date: "2026-12-04"
+    date_basis: "observed"
+    first_seen: "2026-12-04"
+    first_reported: "2026-12-03T15:00:00Z"
+    platform_updated: "2026-12-03T15:00:00Z"
+    date_confidence: "reported"
+    url: "https://www.sunday-webry.com/episode/12207421984606195096"
+    author: "伏見ダイキ"
+    free_term_start: "2026-12-03T15:00:00Z"
+    advances_narrative: true
   - release_id: "sunday_webry:episode:12207421984575086146"
+    in_current_window: false
     work_title: "てくのぱにっくゆにばーす"
     web_status: "serialised"
     identified_via: "discovery-candidate"
@@ -29,6 +46,7 @@ releases:
     raw_title: "ショートショート 知られざるセミの生態"
     advances_narrative: false
   - release_id: "sunday_webry:episode:12207421984575090230"
+    in_current_window: false
     work_title: "メイド＆ロイドはお嬢様のお役に立ちたい！"
     web_status: "serialised"
     identified_via: "discovery-candidate"

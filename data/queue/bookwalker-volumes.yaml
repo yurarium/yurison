@@ -56,30 +56,29 @@ role: volume-histories
 record_type: retailer_volume_capture
 from_queue: data/queue/admitted.yaml
 key: shop_id
-retrieved: 2026-11-26
+retrieved: 2026-12-03
 first_captured: 2026-08-05
-admitted_rows: 2685
-works_captured: 2670
+admitted_rows: 2693
+works_captured: 2678
 counts:
   with_a_date: 963
   undated_no_print_edition: 506
-  undated_chapter_serial: 310
+  undated_chapter_serial: 318
   undated_no_print_date_stated: 745
   undated_print_edition_unknown: 146
   unread_no_volumes_found: 0
-  with_a_venue: 2670
+  with_a_venue: 2678
   volumes_read: 6606
   volumes_with_print_date: 2709
   volumes_with_isbn: 0
-  marked_completed: 865
+  marked_completed: 873
 fetches:
   last_pass_requests: 400
-  last_pass_volumes: 107
+  last_pass_volumes: 2
   volume_pages_unusable_total: 0
 excluded_last_pass:
   "published on ヤングアンリアルコミックス, an adult imprint": 2
-  "published on 秋水社ORIGINAL, an adult imprint": 11
-  "the volume title carries a 全年齢版 censorship marker": 1
+  "published on 秋水社ORIGINAL, an adult imprint": 9
 works:
   - shop_id: "001dd5ae-135e-4742-ba0b-610d1c46b755"
     url: "https://bookwalker.jp/de001dd5ae-135e-4742-ba0b-610d1c46b755/"
@@ -110890,6 +110889,202 @@ works:
         delivered: "2020-10-12"
         printed: "2020-10-27"
         isbn: null
+  - shop_id: "639863"
+    url: "https://bookwalker.jp/series/639863/"
+    id_kind: "series"
+    store: "話・連載"
+    series_read: true
+    pages_read: 1
+    volumes_stated: null
+    volumes_found: 0
+    chapters: 1
+    last_updated: null
+    completed: "completed"
+    dates_stated: 0
+    isbns_stated: 0
+    imprint: "カドカワデジタルコミックス"
+    publisher: "KADOKAWA"
+    authors: ["くみちょう"]
+    shop_genre: "# 男性向け # 百合 # 恋愛 # 酒 # 青年マンガ"
+    listed_on: "2026-12-03"
+    first_publication:
+      date: null
+      date_basis: "chapter-serial"
+      venue: "KADOKAWA"
+      venue_type: "chapter-serial-imprint"
+      venue_volume: null
+      country: "JP"
+      country_basis: "Japanese-language edition from a Japanese publisher on the shop's Japanese store. Not a check against §6's localisation exclusion, which needs the publisher examined."
+      note: "Sold by the chapter on the shop's 話・連載 store. There are no volumes and no print edition, and the only date the shop states is 更新, the day the latest chapter went up, which is the most recent publication rather than the first."
+    volumes:
+  - shop_id: "639864"
+    url: "https://bookwalker.jp/series/639864/"
+    id_kind: "series"
+    store: "話・連載"
+    series_read: true
+    pages_read: 1
+    volumes_stated: null
+    volumes_found: 0
+    chapters: 1
+    last_updated: null
+    completed: "completed"
+    dates_stated: 0
+    isbns_stated: 0
+    imprint: "カドカワデジタルコミックス"
+    publisher: "KADOKAWA"
+    authors: ["ぼるしち"]
+    shop_genre: "# 男性向け # 百合 # 恋愛 # 酒 # 青年マンガ"
+    listed_on: "2026-12-03"
+    first_publication:
+      date: null
+      date_basis: "chapter-serial"
+      venue: "KADOKAWA"
+      venue_type: "chapter-serial-imprint"
+      venue_volume: null
+      country: "JP"
+      country_basis: "Japanese-language edition from a Japanese publisher on the shop's Japanese store. Not a check against §6's localisation exclusion, which needs the publisher examined."
+      note: "Sold by the chapter on the shop's 話・連載 store. There are no volumes and no print edition, and the only date the shop states is 更新, the day the latest chapter went up, which is the most recent publication rather than the first."
+    volumes:
+  - shop_id: "639865"
+    url: "https://bookwalker.jp/series/639865/"
+    id_kind: "series"
+    store: "話・連載"
+    series_read: true
+    pages_read: 1
+    volumes_stated: null
+    volumes_found: 0
+    chapters: 1
+    last_updated: null
+    completed: "completed"
+    dates_stated: 0
+    isbns_stated: 0
+    imprint: "カドカワデジタルコミックス"
+    publisher: "KADOKAWA"
+    authors: ["きぃやん"]
+    shop_genre: "# 男性向け # 百合 # 恋愛 # 酒 # 青年マンガ"
+    listed_on: "2026-12-03"
+    first_publication:
+      date: null
+      date_basis: "chapter-serial"
+      venue: "KADOKAWA"
+      venue_type: "chapter-serial-imprint"
+      venue_volume: null
+      country: "JP"
+      country_basis: "Japanese-language edition from a Japanese publisher on the shop's Japanese store. Not a check against §6's localisation exclusion, which needs the publisher examined."
+      note: "Sold by the chapter on the shop's 話・連載 store. There are no volumes and no print edition, and the only date the shop states is 更新, the day the latest chapter went up, which is the most recent publication rather than the first."
+    volumes:
+  - shop_id: "639866"
+    url: "https://bookwalker.jp/series/639866/"
+    id_kind: "series"
+    store: "話・連載"
+    series_read: true
+    pages_read: 1
+    volumes_stated: null
+    volumes_found: 0
+    chapters: 1
+    last_updated: null
+    completed: "completed"
+    dates_stated: 0
+    isbns_stated: 0
+    imprint: "カドカワデジタルコミックス"
+    publisher: "KADOKAWA"
+    authors: ["三巷 文"]
+    shop_genre: "# 男性向け # 百合 # 恋愛 # 酒 # 青年マンガ"
+    listed_on: "2026-12-03"
+    first_publication:
+      date: null
+      date_basis: "chapter-serial"
+      venue: "KADOKAWA"
+      venue_type: "chapter-serial-imprint"
+      venue_volume: null
+      country: "JP"
+      country_basis: "Japanese-language edition from a Japanese publisher on the shop's Japanese store. Not a check against §6's localisation exclusion, which needs the publisher examined."
+      note: "Sold by the chapter on the shop's 話・連載 store. There are no volumes and no print edition, and the only date the shop states is 更新, the day the latest chapter went up, which is the most recent publication rather than the first."
+    volumes:
+  - shop_id: "639867"
+    url: "https://bookwalker.jp/series/639867/"
+    id_kind: "series"
+    store: "話・連載"
+    series_read: true
+    pages_read: 1
+    volumes_stated: null
+    volumes_found: 0
+    chapters: 1
+    last_updated: null
+    completed: "completed"
+    dates_stated: 0
+    isbns_stated: 0
+    imprint: "カドカワデジタルコミックス"
+    publisher: "KADOKAWA"
+    authors: ["紅野あつ"]
+    shop_genre: "# 男性向け # 百合 # 恋愛 # 酒 # 青年マンガ"
+    listed_on: "2026-12-03"
+    first_publication:
+      date: null
+      date_basis: "chapter-serial"
+      venue: "KADOKAWA"
+      venue_type: "chapter-serial-imprint"
+      venue_volume: null
+      country: "JP"
+      country_basis: "Japanese-language edition from a Japanese publisher on the shop's Japanese store. Not a check against §6's localisation exclusion, which needs the publisher examined."
+      note: "Sold by the chapter on the shop's 話・連載 store. There are no volumes and no print edition, and the only date the shop states is 更新, the day the latest chapter went up, which is the most recent publication rather than the first."
+    volumes:
+  - shop_id: "639868"
+    url: "https://bookwalker.jp/series/639868/"
+    id_kind: "series"
+    store: "話・連載"
+    series_read: true
+    pages_read: 1
+    volumes_stated: null
+    volumes_found: 0
+    chapters: 1
+    last_updated: null
+    completed: "completed"
+    dates_stated: 0
+    isbns_stated: 0
+    imprint: "カドカワデジタルコミックス"
+    publisher: "KADOKAWA"
+    authors: ["達磨"]
+    shop_genre: "# 男性向け # 百合 # 恋愛 # 酒 # 青年マンガ"
+    listed_on: "2026-12-03"
+    first_publication:
+      date: null
+      date_basis: "chapter-serial"
+      venue: "KADOKAWA"
+      venue_type: "chapter-serial-imprint"
+      venue_volume: null
+      country: "JP"
+      country_basis: "Japanese-language edition from a Japanese publisher on the shop's Japanese store. Not a check against §6's localisation exclusion, which needs the publisher examined."
+      note: "Sold by the chapter on the shop's 話・連載 store. There are no volumes and no print edition, and the only date the shop states is 更新, the day the latest chapter went up, which is the most recent publication rather than the first."
+    volumes:
+  - shop_id: "639869"
+    url: "https://bookwalker.jp/series/639869/"
+    id_kind: "series"
+    store: "話・連載"
+    series_read: true
+    pages_read: 1
+    volumes_stated: null
+    volumes_found: 0
+    chapters: 1
+    last_updated: null
+    completed: "completed"
+    dates_stated: 0
+    isbns_stated: 0
+    imprint: "カドカワデジタルコミックス"
+    publisher: "KADOKAWA"
+    authors: ["あまね"]
+    shop_genre: "# 男性向け # 百合 # 恋愛 # 酒 # 青年マンガ"
+    listed_on: "2026-12-03"
+    first_publication:
+      date: null
+      date_basis: "chapter-serial"
+      venue: "KADOKAWA"
+      venue_type: "chapter-serial-imprint"
+      venue_volume: null
+      country: "JP"
+      country_basis: "Japanese-language edition from a Japanese publisher on the shop's Japanese store. Not a check against §6's localisation exclusion, which needs the publisher examined."
+      note: "Sold by the chapter on the shop's 話・連載 store. There are no volumes and no print edition, and the only date the shop states is 更新, the day the latest chapter went up, which is the most recent publication rather than the first."
+    volumes:
   - shop_id: "63d3a805-d443-49a3-9bae-993cf7cf003b"
     url: "https://bookwalker.jp/de63d3a805-d443-49a3-9bae-993cf7cf003b/"
     id_kind: "detail"
@@ -110929,6 +111124,34 @@ works:
         delivered: "2026-06-18"
         printed: null
         isbn: null
+  - shop_id: "640515"
+    url: "https://bookwalker.jp/series/640515/"
+    id_kind: "series"
+    store: "話・連載"
+    series_read: true
+    pages_read: 1
+    volumes_stated: null
+    volumes_found: 0
+    chapters: 2
+    last_updated: null
+    completed: "completed"
+    dates_stated: 0
+    isbns_stated: 0
+    imprint: "コミックライド"
+    publisher: "マイクロマガジン社"
+    authors: ["ミルクセーキ", "くまのみそふと"]
+    shop_genre: "# 青年マンガ # 男性向け # 百合 # 異世界系作品 # 触手 # ゲーム # ファンタジー # 勇者"
+    listed_on: "2026-12-03"
+    first_publication:
+      date: null
+      date_basis: "chapter-serial"
+      venue: "マイクロマガジン社"
+      venue_type: "chapter-serial-imprint"
+      venue_volume: null
+      country: "JP"
+      country_basis: "Japanese-language edition from a Japanese publisher on the shop's Japanese store. Not a check against §6's localisation exclusion, which needs the publisher examined."
+      note: "Sold by the chapter on the shop's 話・連載 store. There are no volumes and no print edition, and the only date the shop states is 更新, the day the latest chapter went up, which is the most recent publication rather than the first."
+    volumes:
   - shop_id: "640f54a8-0664-4c88-8643-7379f85af56d"
     url: "https://bookwalker.jp/de640f54a8-0664-4c88-8643-7379f85af56d/"
     id_kind: "detail"

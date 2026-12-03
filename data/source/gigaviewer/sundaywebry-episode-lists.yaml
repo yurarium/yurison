@@ -4,7 +4,7 @@
 source: gigaviewer
 platform: sundaywebry
 platform_name: "サンデーうぇぶり"
-retrieved: "2026-12-03"
+retrieved: "2026-12-04"
 record_type: web_work_chapters
 identification_mode: known-works
 date_basis: stated
@@ -716,7 +716,7 @@ works:
   - work_title: "てくのぱにっくゆにばーす"
     series_id: "2551460909679434702"
     url: "https://www.sunday-webry.com/atom/series/2551460909679434702"
-    chapter_count: 54
+    chapter_count: 55
     chapters:
       - title: "第１話 この狭い宇宙をはみ出たもの"
         updated: "2025-10-10"
@@ -884,6 +884,7 @@ works:
       - title: "第１７話 真夏の怪"
         updated: "2026-11-06"
         url: "https://www.sunday-webry.com/episode/12207421984476416025"
+        withdrawn: true
       - title: "ショートショート 阿久津君の怖い話"
         updated: "2026-11-13"
         url: "https://www.sunday-webry.com/episode/12207421984508897408"
@@ -893,6 +894,9 @@ works:
       - title: "ショートショート 知られざるセミの生態"
         updated: "2026-11-27"
         url: "https://www.sunday-webry.com/episode/12207421984575086146"
+      - title: "第１８話 魔法少女も楽じゃない"
+        updated: "2026-12-04"
+        url: "https://www.sunday-webry.com/episode/12207421984606195096"
   - work_title: "ダンジョン・リリィ"
     series_id: "2551460909740175978"
     url: "https://www.sunday-webry.com/atom/series/2551460909740175978"

@@ -10,7 +10,7 @@ source: gigaviewer
 platform: sundaywebry
 platform_name: "サンデーうぇぶり"
 publisher: "小学館"
-retrieved: 2026-12-03
+retrieved: 2026-12-04
 record_type: web_work_chapters
 identification_mode: platform-genre
 series_resolved: 71
@@ -188,6 +188,12 @@ works:
     url: "https://www.sunday-webry.com/atom/series/2551460909679434702"
     chapter_count: 48
     chapters:
+      - title: "第１８話 魔法少女も楽じゃない"
+        updated: 2026-12-04
+        author: "伏見ダイキ"
+        url: "https://www.sunday-webry.com/episode/12207421984606195096"
+        free_from: 2026-12-03
+        access_modes: ["free"]
       - title: "ショートショート 知られざるセミの生態"
         updated: 2026-11-27
         author: "伏見ダイキ"
@@ -205,12 +211,6 @@ works:
         author: "伏見ダイキ"
         url: "https://www.sunday-webry.com/episode/12207421984508897408"
         free_from: 2026-11-12
-        access_modes: ["free"]
-      - title: "第１７話 真夏の怪"
-        updated: 2026-11-06
-        author: "伏見ダイキ"
-        url: "https://www.sunday-webry.com/episode/12207421984476416025"
-        free_from: 2026-11-05
         access_modes: ["free"]
       - title: "ショートショート 画期的な収納術"
         updated: 2026-10-30

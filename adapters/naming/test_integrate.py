@@ -87,6 +87,86 @@ def main(s):
          "answers are read from the text when the structured output is absent")
     s.eq(ni.answers_of({"structured_output": {"names": [{"key": "y"}]}, "result": "{}"}),
          [{"key": "y"}], "and from the structured output when it is there")
+    words(s)
+
+
+RNOTE = "The first chapter writes the title 青葉と花音, two names joined by と."
+KANA_TEXT = TEXT.replace("authors:\n", """  "あめとむち":
+    en: "The Carrot and the Stick"
+    basis: translated
+    source: yurarium
+    source_kind: derived
+    reviewed: '2026-10-01'
+    note: >-
+      An idiom.
+
+authors:
+""")
+
+
+def words(s):
+    """Where a kana title's words fall: the title's own kana with the job's spaces, or nothing."""
+    ok = {"reading": "アオバ ト カノン", "reading_note": RNOTE}
+    s.eq(ni.division("アオバとカノン", ok)[0]["reading"], "アオバ ト カノン",
+         "a division of the title's own kana is taken")
+    s.check(ni.division("アオバとカノン", {**ok, "reading": "アオバ ト カノソ"})[1],
+            "a reading with a kana changed is refused")
+    s.check(ni.division("ふたりはこんな", {**ok, "reading": "フタリ ワ コンナ"})[1],
+            "は read as ワ is not the title's own kana, so it is refused")
+    whole = ni.division("ぐがぐもぐるてん", {"reading": "グガグモグルテン",
+                                            "reading_note": "A coinage with no word in it."})[0]
+    s.eq((whole["reading"], "reading_boundary" in whole), ("グガグモグルテン", False),
+         "a title the job says is one word is written whole, a decision with nothing divided")
+    s.check(ni.division("アオバとカノン", {**ok, "reading": "アオバトカノソ"})[1],
+            "and a whole reading with a kana changed is refused like a divided one")
+    s.check(ni.division("アオバとカノン", {**ok, "reading_note": "ok"})[1],
+            "a division with no argument is refused")
+
+    named = {"key": "アオバとカノン", "en": "Aoba and Kanon", "basis": "translated",
+             "source_kind": "derived", "note": "Two given names joined by と, the ordinary and.",
+             **ok}
+    text, written, _ = ni.integrate(TEXT, [named], {"アオバとカノン"}, "2026-12-03")
+    e = yaml.safe_load(text)["titles"]["アオバとカノン"]
+    s.eq((e["en"], e["reading"], e["reading_basis"], e["reading_boundary"]),
+         ("Aoba and Kanon", "アオバ ト カノン", "surface", ni.DIVIDED_BY),
+         "a new name is written with its words, the kana the title's own")
+
+    only = [{"key": "あめとむち", "reading": "アメ ト ムチ", "reading_note": "飴と鞭, two nouns joined by と."},
+            {"key": "すきなひと", "reading": "スキナ ヒト", "reading_note": "好きな人, the adjective and its noun."},
+            {"key": "ぬるめた", "skip": "one coined word"}]
+    asked = {"あめとむち", "すきなひと", "ぬるめた"}
+    text, written, refused = ni.integrate(KANA_TEXT, only, asked, "2026-12-03", divide_only=asked)
+    doc = yaml.safe_load(text)["titles"]
+    s.eq(written, ["あめとむち", "すきなひと"], "a named title's words are written")
+    s.eq((doc["あめとむち"]["en"], doc["あめとむち"]["reading"]),
+         ("The Carrot and the Stick", "アメ ト ムチ"),
+         "into its existing entry, beside the name it already had")
+    s.eq(doc["すきなひと"]["reading"], "スキナ ヒト", "and as an entry of its own where it had none")
+    s.check(dict(refused)["ぬるめた"].startswith("declined"), "a title left whole is reported")
+    s.check(not ni.curate.problems("titles", "すきなひと", doc["すきなひと"]),
+            "and what is written passes the check a person's entry passes")
+    again = ni.integrate(text, only[:1], asked, "2026-12-03", divide_only=asked)
+    s.eq(dict(again[2]).get("あめとむち"), "its entry already states a reading",
+         "a reading already stated is not written twice")
+    twice = ni.integrate(KANA_TEXT, [only[1], only[1]], asked, "2026-12-03", divide_only=asked)
+    s.eq((twice[1], dict(twice[2]).get("すきなひと")), (["すきなひと"], "answered twice"),
+         "a key answered twice in one run is written once")
+    refuted = KANA_TEXT.replace("authors:\n", """  "すきなひと":
+    reading_refuted: >-
+      Nothing states how this is read.
+    source: yurarium
+    source_kind: derived
+    reviewed: '2026-10-01'
+
+authors:
+""")
+    got = ni.integrate(refuted, [only[1]], asked, "2026-12-03", divide_only=asked)
+    s.check(not got[1] and "refutation" in dict(got[2])["すきなひと"],
+            "a reading added to a held entry is checked as the whole entry, so a refuted one is refused")
+    odd = KANA_TEXT.replace('  "あめとむち":', '  "あめとむち":  # a comment')
+    got = ni.integrate(odd, [only[0]], asked, "2026-12-03", divide_only=asked)
+    s.eq(dict(got[2])["あめとむち"], "its entry is not written in a form this can find",
+         "an entry it cannot find is reported as that, not as already holding a reading")
 
 
 if __name__ == "__main__":

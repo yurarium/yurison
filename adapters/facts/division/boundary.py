@@ -651,6 +651,85 @@ def fill_store(path=None):
     return added, refusals
 
 
+# WHERE A KANA TITLE DIVIDES, and why titles needed a pass of their own. Pass 1 takes a kana title
+# as its own reading, which is right about the sounds and says nothing about the words: アオバとカノン
+# was stored アオバトカノン and romanised `Aobatokanon`, and so were 372 of 667 kana titles. A
+# reading another source states is no help, because `surface` outranks it and `same_reading` calls
+# the two one reading, so the space a catalogue wrote never reached the record. The national
+# media-arts catalogue states a yomi for every book it records and writes it divided (トラ ニ
+# ツバサ), and the build already holds those records, so this is a re-parse and costs no request.
+#
+# ONLY THE OFFSETS ARE TAKEN, by `carry`, for the reason `openbd_reading.boundary_entries` gives: the
+# kana are the title's own and a catalogue's filing kana may differ from them in a voiced mark.
+TITLES = STORE.parent / "titles.yaml"
+
+#: Why a title the catalogue may divide was left as it is.
+RULED = "a reviewer ruled on the reading"
+
+#: The label a division carried from the catalogue's yomi is filed under, with the record it came
+#: from, as the National Diet Library's author heading is.
+CATALOGUE_YOMI = "the media-arts database's yomi on record {}"
+
+
+def catalogue_donors(records):
+    """`{title: [(yomi, label)]}` from `(title, yomi, record id)` for the catalogue's own records.
+
+    A record with no yomi, or one whose yomi states no division, donates nothing; `settle` would
+    count it as a donor that failed to correspond, which is a different answer from having none.
+    """
+    out = {}
+    for title, yomi, rid in records:
+        if title and yomi and cuts(yomi):
+            out.setdefault(title, []).append((yomi, CATALOGUE_YOMI.format(rid)))
+    return out
+
+
+def fill_titles(names, donors):
+    """Carry the catalogue's division onto every kana title it records. `(added, refusals)`.
+
+    A title whose reading already divides is not asked, so a second run costs nothing, and two
+    records of one title dividing it differently leave it whole, which is `settle`'s answer.
+    """
+    import collections
+    added, refusals = {}, collections.Counter()
+    for key, rec in names.items():
+        if not wants_boundary(key, rec):
+            continue
+        # A READING SOMEBODY RULED ON IS THEIRS. ゆあとさき is kept whole on purpose, because it
+        # reads as two names or as あとさき and nothing settles which; a catalogue's space would
+        # overrule a judgement it knows nothing about.
+        if rec.get("reading_reviewed"):
+            refusals[RULED] += 1
+            continue
+        got, why = settle(key, donors.get(key))
+        if not got:
+            refusals[why] += 1
+            continue
+        rec["reading"] = got
+        rec["reading_boundary"] = ", ".join(sorted(why))
+        # A national catalogue is no donor a reader is owed a mark for.
+        rec.pop("reading_boundary_basis", None)
+        rec.pop("furigana_spans", None)
+        added[key] = got
+    return added, refusals
+
+
+def fill_titles_store(donors, path=None):
+    """`fill_titles` against the title store on disk, written through `names/store` as `fill_store` is."""
+    import yaml
+    path = pathlib.Path(path or TITLES)
+    if not path.exists():
+        return {}, {}
+    doc = yaml.safe_load(path.read_text()) or {}
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+    from names import store as _namestore
+    _before = _namestore.snapshot(doc)
+    added, refusals = fill_titles(doc.get("names") or {}, donors)
+    if added:
+        _namestore.write_back(path, doc, _before)
+    return added, refusals
+
+
 def main(argv=None):
     import argparse
 

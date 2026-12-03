@@ -281,12 +281,36 @@ def kana_names_with_no_stated_division(ctx):
     is somebody's whole rendering. Eight letters is where a Japanese personal name written in one
     piece stops being plausible, and it is the threshold the fault was reported at.
     """
+    return _glued_kana(ctx, "authors")
+
+
+def _glued_kana(ctx, section):
+    """Kana names in `section` whose shipped romanisation is one word of eight letters or more.
+
+    ONE RULE FOR BOTH COUNTS, so the threshold an author is held to and the one a title is held to
+    cannot drift apart.
+    """
     n = 0
-    for k, v in ((ctx["names_shipped"] or {}).get("authors") or {}).items():
+    for k, v in ((ctx["names_shipped"] or {}).get(section) or {}).items():
         p = (v.get("romaji") or {}).get("plain") or ""
         if len(p) >= 8 and " " not in p and KANA_SURFACE.match(k or ""):
             n += 1
     return n
+
+
+def kana_titles_with_no_stated_division(ctx):
+    """Kana titles whose romanisation ships as one unbroken word of eight letters or more.
+
+    THE SAME DEFICIT AS `kana_names_with_no_stated_division`, ONE KIND OVER. Pass 1 takes a kana
+    title as its own reading and states no word in it, so アオバとカノン shipped as `Aobatokanon`.
+    `boundary.fill_titles` divides the ones the media-arts catalogue records; a title only a web
+    platform carries has no catalogue entry and stays in this count until the naming job states
+    its words. A title somebody has ruled is one word, such as ゆあとさき, stays in it as well,
+    which is why it is an arrival and never reaches zero.
+
+    Measured on the shipped map, as the author count is, so it owes the fix nothing (§14b).
+    """
+    return _glued_kana(ctx, "titles")
 
 
 def author_names_romanised_as_one_word(ctx):

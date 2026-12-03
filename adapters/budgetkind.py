@@ -36,6 +36,7 @@ ARRIVAL = frozenset({
     "divisions resting on a community database",
     "imprint strings that reach no line",
     "kana names with no stated division",
+    "kana titles with no stated division",
     "macron boundaries nobody has ruled on",
     "nicovideo works with no rights",
     "publisher readings nobody has settled",

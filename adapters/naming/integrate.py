@@ -23,6 +23,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from names import curate                                                # noqa: E402
+from facts import division as _division                                 # noqa: E402
 
 #: The bases the job may answer on, each with the source kinds curate lets stand behind it.
 #: `stated` is left out: it is a reading of the record, never a finding of research.
@@ -78,6 +79,75 @@ def entry(answer, today):
     return e, None
 
 
+#: Where a division the job answered came from, in the field a check reads.
+DIVIDED_BY = "a reviewer's reading of the title's words, argued in reading_note"
+READING_NOTE_MIN = 20
+READING_KEYS = ("reading", "reading_basis", "reading_source_kind", "reading_boundary")
+
+
+def division(key, answer):
+    """`(fields, None)` carrying the job's word division onto the title's own kana, else `(None, why)`.
+
+    THE KANA ARE THE TITLE'S AND ONLY THE SPACES ARE THE JOB'S, so the answer is taken through
+    `carry`, the test the catalogue's yomi passes: the same kana in the same order, with spaces. An
+    answer that changes a kana or reads は as ワ is not written.
+
+    A TITLE THE JOB SAYS IS ONE WORD IS WRITTEN WHOLE, with its argument, and that is a decision:
+    the entry then states a reading, so `items.to_divide` does not ask about it again.
+    """
+    said = (answer.get("reading") or "").strip()
+    note = " ".join((answer.get("reading_note") or "").replace("\u2014", ", ").split())
+    if len(note) < READING_NOTE_MIN:
+        return None, "the reading_note does not say where the words fall"
+    if said and " " not in said and said == _division.flat(key):
+        return {"reading": said, "reading_basis": "surface", "reading_source_kind": "derived",
+                "reading_note": note}, None
+    got = _division.carry(key, said)
+    if not got:
+        return None, "the reading is not the title's own kana with spaces between its words"
+    return {"reading": got, "reading_basis": "surface", "reading_source_kind": "derived",
+            "reading_boundary": DIVIDED_BY, "reading_note": note}, None
+
+
+def reading_lines(e):
+    """The reading fields of an entry, as the file writes them."""
+    L = [f"    {k}: {e[k]}" for k in READING_KEYS if e.get(k)]
+    if e.get("reading_note"):
+        L.append("    reading_note: >-")
+        L += textwrap.wrap(e["reading_note"], WIDTH, initial_indent="      ",
+                           subsequent_indent="      ", break_long_words=False,
+                           break_on_hyphens=False)
+    return L
+
+
+def add_reading(text, key, fields):
+    """`(text with fields added to the end of key's entry under titles:, None)`, or `(None, why)`.
+
+    THE NEW ENTRY IS CHECKED AS A WHOLE, because a reading is a claim beside whatever the entry
+    already says: an entry carrying `reading_refuted` refuses one, and an entry `curate.py --apply`
+    refuses would refuse the night's names with it.
+    """
+    import re
+    lines = text.split("\n")
+    heads = {f"  {json.dumps(key, ensure_ascii=False)}:", f"  {key}:", f"  '{key}':"}
+    end_titles = next((i for i, ln in enumerate(lines) if ln == "authors:"), len(lines))
+    start = next((i for i, ln in enumerate(lines[:end_titles]) if ln.rstrip() in heads), None)
+    if start is None:
+        return None, "its entry is not written in a form this can find"
+    stop = next((i for i in range(start + 1, end_titles)
+                 if re.match(r"^ {0,2}\S", lines[i])), end_titles)
+    if any(re.match(r"^    reading:", ln) for ln in lines[start:stop]):
+        return None, "its entry already states a reading"
+    while stop > start + 1 and not lines[stop - 1].strip():
+        stop -= 1
+    out = "\n".join(lines[:stop] + reading_lines(fields) + lines[stop:])
+    e = ((yaml.safe_load(out) or {}).get("titles") or {}).get(key) or {}
+    bad = curate.problems("titles", key, e)
+    if bad:
+        return None, "; ".join(bad)
+    return out, None
+
+
 def render(key, e):
     """One entry as the file writes entries: free text quoted, vocabulary bare, notes folded at
     the width the rest of the file keeps."""
@@ -92,6 +162,7 @@ def render(key, e):
             L.append(f"    {k}: >-")
             L += textwrap.wrap(e[k], WIDTH, initial_indent="      ", subsequent_indent="      ",
                                break_long_words=False, break_on_hyphens=False)
+    L += reading_lines(e)
     return "\n".join(L) + "\n"
 
 
@@ -116,14 +187,47 @@ def answers_of(result, field="names"):
     return (got or {}).get(field) or []
 
 
-def integrate(text, answers, asked, today):
-    """`(new text, written keys, [(key, reason)])` for one run's answers."""
+def integrate(text, answers, asked, today, divide_only=()):
+    """`(new text, written keys, [(key, reason)])` for one run's answers.
+
+    `divide_only` are the keys asked only where their words fall: a title already named, whose
+    answer adds a reading to its entry, or makes an entry holding only the reading.
+    """
     held = set(((yaml.safe_load(text) or {}).get("titles") or {}))
     blocks, written, refused, seen = [], [], [], set()
     for a in answers:
         key = a.get("key")
         if key not in asked:
             refused.append((key, "not a title it was asked about"))
+            continue
+        if key in divide_only:
+            if key in seen:
+                refused.append((key, "answered twice"))
+                continue
+            if a.get("skip") or not a.get("reading"):
+                refused.append((key, f"declined: {a.get('skip') or 'states no reading'}"))
+                continue
+            fields, why = division(key, a)
+            if why:
+                refused.append((key, why))
+                continue
+            if key in held:
+                got, why = add_reading(text, key, fields)
+                if why:
+                    refused.append((key, why))
+                    continue
+                text = got
+            else:
+                e = dict(fields, source=curate.OURS, source_kind="derived", reviewed=today)
+                bad = curate.problems("titles", key, e)
+                if bad:
+                    refused.append((key, "; ".join(bad)))
+                    continue
+                blocks.append(f"  {json.dumps(key, ensure_ascii=False)}:\n"
+                              f"    source: {curate.OURS}\n    source_kind: derived\n"
+                              f"    reviewed: '{today}'\n" + "\n".join(reading_lines(e)) + "\n")
+            seen.add(key)
+            written.append(key)
             continue
         if key in held or key in seen:
             refused.append((key, "already named"))
@@ -132,6 +236,14 @@ def integrate(text, answers, asked, today):
         if why:
             refused.append((key, why))
             continue
+        # THE WORDS, ASKED BESIDE THE NAME. A division that fails is reported and the name is
+        # still written: one is no reason to lose the other.
+        if a.get("reading"):
+            fields, rwhy = division(key, a)
+            if rwhy:
+                refused.append((key, f"name written, reading not: {rwhy}"))
+            else:
+                e.update(fields)
         bad = curate.problems("titles", key, e)
         if bad:
             refused.append((key, "; ".join(bad)))
@@ -152,10 +264,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     result = json.loads(pathlib.Path(a.answers).read_text(encoding="utf-8") or "{}")
-    asked = {i["key"] for i in json.loads(pathlib.Path(a.items).read_text(encoding="utf-8"))}
+    items = json.loads(pathlib.Path(a.items).read_text(encoding="utf-8"))
+    asked = {i["key"] for i in items}
     path = pathlib.Path(a.curated)
     text, written, refused = integrate(path.read_text(encoding="utf-8"), answers_of(result), asked,
-                                       datetime.date.today().isoformat())
+                                       datetime.date.today().isoformat(),
+                                       divide_only={i["key"] for i in items if i.get("named_as")})
     if written:
         path.write_text(text, encoding="utf-8")
     print(f"{len(written)} name(s) written, {len(refused)} not")

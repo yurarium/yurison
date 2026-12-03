@@ -26,6 +26,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import population                                                       # noqa: E402
+from facts import division                                              # noqa: E402
 
 CURATED = pathlib.Path("data/names/curated.yaml")
 #: How much of a title two must share before one is offered as the other's relative.
@@ -33,9 +34,16 @@ SHARED = 5
 
 
 def untitled(series, decided):
-    """Series rows showing a romanisation that nobody has decided, newest first."""
+    """Series rows showing a romanisation that nobody has decided, newest first.
+
+    A KANA TITLE CARRIES NO BASIS AT ALL, and it shows a romanisation as surely as one on `romaji`
+    does. Pass 1 settles its reading and leaves the English open on purpose, so the job is the
+    only thing that will answer it, and asking for `romaji` alone kept アオバとカノン, shown as
+    `Aobatokanon`, out of every batch.
+    """
     out = [r for r in series
-           if (r.get("work_en") or {}).get("basis") == "romaji" and r.get("work") not in decided]
+           if (r.get("work_en") or {}).get("basis") in ("romaji", None)
+           and not (r.get("work_en") or {}).get("en") and r.get("work") not in decided]
     return sorted(out, key=lambda r: (str(r.get("latest") or ""), str(r.get("work"))), reverse=True)
 
 
@@ -56,6 +64,40 @@ def related(title, named, limit=3, kin=()):
     return [{"ja": k, "en": named[k].get("en")} for k in out if (named[k] or {}).get("en")][:limit]
 
 
+def undivided(row):
+    """The undivided kana reading of a kana title whose words nothing has stated, else None.
+
+    A KANA TITLE IS ITS OWN READING AND STATES NO WORD IN IT, so アオバとカノン romanised as
+    `Aobatokanon`. The media-arts catalogue's yomi divides the ones it records (`boundary.fill_titles`);
+    a digital-only book or a web serial has no record there, and the job reading the work is what is
+    left to say where its words fall.
+    """
+    we = row.get("work_en") or {}
+    rec = {"reading": we.get("reading")}
+    return rec["reading"] if row.get("work") and division.wants_boundary(row["work"], rec) else None
+
+
+def to_divide(series, limit, named=None):
+    """Items asking only where a named kana title's words fall, newest first.
+
+    A TITLE WHOSE CURATED ENTRY STATES A READING IS DECIDED, and asking it again cannot change the
+    answer. ゆあとさき is kept whole on purpose, and a title the job has said is one word is
+    written whole by `integrate`; without this, both would come back every night and hold the
+    front of the queue.
+    """
+    named = named or {}
+    rows = [r for r in series if (r.get("work_en") or {}).get("en") and undivided(r)
+            and not (named.get(r.get("work")) or {}).get("reading")]
+    rows.sort(key=lambda r: (str(r.get("latest") or ""), str(r.get("work"))), reverse=True)
+    out = []
+    for r in rows[:limit]:
+        it = item(r, {})
+        it.pop("related", None)
+        it["named_as"] = r["work_en"]["en"]
+        out.append(it)
+    return out
+
+
 def item(row, named, kin=()):
     """One title as the job sees it; `kin` is the other titles by its creator."""
     sources = row.get("sources") or []
@@ -68,9 +110,12 @@ def item(row, named, kin=()):
         u = p.get("shop_url")
         if u and u not in pages:
             pages.append(u)
-    return {"key": row.get("work"), "author": row.get("author") or "",
-            "platforms": sorted({str(s.get("platform")) for s in sources if s.get("platform")}),
-            "pages": pages[:4], "related": related(row.get("work"), named, kin=kin)}
+    out = {"key": row.get("work"), "author": row.get("author") or "",
+           "platforms": sorted({str(s.get("platform")) for s in sources if s.get("platform")}),
+           "pages": pages[:4], "related": related(row.get("work"), named, kin=kin)}
+    if undivided(row):
+        out["reading"] = undivided(row)
+    return out
 
 
 def volume_items(series, records, named, limit):
@@ -111,6 +156,8 @@ def volume_items(series, records, named, limit):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--limit", type=int, default=12)
+    ap.add_argument("--divide", type=int, default=12,
+                    help="named kana titles asked only where their words fall")
     ap.add_argument("--out", default="data/build/naming-items.json")
     a = ap.parse_args(argv)
 
@@ -126,6 +173,9 @@ def main(argv=None):
     # every page that lists it; a volume's subtitle is on its work's page alone.
     if len(items) < a.limit:
         items += volume_items(series, population.records(None), named, a.limit - len(items))
+    # AND THE WORDS OF TITLES ALREADY NAMED, which is a short question about a title the job need
+    # not name, so it has an allowance of its own rather than a share of the names'.
+    items += to_divide(series, a.divide, named)
     pathlib.Path(a.out).write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(items)} title(s) to name -> {a.out}")
     if os.environ.get("GITHUB_OUTPUT"):

@@ -134,6 +134,25 @@ def counts(diff_text):
     return inducted, named
 
 
+def named_and_divided(diff_text):
+    """`(named, divided)`: curated keys added with an English name, and readings added.
+
+    A KEY IS NOT A NAME. Since the job also states where a kana title's words fall, an answer can
+    add an entry holding only a reading, or add a reading to an entry it already had, so counting
+    added keys as names reported a night of twelve divisions as twelve names and the divisions as
+    nothing.
+    """
+    named, block = 0, None
+    for line in diff_text.splitlines():
+        if re.match(r'^\+  "[^"]+":$', line):
+            block = "key"
+        elif block == "key" and re.match(r"^\+    en: ", line):
+            named, block = named + 1, "named"
+        elif not line.startswith("+    ") and not line.startswith("+      "):
+            block = None
+    return named, len(re.findall(r"^\+    reading: ", diff_text, re.M))
+
+
 def record(result, run, model, outcome, diff_text, today=None, job="names"):
     """The ledger line for one session, from Claude Code's folded result.
 
@@ -143,7 +162,8 @@ def record(result, run, model, outcome, diff_text, today=None, job="names"):
     """
     u = result.get("usage") or {}
     inducted, added = counts(diff_text)
-    named, reviewed = (added, 0) if job == "names" else (0, added)
+    named, divided = named_and_divided(diff_text) if job == "names" else (0, 0)
+    reviewed = 0 if job == "names" else added
     return {"date": today or datetime.date.today().isoformat(), "run": str(run), "job": job,
             "model": model, "outcome": outcome, "turns": result.get("num_turns"),
             "input_tokens": (u.get("input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0)
@@ -156,7 +176,7 @@ def record(result, run, model, outcome, diff_text, today=None, job="names"):
             "cache_read_tokens": u.get("cache_read_input_tokens") or 0,
             "cache_write_tokens": u.get("cache_creation_input_tokens") or 0,
             "duration_ms": result.get("duration_ms"), "inducted": inducted, "named": named,
-            "reviewed": reviewed, "error": bool(result.get("is_error"))}
+            "divided": divided, "reviewed": reviewed, "error": bool(result.get("is_error"))}
 
 
 def main(argv=None):

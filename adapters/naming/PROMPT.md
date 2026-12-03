@@ -42,6 +42,19 @@ A title written in katakana English is `translated`, spelled as the English it b
 own rendering and `translation_note`, one sentence on what it rests on. A contest badge
 such as `/25年1月期JUMP新世界漫画賞` or `(第96回新人コミック大賞・佳作)` is dropped from the English.
 
+## Where a kana title's words fall
+
+A title written only in kana arrives with `reading`, its kana in katakana with no spaces. Return
+`reading` with a space between each word and the next, particles as words of their own, and
+nothing else changed: the same kana in the same order, は still ハ. アオバトカノン is アオバ ト
+カノン. Add `reading_note`, one or two sentences on what shows where the words fall, such as the
+title written in kanji on a chapter or a book, or the words themselves. A title that is one word,
+or a coinage with no words in it, is returned with `reading` exactly as it arrived and a
+`reading_note` saying so. Leave `reading` out only when you could not read about the title.
+
+A title with `named_as` already has its English; answer only `key`, `reading` and
+`reading_note` for it, or `skip`.
+
 ## The note
 
 Every entry has a `note` of two to four plain sentences saying what the title means and why you

@@ -17,6 +17,8 @@
           "translation_note": {"type": "string"},
           "translation_refused": {"type": "string"},
           "note": {"type": "string"},
+          "reading": {"type": "string"},
+          "reading_note": {"type": "string"},
           "skip": {"type": "string"}
         },
         "required": ["key"]

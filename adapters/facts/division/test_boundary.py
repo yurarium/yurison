@@ -197,6 +197,7 @@ def main(s):
          "a record that already names its donor is left alone, so a second run costs nothing")
 
     marked_donors(s)
+    titles(s)
 
 
 def marked_donors(s):
@@ -308,6 +309,64 @@ def marked_donors(s):
     s.eq(b.respace("アイウエオ", [2]), "アイ ウエオ", "no separator named means a space")
     s.eq(b.respace("アイウエオ", [2], {2: "・"}), "アイ・ウエオ",
          "and a named one is used at its own offset")
+
+
+def titles(s):
+    """A kana title takes the catalogue's division onto its own kana, and nothing else does."""
+    donors = b.catalogue_donors([
+        ("トラにツバサ", "トラ ニ ツバサ", "C1"),
+        ("ふたりはこんな", "フタリ ワ コンナ", "C2"),
+        ("リリィシステム", "LILY SYSTEM", "C3"),
+        ("まだわれず", "マダワレズ", "C4"),
+        ("ふたつ", "フタ ツ", "C5"), ("ふたつ", "フ タツ", "C6"),
+    ])
+    s.eq(set(donors), {"トラにツバサ", "ふたつ", "ふたりはこんな", "リリィシステム"},
+         "a yomi stating no division donates nothing")
+    names = {"トラにツバサ": {"reading": "トラニツバサ", "furigana_spans": [["x", None]]},
+             "ふたりはこんな": {"reading": "フタリハコンナ"},
+             "リリィシステム": {"reading": "リリィシステム"},
+             "ふたつ": {"reading": "フタツ"},
+             "もうわかれた": {"reading": "モウ ワカレタ"},
+             "アオバとカノン": {"reading": "アオバトカノン"}}
+    added, refusals = b.fill_titles(names, donors)
+    s.eq(added, {"トラにツバサ": "トラ ニ ツバサ"}, "the title the catalogue divides is divided")
+    s.eq(names["トラにツバサ"].get("reading_boundary"),
+         "the media-arts database's yomi on record C1", "and names the record it came from")
+    s.eq(names["トラにツバサ"].get("furigana_spans"), None,
+         "and drops spans cut from the undivided reading")
+    s.eq(names["ふたりはこんな"]["reading"], "フタリハコンナ",
+         "a yomi reading は as ワ is not our kana, so the title stays whole")
+    s.eq(names["リリィシステム"]["reading"], "リリィシステム",
+         "a Latin parallel title in the yomi field is not a reading")
+    s.eq(names["ふたつ"]["reading"], "フタツ", "two records dividing one title differently decide nothing")
+    s.eq(names["アオバとカノン"]["reading"], "アオバトカノン", "a title the catalogue never recorded stays whole")
+    s.eq(refusals[b.NO_DONOR], 1, "and is counted as having no donor")
+    s.eq(b.fill_titles(names, donors)[0], {}, "a second run divides nothing again")
+
+    ruled = {"トラにツバサ": {"reading": "トラニツバサ", "reading_reviewed": "2026-09-02"}}
+    added, refusals = b.fill_titles(ruled, donors)
+    s.eq((added, ruled["トラにツバサ"]["reading"], refusals[b.RULED]), ({}, "トラニツバサ", 1),
+         "a reading a reviewer ruled on is left as ruled, and counted")
+
+    # THE TITLE STORE IS A FILE THAT IS THERE, for the reason the author store's test gives.
+    s.check(b.TITLES.exists(), f"the default title store exists: {b.TITLES}")
+    import tempfile
+    import yaml
+    with tempfile.TemporaryDirectory() as tmp:
+        p = pathlib.Path(tmp) / "titles.yaml"
+        p.write_text(yaml.safe_dump({"names": {
+            "トラにツバサ": {"reading": "トラニツバサ", "reading_basis": "surface"},
+            "あめ": {"reading": "アメ", "reading_basis": "surface"}}}, allow_unicode=True))
+        added, _left = b.fill_titles_store(donors, p)
+        s.eq(added, {"トラにツバサ": "トラ ニ ツバサ"}, "the title store on disk divides")
+        back = yaml.safe_load(p.read_text())["names"]
+        s.eq((back["トラにツバサ"]["reading"], back["あめ"]["reading"]), ("トラ ニ ツバサ", "アメ"),
+             "and the file holds it, the rest untouched")
+        before = p.read_text()
+        s.eq(b.fill_titles_store(donors, p)[0], {}, "a second run divides nothing")
+        s.eq(p.read_text(), before, "and writes nothing")
+        s.eq(b.fill_titles_store(donors, pathlib.Path(tmp) / "gone.yaml"), ({}, {}),
+             "no store is the documented fallback, not an error")
 
 
 if __name__ == "__main__":

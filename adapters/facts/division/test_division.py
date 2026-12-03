@@ -88,6 +88,15 @@ def main(s):
             "and it is published from the entry point")
     s.check("author_names_romanised_as_one_word" in d.CHECKS,
             "as is the glued-romanisation count, which is a missing division seen from the page")
+    shipped = {"titles": {"あおばとかのん": {"romaji": {"plain": "Aobatokanon"}},
+                          "とらにつばさ": {"romaji": {"plain": "Tora ni Tsubasa"}},
+                          "あめ": {"romaji": {"plain": "Ame"}},
+                          "球詠のなかま": {"romaji": {"plain": "Tamayominonakama"}}},
+               "authors": {"いがらしゆみこ": {"romaji": {"plain": "Igarashiyumiko"}}}}
+    s.eq(c.kana_titles_with_no_stated_division({"names_shipped": shipped}), 1,
+         "a kana title shipping as one long word is counted; a divided, short or kanji title is not, "
+         "and an author is the other count's")
+    s.check("kana_titles_with_no_stated_division" in d.CHECKS, "and it is published from the entry point")
 
 
 if __name__ == "__main__":

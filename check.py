@@ -3802,6 +3802,12 @@ def budget_kana_names_with_no_stated_division(ctx):
     return _f.CHECKS["kana_names_with_no_stated_division"](ctx)
 
 
+def budget_kana_titles_with_no_stated_division(ctx):
+    """Defined in `adapters/facts/division/checks.py`, beside the thing it checks."""
+    from facts import division as _f
+    return _f.CHECKS["kana_titles_with_no_stated_division"](ctx)
+
+
 
 
 def budget_claims_whose_evidence_their_basis_does_not_admit(ctx):
@@ -4804,6 +4810,10 @@ BUDGETS_DEF = [
      "coverage deficit and not a fault count: こかむも is printed Kokamumo by its own publisher and "
      "belongs in this number as much as Igarashiyumiko did. It falls only when a source states a "
      "division, which `a division cites its source` is what enforces, and it never reaches zero."),
+    ("kana titles with no stated division", budget_kana_titles_with_no_stated_division,
+     "titles written entirely in kana whose romanisation ships as one unbroken word of eight letters "
+     "or more, because pass 1 takes the kana as the reading and states no word in it. Falls as the "
+     "media-arts catalogue's yomi or another source states the words; a coinage stays in it."),
     ("claims whose evidence their basis does not admit",
      budget_claims_whose_evidence_their_basis_does_not_admit,
      "records whose source kind is not one their basis admits, which is a citation outliving the "

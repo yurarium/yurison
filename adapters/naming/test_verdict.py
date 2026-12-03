@@ -50,6 +50,11 @@ def main(s):
     diff = ('+  - id: w03322\n+    title: "新作"\n+  "新作":\n+    en: "New Work"\n'
             ' context\n+    note: >-\n')
     s.eq(v.counts(diff), (1, 1), "one identifier minted and one name written")
+    words = ('+  "あめとむち":\n+    source: yurarium\n+    reading: アメ ト ムチ\n'
+             '     note: >-\n+    reading: スキナ ヒト\n')
+    s.eq(v.named_and_divided(diff + words), (1, 2),
+         "an entry holding only a reading is a division and not a name, and so is a reading added "
+         "to an entry the file had")
     line = v.record({"num_turns": 14, "duration_ms": 90000, "is_error": False,
                      "usage": {"input_tokens": 1000, "cache_read_input_tokens": 50000,
                                "output_tokens": 3000}},

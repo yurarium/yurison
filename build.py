@@ -8326,6 +8326,15 @@ def main():
             print(f"names           : {len(_cut)} kana name(s) divided from a record we already "
                   f"hold; {sum(_left.values())} left whole")
 
+        # AND WHERE A KANA TITLE DIVIDES, from the yomi the media-arts catalogue states on the
+        # print records this build has already read. See `boundary.fill_titles_store`.
+        _tcut, _tleft = _boundary.fill_titles_store(_boundary.catalogue_donors(
+            ((w.get("title") or {}).get("ja"), (w.get("title") or {}).get("yomi"), w.get("work_id"))
+            for w in works))
+        if _tcut:
+            print(f"names           : {len(_tcut)} kana title(s) divided from the catalogue's yomi; "
+                  f"{sum(_tleft.values())} left whole")
+
         # WHICH TITLES THE ANALYSER WAS ACTUALLY GUESSING AT. Every reading it produces is stamped
         # `verified: false` and the interface draws a `[?]`, and the note stored beside each one
         # says the doubt is about pen names and coinages. 私, 体, 風俗 and 百合 are none of those.

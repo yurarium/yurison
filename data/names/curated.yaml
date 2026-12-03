@@ -903,6 +903,12 @@ titles:
     note: >-
       The parallel title MADB records after ' = ', which ISBD transcribes from the book's
       own title page. The publisher printed this English name; the bibliography copied it.
+    reading: ケイヤク シマイ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words 契約 (contract) and 姉妹 (sisters) fall naturally apart.
 
   "魔女ノ結婚":
     translation: "The Witches' Marriage"
@@ -1221,6 +1227,11 @@ titles:
     note: >-
       The parallel title MADB records after ' = ', which ISBD transcribes from the book's
       own title page. The publisher printed this English name; the bibliography copied it.
+    reading: サタノファニ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_note: >-
+      A single coined word (Satanophany), so there is no word break.
   ふたりはだいたいこんなかんじ:
     translation: "The Two of Us, More or Less"
     translation_note: >-
@@ -1978,6 +1989,12 @@ titles:
     reviewed: '2026-08-03'
     source: yurarium
     source_kind: derived
+    reading: ヒトリミ デス
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      ひとりみ (single person) followed by the copula です.
   ふたりべや:
     basis: translated
     en: 'Futaribeya: A Room for Two'
@@ -2196,6 +2213,12 @@ titles:
     reviewed: '2026-08-03'
     source: yurarium
     source_kind: derived
+    reading: マルボロ スカート
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      Two loanwords, Marlboro and skirt.
   メイド&ロイドはお嬢様のお役に立ちたい!:
     basis: translated
     en: Maid & 'Roid Want to Be of Service to the Young Mistress!
@@ -2683,6 +2706,12 @@ titles:
     note: >-
       となり is 隣 and あなた is 貴方, and writing them in kana is a softness rather than an
       ambiguity: there is nothing else the four of them can mean.
+    reading: アナタ ノ トナリ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are あなた (you), the particle の and となり (next to).
 
   あたし達って付き合ってるよね!?:
     en: "WE ARE DATING, RIGHT!?"
@@ -2868,6 +2897,11 @@ titles:
       plot. The publisher's own spelling says the word is null plus meta. The page is cited and not
       the cover image, because img.comic-fuz.com refuses a direct request and a citation a reader
       cannot open is not one.
+    reading: ヌルメタ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_note: >-
+      A coined single word with no internal word break.
 
   ボイタボイネ:
     translation_refused: >-
@@ -8891,6 +8925,12 @@ titles:
     translation_refused: Our rendering was Schneider Rally, which is the publisher's name in different letters,
       spacing or punctuation rather than a second form. Names the seaplane race the synopsis is built around;
       likely echoes the real early-20th-century Schneider Trophy races, kept as the proper noun it reads as.
+    reading: シュナイダー ラリー
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      Two loanwords, the surname Schneider and rally, which split naturally.
 
   シュガーガール・ドリップ:
     en: Sugar Girl Drip
@@ -10052,6 +10092,12 @@ titles:
       spacing or punctuation rather than a second form. Comicalizes a Seiun Award-winning short story by Iori
       Miyazawa, unrelated to his separately licensed Otherside Picnic despite the shared author; ときとき doubles
       時, time, the way a cutesy streaming-channel name might, kept rather than expanded to "time-time."
+    reading: トキトキ チャンネル
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The name ときとき is followed by the loanword チャンネル (channel).
 
   とうめいなおとうさん:
     en: The Transparent Dad
@@ -10116,6 +10162,12 @@ titles:
     reviewed: '2026-08-05'
     note: >-
       The licensor's own catalogue entry, which states the Japanese title as たゆたうふたり. An English reader meets the work under this name.
+    reading: タユタウ フタリ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The verb たゆたう (to drift) modifies ふたり (two people), so the break falls between them.
 
   たとえとどかぬ糸だとしても:
     en: Even If This Thread Never Reaches
@@ -32639,6 +32691,12 @@ titles:
     reviewed: '2026-08-15'
     note: >-
       Written in kana throughout, which the English cannot show.
+    reading: コイ ノ オワリ ヲ ネガウ トキ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are 恋 の 終わり を 願う 時, with the particles の and を written as separate words.
 
   "ここに住みたい":
     en: "I Want to Live Here"
@@ -34434,6 +34492,12 @@ titles:
       hyphen. That hyphen is the English convention and no romanisation writes it, so this is our
       rendering and not the romanisation again: refused as one until 2026-10-19, it showed as
       Tsurukosan. The Sunday Webry series page gives no English title or synopsis.
+    reading: ツルコ サン
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The name Tsuruko followed by the honorific さん.
   "世界を滅ぼしたい君は麻婆豆腐":
     en: "You Who Want to Destroy the World Are Mapo Tofu"
     basis: translated
@@ -38195,6 +38259,13 @@ titles:
       とりかえばや points to the Heian tale Torikaebaya, in which two siblings swap roles. The MAGCOMI
       page describes a princess and her maid who trade places on the way to an arranged marriage.
       The English keeps the idea of a swap with シアワセ as happy.
+    reading: シアワセ トリカエバヤ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      シアワセ (happiness) is followed by とりかえばや, the name of the old tale Torikaebaya, so the break
+      falls between them.
   "準備号":
     en: "Preparatory Issue"
     basis: translated

@@ -9144,13 +9144,16 @@ names:
     en_source_kind: derived
     note: 'となり is 隣 and あなた is 貴方, and writing them in kana is a softness rather than an ambiguity: there
       is nothing else the four of them can mean.'
-    reading: アナタノトナリ
-    reading_at: '2026-08-02'
+    reading: アナタ ノ トナリ
+    reading_at: '2026-08-03'
     reading_basis: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
     reading_corroborated:
     - mangaupdates
-    reading_pass: 1
-    reading_source: surface
+    reading_note: The words are あなた (you), the particle の and となり (next to).
+    reading_reviewed: '2026-08-03'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   あなたの側にいると私は 社会人百合アンソロジー:
     basis: translated
@@ -15563,14 +15566,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: Written in kana throughout, which the English cannot show.
-    reading: コイノオワリヲネガウトキ
+    reading: コイ ノ オワリ ヲ ネガウ トキ
     reading_at: '2026-08-15'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are 恋 の 終わり を 願う 時, with the particles の and を written as separate words.
+    reading_reviewed: '2026-08-15'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   こういう関係がすごく好き。:
     basis: translated
@@ -19474,11 +19477,13 @@ names:
     en_url: https://sevenseasentertainment.com/series/a-couple-drifting-in-the-wind/
     note: The licensor's own catalogue entry, which states the Japanese title as たゆたうふたり. An English reader
       meets the work under this name.
-    reading: タユタウフタリ
-    reading_at: '2026-08-02'
+    reading: タユタウ フタリ
+    reading_at: '2026-08-05'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The verb たゆたう (to drift) modifies ふたり (two people), so the break falls between them.
+    reading_reviewed: '2026-08-05'
+    reading_source_kind: derived
     verified: true
   たゆたう恋の散り際に:
     basis: translated
@@ -19925,21 +19930,18 @@ names:
     en_reviewed: '2026-10-19'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - つるこさん
-      - null
     note: 'The title is a personal name, Tsuruko, with the polite suffix さん, which English keeps after
       a hyphen. That hyphen is the English convention and no romanisation writes it, so this is our rendering
       and not the romanisation again: refused as one until 2026-10-19, it showed as Tsurukosan. The Sunday
       Webry series page gives no English title or synopsis.'
-    reading: ツルコサン
-    reading_at: '2026-10-17'
+    reading: ツルコ サン
+    reading_at: '2026-10-19'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The name Tsuruko followed by the honorific さん.
+    reading_reviewed: '2026-10-19'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   てあとるりりぃ:
     basis: translated
@@ -20228,11 +20230,13 @@ names:
     en_url: https://cdn.comic-walker.com/integration/cdpf/resources/007121/e97b37ea-a432-4913-bab6-1b3ba9e81a77.jpg
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title. Recorded as printed.
-    reading: トキトキチャンネル
-    reading_at: '2026-08-02'
+    reading: トキトキ チャンネル
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The name ときとき is followed by the loanword チャンネル (channel).
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_refused: Our rendering was Tokitoki Channel, which is the publisher's name in different
       letters, spacing or punctuation rather than a second form. Comicalizes a Seiun Award-winning short
       story by Iori Miyazawa, unrelated to his separately licensed Otherside Picnic despite the shared
@@ -21341,10 +21345,12 @@ names:
       plus meta. The page is cited and not the cover image, because img.comic-fuz.com refuses a direct
       request and a citation a reader cannot open is not one.'
     reading: ヌルメタ
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-08'
     reading_basis: surface
+    reading_note: A coined single word with no internal word break.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-08'
+    reading_source_kind: derived
     translation_note: ぬるい is lukewarm, and the official NullMeta hears the first half as the English null.
       Both readings are in the kana and only one of them survives into the publisher's English.
     verified: true
@@ -22437,11 +22443,14 @@ names:
     en_source_kind: derived
     note: ひとりみ is being unattached rather than being alone, and です makes it an introduction. The protagonist
       is sixty and says it about herself.
-    reading: ヒトリミデス
-    reading_at: '2026-08-02'
+    reading: ヒトリミ デス
+    reading_at: '2026-08-03'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: ひとりみ (single person) followed by the copula です.
+    reading_reviewed: '2026-08-03'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ひなたすたでい。:
     basis: translated
@@ -33139,11 +33148,13 @@ names:
     en_url: https://mediaarts-db.artmuseums.go.jp/id/madb-t-49c666e778b6
     note: The parallel title MADB records after ' = ', which ISBD transcribes from the book's own title
       page. The publisher printed this English name; the bibliography copied it.
-    reading: ケイヤクシマイ
-    reading_at: '2026-08-02'
+    reading: ケイヤク シマイ
+    reading_at: '2026-08-07'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words 契約 (contract) and 姉妹 (sisters) fall naturally apart.
+    reading_reviewed: '2026-08-07'
+    reading_source_kind: derived
     translation_note: 契約姉妹 written in kana. The publisher's English makes contract describe the sisters;
       the Japanese compound says what makes them sisters.
     verified: true
@@ -34022,10 +34033,12 @@ names:
     note: The parallel title MADB records after ' = ', which ISBD transcribes from the book's own title
       page. The publisher printed this English name; the bibliography copied it.
     reading: サタノファニ
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-07'
     reading_basis: surface
+    reading_note: A single coined word (Satanophany), so there is no word break.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-07'
+    reading_source_kind: derived
     translation_note: Our own rendering, kept beside the attested one because EN_ORDER is the reader's
       to set and a reader who moves the work's own English down is asking for exactly this form. It was
       a second entry under the same key until 2026-08-10, one quoted and one bare, so YAML kept whichever
@@ -34548,14 +34561,15 @@ names:
     note: とりかえばや points to the Heian tale Torikaebaya, in which two siblings swap roles. The MAGCOMI page
       describes a princess and her maid who trade places on the way to an arranged marriage. The English
       keeps the idea of a swap with シアワセ as happy.
-    reading: シアワセトリカエバヤ
+    reading: シアワセ トリカエバヤ
     reading_at: '2026-11-10'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: シアワセ (happiness) is followed by とりかえばや, the name of the old tale Torikaebaya, so the
+      break falls between them.
+    reading_reviewed: '2026-11-10'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   シェパーズパース:
     basis: translated
@@ -34937,11 +34951,13 @@ names:
     en_url: https://cdn-public.comici.jp/series/1646812/20251009171704328B246AC861268FCC89F2314A934C4330A.webp
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: シュナイダーラリー
-    reading_at: '2026-08-02'
+    reading: シュナイダー ラリー
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: Two loanwords, the surname Schneider and rally, which split naturally.
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_refused: Our rendering was Schneider Rally, which is the publisher's name in different
       letters, spacing or punctuation rather than a second form. Names the seaplane race the synopsis
       is built around; likely echoes the real early-20th-century Schneider Trophy races, kept as the proper
@@ -42858,11 +42874,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: The cigarette brand. The protagonist smokes and keeps her skirts put away.
-    reading: マルボロスカート
-    reading_at: '2026-08-02'
+    reading: マルボロ スカート
+    reading_at: '2026-08-03'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: Two loanwords, Marlboro and skirt.
+    reading_reviewed: '2026-08-03'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   マーブルビターチョコレート:
     basis: official-jp

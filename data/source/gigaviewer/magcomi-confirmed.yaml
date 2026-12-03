@@ -13,8 +13,22 @@ publisher: "マッグガーデン"
 retrieved: 2026-12-03
 record_type: web_work_chapters
 identification_mode: discovery-candidate
-works_confirmed: 4
+works_confirmed: 5
 works:
+  - work_title: "シアワセとりかえばや"
+    author: "南儀よら"
+    url: "https://magcomi.com/episode/12207421984482234304"
+    series_id: "12207421984482184469"
+    is_oneshot: true
+    discovered_via:
+      signal: "oneshot"
+      article: "https://yurinavi.com/2026/12/03/shiawasetorikaebaya-yomikiri/"
+      headline: "大嫌いな姫と侍女の入れ替わりを描く読み切り漫画「シアワセとりかえばや」WEBで公開"
+    chapter_count: 1
+    chapters:
+      - title: "特別読切"
+        updated: 2026-11-10
+        url: "https://magcomi.com/episode/12207421984482234304"
   - work_title: "織りゆけサルデーニャ"
     author: "今井 蓬"
     url: "https://magcomi.com/episode/12207421984482234310"

@@ -31,6 +31,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "names"))
 
 from facts.worktitle import norm_work                                   # noqa: E402
+from crossplatform import leading_number                               # noqa: E402
 
 
 def legacy_key(row):
@@ -134,6 +135,22 @@ def _subtitled(a, b):
     return bool(a and b and a != b and b.startswith(a) and not b[len(a)].isdigit())
 
 
+def _renumbered(a, b):
+    """Whether `a` and `b` are one name with its chapter number written two ways.
+
+    THE GRAMMAR IS `crossplatform`'s, which the merge reads too, so the two never disagree about
+    how a number may be written: 第9話, #9, その9, Episode 9.
+
+    THE SAME NUMBER, THE SAME PART AND THE SAME WORDS AFTER IT. The ledger's names are folded, so ③
+    arrives as 3 and (1) as 1, and a number alone would make 第61話2 and 第61話3 one chapter on an
+    address a whole series shares. Everything after the number has to match, which keeps those
+    apart. And where both name a unit they name the same one: 第1章 is an arc and 第1話 an episode.
+    """
+    la, lb = leading_number(a), leading_number(b)
+    return bool(a != b and la and lb and la[:2] == lb[:2]
+                and (not la[2] or not lb[2] or la[2] == lb[2]) and la[3] == lb[3])
+
+
 def renamed(ledger, row, index=None):
     """The earliest date this chapter was seen at its own address under a shorter or longer name.
 
@@ -151,6 +168,23 @@ def renamed(ledger, row, index=None):
     ep = norm_work(row.get("ep") or "")
     held = (index if index is not None else by_address(ledger)).get(row["url"], ())
     got = [v for e, v in held if _subtitled(e, ep) or _subtitled(ep, e)]
+    return min(got) if got else None
+
+
+def renumbered(ledger, row, index=None):
+    """The earliest date this chapter was seen at its own address with its number written otherwise.
+
+    A PLATFORM THAT REWRITES ITS NUMBERING HAS NOT PUBLISHED A CHAPTER. COMIC OGYAAA!! listed
+    壊していいよ、すいかちゃん's ninth chapter as 第9話「かっこよすぎてどうしよう」 on 16 October and as
+    EPISODE 9「かっこよすぎてどうしよう」 on 27 November, at the same address, and the chapter went to
+    the top of Updates as a late find. `renamed` reads a name that gains words and not one whose
+    number changes its form, so it found nothing. `_renumbered` says what counts.
+    """
+    if not row.get("url"):
+        return None
+    ep = norm_work(row.get("ep") or "")
+    held = (index if index is not None else by_address(ledger)).get(row["url"], ())
+    got = [v for e, v in held if _renumbered(e, ep)]
     return min(got) if got else None
 
 
@@ -190,4 +224,49 @@ def elsewhere(row, work, index):
         return None
     got = [v for url, e, v in (index or {}).get(work, ())
            if url != row["url"] and (e == ep or _subtitled(e, ep) or _subtitled(ep, e))]
+    return min(got) if got else None
+
+
+def merged(ledger, row, copies):
+    """The earliest date another copy of this chapter, under the same name, was seen, or nothing.
+
+    THE MERGE SAYS WHICH ROWS ARE COPIES. `crossplatform.merge_releases` puts a chapter's copies on
+    several platforms, or through several capture routes, in one bucket, and the feed shows one of
+    them. When the copy shown changes, the new one's address has no sighting of its own and the
+    chapter would reach the top of Updates as a late find. `elsewhere` cannot answer this, because
+    it asks the work registry which work an address belongs to, and the registry holds series
+    addresses, not the chapter addresses these copies carry.
+
+    THE SAME NAME ONLY, because a bucket is not proof: the merge keys a chapter by `episode_key`,
+    which puts 第41話 「仲戯」(1) and (2) together, and an empty episode alike for a whole work. A
+    whole chapter and a platform's parts of it (一迅プラス's 第41話 against コミックDAYS's
+    第41話 「仲戯」(1)) are left alone: telling a part from an extra or an arc by its name did not
+    settle, and that is its own piece of work. AN EMPTY NAME ANSWERS NOTHING, as in every rule
+    here. What it costs is `carried`'s cost: the answer is when we first saw the chapter, not when
+    this platform first showed it.
+    """
+    mine = norm_work(row.get("ep") or "")
+    got = [ledger[k] for c in copies or () if mine and norm_work(c.get("ep") or "") == mine
+           for k in (key(c), legacy_key(c)) if k in ledger]
+    return min(got) if got else None
+
+
+def copies_in(row, bucket):
+    """The other release rows the merge put in `row`'s bucket: `merge_releases`'s `sources`."""
+    return [x["_r"] for x in (bucket or {}).get("sources") or ()
+            if x.get("_r") is not None and x["_r"] is not row]
+
+
+def open_month_carry(ledger, row, today, copies, index=None):
+    """The earliest date `renumbered` or `merged` finds for `row`, while its month is open.
+
+    A CLOSED MONTH IS PUBLISHED, and the site keeps every row it has published, so a sighting moved
+    out of one shows its row twice: where it was, and where the earlier date now files it. These two
+    answers apply only to a sighting in `today`'s month. `renamed` and `elsewhere` are older and
+    apply in any month.
+    """
+    held = ledger.get(key(row))
+    if held is None or str(held)[:7] < str(today)[:7]:
+        return None
+    got = [d for d in (renumbered(ledger, row, index), merged(ledger, row, copies)) if d]
     return min(got) if got else None

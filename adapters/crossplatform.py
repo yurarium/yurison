@@ -45,6 +45,23 @@ _NUMBERED = re.compile(
 _PART_AFTER = re.compile(r"^\s*(?:[-‐−–－]\s*(\d+)|[（(]\s*(\d+)\s*[)）]|(前編|中編|後編))")
 
 
+def leading_number(title):
+    """`(number, part, unit, rest)` when `title` opens with a chapter number in a numbering form.
+
+    The same grammar `episode_key` reads, asked of the START of a name: the number, a part written
+    inside the form (第50-1話), the unit if one is written (話, 回 or 章, else ''), and whatever
+    follows. None where the name does not open with one. `sighting` uses it to tell a chapter whose
+    number is written another way from a different chapter at the same address.
+    """
+    t = unicodedata.normalize("NFKC", title or "")
+    m = _NUMBERED.match(t)
+    if not m:
+        return None
+    sub = m.group(2) or m.group(4)
+    unit = next((u for u in "話回章" if u in m.group(0)), "")
+    return int(m.group(1) or m.group(3)), (int(sub) if sub else None), unit, t[m.end():]
+
+
 def episode_key(title):
     """Platforms number chapters differently: 第7話 / 7話 / #7 / その7. Reduce to the number when
     one is present, so the same chapter matches across platforms. Titled episodes fall back to the

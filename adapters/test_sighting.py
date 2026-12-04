@@ -49,7 +49,9 @@ def finales(s):
 
 def main(s):
     renames(s)
+    renumbers(s)
     copies(s)
+    merged_copies(s)
     finales(s)
     # ── WHAT A RELEASE IS REMEMBERED AS ───────────────────────────────────────────────────────
     s.eq(sighting.key(ROW), "url|https://youngchampion.jp/series/86c1162f34a04|第9話1",
@@ -171,6 +173,93 @@ def copies(s):
     s.eq(sighting.elsewhere({"url": pixiv, "ep": "Step.15② 光の向こうへ"}, "w00008",
                             sighting.by_work({f"url|{pixiv}|step152光の向こうへ": "2026-10-28"}, works.get)),
          None, "its own address is `renamed`'s question, not this one's")
+
+
+
+def renumbers(s):
+    """A chapter whose number is written another way at its own address was seen already."""
+    ogy = "https://comic-ogyaaa.com/episode/12207421984374790241"
+    series = "https://takecomic.jp/series/86c1162f34a04"
+    ledger = {f"url|{ogy}|第9話かっこよすぎてどうしよう": "2026-10-16",
+              f"url|{ogy}|episode9かっこよすぎてどうしよう": "2026-11-27",
+              f"url|{series}|第61話2": "2026-11-14",
+              f"url|{series}|第25話": "2026-08-02"}
+    s.eq(sighting.renumbered(ledger, {"url": ogy, "ep": "EPISODE 9「かっこよすぎてどうしよう」"}),
+         "2026-10-16", "すいかちゃん's EPISODE 9 was seen on 16 October as 第9話")
+    s.eq(sighting.renumbered(ledger, {"url": series, "ep": "第61話③"}), None,
+         "the next part of a chapter on an address the series shares is another chapter")
+    s.eq(sighting.renumbered(ledger, {"url": series, "ep": "256日前up"}), None,
+         "a number that continues is another number")
+    s.eq(sighting.renumbered(ledger, {"url": series, "ep": "Episode 25"}), "2026-08-02",
+         "a bare chapter renumbered is the same chapter")
+    s.eq(sighting.renumbered(ledger, {"url": "https://other/e/9", "ep": "episode9かっこよすぎてどうしよう"}),
+         None, "and a name at another address is another chapter")
+    s.eq(sighting.renumbered(ledger, {"ep": "第9話"}), None, "a row with no address has none")
+    s.eq(sighting.renumbered({f"url|{series}|その9": "2026-08-02"}, {"url": series, "ep": "第9話"}),
+         "2026-08-02", "その9 is the merge's ninth chapter too, so it is here")
+    s.eq(sighting.renumbered({f"url|{series}|第1章": "2026-08-02"}, {"url": series, "ep": "第1話"}),
+         None, "an arc and an episode with one number are two things")
+
+
+def merged_copies(s):
+    """A chapter the merge put with a same-named copy elsewhere was seen when the copy was."""
+    ichi = {"url": "https://ichicomi.com/episode/12207421984514053355", "ep": "第41話",
+            "work": "今日はカノジョがいないから", "plat_name": "一迅プラス"}
+    pocket = dict(ichi, url="https://pocket.shonenmagazine.com/episode/41", plat_name="マガポケ")
+    route = dict(ichi, url="https://ichicomi.com/title/123:第41話", plat_name="一迅プラス")
+    days = dict(ichi, url="https://comic-days.com/episode/12207421984421587282",
+                ep="第41話 「仲戯」(1)", plat_name="コミックDAYS")
+    days2 = dict(days, url="https://comic-days.com/episode/12207421984421587288",
+                 ep="第41話 「仲戯」(2)")
+    old = {"url": "", "ep": "第41話", "work": "今日はカノジョがいないから", "plat_name": "旧名"}
+    unseen = dict(pocket, url="https://pocket.shonenmagazine.com/episode/unseen")
+    ledger = {sighting.key(pocket): "2026-11-18", sighting.key(route): "2026-11-17",
+              sighting.key(days): "2026-11-10", sighting.key(days2): "2026-11-19",
+              sighting.legacy_key(old): "2026-11-16"}
+    s.eq(sighting.merged(ledger, ichi, [pocket]), "2026-11-18",
+         "the same chapter under the same name on another platform was seen that day")
+    s.eq(sighting.merged(ledger, ichi, [pocket, route]), "2026-11-17",
+         "and through another capture route on the same platform, the earliest of them")
+    s.eq(sighting.merged(ledger, ichi, [old]), "2026-11-16",
+         "a copy remembered under the old key counts")
+    moved = dict(pocket, url="https://pocket.shonenmagazine.com/episode/moved")
+    s.eq(sighting.merged({sighting.legacy_key(moved): "2026-11-15"}, ichi, [moved]), "2026-11-15",
+         "and one with an address, sighted before the ledger keyed on addresses")
+    s.eq(sighting.merged(ledger, ichi, [unseen]), None, "a copy never sighted carries nothing")
+    s.eq(sighting.merged(ledger, ichi, []), None, "a chapter on one platform has no copies to ask")
+
+    # A BUCKET IS NOT PROOF. The merge keys a whole chapter and its parts alike, and the parts of
+    # one chapter alike; none of them is another's copy here.
+    s.eq(sighting.merged(ledger, ichi, [days]), None, "a platform's part is not the whole chapter")
+    s.eq(sighting.merged(ledger, days2, [days]), None, "nor is one part another")
+    s.eq(sighting.merged(ledger, days, [ichi]), None, "nor the whole a part")
+
+    # AN EMPTY NAME ANSWERS NOTHING. The merge keys every empty episode of a work alike, so two
+    # sitemap rows of different chapters share a bucket and must not share a date.
+    a = {"url": "https://a.example/s/1", "ep": "", "work": "w", "plat_name": "p"}
+    b = {"url": "https://a.example/s/2", "ep": "", "work": "w", "plat_name": "p"}
+    s.eq(sighting.merged({sighting.key(a): "2026-12-01"}, b, [a]), None,
+         "a row with no episode borrows no date from another with none")
+
+    # THE COPIES ARE THE OTHER ROWS IN THE BUCKET, never the row itself.
+    bucket = {"sources": [{"_r": ichi}, {"_r": pocket}, {"_r": None}, {}]}
+    s.eq(sighting.copies_in(ichi, bucket), [pocket], "a row's copies are the others in its bucket")
+    s.eq(sighting.copies_in(ichi, None), [], "and a row the merge did not see has none")
+
+    # ONLY WHILE THE SIGHTING'S MONTH IS OPEN. A closed month is published, and moving a row out of
+    # it shows the row twice.
+    open_ = dict(ledger, **{sighting.key(ichi): "2026-12-04"})
+    s.eq(sighting.open_month_carry(open_, ichi, "2026-12-04", [pocket]), "2026-11-18",
+         "a sighting of this month takes its copy's earlier date")
+    ogy = "https://comic-ogyaaa.com/episode/9"
+    renum = {f"url|{ogy}|第9話かっこよすぎてどうしよう": "2026-12-01",
+             f"url|{ogy}|episode9かっこよすぎてどうしよう": "2026-12-04"}
+    s.eq(sighting.open_month_carry(renum, {"url": ogy, "ep": "EPISODE 9「かっこよすぎてどうしよう」"},
+                                   "2026-12-04", []), "2026-12-01",
+         "and so does a chapter whose number was written another way")
+    shut = dict(ledger, **{sighting.key(ichi): "2026-11-27"})
+    s.eq(sighting.open_month_carry(shut, ichi, "2026-12-04", [pocket]), None,
+         "a sighting in a closed month is left where it was published")
 
 
 if __name__ == "__main__":

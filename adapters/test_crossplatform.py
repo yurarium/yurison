@@ -9,7 +9,7 @@ Run: python3 adapters/test_crossplatform.py
 """
 import sys
 
-from crossplatform import carriage, episode_key, merge_releases
+from crossplatform import carriage, episode_key, leading_number, merge_releases
 
 RANKS = {"カドコミ": 1, "COMIC FUZ": 1, "ニコニコ漫画": 3, "pixivコミック": 3, "サンデーうぇぶり": None}
 import os
@@ -115,6 +115,16 @@ rows = [
 ]
 c = {r["platform"]: r for r in carriage(rows)}
 check("one chapter behind is not a lapse", c["ニコニコ漫画"]["status"], "active")
+
+# THE NUMBER A NAME OPENS WITH, in the grammar episode_key reads, for `sighting` to compare names.
+check("a numbered name splits into number, part, unit and rest",
+      leading_number("第9話かっこよすぎてどうしよう"), (9, None, "話", "かっこよすぎてどうしよう"))
+check("Episode 9 is the same number with no unit",
+      leading_number("episode9かっこ"), (9, None, "", "かっこ"))
+check("その9 opens with a number too", leading_number("その9")[:3], (9, None, ""))
+check("a part written inside the form is read", leading_number("第50-1話")[:2], (50, 1))
+check("a name that does not open with a number has none", leading_number("番外編 第9話"), None)
+check("and a bare number is not a numbering form", leading_number("256日前up"), None)
 
 print()
 if CANARY:

@@ -6199,6 +6199,14 @@ def main():
         if was and was < ledger[key]:
             ledger[key] = was
             carried += 1
+        # AND TWO MORE, ONLY WHILE THE SIGHTING'S MONTH IS OPEN: a chapter whose number the
+        # platform now writes another way, and the same chapter the merge put with its copies on
+        # other platforms or routes. `sighting.open_month_carry` says why the month matters.
+        was = _sighting.open_month_carry(ledger, r, today_iso,
+                                         _sighting.copies_in(r, by_row.get(id(r))), _by_addr)
+        if was and was < ledger[key]:
+            ledger[key] = was
+            carried += 1
         # The ledger wins over the source file's retrieved date, always. A source rewritten today
         # does not make an old release new.
         if r.get("late_discovered"):

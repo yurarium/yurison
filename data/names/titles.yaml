@@ -7939,7 +7939,12 @@ names:
     reading_source_kind: analyser
     verified: false
   【今日の10ページ】わるい子ぐるぐる:
-    basis: romaji
+    basis: translated
+    en: Bad Girl, Round and Round
+    en_at: '2026-12-04'
+    en_reviewed: '2026-12-04'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - 【
       - null
@@ -7951,6 +7956,9 @@ names:
       - こ
     - - ぐるぐる
       - null
+    note: わるい子 is a bad girl and ぐるぐる is the sound of going round and round, which fits the synopsis on
+      the MAGCOMI series page. There Tō keeps pressing his affection on Rie, and she keeps rewriting her
+      own memories and feelings. The 【今日の10ページ】 feature badge is dropped, as in the related titles.
     reading: 【キョウ ノ 10 ページ】 ワルイ コ グルグル
     reading_at: '2026-12-04'
     reading_basis: analyser
@@ -11842,11 +11850,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: オカエリルウチャン
-    reading_at: '2026-08-02'
+    reading: オカエリ ルウ チャン
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are おかえり (welcome back) and the name るう with the honorific ちゃん.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   おかしなエルフと女子高生:
     basis: translated
@@ -18538,11 +18549,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ゼンゼンカワイクナイ
-    reading_at: '2026-08-02'
+    reading: ゼンゼン カワイクナイ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are ぜんぜん (not at all) and かわいくない (not cute).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ぜんぶきみの性:
     basis: official-jp
@@ -21555,14 +21569,14 @@ names:
     en_source_kind: derived
     note: Two given names joined by と. のん keeps its honorific because the pairing of a nickname with a
       bar e name is what the title sets up.
-    reading: ノンチャントアカリ
+    reading: ノンチャン ト アカリ
     reading_at: '2026-09-01'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are the name のんちゃん, the particle と and the name アカリ.
+    reading_reviewed: '2026-09-01'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   のんべれケ。おかわり！！:
     basis: translated
@@ -23292,11 +23306,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: フツウノアタシタチ
-    reading_at: '2026-08-02'
+    reading: フツウ ノ アタシタチ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are ふつう (ordinary), the particle の and あたしたち (we).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ふつうのともだち:
     basis: translated
@@ -27516,11 +27533,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ワタシノミューズ
-    reading_at: '2026-08-02'
+    reading: ワタシ ノ ミューズ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are わたし (my or I), the particle の and ミューズ (muse).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   わたしのメイドがかわいい:
     basis: translated
@@ -28717,14 +28737,14 @@ names:
       says as lucky lecher, and the title negates it. The synopsis is about who the luck is lucky FOR,
       世の紳士たちが喜ぶ最高のイベント, そうそれは、男子にとってはだが, so the joke is the inversion and the English keeps the pair of
       words that make it.
-    reading: アンラッキースケベ
+    reading: アンラッキー スケベ
     reading_at: '2026-09-26'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are the English borrowing アンラッキー (unlucky) and スケベ (lecher).
+    reading_reviewed: '2026-09-26'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   アーシェラ将軍と秘書サディ:
     basis: translated
@@ -29400,11 +29420,13 @@ names:
     en_url: https://cdn-ak-img.shonenjumpplus.com/public/series-thumbnail/17107094914615374472-8047956692b36eec05c380d32d0b2a28?1772685132
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: エクソシストエンジェル
-    reading_at: '2026-08-02'
+    reading: エクソシスト エンジェル
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are two English borrowings, エクソシスト (exorcist) and エンジェル (angel).
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_note: Our own rendering, which stood here until the series art was read.
     verified: true
   エクレア:
@@ -39218,12 +39240,13 @@ names:
       two names are the Japanese title's own, so the titles are the same string in two scripts. The catalogue
       prints no Japanese title, so the identification rests on the creator and on the synopsis naming
       Hakumei and Mikochi.
-    reading: ハクメイトミコチ
-    reading_at: '2026-08-12'
+    reading: ハクメイ ト ミコチ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are the names ハクメイ and ミコチ joined by the particle と.
+    reading_reviewed: '2026-08-06'
+    reading_source_kind: derived
     translation_note: Two given names joined by と, which the publisher sets with an ampersand.
     verified: true
   ハグからはじまる:
@@ -41634,14 +41657,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: The English words blank space in katakana.
-    reading: ブランクスペース
+    reading: ブランク スペース
     reading_at: '2026-09-01'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are the English borrowings ブランク (blank) and スペース (space).
+    reading_reviewed: '2026-09-01'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ブルーダイヤモンド:
     basis: translated
@@ -41955,10 +41978,13 @@ names:
     en_source: yurarium
     en_source_kind: derived
     reading: ベリアル
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-04'
     reading_basis: surface
+    reading_note: It is a single proper name, Belial, so it is not split.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ベーズのドアの向こうには:
     basis: official-jp
@@ -43284,11 +43310,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: メイドノベル
-    reading_at: '2026-08-02'
+    reading: メイド ノ ベル
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are メイド (maid), the particle の and ベル (Belle or bell).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   メイドはお嬢様と笑いたい。:
     basis: translated
@@ -46204,11 +46233,14 @@ names:
     note: The katakana contracts ワイルド (wild) and アライブ (alive) into one word, dropping a mora rather than
       just placing the two side by side; split back into its two source words since no synopsis was reachable
       to argue for anything else.
-    reading: ワイルアライブ
-    reading_at: '2026-08-02'
+    reading: ワイル アライブ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are the English borrowings ワイル(ド) and アライブ, from Wild Alive.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ワインガールズ:
     basis: translated

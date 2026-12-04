@@ -346,6 +346,12 @@ titles:
     source: "yurarium"
     source_kind: derived
     reviewed: '2026-09-01'
+    reading: ブランク スペース
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are the English borrowings ブランク (blank) and スペース (space).
 
   のんちゃんとアカリ:
     en: "Non-chan and Akari"
@@ -356,6 +362,12 @@ titles:
     source: "yurarium"
     source_kind: derived
     reviewed: '2026-09-01'
+    reading: ノンチャン ト アカリ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are the name のんちゃん, the particle と and the name アカリ.
 
   イトの国家転覆記:
     en: "Ito's Account of Toppling a Nation"
@@ -7895,6 +7907,12 @@ titles:
     reviewed: '2026-08-04'
     note: >-
       The katakana contracts ワイルド (wild) and アライブ (alive) into one word, dropping a mora rather than just placing the two side by side; split back into its two source words since no synopsis was reachable to argue for anything else.
+    reading: ワイル アライブ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are the English borrowings ワイル(ド) and アライブ, from Wild Alive.
 
   ロンリーガールに逆らえない:
     en: 'I Can''t Defy the Lonely Girl'
@@ -8112,6 +8130,12 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: メイド ノ ベル
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are メイド (maid), the particle の and ベル (Belle or bell).
 
   メイドのデューデ:
     en: 'The Maid''s Dyūde'
@@ -8273,6 +8297,11 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: ベリアル
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_note: >-
+      It is a single proper name, Belial, so it is not split.
 
   ベイビー車中ハッカーズ:
     en: Baby Car-Camping Hackers
@@ -9442,6 +9471,12 @@ titles:
       where it was decided to take it as the title.
     translation: Exorcist Angel
     translation_note: Our own rendering, which stood here until the series art was read.
+    reading: エクソシスト エンジェル
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are two English borrowings, エクソシスト (exorcist) and エンジェル (angel).
 
   エクストリームスーパーダーリン:
     translation_refused: >-
@@ -9633,6 +9668,12 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: ワタシ ノ ミューズ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are わたし (my or I), the particle の and ミューズ (muse).
 
   わたしのために脱ぎなさいっ！:
     en: TAKE OFF YOUR CLOTHES FOR ME!
@@ -9933,6 +9974,12 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: フツウ ノ アタシタチ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are ふつう (ordinary), the particle の and あたしたち (we).
 
   ふたり異世界人:
     en: Two People from Another World
@@ -10290,6 +10337,12 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: ゼンゼン カワイクナイ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are ぜんぜん (not at all) and かわいくない (not cute).
 
   すわっぷ⇔すわっぷ:
     en: Swap ⇔ Swap
@@ -10829,6 +10882,12 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: オカエリ ルウ チャン
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are おかえり (welcome back) and the name るう with the honorific ちゃん.
 
   うみねこには負けない!:
     en: 'Won''t Lose to the Seagulls!'
@@ -22900,6 +22959,12 @@ titles:
     reviewed: '2026-08-06'
     note: >-
       Yen Press publishes the work under this name, credited to Takuto Kashiki, which is 樫木祐人. The two names are the Japanese title's own, so the titles are the same string in two scripts. The catalogue prints no Japanese title, so the identification rests on the creator and on the synopsis naming Hakumei and Mikochi.
+    reading: ハクメイ ト ミコチ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are the names ハクメイ and ミコチ joined by the particle と.
 
   "あんハピ♪":
     translation: "Unhappy♪"
@@ -33846,6 +33911,12 @@ titles:
       fandom says as lucky lecher, and the title negates it. The synopsis is about who the luck is
       lucky FOR, 世の紳士たちが喜ぶ最高のイベント, そうそれは、男子にとってはだが, so the joke is the
       inversion and the English keeps the pair of words that make it.
+    reading: アンラッキー スケベ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are the English borrowing アンラッキー (unlucky) and スケベ (lecher).
   "明日の空を見る人よ":
     en: "You Who Will See Tomorrow's Sky"
     basis: translated
@@ -41512,6 +41583,17 @@ titles:
     reading_boundary: a reviewer's reading of the title's words, argued in reading_note
     reading_note: >-
       The title splits into the blended word あくまじょ and the loanword グリモワール (grimoire).
+  "【今日の10ページ】わるい子ぐるぐる":
+    en: "Bad Girl, Round and Round"
+    basis: translated
+    source: yurarium
+    source_kind: derived
+    reviewed: '2026-12-04'
+    note: >-
+      わるい子 is a bad girl and ぐるぐる is the sound of going round and round, which fits the synopsis on
+      the MAGCOMI series page. There Tō keeps pressing his affection on Rie, and she keeps rewriting
+      her own memories and feelings. The 【今日の10ページ】 feature badge is dropped, as in the related
+      titles.
 authors:
   "EXVS.企画・運営チーム":
     en: "EXVS. Kikaku Unei Team"

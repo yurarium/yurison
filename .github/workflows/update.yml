@@ -94,10 +94,21 @@ jobs:
           slot=$(python3 adapters/runslot.py slot)
           # Runs for this slot whose `update` job ran and wrote no ledger entry: the ones that
           # failed or were cancelled. A run that succeeded is in the ledger already.
+          # A 502 FROM THE API FAILED THE TICK at 01:09 on 2026-12-04, an hour that is no slot at
+          # all, and a failed run mails the owner. Each read is tried four times over about a
+          # minute; one still failing after that fails the tick, which the next tick decides again.
+          api() {
+            for wait in 5 15 40 0; do
+              out=$(gh api "$@") && { printf '%s\n' "$out"; return 0; }
+              [ "$wait" = 0 ] || sleep "$wait"
+            done
+            return 1
+          }
           attempts=0
-          for id in $(gh api "repos/${{ github.repository }}/actions/workflows/update.yml/runs?created=>=$slot&per_page=50" \
-                        --jq ".workflow_runs[] | select(.id != ${{ github.run_id }}) | .id"); do
-            c=$(gh api "repos/${{ github.repository }}/actions/runs/$id/jobs" \
+          ids=$(api "repos/${{ github.repository }}/actions/workflows/update.yml/runs?created=>=$slot&per_page=50" \
+                  --jq ".workflow_runs[] | select(.id != ${{ github.run_id }}) | .id")
+          for id in $ids; do
+            c=$(api "repos/${{ github.repository }}/actions/runs/$id/jobs" \
                   --jq '[.jobs[] | select(.name == "update") | .conclusion] | first // ""')
             case "$c" in failure|cancelled|timed_out) attempts=$((attempts+1));; esac
           done

@@ -40,7 +40,7 @@ works_missing:
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3572"
     antenna_id: "173581"
-    tags: ["現代ファンタジー", "バトル", "獣人", "百合"]
+    tags: ["最近のコメント数"]
   - title: "球詠"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/441"
@@ -50,7 +50,7 @@ works_missing:
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3140"
     antenna_id: "138856"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "アイドル"]
   - title: "このままモブじゃ終われない!"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3700"
@@ -286,6 +286,21 @@ works_missing:
     url: "https://tonarinoyj.jp/episode/12207421984537962123"
     antenna_id: "218502"
     tags: ["百合", "読み切り"]
+  - title: "あめのひもがも～八百屋お七炎上図 葛飾応為筆～"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_020142_S"
+    antenna_id: "217061"
+    tags: ["百合"]
+  - title: "さざめとりお"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_019937_S"
+    antenna_id: "213832"
+    tags: ["百合"]
+  - title: "令嬢VTuberはメイドの夜食に蹂躙される～禁断ご飯で食レポ生配信～"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_008429_S"
+    antenna_id: "206316"
+    tags: ["VTuber", "百合", "お色気・微エロ", "料理・グルメ", "女子高生", "メイド"]
   - title: "アウトサイダーパラダイス"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021488_S"
@@ -356,11 +371,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_021516_S"
     antenna_id: "217221"
     tags: ["百合"]
-  - title: "さざめとりお"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_019937_S"
-    antenna_id: "213832"
-    tags: ["百合"]
   - title: "ぷれいめ～と"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_008613_S"
@@ -411,11 +421,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_007122_S"
     antenna_id: "196622"
     tags: ["百合", "忍者", "ギャグ・コメディ", "女子高生", "完結"]
-  - title: "令嬢VTuberはメイドの夜食に蹂躙される～禁断ご飯で食レポ生配信～"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_008429_S"
-    antenna_id: "206316"
-    tags: ["VTuber", "百合", "お色気・微エロ", "料理・グルメ", "女子高生", "メイド"]
   - title: "ぐがぐもぐるてん"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_008419_S"
@@ -431,11 +436,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_003240_S"
     antenna_id: "128693"
     tags: ["転生", "異種族・人外", "百合", "アウトロー", "障害者", "反社・ヤクザ", "残酷・グロテスク", "チートなし", "ファンタジー", "タイムスリップ"]
-  - title: "あめのひもがも～八百屋お七炎上図 葛飾応為筆～"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_020142_S"
-    antenna_id: "217061"
-    tags: ["百合"]
   - title: "アフタヌーンティーはいかがですか? 私と先輩の、不純で一途なふたり暮らし"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_007220_S"
@@ -645,7 +645,7 @@ works_missing:
     platform: "キミコミ"
     url: "https://kimicomi.com/series/330f3ad1270c8"
     antenna_id: "136634"
-    tags: ["最近のコメント数"]
+    tags: ["幽霊", "アイドル", "百合", "女子高生", "ホラー"]
   - title: "ワインガールズ"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/f42014b3e7df6"
@@ -726,6 +726,11 @@ works_missing:
     url: "https://drecomi-plus.jp/series/CD00038"
     antenna_id: "186551"
     tags: ["百合", "剣士", "ヒーラー・神官", "ファンタジー"]
+  - title: "夢でフラれてはじまる百合"
+    platform: "ニコニコ漫画"
+    url: "https://manga.nicovideo.jp/comic/58368"
+    antenna_id: "134462"
+    tags: ["百合", "女子高生"]
   - title: "酒と鬼は二合まで"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/66651"
@@ -856,11 +861,6 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/54197"
     antenna_id: "121564"
     tags: ["百合", "幽霊"]
-  - title: "夢でフラれてはじまる百合"
-    platform: "ニコニコ漫画"
-    url: "https://manga.nicovideo.jp/comic/58368"
-    antenna_id: "134462"
-    tags: ["百合", "女子高生"]
   - title: "人妻とJK"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/51899"
@@ -935,7 +935,7 @@ works_missing:
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/03349"
     antenna_id: "216326"
-    tags: ["最近のコメント数"]
+    tags: ["お色気・微エロ", "百合", "カップル", "ギャグ・コメディ"]
   - title: "怨霊日和"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/03125"

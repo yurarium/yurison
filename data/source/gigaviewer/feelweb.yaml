@@ -6,12 +6,13 @@ source: gigaviewer
 platform: feelweb
 platform_name: "FEEL web"
 publisher: ""
-retrieved: 2026-12-03
+retrieved: 2026-12-04
 record_type: web_releases
 identification_mode: known-works
 yuri_series_count: 0
 releases:
   - release_id: "feelweb:episode:12207421983615871296"
+    in_current_window: false
     work_title: "まとう君、ほころぶ私"
     web_status: "serialised"
     identified_via: "discovery-candidate"
@@ -29,6 +30,7 @@ releases:
     free_term_start: "2026-11-27T03:00:00Z"
     advances_narrative: true
   - release_id: "feelweb:episode:12207421983615871291"
+    in_current_window: false
     work_title: "まとう君、ほころぶ私"
     web_status: "serialised"
     identified_via: "discovery-candidate"
@@ -46,6 +48,7 @@ releases:
     free_term_start: "2026-11-27T03:00:00Z"
     advances_narrative: true
   - release_id: "feelweb:episode:2550689798763776140"
+    in_current_window: false
     work_title: "まとう君、ほころぶ私"
     web_status: "serialised"
     identified_via: "discovery-candidate"
@@ -63,6 +66,7 @@ releases:
     free_term_start: "2026-11-27T03:00:00Z"
     advances_narrative: true
   - release_id: "feelweb:episode:2550689798763776128"
+    in_current_window: false
     work_title: "まとう君、ほころぶ私"
     web_status: "serialised"
     identified_via: "discovery-candidate"

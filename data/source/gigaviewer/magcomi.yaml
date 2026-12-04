@@ -6,11 +6,27 @@ source: gigaviewer
 platform: magcomi
 platform_name: "MAGCOMI"
 publisher: "マッグガーデン"
-retrieved: 2026-12-04
+retrieved: 2026-12-05
 record_type: web_releases
 identification_mode: known-works
 yuri_series_count: 0
 releases:
+  - release_id: "magcomi:episode:12207421984603042365"
+    work_title: "【今日の10ページ】わるい子ぐるぐる"
+    web_status: "serialised"
+    identified_via: "discovery-candidate"
+    episode_title: "今日の10ページ「わるい子ぐるぐる」たけの野々"
+    release_type: "oneshot"
+    date: "2026-12-04"
+    date_basis: "observed"
+    first_seen: "2026-12-05"
+    first_reported: "2026-12-04T03:00:00Z"
+    platform_updated: "2026-12-04T03:00:00Z"
+    date_confidence: "reported"
+    url: "https://magcomi.com/episode/12207421984603042365"
+    author: "たけの野々"
+    free_term_start: "2026-12-04T03:00:00Z"
+    advances_narrative: true
   - release_id: "magcomi:episode:12207421984467700165"
     work_title: "東京つけものがたり"
     web_status: "serialised"

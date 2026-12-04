@@ -4,7 +4,7 @@
 source: gigaviewer
 platform: magcomi
 platform_name: "MAGCOMI"
-retrieved: "2026-12-04"
+retrieved: "2026-12-05"
 record_type: web_work_chapters
 identification_mode: known-works
 date_basis: stated
@@ -105,6 +105,15 @@ works:
       - title: "特別読切"
         updated: "2026-11-10"
         url: "https://magcomi.com/episode/12207421984482234310"
+        access_modes: ["free"]
+  - work_title: "【今日の10ページ】わるい子ぐるぐる"
+    series_id: "12207421984602995052"
+    url: "https://magcomi.com/atom/series/12207421984602995052"
+    chapter_count: 1
+    chapters:
+      - title: "今日の10ページ「わるい子ぐるぐる」たけの野々"
+        updated: "2026-12-04"
+        url: "https://magcomi.com/episode/12207421984603042365"
         access_modes: ["free"]
   - work_title: "【今日の10ページ】世界の終わりにエロ本と先生と。"
     series_id: "2550689798336797203"

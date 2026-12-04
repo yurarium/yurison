@@ -6,7 +6,7 @@
 # and require a human content_tier call — that is the whole reason the queue exists.
 source: yurinavi
 role: discovery-only
-retrieved: 2026-12-04
+retrieved: 2026-12-05
 record_type: discovery_queue
 candidates:
   - work_title: "陽菜ちゃんとチィ"
@@ -17,15 +17,6 @@ candidates:
     platform_code: "12207421984544056532"
     work_url: "https://tonarinoyj.jp/episode/12207421984544056532"
     headline: "飼い猫がお姉さんに…? 主従逆転のドタバタコメディ読み切り「陽菜ちゃんとチィ」WEBで公開"
-    status: unconfirmed
-  - work_title: "けもみみ巫女の異世界神社再興記"
-    signal: "new-serial"
-    announced: "Tue, 24 Nov 2026 11:00:04 +0000"
-    url: "https://yurinavi.com/2026/11/24/kemomimimikono-comic/"
-    platform: "kadokomi"
-    platform_code: "KC_021699_S"
-    work_url: "https://comic-walker.com/detail/KC_021699_S"
-    headline: "元女子高生の狐巫女が異世界で信仰を集める百合ファンタジー「けもみみ巫女の異世界神社再興記」WEBで連載開始"
     status: unconfirmed
   - work_title: "声がだせない少女は「彼女が優しすぎる"
     signal: "adaptation"
@@ -53,15 +44,6 @@ candidates:
     work_url: "https://magcomi.com/episode/12207421984482234304"
     headline: "大嫌いな姫と侍女の入れ替わりを描く読み切り漫画「シアワセとりかえばや」WEBで公開"
     status: unconfirmed
-  - work_title: "弟子入り厨娘ごはん日記"
-    signal: "new-serial"
-    announced: "Sun, 22 Nov 2026 13:14:11 +0000"
-    url: "https://yurinavi.com/2026/11/22/deshiiri-chunyan-start/"
-    platform: "kadokomi"
-    platform_code: "KC_021172_S"
-    work_url: "https://comic-walker.com/detail/KC_021172_S"
-    headline: "行く当てのない少女と女性料理人の師弟関係を描く中華百合グルメ漫画「弟子入り厨娘ごはん日記」WEBで連載中"
-    status: unconfirmed
   - work_title: "血も涙もある‼︎"
     signal: "oneshot"
     announced: "Mon, 30 Nov 2026 11:03:40 +0000"
@@ -70,6 +52,24 @@ candidates:
     platform_code: "12207421984537962123"
     work_url: "https://tonarinoyj.jp/episode/12207421984537962123"
     headline: "血を飲むのが怖い吸血鬼と血を飲ませたいお姉さんの読み切り百合漫画「血も涙もある‼︎」WEBで公開"
+    status: unconfirmed
+  - work_title: "けもみみ巫女の異世界神社再興記"
+    signal: "new-serial"
+    announced: "2026-11-24"
+    url: "https://yurinavi.com/2026/11/24/kemomimimikono-comic/"
+    platform: "kadokomi"
+    platform_code: "KC_021699_S"
+    work_url: "https://comic-walker.com/detail/KC_021699_S"
+    headline: "元女子高生の狐巫女が異世界で信仰を集める百合ファンタジー「けもみみ巫女の異世界神社再興記」WEBで連載開始"
+    status: unconfirmed
+  - work_title: "弟子入り厨娘ごはん日記"
+    signal: "new-serial"
+    announced: "2026-11-22"
+    url: "https://yurinavi.com/2026/11/22/deshiiri-chunyan-start/"
+    platform: "kadokomi"
+    platform_code: "KC_021172_S"
+    work_url: "https://comic-walker.com/detail/KC_021172_S"
+    headline: "行く当てのない少女と女性料理人の師弟関係を描く中華百合グルメ漫画「弟子入り厨娘ごはん日記」WEBで連載中"
     status: unconfirmed
   - work_title: "陰キャ女子でも春したいッ！"
     signal: "new-serial"

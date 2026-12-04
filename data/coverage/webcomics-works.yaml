@@ -7,9 +7,9 @@
 # Distinct from webcomics-gap.yaml, which lists only what is NOT yet reachable.
 source: webcomics.jp
 role: discovery-only
-retrieved: 2026-12-04
+retrieved: 2026-12-05
 record_type: candidate_works
-works: 313
+works: 312
 candidates:
   - title: "0088/2022年10月期JUMP新世界漫画賞"
     platforms: ["少年ジャンプ+"]
@@ -36,7 +36,7 @@ candidates:
   - title: "30まで独りだったら一緒に暮らそうって言ったよね?"
     platforms: ["竹コミ‎‏‎"]
     urls: ["https://takecomic.jp/series/4ad31024142fd"]
-    tags: ["同居人・居候", "現代", "百合"]
+    tags: ["同居人・居候", "最近のコメント数", "現代", "百合"]
   - title: "3分待って むぎ先輩"
     platforms: ["裏サンデー"]
     urls: ["https://urasunday.com/title/2335"]
@@ -2198,6 +2198,10 @@ candidates:
   - title: "【今日の10ページ】ちゅーしたらどんなお願いも叶えてくれるお稲荷様のハレちゃん"
     platforms: ["MAGCOMI"]
     urls: ["https://magcomi.com/episode/2550912965753560014"]
+  - title: "【今日の10ページ】わるい子ぐるぐる"
+    platforms: ["MAGCOMI"]
+    urls: ["https://magcomi.com/episode/12207421984603042365"]
+    tags: ["百合", "読み切り"]
   - title: "【今日の10ページ】カラオケなんて嫌いだよ"
     platforms: ["MAGCOMI"]
     urls: ["https://magcomi.com/episode/2551460909751834862"]
@@ -3225,8 +3229,8 @@ candidates:
     platforms: ["一迅プラス"]
     urls: ["https://ichicomi.com/episode/12207421983505827938"]
   - title: "春はめぐる"
-    platforms: ["となりのヤングジャンプ"]
-    urls: ["https://tonarinoyj.jp/episode/12207421984544056504"]
+    platforms: ["となりのヤングジャンプ", "ヤンジャン+"]
+    urls: ["https://tonarinoyj.jp/episode/12207421984544056504", "https://ynjn.jp/title/42627"]
     tags: ["百合", "読み切り"]
   - title: "春へ、"
     platforms: ["となりのヤングジャンプ"]

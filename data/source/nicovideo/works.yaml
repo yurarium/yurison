@@ -1437,7 +1437,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/22191"
     platform_code: "22191"
     started: "2016-06-30"
-    updated: "2026-11-09"
+    updated: "2026-12-01"
     rights: ["Eri Ejima", "Shogakukan."]
     chapter_count: 0
     chapters: []
@@ -1781,11 +1781,11 @@ works:
     url: "https://manga.nicovideo.jp/comic/26100"
     platform_code: "26100"
     started: "2017-04-07"
-    updated: "2026-11-17"
-    episode_count_stated: 76
+    updated: "2026-11-24"
+    episode_count_stated: 77
     partial: true
     rights: ["クール教信者", "芳文社"]
-    chapter_count: 76
+    chapter_count: 77
     chapters:
       - title: "第1話"
         access_modes: ["free"]
@@ -1938,6 +1938,8 @@ works:
       - title: "第148話　後半"
         access_modes: ["free"]
       - title: "第149話　前半"
+        access_modes: ["free"]
+      - title: "第149話　後半"
         access_modes: ["free"]
   - work_title: "どうして私が美術科に!?"
     author: "相崎うたう"
@@ -4818,7 +4820,7 @@ works:
     episode_count_stated: 3
     partial: true
     rights: ["murata 2018"]
-    chapter_count: 47
+    chapter_count: 36
     chapters:
       - title: "第1話-1"
         access_modes: ["free"]
@@ -4891,28 +4893,6 @@ works:
       - title: "第15話-2"
         app_only: true
       - title: "第15話-3"
-        app_only: true
-      - title: "第16話-1"
-        app_only: true
-      - title: "第16話-2"
-        app_only: true
-      - title: "第16話-3"
-        app_only: true
-      - title: "第17話-1"
-        app_only: true
-      - title: "第17話-2"
-        app_only: true
-      - title: "第18話-1"
-        app_only: true
-      - title: "第18話-2"
-        app_only: true
-      - title: "第19話-1"
-        app_only: true
-      - title: "第19話-2"
-        app_only: true
-      - title: "第20話-1"
-        app_only: true
-      - title: "第20話-2"
         app_only: true
   - work_title: "どうやら私の身体は完全無敵のようですね"
     author: "さばねこ(作画) ちゃつふさ(原作) ふーみ(キャラクター原案)"
@@ -5647,7 +5627,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/34558"
     platform_code: "34558"
     started: "2018-05-10"
-    updated: "2026-11-13"
+    updated: "2026-12-01"
     rights: ["Rokuro Shinofusa", "Shogakukan."]
     chapter_count: 0
     chapters: []
@@ -11327,7 +11307,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/45735"
     platform_code: "45735"
     started: "2025-02-19"
-    updated: "2026-10-01"
+    updated: "2026-11-26"
     episode_count_stated: 5
     partial: true
     rights: ["Akaza Samamiya 2020"]
@@ -11339,9 +11319,9 @@ works:
         access_modes: ["free"]
       - title: "SCENE-3"
         access_modes: ["free"]
-      - title: "ANOTHER SCENE 4 Side A"
+      - title: "ANOTHER SCENE 5①"
         access_modes: ["free"]
-      - title: "ANOTHER SCENE 4 Side B"
+      - title: "ANOTHER SCENE 5②"
         access_modes: ["free"]
   - work_title: "ぜんぶきみの性"
     author: "浅月のりと(著者)"
@@ -16042,7 +16022,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/54478"
     platform_code: "54478"
     started: "2021-08-04"
-    updated: "2026-10-27"
+    updated: "2026-11-24"
     episode_count_stated: 5
     partial: true
     rights: ["Kazuma Kamachi 2022 (C)Yasuhito Nogi 2022"]
@@ -16054,9 +16034,9 @@ works:
         access_modes: ["free"]
       - title: "特別イラスト"
         access_modes: ["free"]
-      - title: "第37話"
-        access_modes: ["free"]
       - title: "第38話"
+        access_modes: ["free"]
+      - title: "第39話前編"
         access_modes: ["free"]
   - work_title: "たびみまん"
     author: "赤樫(著者)"
@@ -16333,10 +16313,10 @@ works:
     url: "https://manga.nicovideo.jp/comic/54840"
     platform_code: "54840"
     started: "2021-09-10"
-    updated: "2026-11-06"
+    updated: "2026-12-04"
     episode_count_stated: 2
     rights: ["TSUTOMU SATO", "MASARU ODA", "YU MORI 2021"]
-    chapter_count: 45
+    chapter_count: 46
     chapters:
       - title: "第1話"
         access_modes: ["free"]
@@ -16427,6 +16407,8 @@ works:
       - title: "第41話"
         app_only: true
       - title: "第42話"
+        app_only: true
+      - title: "第43話"
         access_modes: ["free"]
   - work_title: "オレの愛で世界がヤバい"
     author: "井上とさず"
@@ -17111,14 +17093,17 @@ works:
     url: "https://manga.nicovideo.jp/comic/56014"
     platform_code: "56014"
     started: "2021-11-18"
-    updated: "2021-12-16"
-    episode_count_stated: 2
+    updated: "2026-12-01"
+    episode_count_stated: 3
+    partial: true
     rights: ["未幡", "一迅社"]
-    chapter_count: 2
+    chapter_count: 3
     chapters:
       - title: "シフト01　ようこそリーベ女学園へ！"
         access_modes: ["free"]
       - title: "シフト02　ごきげんよう、お姉さま"
+        access_modes: ["free"]
+      - title: "シフト72　私の夢"
         access_modes: ["free"]
   - work_title: "きたない君がいちばんかわいい"
     author: "まにお"
@@ -17157,7 +17142,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/56065"
     platform_code: "56065"
     started: "2021-11-25"
-    updated: "2026-10-27"
+    updated: "2026-11-24"
     episode_count_stated: 3
     partial: true
     rights: ["あおのなち", "一迅社"]
@@ -17167,7 +17152,7 @@ works:
         access_modes: ["free"]
       - title: "第2話　キス"
         access_modes: ["free"]
-      - title: "第41話　うそつき"
+      - title: "第42話　わたしの恋"
         access_modes: ["free"]
   - work_title: "踊り場にスカートが鳴る"
     author: "うたたね游"
@@ -18947,10 +18932,10 @@ works:
     url: "https://manga.nicovideo.jp/comic/60084"
     platform_code: "60084"
     started: "2022-08-31"
-    updated: "2026-11-20"
-    episode_count_stated: 182
+    updated: "2026-11-23"
+    episode_count_stated: 185
     partial: true
-    chapter_count: 182
+    chapter_count: 185
     chapters:
       - title: "第1話"
         access_modes: ["free"]
@@ -19315,6 +19300,12 @@ works:
       - title: "第18話の1"
         access_modes: ["free"]
       - title: "第18話の2"
+        access_modes: ["free"]
+      - title: "第18話の3"
+        access_modes: ["free"]
+      - title: "第18話の4"
+        access_modes: ["free"]
+      - title: "第18話の5（完結）"
         access_modes: ["free"]
   - work_title: "佐久間巡査と花岡巡査は付き合いはじめた"
     author: "ぷらぱ(著者)"
@@ -20755,10 +20746,10 @@ works:
     url: "https://manga.nicovideo.jp/comic/62230"
     platform_code: "62230"
     started: "2023-02-02"
-    updated: "2026-11-19"
+    updated: "2026-12-03"
     episode_count_stated: 7
     rights: ["Sui Kohno"]
-    chapter_count: 50
+    chapter_count: 52
     chapters:
       - title: "第1話　ララのお仕事"
         access_modes: ["free"]
@@ -20849,9 +20840,9 @@ works:
       - title: "第38話　アリデラの日記④"
         app_only: true
       - title: "第39話　逃亡"
-        access_modes: ["free"]
+        app_only: true
       - title: "第40話　あたたかく、光る雪"
-        access_modes: ["free"]
+        app_only: true
       - title: "第41話　決心"
         access_modes: ["free"]
       - title: "第42話　カイの記憶"
@@ -20859,6 +20850,10 @@ works:
       - title: "第43話　歌作り①"
         access_modes: ["free"]
       - title: "第43話　歌作り②"
+        access_modes: ["free"]
+      - title: "最終話　ララのうた①"
+        access_modes: ["free"]
+      - title: "最終話　ララのうた②"
         access_modes: ["free"]
   - work_title: "MOJI の百合"
     author: "MOJI"
@@ -21674,11 +21669,11 @@ works:
     url: "https://manga.nicovideo.jp/comic/64181"
     platform_code: "64181"
     started: "2023-07-07"
-    updated: "2026-11-13"
-    episode_count_stated: 5
+    updated: "2026-11-27"
+    episode_count_stated: 3
     partial: true
     rights: ["Banzai Kotobuki Daienkai ©Yushi Ukai"]
-    chapter_count: 51
+    chapter_count: 49
     chapters:
       - title: "第1話"
         access_modes: ["free"]
@@ -21776,11 +21771,7 @@ works:
         app_only: true
       - title: "第18話-2"
         app_only: true
-      - title: "第31話-1"
-        access_modes: ["free"]
-      - title: "第31話-2"
-        access_modes: ["free"]
-      - title: "第31話-3"
+      - title: "第32話-1"
         access_modes: ["free"]
   - work_title: "高音さんと嵐ちゃん"
     author: "なうち(著者)"
@@ -22252,9 +22243,9 @@ works:
     url: "https://manga.nicovideo.jp/comic/65697"
     platform_code: "65697"
     started: "2023-09-28"
-    updated: "2026-04-17"
-    episode_count_stated: 26
-    chapter_count: 26
+    updated: "2026-11-27"
+    episode_count_stated: 27
+    chapter_count: 27
     chapters:
       - title: "第1話"
         access_modes: ["free"]
@@ -22307,6 +22298,8 @@ works:
       - title: "誕生日・その２"
         access_modes: ["free"]
       - title: "第14話"
+        access_modes: ["free"]
+      - title: "第15話"
         access_modes: ["free"]
   - work_title: "陰キャギャルでもイキがりたい！"
     author: "かしわぎつきこ"
@@ -22967,10 +22960,10 @@ works:
     url: "https://manga.nicovideo.jp/comic/67557"
     platform_code: "67557"
     started: "2024-02-26"
-    updated: "2026-11-14"
+    updated: "2026-11-28"
     episode_count_stated: 3
     rights: ["Chizuna nakajima"]
-    chapter_count: 27
+    chapter_count: 28
     chapters:
       - title: "第1話"
         access_modes: ["free"]
@@ -23025,6 +23018,8 @@ works:
       - title: "第26話"
         app_only: true
       - title: "第27話"
+        app_only: true
+      - title: "第28話"
         access_modes: ["free"]
   - work_title: "私の女神が今日も推せる ～これからも、いつまでも～"
     author: "川内(著者)"
@@ -23045,11 +23040,11 @@ works:
     url: "https://manga.nicovideo.jp/comic/67976"
     platform_code: "67976"
     started: "2024-03-23"
-    updated: "2026-11-07"
-    episode_count_stated: 14
+    updated: "2026-11-21"
+    episode_count_stated: 24
     partial: true
     rights: ["Marii Taiyou"]
-    chapter_count: 64
+    chapter_count: 65
     chapters:
       - title: "第1話"
         access_modes: ["free"]
@@ -23058,27 +23053,27 @@ works:
       - title: "第3話"
         access_modes: ["free"]
       - title: "第4話"
-        app_only: true
+        access_modes: ["free"]
       - title: "第5話"
-        app_only: true
+        access_modes: ["free"]
       - title: "第6話前編"
-        app_only: true
+        access_modes: ["free"]
       - title: "第6話後編"
-        app_only: true
+        access_modes: ["free"]
       - title: "第7話"
-        app_only: true
+        access_modes: ["free"]
       - title: "第8話前編"
-        app_only: true
+        access_modes: ["free"]
       - title: "第8話後編"
-        app_only: true
+        access_modes: ["free"]
       - title: "第9話前編"
-        app_only: true
+        access_modes: ["free"]
       - title: "第9話後編"
-        app_only: true
+        access_modes: ["free"]
       - title: "第10話前編"
-        app_only: true
+        access_modes: ["free"]
       - title: "第10話後編"
-        app_only: true
+        access_modes: ["free"]
       - title: "休載イラスト"
         access_modes: ["free"]
       - title: "休載イラスト"
@@ -23176,8 +23171,10 @@ works:
       - title: "第29話後編②"
         app_only: true
       - title: "第30話前編"
-        access_modes: ["free"]
+        app_only: true
       - title: "第30話後編"
+        app_only: true
+      - title: "第31話前編"
         access_modes: ["free"]
   - work_title: "推しとの百合はありえない！"
     author: "ヒノサカアキ(著者)"
@@ -23777,7 +23774,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/70067"
     platform_code: "70067"
     started: "2024-10-04"
-    updated: "2026-11-04"
+    updated: "2026-12-04"
     episode_count_stated: 5
     partial: true
     rights: ["狐ヶ崎", "KADOKAWA"]
@@ -23791,7 +23788,7 @@ works:
         access_modes: ["free"]
       - title: "第14話"
         access_modes: ["free"]
-      - title: "第27話"
+      - title: "第28話"
         access_modes: ["free"]
   - work_title: "私達は、真実の愛を見つけた。"
     author: "結木ユウ"
@@ -23914,9 +23911,9 @@ works:
     url: "https://manga.nicovideo.jp/comic/70296"
     platform_code: "70296"
     started: "2024-10-05"
-    updated: "2026-11-15"
-    episode_count_stated: 77
-    chapter_count: 77
+    updated: "2026-11-25"
+    episode_count_stated: 78
+    chapter_count: 78
     chapters:
       - title: "第201話"
         access_modes: ["free"]
@@ -24071,6 +24068,8 @@ works:
       - title: "第276話"
         access_modes: ["free"]
       - title: "第277話"
+        access_modes: ["free"]
+      - title: "第278話"
         access_modes: ["free"]
   - work_title: "恋色の境界"
     author: "水山めろ(著者)"
@@ -24399,7 +24398,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/70758"
     platform_code: "70758"
     started: "2025-01-28"
-    updated: "2026-10-27"
+    updated: "2026-11-24"
     episode_count_stated: 6
     partial: true
     rights: ["蕗屋文字", "芳文社"]
@@ -24415,7 +24414,7 @@ works:
         access_modes: ["free"]
       - title: "【お知らせ】単行本第2巻絶賛発売中！"
         access_modes: ["free"]
-      - title: "第23話"
+      - title: "第24話"
         access_modes: ["free"]
   - work_title: "フルボイス！"
     author: "科戸コウ"
@@ -24677,7 +24676,7 @@ works:
     platform_code: "71212"
     started: "2025-04-30"
     updated: "2026-11-20"
-    episode_count_stated: 5
+    episode_count_stated: 4
     rights: ["やま", "ゆずもと", "マンガボックス"]
     chapter_count: 33
     chapters:
@@ -24736,7 +24735,7 @@ works:
       - title: "第26話"
         app_only: true
       - title: "第27話"
-        access_modes: ["free"]
+        app_only: true
       - title: "第28話"
         access_modes: ["free"]
       - title: "第29話"
@@ -24752,11 +24751,11 @@ works:
     url: "https://manga.nicovideo.jp/comic/71255"
     platform_code: "71255"
     started: "2024-12-18"
-    updated: "2026-09-27"
+    updated: "2026-11-27"
     episode_count_stated: 4
     partial: true
     rights: ["🄫せらみっく"]
-    chapter_count: 20
+    chapter_count: 21
     chapters:
       - title: "第1話"
         access_modes: ["free"]
@@ -24797,6 +24796,8 @@ works:
       - title: "第16話"
         app_only: true
       - title: "第17話"
+        app_only: true
+      - title: "第18話"
         access_modes: ["free"]
   - work_title: "彼なんかより、私のほうがいいでしょ？"
     author: "ぷらぱ(漫画) アサクラネル(原作) さわやか鮫肌(キャラクター原案)"
@@ -24824,10 +24825,10 @@ works:
     url: "https://manga.nicovideo.jp/comic/71694"
     platform_code: "71694"
     started: "2025-02-05"
-    updated: "2026-09-29"
+    updated: "2026-12-01"
     episode_count_stated: 4
     rights: ["Ueji Yuho 2025"]
-    chapter_count: 20
+    chapter_count: 22
     chapters:
       - title: "第1話"
         access_modes: ["free"]
@@ -24866,8 +24867,12 @@ works:
       - title: "第10話 前篇"
         app_only: true
       - title: "第10話 後編 -1"
-        access_modes: ["free"]
+        app_only: true
       - title: "第10話 後編 -2"
+        app_only: true
+      - title: "第11話 -1"
+        access_modes: ["free"]
+      - title: "第11話 -2"
         access_modes: ["free"]
   - work_title: "十字トンボは空を飛ばない"
     author: "織日ちひろ 虫原"
@@ -25034,9 +25039,9 @@ works:
     url: "https://manga.nicovideo.jp/comic/72472"
     platform_code: "72472"
     started: "2025-04-01"
-    updated: "2026-10-29"
-    episode_count_stated: 32
-    chapter_count: 32
+    updated: "2026-11-30"
+    episode_count_stated: 33
+    chapter_count: 33
     chapters:
       - title: "第1話"
         access_modes: ["free"]
@@ -25101,6 +25106,8 @@ works:
       - title: "第31話"
         access_modes: ["free"]
       - title: "第32話"
+        access_modes: ["free"]
+      - title: "第33話"
         access_modes: ["free"]
   - work_title: "Untitled Flowers ～卵を産まないわたしたち～"
     author: "ISAKA(著者)"
@@ -25269,16 +25276,14 @@ works:
     platform_code: "72930"
     started: "2025-06-05"
     updated: "2026-11-12"
-    episode_count_stated: 4
+    episode_count_stated: 3
     partial: true
     rights: ["yosshaa! ©QZO ©Nao Watanuki"]
-    chapter_count: 4
+    chapter_count: 3
     chapters:
       - title: "第1話"
         access_modes: ["free"]
       - title: "休載イラスト"
-        access_modes: ["free"]
-      - title: "第14話"
         access_modes: ["free"]
       - title: "第15話"
         access_modes: ["free"]
@@ -25406,7 +25411,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/73172"
     platform_code: "73172"
     started: "2025-07-24"
-    updated: "2026-10-22"
+    updated: "2026-11-26"
     episode_count_stated: 5
     partial: true
     rights: ["杉谷エコ", "芳文社"]
@@ -25420,14 +25425,14 @@ works:
         access_modes: ["free"]
       - title: "【告知】コミックス発売!! 第1巻情報まとめ【祝!】"
         access_modes: ["free"]
-      - title: "第18話"
+      - title: "第19話"
         access_modes: ["free"]
   - work_title: "かっさい！"
     author: "空くれない"
     url: "https://manga.nicovideo.jp/comic/73403"
     platform_code: "73403"
     started: "2025-07-22"
-    updated: "2026-10-27"
+    updated: "2026-11-24"
     episode_count_stated: 4
     partial: true
     rights: ["空くれない", "芳文社"]
@@ -25439,7 +25444,7 @@ works:
         access_modes: ["free"]
       - title: "第3話"
         access_modes: ["free"]
-      - title: "第18話"
+      - title: "第19話"
         access_modes: ["free"]
   - work_title: "君の愛と私の恋が実るまで"
     author: "雫市だいち〜"
@@ -25463,10 +25468,10 @@ works:
     url: "https://manga.nicovideo.jp/comic/73501"
     platform_code: "73501"
     started: "2025-08-13"
-    updated: "2026-11-18"
-    episode_count_stated: 12
+    updated: "2026-12-02"
+    episode_count_stated: 11
     rights: ["Samu Satou", "Nimameshu-ta-", "スターツ出版"]
-    chapter_count: 36
+    chapter_count: 37
     chapters:
       - title: "第1話"
         access_modes: ["free"]
@@ -25535,10 +25540,12 @@ works:
       - title: "第17話後半"
         app_only: true
       - title: "第18話前半"
-        access_modes: ["free"]
+        app_only: true
       - title: "第18話後半"
-        access_modes: ["free"]
+        app_only: true
       - title: "第19話前半"
+        access_modes: ["free"]
+      - title: "第19話後半"
         access_modes: ["free"]
   - work_title: "ファンシー革命"
     author: "犬島ななこ(著者)"
@@ -25711,7 +25718,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/74195"
     platform_code: "74195"
     started: "2025-10-07"
-    updated: "2026-10-06"
+    updated: "2026-12-01"
     episode_count_stated: 6
     partial: true
     rights: ["ゐぬゐ", "芳文社"]
@@ -25727,7 +25734,7 @@ works:
         access_modes: ["free"]
       - title: "第5話"
         access_modes: ["free"]
-      - title: "第14話"
+      - title: "第15話"
         access_modes: ["free"]
   - work_title: "死神聖女"
     author: "藍藤唯(原作) 士崎雅雪(漫画)"
@@ -25877,7 +25884,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/75854"
     platform_code: "75854"
     started: "2025-12-19"
-    updated: "2026-10-22"
+    updated: "2026-11-22"
     episode_count_stated: 3
     partial: true
     rights: ["Nekonyan", "BUSHIROAD WORKS"]
@@ -25887,7 +25894,7 @@ works:
         access_modes: ["free"]
       - title: "第1話-2"
         access_modes: ["free"]
-      - title: "第9話"
+      - title: "第10話"
         access_modes: ["free"]
   - work_title: "悪マ的眷属エルエルちゃん"
     author: "ホシィェモ"
@@ -25955,7 +25962,7 @@ works:
     url: "https://manga.nicovideo.jp/comic/76469"
     platform_code: "76469"
     started: "2026-01-26"
-    updated: "2026-10-26"
+    updated: "2026-11-30"
     episode_count_stated: 2
     partial: true
     rights: ["Kazune Yamamoto"]
@@ -25963,7 +25970,7 @@ works:
     chapters:
       - title: "第一話"
         access_modes: ["free"]
-      - title: "第十話"
+      - title: "第十一話"
         access_modes: ["free"]
   - work_title: "あくまじょグリモワール"
     author: "仮死亡殺"

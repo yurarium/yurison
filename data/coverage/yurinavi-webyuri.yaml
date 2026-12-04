@@ -4,12 +4,12 @@
 # criterion. `raw` holds title+author unsplit; separating them needs the platform page.
 source: yurinavi-webyuri
 role: coverage-yardstick
-retrieved: 2026-12-04
+retrieved: 2026-12-05
 record_type: coverage_gap
-works_listed: 144
+works_listed: 145
 platforms_total: 25
 platforms_watched: 16
-works_on_watched_platforms: 102
+works_on_watched_platforms: 103
 platforms:
   - platform: "カドコミ"
     works: 57
@@ -23,15 +23,15 @@ platforms:
   - platform: "ガンガンONLINE"
     works: 5
     watched: true
+  - platform: "竹コミ！"
+    works: 4
+    watched: true
   - platform: "コミックDAYS"
     works: 4
     watched: true
   - platform: "サンデーうぇぶり"
     works: 3
     watched: false
-  - platform: "竹コミ！"
-    works: 3
-    watched: true
   - platform: "マガポケ"
     works: 3
     watched: false
@@ -915,6 +915,12 @@ works:
     watched_platform: false
     title: "聖なる姫のかくしごと"
     url: "https://ichicomi.com/episode/12207421984374441709"
+  - raw: "30まで独りだったら一緒に暮らそうって言ったよね？ くずしろ"
+    platform: "竹コミ！"
+    last_update_seen: 12-04
+    watched_platform: true
+    title: "30まで独りだったら一緒に暮らそうって言ったよね？"
+    url: "https://takecomic.jp/series/4ad31024142fd"
   - raw: "ウは宇宙ヤバイのウ！ 宮澤伊織/ぴよぴよ丸"
     platform: "竹コミ！"
     last_update_seen: 11-12

@@ -5,13 +5,13 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-04
+retrieved: 2026-12-05
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
-distinct_works: 313
+distinct_works: 312
 works_on_watched_platform: 287
-platforms_total: 51
+platforms_total: 50
 platforms_watched: 39
 # ranked by works reachable on NO watched platform
 platforms_missing:
@@ -32,8 +32,6 @@ platforms_missing:
   - platform: "pixivコミックマガジン"
     works: 1
   - platform: "きら星ポータル"
-    works: 1
-  - platform: "ドリコミ+"
     works: 1
 works_missing:
   - title: "うさぎはかく語りき"
@@ -156,16 +154,21 @@ works_missing:
     url: "https://g-comi.jp/series/5448ec9f6077b"
     antenna_id: "200185"
     tags: ["百合", "異世界", "サキュバス", "お色気・微エロ"]
+  - title: "死に戻り王女は生き延びるために百合ハーレムを作ることにした"
+    platform: "HERO'S Web"
+    url: "https://heros-web.com/series/ec09a10dc9490"
+    antenna_id: "174744"
+    tags: ["最近のコメント数"]
   - title: "魔女とくゅらす"
     platform: "HERO'S Web"
     url: "https://heros-web.com/series/2b64bc0622a2a"
     antenna_id: "186534"
     tags: ["百合", "魔女", "現代ファンタジー", "お色気・微エロ", "ギャグ・コメディ", "日常", "群像劇"]
-  - title: "死に戻り王女は生き延びるために百合ハーレムを作ることにした"
-    platform: "HERO'S Web"
-    url: "https://heros-web.com/series/ec09a10dc9490"
-    antenna_id: "174744"
-    tags: ["ギャグ・コメディ", "やり直し", "百合", "お色気・微エロ", "ハーレム", "タイムリープ"]
+  - title: "【今日の10ページ】わるい子ぐるぐる"
+    platform: "MAGCOMI"
+    url: "https://magcomi.com/episode/12207421984603042365"
+    antenna_id: "219222"
+    tags: ["百合", "読み切り"]
   - title: "聖騎士様のお気に入り"
     platform: "comicブースト"
     url: "https://comic-boost.com/content/01840001"
@@ -616,11 +619,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_016753_S"
     antenna_id: "210354"
     tags: ["百合", "社会人"]
-  - title: "No marriage, No magic"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_020013_S"
-    antenna_id: "214008"
-    tags: ["百合", "読み切り"]
   - title: "香り屋さんの纏さん"
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/2286"
@@ -721,11 +719,6 @@ works_missing:
     url: "https://championcross.jp/series/21fe5b3d50300"
     antenna_id: "199771"
     tags: ["百合", "アイドル"]
-  - title: "勇者の旅の裏側で"
-    platform: "ドリコミ+"
-    url: "https://drecomi-plus.jp/series/CD00038"
-    antenna_id: "186551"
-    tags: ["百合", "剣士", "ヒーラー・神官", "ファンタジー"]
   - title: "夢でフラれてはじまる百合"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/58368"
@@ -931,6 +924,11 @@ works_missing:
     url: "https://flowercomics.jp/title/6162"
     antenna_id: "217483"
     tags: ["百合"]
+  - title: "瑠夏と杏珠の逃避行"
+    platform: "マガポケ"
+    url: "https://pocket.shonenmagazine.com/title/03368"
+    antenna_id: "218095"
+    tags: ["百合", "女子中学生", "障害者"]
   - title: "ぎるてぃらいぶらり"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/03349"
@@ -941,11 +939,6 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/03125"
     antenna_id: "202785"
     tags: ["ホラー", "幽霊", "百合", "女子高生"]
-  - title: "瑠夏と杏珠の逃避行"
-    platform: "マガポケ"
-    url: "https://pocket.shonenmagazine.com/title/03368"
-    antenna_id: "218095"
-    tags: ["百合", "女子中学生", "障害者"]
   - title: "私に天使が舞い降りた!"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/01052"
@@ -1081,6 +1074,16 @@ works_missing:
     url: "http://neetsha.jp/inside/comic.php?id=24919"
     antenna_id: "161864"
     tags: ["魔法少女", "エロ", "百合"]
+  - title: "30まで独りだったら一緒に暮らそうって言ったよね?"
+    platform: "竹コミ‎‏‎"
+    url: "https://takecomic.jp/series/4ad31024142fd"
+    antenna_id: "198990"
+    tags: ["最近のコメント数"]
+  - title: "ペアリングギア"
+    platform: "竹コミ‎‏‎"
+    url: "https://takecomic.jp/series/f6b42b56cc099"
+    antenna_id: "197825"
+    tags: ["百合", "SF", "ロボ・人造人間", "ディストピア", "逆転世界"]
   - title: "シュナイダーラリー"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/86a4f1e41d627"
@@ -1116,11 +1119,6 @@ works_missing:
     url: "https://takecomic.jp/series/de0a74a9b5715"
     antenna_id: "128082"
     tags: ["百合", "自転車", "女子高生", "サトリ"]
-  - title: "30まで独りだったら一緒に暮らそうって言ったよね?"
-    platform: "竹コミ‎‏‎"
-    url: "https://takecomic.jp/series/4ad31024142fd"
-    antenna_id: "198990"
-    tags: ["百合", "現代", "同居人・居候"]
   - title: "灼熱の卓球娘 REBURN!!"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/b3efcd5f3a6a7"
@@ -1156,11 +1154,6 @@ works_missing:
     url: "https://takecomic.jp/series/5a87d01128492"
     antenna_id: "175491"
     tags: ["百合", "学園"]
-  - title: "ペアリングギア"
-    platform: "竹コミ‎‏‎"
-    url: "https://takecomic.jp/series/f6b42b56cc099"
-    antenna_id: "197825"
-    tags: ["百合", "SF", "ロボ・人造人間", "ディストピア", "逆転世界"]
   - title: "貴女へささげるサディスティック"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/ae1cf555c8b01"

@@ -23472,6 +23472,15 @@ works:
 # 一迅プラス imported its catalogue, while the serialisation's real start of
 # 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
 # one-shot after the run it came before.
+  - id: w03579
+    title: "【今日の10ページ】わるい子ぐるぐる"
+    anchors:
+      - "web:https://magcomi.com/episode/12207421984603042365"
+      - "web:https://magcomi.com/atom/series/12207421984602995052"
+    attached:
+      - anchor: "web:https://magcomi.com/atom/series/12207421984602995052"
+        basis: "the chapter page at https://magcomi.com/episode/12207421984603042365 links its own series feed at https://magcomi.com/atom/series/12207421984602995052, so the platform places this chapter in series 12207421984602995052"
+        retrieved: 2026-12-04
 related:
   - a: w00156
     b: w00486

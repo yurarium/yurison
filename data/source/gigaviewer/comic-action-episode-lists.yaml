@@ -4,7 +4,7 @@
 source: gigaviewer
 platform: comic-action
 platform_name: "webアクション"
-retrieved: "2026-12-04"
+retrieved: "2026-12-05"
 record_type: web_work_chapters
 identification_mode: known-works
 date_basis: stated
@@ -1338,7 +1338,7 @@ works:
   - work_title: "ゆりゆりぱにっく～尊すぎる事案が発生しています!～"
     series_id: "2550912964579611664"
     url: "https://comic-action.com/atom/series/2550912964579611664"
-    chapter_count: 28
+    chapter_count: 29
     chapters:
       - title: "事案1 ALL IN"
         updated: "2024-09-06"
@@ -1451,6 +1451,10 @@ works:
       - title: "事案19 透明"
         updated: "2026-11-06"
         url: "https://comic-action.com/episode/12207421984476675562"
+        access_modes: ["free"]
+      - title: "事案20 汝、人狼なりや?"
+        updated: "2026-12-04"
+        url: "https://comic-action.com/episode/12207421984476675567"
         access_modes: ["purchase"]
   - work_title: "オカワリいただけただろうか?"
     series_id: "2550912964905642274"

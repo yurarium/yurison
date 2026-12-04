@@ -1,9 +1,34 @@
 # Confirmed against カドコミ work pages. Discovery named these; the publisher attests them.
 # No synopsis and no image URLs are stored (REQUIREMENTS §2).
 source: kadokomi
-retrieved: 2026-12-04
+retrieved: 2026-12-05
 record_type: web_work_confirmation
 works:
+  - work_title: "ふたりの距離の測りかた"
+    platform_code: "KC_021734_S"
+    url: "https://comic-walker.com/detail/KC_021734_S"
+    genre: {"code": "0202", "id": "018a178c-a907-74f2-9038-a98bd8bbf2db", "name": "青年"}
+    sub_genre: {"code": "0208", "id": "018a262f-9865-788e-9694-4758845b6e7d", "name": "恋愛"}
+    serialization_status: "ongoing"
+    is_oneshot: false
+    is_original: false
+    rating_level: "adult"
+    rating_level_note: "Platform field of undetermined meaning; NOT treated as a DEFINITIONS §7 adult marker. Needs a maintenance pass."
+    label: "コミックNewtype"
+    marketing_label: "yuri"
+    tags: ["ラブコメ", "いちゃラブ", "百合", "社会人"]
+    authors:
+      - name: "みかん氏"
+        role: "著者"
+    marketing_label_basis:
+      source: "kadokomi"
+      url: "https://comic-walker.com/detail/KC_021734_S"
+      retrieved: "2026-12-05"
+      note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
+    discovered_via:
+      source: null
+      signal: "new-serial"
+      url: "https://yurinavi.com/2026/12/01/futarinokyorino-start/"
   - work_title: "けもみみ巫女の異世界神社再興記 神様がくれた奇跡の力のせいで祀られすぎて困ってます。"
     platform_code: "KC_021699_S"
     url: "https://comic-walker.com/detail/KC_021699_S"
@@ -27,37 +52,12 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_021699_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
       signal: "new-serial"
       url: "https://yurinavi.com/2026/11/24/kemomimimikono-comic/"
-  - work_title: "ふたりの距離の測りかた"
-    platform_code: "KC_021734_S"
-    url: "https://comic-walker.com/detail/KC_021734_S"
-    genre: {"code": "0202", "id": "018a178c-a907-74f2-9038-a98bd8bbf2db", "name": "青年"}
-    sub_genre: {"code": "0208", "id": "018a262f-9865-788e-9694-4758845b6e7d", "name": "恋愛"}
-    serialization_status: "ongoing"
-    is_oneshot: false
-    is_original: false
-    rating_level: "adult"
-    rating_level_note: "Platform field of undetermined meaning; NOT treated as a DEFINITIONS §7 adult marker. Needs a maintenance pass."
-    label: "コミックNewtype"
-    marketing_label: "yuri"
-    tags: ["ラブコメ", "いちゃラブ", "百合", "社会人"]
-    authors:
-      - name: "みかん氏"
-        role: "著者"
-    marketing_label_basis:
-      source: "kadokomi"
-      url: "https://comic-walker.com/detail/KC_021734_S"
-      retrieved: "2026-12-04"
-      note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
-    discovered_via:
-      source: null
-      signal: "new-serial"
-      url: "https://yurinavi.com/2026/12/01/futarinokyorino-start/"
   - work_title: "弟子入り厨娘ごはん日記"
     platform_code: "KC_021172_S"
     url: "https://comic-walker.com/detail/KC_021172_S"
@@ -79,7 +79,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_021172_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -125,7 +125,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_021614_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -154,7 +154,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_021576_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -179,7 +179,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_021486_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -204,7 +204,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_021305_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -229,7 +229,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_020158_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -254,7 +254,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_020017_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -279,7 +279,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_019973_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -304,7 +304,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_016898_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -333,7 +333,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_019658_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -360,7 +360,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_019740_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -385,7 +385,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_011927_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -414,7 +414,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_019475_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -439,7 +439,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_019052_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -466,7 +466,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_016982_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -491,7 +491,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_014260_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null
@@ -516,7 +516,7 @@ works:
     marketing_label_basis:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_016896_S"
-      retrieved: "2026-12-04"
+      retrieved: "2026-12-05"
       note: "Publisher applies the tag 百合 on カドコミ. Platform-side labelling under DEFINITIONS §4."
     discovered_via:
       source: null

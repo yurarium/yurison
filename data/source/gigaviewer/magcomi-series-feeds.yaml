@@ -10,11 +10,11 @@ source: gigaviewer
 platform: magcomi
 platform_name: "MAGCOMI"
 publisher: "マッグガーデン"
-retrieved: 2026-12-04
+retrieved: 2026-12-05
 record_type: web_work_chapters
 identification_mode: platform-genre
-series_resolved: 28
-series_held: 28
+series_resolved: 29
+series_held: 29
 works:
   - work_title: "お嬢様マッチングアプリ"
     series_id: "4856001361369138636"
@@ -366,6 +366,18 @@ works:
         author: "ゐぬゐ"
         url: "https://magcomi.com/episode/2550912965753560014"
         free_from: 2025-06-27
+        access_modes: ["free"]
+  - work_title: "【今日の10ページ】わるい子ぐるぐる"
+    series_id: "12207421984602995052"
+    url: "https://magcomi.com/atom/series/12207421984602995052"
+    chapter_count: 1
+    chapters:
+      - title: "今日の10ページ「わるい子ぐるぐる」たけの野々"
+        updated: 2026-12-04
+        content_id: "10p_26120401"
+        author: "たけの野々"
+        url: "https://magcomi.com/episode/12207421984603042365"
+        free_from: 2026-12-04
         access_modes: ["free"]
   - work_title: "【今日の10ページ】カラオケなんて嫌いだよ"
     series_id: "2551460909751787103"

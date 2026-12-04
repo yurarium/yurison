@@ -9,13 +9,61 @@
 source: webpages
 platform: nicovideo
 platform_name: ニコニコ漫画
-retrieved: 2026-12-04
+retrieved: 2026-12-05
 record_type: work_update_dates
 identification_mode: discovery-candidate
 granularity: work
 works_resolved: 503
 works_carried: 0
 works:
+  - work_title: "イジめてイジられて"
+    author: "千田大輔(著者)"
+    url: "https://manga.nicovideo.jp/comic/83472"
+    comic_id: "83472"
+    updated: "2026-12-04"
+    started: "2026-07-17"
+    episode_count: 9
+    free_episodes: 9
+    channel: "ヤングエースUP"
+    channel_slug: "youngaceup"
+    latest_episode: "第19話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1178160"
+  - work_title: "夢でフラれてはじまる百合"
+    author: "ヒジキ"
+    url: "https://manga.nicovideo.jp/comic/58368"
+    comic_id: "58368"
+    updated: "2026-12-04"
+    started: "2022-05-14"
+    episode_count: 4
+    free_episodes: 4
+    channel: "竹コミ！"
+    channel_slug: "takecomic"
+    latest_episode: "第54話　お泊まり会"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1171939"
+  - work_title: "魔法科高校の優等生 2nd Season"
+    author: "おだまさる(作画) 佐島勤(原作) 石田可奈(キャラクターデザイン) 森夕(構成協力)"
+    url: "https://manga.nicovideo.jp/comic/54840"
+    comic_id: "54840"
+    updated: "2026-12-04"
+    started: "2021-09-10"
+    episode_count: 2
+    free_episodes: 2
+    channel: "電撃大王"
+    channel_slug: "daioh"
+    latest_episode: "第43話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1131639"
+  - work_title: "祖母ドル ～余命わずかのおばあちゃん、若返って孫とアイドルになる～"
+    author: "狐ヶ崎(著者)"
+    url: "https://manga.nicovideo.jp/comic/70067"
+    comic_id: "70067"
+    updated: "2026-12-04"
+    started: "2024-10-04"
+    episode_count: 5
+    free_episodes: 5
+    channel: "ヤングエース"
+    channel_slug: "youngace"
+    latest_episode: "第28話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1174530"
   - work_title: "酒と鬼は二合まで"
     author: "原作：羽柴実里 作画：zinbei"
     url: "https://manga.nicovideo.jp/comic/66651"
@@ -268,18 +316,6 @@ works:
     channel_slug: "comiccune"
     latest_episode: "第28話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1171156"
-  - work_title: "イジめてイジられて"
-    author: "千田大輔(著者)"
-    url: "https://manga.nicovideo.jp/comic/83472"
-    comic_id: "83472"
-    updated: "2026-11-27"
-    started: "2026-07-17"
-    episode_count: 8
-    free_episodes: 8
-    channel: "ヤングエースUP"
-    channel_slug: "youngaceup"
-    latest_episode: "番外編②"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1176418"
   - work_title: "ニニンがシノブ伝ぷらす"
     author: "古賀亮一(著者)"
     url: "https://manga.nicovideo.jp/comic/49574"
@@ -968,30 +1004,6 @@ works:
     channel_slug: "comicwalker"
     latest_episode: "第21話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1173428"
-  - work_title: "夢でフラれてはじまる百合"
-    author: "ヒジキ"
-    url: "https://manga.nicovideo.jp/comic/58368"
-    comic_id: "58368"
-    updated: "2026-11-06"
-    started: "2022-05-14"
-    episode_count: 3
-    free_episodes: 3
-    channel: "竹コミ！"
-    channel_slug: "takecomic"
-    latest_episode: "第54話　お泊まり会"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1171939"
-  - work_title: "魔法科高校の優等生 2nd Season"
-    author: "おだまさる(作画) 佐島勤(原作) 石田可奈(キャラクターデザイン) 森夕(構成協力)"
-    url: "https://manga.nicovideo.jp/comic/54840"
-    comic_id: "54840"
-    updated: "2026-11-06"
-    started: "2021-09-10"
-    episode_count: 2
-    free_episodes: 2
-    channel: "電撃大王"
-    channel_slug: "daioh"
-    latest_episode: "第42話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1131638"
   - work_title: "リコリス・リコイル"
     author: "備前やすのり(作画) Spider Lily(原作)"
     url: "https://manga.nicovideo.jp/comic/61397"
@@ -1014,18 +1026,6 @@ works:
     free_episodes: 192
     latest_episode: "第32話の6（完結）"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1173378"
-  - work_title: "祖母ドル ～余命わずかのおばあちゃん、若返って孫とアイドルになる～"
-    author: "狐ヶ崎(著者)"
-    url: "https://manga.nicovideo.jp/comic/70067"
-    comic_id: "70067"
-    updated: "2026-11-04"
-    started: "2024-10-04"
-    episode_count: 5
-    free_episodes: 5
-    channel: "ヤングエース"
-    channel_slug: "youngace"
-    latest_episode: "第27話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1164995"
   - work_title: "人妻とJK"
     author: "焼肉定食"
     url: "https://manga.nicovideo.jp/comic/51899"
@@ -4444,8 +4444,8 @@ works:
     free_episodes: 3
     channel: "ヤングエースUP"
     channel_slug: "youngaceup"
-    latest_episode: "第20話-2"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg513054"
+    latest_episode: "第15話-3"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg442180"
   - work_title: "本のムシ"
     author: "小虎(著者)"
     url: "https://manga.nicovideo.jp/comic/45383"

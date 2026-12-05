@@ -21877,10 +21877,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     reading: ハナレナイヨ
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-04'
     reading_basis: surface
+    reading_note: This is a single inflected verb phrase, 'won't leave', with the sentence-final particle
+      attached, so it is kept as one word.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   はぴちゅ!:
     basis: translated
@@ -22235,11 +22239,13 @@ names:
     en_source_kind: platform
     en_url: https://cdn-img.ichicomi.com/public/series-thumbnail/2550912965923184092-2e15647e1ef13dfc77c0aec0ce76c460
     note: 'The work''s own Latin title, set on its series art. art only:'
-    reading: ヒカリノスムトコロ
-    reading_at: '2026-08-02'
+    reading: ヒカリ ノ スム トコロ
+    reading_at: '2026-08-05'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are ひかり (light), the particle の, すむ (live) and ところ (place).
+    reading_reviewed: '2026-08-05'
+    reading_source_kind: derived
     translation_refused: The publisher's own English is the literal rendering and closes on a full stop,
       so ours differs from it in punctuation alone.
     verified: true
@@ -28185,11 +28191,14 @@ names:
     en_url: https://cdn-img.ichicomi.com/public/series-thumbnail/2550912965923184207-cac6a8bcf0d82e1871f4754d36dad2b3?1752730099
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: アダトエイヴァ
-    reading_at: '2026-08-02'
+    reading: アダ ト エイヴァ
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title joins two names with the particle と ('and'), so the names and the particle
+      are separate words.
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_refused: Our rendering was Ada and Ava, which is the publisher's name in different letters,
       spacing or punctuation rather than a second form.
     verified: true
@@ -29422,11 +29431,14 @@ names:
     en_source_kind: platform
     en_url: https://cdn-img.ichicomi.com/public/series-thumbnail/2550912965919360703-7f0e5f00bed1d2752443413dd2446999
     note: 'The work''s own Latin title, set on its series art. art only:'
-    reading: エクストリームスーパーダーリン
-    reading_at: '2026-08-02'
+    reading: エクストリーム スーパー ダーリン
+    reading_at: '2026-08-05'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words 'extreme super darling' in katakana, so it splits into
+      those three words.
+    reading_reviewed: '2026-08-05'
+    reading_source_kind: derived
     translation_refused: The kana are the three English words the publisher prints, so ours is the attributed
       name character for character.
     verified: true
@@ -32135,11 +32147,15 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: キュートアグレッション
-    reading_at: '2026-08-02'
+    reading: キュート アグレッション
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words 'cute aggression' in katakana, so it splits into those
+      two words.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   キラキラ:
     basis: translated
@@ -32241,12 +32257,14 @@ names:
     en_url: https://cdn.comic-walker.com/integration/cdpf/resources/005978/81f08bc5-e961-4014-a99d-514bd2dea05c.jpg
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: ギミーアグリー
-    reading_at: '2026-08-12'
+    reading: ギミー アグリー
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words 'gimme agree' in katakana, so it splits into those two
+      words.
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_note: Our own rendering, which stood here until the series art was read. English in katakana.
     verified: true
   ギャップのある女子2人が百合な話。:
@@ -33099,11 +33117,15 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: クリーンミート
-    reading_at: '2026-08-02'
+    reading: クリーン ミート
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words 'clean meat' in katakana, so it splits into those two
+      words.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   クレアちゃん飼育日記―カブトムシ少女にお世話されてます―:
     basis: translated
@@ -33785,14 +33807,15 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: コモドドラゴン
-    reading_at: '2026-08-05'
+    reading: コモド ドラゴン
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English name 'Komodo dragon' in katakana, so it splits into those two
+      words.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   コンカフェ嬢は恋を着る:
     basis: translated
@@ -41092,11 +41115,15 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ファイティングガールズ
-    reading_at: '2026-08-02'
+    reading: ファイティング ガールズ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words 'fighting girls' in katakana, so it splits into those
+      two words.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ファインダーの先に:
     basis: translated
@@ -42764,11 +42791,14 @@ names:
     en_source_kind: platform
     en_url: https://cdn-img.ichicomi.com/public/series-thumbnail/2550912965923183855-984b1275596e501338247c536f0c2dc9
     note: 'The work''s own Latin title, set on its series art. art only:'
-    reading: マジックアワー
-    reading_at: '2026-08-02'
+    reading: マジック アワー
+    reading_at: '2026-08-05'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words 'magic hour' in katakana, so it splits into those two
+      words.
+    reading_reviewed: '2026-08-05'
+    reading_source_kind: derived
     translation_refused: The kana are the two English words the publisher prints in capitals, so ours
       re- typesets the attributed name.
     verified: true
@@ -44196,11 +44226,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ユードットエフエム
-    reading_at: '2026-08-02'
+    reading: ユー ドット エフエム
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title spells out 'U dot FM' in katakana, so it splits into those three words.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ヨツコト:
     basis: translated
@@ -46056,11 +46089,14 @@ names:
     en_url: https://cdn-img.ichicomi.com/public/series-thumbnail/2550912965923183559-dc8ac83613c4eb2f135a4c05d5ec2e74?1752730099
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: ロマンスコード
-    reading_at: '2026-08-02'
+    reading: ロマンス コード
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words 'romance code' in katakana, so it splits into those two
+      words.
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_refused: Our rendering was Romance Code, which is the publisher's name in different letters,
       spacing or punctuation rather than a second form.
     verified: true

@@ -10,7 +10,7 @@ source: webpages
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-05
+retrieved: 2026-12-06
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -1730,15 +1730,6 @@ works:
         updated: 2026-10-08
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "姫野姫子の奴隷みてえな彼氏"
-    author: "麦トラM"
-    url: "https://pocket.shonenmagazine.com/title/03301"
-    chapter_count: 1
-    chapters:
-      - title: "【特別読み切り】"
-        updated: 2026-08-18
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "御贖事処 煮るばあな"
     author: "城生"
     url: "https://pocket.shonenmagazine.com/title/03292"
@@ -1825,5 +1816,15 @@ works:
         date_basis: rendered
       - title: "【第1話】呪い髪の女"
         updated: 2026-09-09
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "姫野姫子の奴隷みてえな彼氏"
+    author: "麦トラM"
+    url: "https://pocket.shonenmagazine.com/title/03301"
+    read: "2026-12-05"
+    chapter_count: 1
+    chapters:
+      - title: "【特別読み切り】"
+        updated: 2026-08-18
         access_modes: ["free"]
         date_basis: rendered

@@ -12,7 +12,7 @@ source: webpages
 platform: corocoro
 platform_name: "コロコロオンライン"
 publisher: "小学館"
-retrieved: 2026-12-05
+retrieved: 2026-12-06
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -21,12 +21,12 @@ works:
   - work_title: "DOUBLE HELIX BLOSSOM"
     author: "SWAV / アサウラ / 西馬ごめゆき"
     url: "https://www.corocoro.jp/title/65"
-    chapter_count: 10
+    chapter_count: 9
     chapters:
       - title: "第107話"
         updated: 2026-12-05
         date_basis: rendered
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第106話"
         updated: 2026-11-07
         date_basis: rendered
@@ -37,10 +37,6 @@ works:
         access_modes: ["free"]
       - title: "第104話"
         updated: 2026-09-26
-        date_basis: rendered
-        access_modes: ["free"]
-      - title: "第103話"
-        updated: 2026-09-12
         date_basis: rendered
         access_modes: ["purchase"]
       - title: "特別イラスト①"

@@ -21798,6 +21798,11 @@ works:
     title: "贋作の第十番"
     anchors:
       - "web:https://championcross.jp/episodes/b52d54db17eb4"
+      - "madb:madb-t-3c6459bbfd7d"
+    attached:
+      - anchor: "madb:madb-t-3c6459bbfd7d"
+        basis: "the serialisation's own page at https://championcross.jp/episodes/b52d54db17eb4 links the shop selling its volumes, the shop states their ISBN, and the national bibliography's record holding that ISBN is this one"
+        retrieved: 2026-11-21
   - id: w03267
     title: "除霊師ハルカは幽霊が怖い!"
     anchors:
@@ -23460,6 +23465,15 @@ works:
       - anchor: "web:https://tonarinoyj.jp/series/12207421984544055934/first_episode"
         basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984544056532 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984544055934, so the platform places this chapter in series 12207421984544055934, and the og:title there names the work: [テーマ読切：おねえさん] 陽菜ちゃんとチィ - 秋津貴央 | となりのヤングジャンプ. https://tonarinoyj.jp/series/12207421984544055934/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
         retrieved: 2026-12-03
+  - id: w03579
+    title: "【今日の10ページ】わるい子ぐるぐる"
+    anchors:
+      - "web:https://magcomi.com/episode/12207421984603042365"
+      - "web:https://magcomi.com/atom/series/12207421984602995052"
+    attached:
+      - anchor: "web:https://magcomi.com/atom/series/12207421984602995052"
+        basis: "the chapter page at https://magcomi.com/episode/12207421984603042365 links its own series feed at https://magcomi.com/atom/series/12207421984602995052, so the platform places this chapter in series 12207421984602995052"
+        retrieved: 2026-12-04
 
 # Related works. A relation and not a merge: whether a one-shot beside a
 # serialisation is a distinct work, an instalment the run absorbed, or a story a
@@ -23472,15 +23486,15 @@ works:
 # 一迅プラス imported its catalogue, while the serialisation's real start of
 # 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
 # one-shot after the run it came before.
-  - id: w03579
-    title: "【今日の10ページ】わるい子ぐるぐる"
+  - id: w03580
+    title: "魔女とJK"
     anchors:
-      - "web:https://magcomi.com/episode/12207421984603042365"
-      - "web:https://magcomi.com/atom/series/12207421984602995052"
+      - "web:https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK/d85e9fb57a715e2e00957ddc059fca1a"
+      - "web:https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
     attached:
-      - anchor: "web:https://magcomi.com/atom/series/12207421984602995052"
-        basis: "the chapter page at https://magcomi.com/episode/12207421984603042365 links its own series feed at https://magcomi.com/atom/series/12207421984602995052, so the platform places this chapter in series 12207421984602995052"
-        retrieved: 2026-12-04
+      - anchor: "web:https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
+        basis: "the work-level address of https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK/d85e9fb57a715e2e00957ddc059fca1a, which is the same serialisation at an address that does not change when it publishes"
+        retrieved: 2026-12-05
 related:
   - a: w00156
     b: w00486

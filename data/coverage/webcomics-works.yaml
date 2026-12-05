@@ -7,7 +7,7 @@
 # Distinct from webcomics-gap.yaml, which lists only what is NOT yet reachable.
 source: webcomics.jp
 role: discovery-only
-retrieved: 2026-12-05
+retrieved: 2026-12-06
 record_type: candidate_works
 works: 312
 candidates:
@@ -4348,6 +4348,10 @@ candidates:
   - title: "魔女っ子ルルとお師匠様"
     platforms: ["カドコミ"]
     urls: ["https://comic-walker.com/detail/KC_006064_S"]
+  - title: "魔女とJK"
+    platforms: ["ヤンマガWeb"]
+    urls: ["https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"]
+    tags: ["最近のコメント数"]
   - title: "魔女とくゅらす"
     platforms: ["HERO'S Web"]
     urls: ["https://heros-web.com/series/2b64bc0622a2a"]

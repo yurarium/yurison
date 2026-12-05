@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 273
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 223
-  works_asked: 987
+  works_asked: 988
   works_with_a_hit: 294
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -6787,6 +6787,16 @@ works:
     hits: []
     notes:
       - "author query answered nothing"
+      - "title query answered nothing"
+  - work_url: "https://magcomi.com/episode/12207421984603042365"
+    id: "w03579"
+    work: "【今日の10ページ】わるい子ぐるぐる"
+    author: "たけの野々"
+    platform: "MAGCOMI"
+    retrieved: "2026-12-05"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
       - "title query answered nothing"
   - work_url: "https://magcomi.com/episode/2550689798372256224"
     id: "w00717"

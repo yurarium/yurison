@@ -193,8 +193,11 @@ def main(s):
          "ten chapters at a time is a display control and names no instalment")
     s.eq(extract.try_pairs('<div>27話分無料</div><time>2026/06/15</time>'), [],
          "nor does a banner counting how many are free")
-    s.check(extract.PAGER.search("10話ずつ") and extract.PAGER.search("27話分"),
-            "both count instalments, and `ずつ` and `分` are the words that say so")
+    s.eq(extract.try_pairs('<div>１話先まで</div><time>2026/12/01</time>'), [],
+         "nor does アルファポリス's notice of how far ahead a reader may go")
+    s.check(extract.PAGER.search("10話ずつ") and extract.PAGER.search("27話分")
+            and extract.PAGER.search("１話先まで"),
+            "each counts instalments, and the word after the counter is what says so")
     s.check(not extract.PAGER.search("第10話") and not extract.PAGER.search("最終話"),
             "while an ordinary chapter and a finale are not counts of anything")
 

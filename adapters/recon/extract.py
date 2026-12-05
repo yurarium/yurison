@@ -44,8 +44,10 @@ CHAPTERISH = re.compile(
 #: A QUANTITY OF CHAPTERS, NOT A CHAPTER. 裏サンデー offers 「10話ずつ」, ten at a time, and
 #: まんがライフWIN banners 「27話分無料」, twenty-seven chapters' worth; `CHAPTERISH` sees the `10話`
 #: and the `27話` in them. Both count instalments and neither names one, and `ずつ` and `分` are the
-#: words that say so.
-PAGER = re.compile(r"[0-9０-９]+\s*話\s*(ずつ|分)")
+#: words that say so. アルファポリス prints 「１話先まで」, as far as one chapter ahead, beside the date of
+#: its next update, and it reached 更新 as 君の初恋を私は知らない's chapter of 2026-12-01: `先まで` is
+#: a distance in chapters, and names none either.
+PAGER = re.compile(r"[0-9０-９]+\s*話\s*(ずつ|分|先まで)")
 #: A CHAPTER SPOKEN ABOUT, NOT A CHAPTER. A reader's comment on 裏サンデー, 「1話の作風と過去作似て
 #: んのかな？って過去作調べたら全然違くて（中身も）最高でした」, sat beside the chapter list with a
 #: date, and `CHAPTERISH` saw `1話` in it. A label that OPENS with a bare `N話の` is a sentence about

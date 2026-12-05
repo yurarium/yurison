@@ -14605,11 +14605,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: キミノタメナラ
-    reading_at: '2026-08-02'
+    reading: キミ ノ タメナラ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: きみ (you), the particle の, and ためなら (if it is for the sake of) make the phrase.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   きみのために世界はある:
     basis: translated
@@ -15149,18 +15152,18 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: クチビルヘノリビドー
-    reading_at: '2026-12-01'
+    reading: クチビル ヘ ノ リビドー
+    reading_at: '2026-08-04'
     reading_basis: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
     reading_conflicts:
     - basis: analyser
       source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
       value: クチビル エ ノ リビドー
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_note: くちびる (lips) takes the particles へ and の, then the borrowed word リビドー (libido).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   くちべた食堂:
     basis: translated
@@ -15559,12 +15562,15 @@ names:
     en_source_kind: derived
     note: 濃口 is the dark soy sauce of eastern Japan, and 濃い口 is also a strong taste in something. ルームシェア
       is sharing a flat, borrowed from English and not said that way in English.
-    reading: コイクチルームシェア
-    reading_at: '2026-08-12'
+    reading: コイクチ ルームシェア
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: こいくち (dark soy sauce, or strong flavour) is followed by the borrowed word ルームシェア (room
+      share).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   こいにこいするこに恋す:
     basis: translated
@@ -17926,10 +17932,14 @@ names:
     note: Reads as 姉妹住まい, sisters' dwelling, run together into one word; kept split into two English phrases
       since the compound doesn't carry into a single word as cleanly.
     reading: シマイズマイ
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-04'
     reading_basis: surface
+    reading_note: This is one compound word, 姉妹住まい (sisters living together), with ずまい as the voiced form
+      of 住まい, so it is not split.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   しまいずむ:
     basis: translated
@@ -21428,12 +21438,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: Two names joined by と, and ねこ is also the word for cat, which the work is aware of.
-    reading: ネコトチヨ
-    reading_at: '2026-08-12'
+    reading: ネコ ト チヨ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: ねこ (cat) and the name ちよ are joined by the particle と.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ねこみたいなのとわたし:
     basis: translated
@@ -23528,12 +23540,15 @@ names:
     en_source_kind: derived
     note: ぷく is the onomatopoeia for something puffing up. ファミリア is the Latin familia by way of Japanese
       fantasy, the household a hero belongs to.
-    reading: プクチョラリファミリア
-    reading_at: '2026-08-12'
+    reading: プクチョラリ ファミリア
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: プクチョラリ is a coined word and ファミリア is the borrowed word for familia, so the two fall
+      apart at the change of word.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ぷれいめ～と:
     basis: official-jp
@@ -25252,11 +25267,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: モラッタモノ
-    reading_at: '2026-08-02'
+    reading: モラッタ モノ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The verb form もらった (received) modifies the noun もの (thing).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   もんれす―異種格闘モンスター娘―:
     basis: translated
@@ -25586,11 +25604,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ユウヤケトリップ
-    reading_at: '2026-08-02'
+    reading: ユウヤケ トリップ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: ゆうやけ (sunset glow) and the borrowed word トリップ (trip) are two separate words.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ゆうやけトリップ【単話版】:
     basis: translated
@@ -26829,11 +26850,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ヨワイモノクラブ
-    reading_at: '2026-08-02'
+    reading: ヨワイ モノ クラブ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: よわい (weak) modifies もの (ones), followed by the borrowed word クラブ (club).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   らぶ あんど ぴーす:
     basis: official-jp
@@ -30881,11 +30905,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: カワセミトブルー
-    reading_at: '2026-08-02'
+    reading: カワセミ ト ブルー
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: カワセミ (kingfisher) and ブルー (blue) are joined by the particle と.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   カーグラフィティJK:
     basis: translated
@@ -34236,11 +34263,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: サニーサイド
-    reading_at: '2026-08-02'
+    reading: サニー サイド
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is katakana English, Sunny Side, which is two words.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   サバーキ:
     basis: romaji
@@ -37391,12 +37421,13 @@ names:
     en_url: https://cdn.comic-walker.com/integration/cdpf/resources/005739/a96aadef-d1f5-4086-b3c0-6386518eaf1d.jpg
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: ダッフルコートアーミー
-    reading_at: '2026-08-12'
+    reading: ダッフルコート アーミー
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is katakana English, duffle coat and army, which are two words.
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_refused: Our rendering was Duffle Coat Army, which is the publisher's name in different
       letters, spacing or punctuation rather than a second form. English in katakana.
     verified: true

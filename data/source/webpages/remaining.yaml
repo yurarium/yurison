@@ -137,16 +137,6 @@ works:
         updated: 2026-06-17
         author: "深水たろー"
         date_basis: heuristic
-  - work_title: "バトル・ウィッチーズ"
-    url: "http://neetsha.jp/inside/comic.php?id=24919"
-    platform_name: "新都社"
-    route: "rendered"
-    named: true
-    chapter_count: 1
-    chapters:
-      - title: "第17話"
-        updated: 2026-08-13
-        date_basis: rendered
   - work_title: "パワハラ魔王様と社畜魔女ちゃん"
     author: "カモトタツヤ"
     url: "https://kirapo.jp/meteor/titles/pawahara"
@@ -257,7 +247,7 @@ works:
     chapter_count: 1
     chapters:
       - title: "特別読切"
-        updated: 2026-12-05
+        updated: 2026-12-06
         access_modes: ["free"]
         date_basis: read
   - work_title: "公爵令嬢の籠絡ミッション～魔王との政略結婚が、人類最後の切り札です!…って、魔王が女の子の場合はどう..."
@@ -583,11 +573,11 @@ works:
     chapter_count: 2
     chapters:
       - title: "Vol.1"
-        updated: 2026-12-05
+        updated: 2026-12-06
         access_modes: ["free"]
         date_basis: read
       - title: "Vol.2"
-        updated: 2026-12-05
+        updated: 2026-12-06
         access_modes: ["free"]
         date_basis: read
   - work_title: "灼熱の魔女様の楽しい温泉領地経営 ～魔力ゼロで辺境に追放されましたが、災厄級のあたためスキルで温泉帝..."
@@ -920,3 +910,14 @@ works:
         updated: 2023-12-27
         author: "ねこ末端"
         date_basis: heuristic
+  - work_title: "バトル・ウィッチーズ"
+    url: "http://neetsha.jp/inside/comic.php?id=24919"
+    platform_name: "新都社"
+    route: "rendered"
+    named: true
+    read: "2026-12-06"
+    chapter_count: 1
+    chapters:
+      - title: "第17話"
+        updated: 2026-08-13
+        date_basis: rendered

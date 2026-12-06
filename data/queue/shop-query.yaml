@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 273
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 223
-  works_asked: 988
+  works_asked: 989
   works_with_a_hit: 294
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -12384,6 +12384,14 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query answered nothing"
+  - work_url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK/d85e9fb57a715e2e00957ddc059fca1a"
+    id: "w03580"
+    work: "魔女とJK"
+    platform: "ヤンマガWeb"
+    retrieved: "2026-12-06"
+    hits: []
+    notes:
+      - "title query returned no title this database recognises"
   - work_url: "https://yanmaga.jp/comics/Never_boring_Map/b2d002bf222e62d5b35e298b84f560b4"
     id: "w00631"
     work: "Never boring Map"

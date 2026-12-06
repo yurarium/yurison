@@ -15,7 +15,7 @@ works:
     author: "田中こめ"
     url: "https://championcross.jp/series/21fe5b3d50300"
     read: "2026-12-06"
-    chapter_count: 19
+    chapter_count: 20
     chapters:
       - title: "第1話"
         updated: "2025-12-21"
@@ -67,12 +67,15 @@ works:
         access_modes: ["free-timed"]
       - title: "第17話"
         updated: "2026-10-18"
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "第18話"
         updated: "2026-11-01"
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第19話"
         updated: "2026-11-15"
+        access_modes: ["purchase"]
+      - title: "第20話"
+        updated: "2026-12-06"
         access_modes: ["purchase"]
   - work_title: "おしえごと 同人教師と天才ギャル"
     status: "完結"

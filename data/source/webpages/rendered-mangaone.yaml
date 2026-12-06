@@ -145,14 +145,18 @@ works:
     url: "https://manga-one.com/manga/28129/chapter/355684"
     chapter_count: 10
     chapters:
-      - title: "Memory8(後編)"
-        updated: 2026-11-28
+      - title: "Memory9(前編)"
+        updated: 2026-12-12
         access_modes: ["purchase"]
         access_note: "released early to paying readers (先読)"
         date_basis: rendered
+      - title: "Memory8(後編)"
+        updated: 2026-11-28
+        access_modes: ["free"]
+        date_basis: rendered
       - title: "Memory8(前編)"
         updated: 2026-11-14
-        access_modes: ["free"]
+        access_modes: ["purchase"]
         date_basis: rendered
       - title: "Memory7(後編)"
         updated: 2026-10-24
@@ -180,10 +184,6 @@ works:
         date_basis: rendered
       - title: "Memory5(前編)"
         updated: 2026-08-15
-        access_modes: ["purchase"]
-        date_basis: rendered
-      - title: "Memory4(後編)"
-        updated: 2026-07-25
         access_modes: ["purchase"]
         date_basis: rendered
   - work_title: "妖怪殲滅のサイコリリー"
@@ -250,14 +250,18 @@ works:
     url: "https://manga-one.com/viewer/290902"
     chapter_count: 10
     chapters:
-      - title: "第24話"
-        updated: 2026-12-04
+      - title: "第25話"
+        updated: 2026-12-18
         access_modes: ["purchase"]
         access_note: "released early to paying readers (先読)"
         date_basis: rendered
+      - title: "第24話"
+        updated: 2026-12-04
+        access_modes: ["free"]
+        date_basis: rendered
       - title: "第23話"
         updated: 2026-11-20
-        access_modes: ["free"]
+        access_modes: ["purchase"]
         date_basis: rendered
       - title: "第22話"
         updated: 2026-11-06
@@ -285,10 +289,6 @@ works:
         date_basis: rendered
       - title: "第19話"
         updated: 2026-03-27
-        access_modes: ["purchase"]
-        date_basis: rendered
-      - title: "第18話"
-        updated: 2026-02-27
         access_modes: ["purchase"]
         date_basis: rendered
   - work_title: "3分待って むぎ先輩"

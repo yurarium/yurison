@@ -8,7 +8,7 @@
 # this pass: the works list carries credit fields with the notation already taken off, so
 # 3,076 of its 3,077 rows name nobody's job. The labels come from the release rows, which
 # keep the field as the platform wrote it. See docs/GAPS.md.
-generated: 2026-12-05
+generated: 2026-12-06
 count: 2463
 credits:
   - id: c00001
@@ -338,6 +338,7 @@ credits:
   - id: c00076
     works:
       - id: w00020
+      - id: webaction:https://gaugau.futabanet.jp/list/work/u4FdNLFgU91kEXBufRsVlnzEw:第19話(1) 透明
   - id: c00077
     works:
       - id: w00024

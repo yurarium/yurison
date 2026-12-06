@@ -6392,9 +6392,13 @@ works:
       retrieved: "2026-12-06"
       note: "Publisher applies the tag 百合 on カドコミ."
     stated_schedule:
-      next_update: "2026-12-05"
-    chapter_count: 216
+      next_update: "2027-01-02"
+    chapter_count: 217
     chapters:
+      - code: "KC_0032580009600031_E"
+        title: "第61話③"
+        updated: "2026-12-05"
+        access_modes: ["free"]
       - code: "KC_0032580009600021_E"
         title: "第61話➁"
         updated: "2026-11-28"
@@ -6425,8 +6429,6 @@ works:
       - code: "KC_0032580009300011_E"
         title: "幕間話⑤"
         updated: "2026-10-03"
-        access_modes: ["free"]
-        free_until: "2026-12-05"
       - code: "KC_0032580009200041_E"
         title: "第59話④"
         updated: "2026-09-05"
@@ -17662,14 +17664,16 @@ works:
       retrieved: "2026-12-06"
       note: "Publisher applies the tag 百合 on カドコミ."
     stated_schedule:
-      next_update: "2026-12-05"
-    chapter_count: 26
+      next_update_undecided: true
+    chapter_count: 27
     chapters:
+      - code: "KC_0082660002500011_E"
+        title: "単行本2巻告知"
+        updated: "2026-12-05"
+        access_modes: ["free"]
       - code: "KC_0082660002400021_E"
         title: "第12話＜後半＞"
         updated: "2026-11-21"
-        access_modes: ["free"]
-        free_until: "2026-12-05"
       - code: "KC_0082660002400011_E"
         title: "第12話＜前半＞"
         updated: "2026-11-07"
@@ -17770,9 +17774,13 @@ works:
       retrieved: "2026-12-06"
       note: "Publisher applies the tag 百合 on カドコミ."
     stated_schedule:
-      next_update: "2026-12-05"
-    chapter_count: 10
+      next_update: "2027-01-05"
+    chapter_count: 11
     chapters:
+      - code: "KC_0083170001300011_E"
+        title: "第10話"
+        updated: "2026-12-05"
+        access_modes: ["free"]
       - code: "KC_0083170001200011_E"
         title: "第9話"
         updated: "2026-11-05"
@@ -17780,8 +17788,6 @@ works:
       - code: "KC_0083170001100011_E"
         title: "第8話"
         updated: "2026-09-05"
-        access_modes: ["free"]
-        free_until: "2026-12-05"
       - code: "KC_0083170001000011_E"
         title: "第7話"
         updated: "2026-08-05"
@@ -20298,9 +20304,13 @@ works:
       retrieved: "2026-12-06"
       note: "Publisher applies the tag 百合 on カドコミ."
     stated_schedule:
-      next_update: "2026-12-05"
-    chapter_count: 3
+      next_update: "2026-12-12"
+    chapter_count: 4
     chapters:
+      - code: "KC_0216990000400011_E"
+        title: "第3話①"
+        updated: "2026-12-05"
+        access_modes: ["free"]
       - code: "KC_0216990000300021_E"
         title: "第2話②"
         updated: "2026-11-28"
@@ -20810,9 +20820,13 @@ works:
     tags: ["異世界", "日常系", "ほのぼの", "ドラマ", "女主人公", "友情・仲間", "カッコいい", "笑える", "アニメ化", "スカッとする", "ラノベ原作", "同居", "アツい", "ギャップ女子", "スローライフ", "最強", "無双", "聖女"]
     authors: ["しまづ", "鴉ぴえろ", "きさらぎゆり"]
     stated_schedule:
-      next_update: "2026-12-05"
-    chapter_count: 43
+      next_update: "2026-12-12"
+    chapter_count: 44
     chapters:
+      - code: "KC_0066950001900021_E"
+        title: "第14話-2"
+        updated: "2026-12-05"
+        access_modes: ["free"]
       - code: "KC_0066950001900011_E"
         title: "第14話-1"
         updated: "2026-11-21"
@@ -20830,23 +20844,15 @@ works:
       - code: "KC_0066950001700041_E"
         title: "第12話-4"
         updated: "2026-08-01"
-        access_modes: ["free"]
-        free_until: "2026-12-05"
       - code: "KC_0066950001700031_E"
         title: "第12話-3"
         updated: "2026-07-25"
-        access_modes: ["free"]
-        free_until: "2026-12-05"
       - code: "KC_0066950001700021_E"
         title: "第12話-2"
         updated: "2026-07-18"
-        access_modes: ["free"]
-        free_until: "2026-12-05"
       - code: "KC_0066950001700011_E"
         title: "第12話-1"
         updated: "2026-07-11"
-        access_modes: ["free"]
-        free_until: "2026-12-05"
       - code: "KC_0066950001600011_E"
         title: "幕間話２"
         updated: "2026-06-06"
@@ -23123,14 +23129,17 @@ works:
     tags: ["コミカライズ", "ミリタリー", "リコリス・リコイル"]
     authors: ["備前やすのり", "Spider Lily"]
     stated_schedule:
-      next_update: "2026-12-05"
-    chapter_count: 50
+      next_update_undecided: true
+    chapter_count: 51
     chapters:
+      - code: "KC_0038210005100011_E"
+        title: "#50"
+        updated: "2026-12-05"
+        access_modes: ["free"]
+        free_until: "2027-01-05"
       - code: "KC_0038210005000011_E"
         title: "#49"
         updated: "2026-11-05"
-        access_modes: ["free"]
-        free_until: "2026-12-05"
       - code: "KC_0038210004900011_E"
         title: "#48"
         updated: "2026-10-05"
@@ -24992,9 +25001,13 @@ works:
     tags: ["ラブコメ", "女子高校生(JK)", "巨乳", "ギャル", "TS", "性転換"]
     authors: ["太陽まりい"]
     stated_schedule:
-      next_update: "2026-12-05"
-    chapter_count: 66
+      next_update: "2026-12-19"
+    chapter_count: 67
     chapters:
+      - code: "KC_0054470004200021_E"
+        title: "第31話後編"
+        updated: "2026-12-05"
+        access_modes: ["free"]
       - code: "KC_0054470004200011_E"
         title: "第31話前編"
         updated: "2026-11-21"
@@ -25160,63 +25173,63 @@ works:
         access_modes: ["free"]
       - code: "KC_0054470001200021_E"
         title: "第10話後編"
+        updated: "2026-11-30"
         access_modes: ["free"]
         free_until: "2026-12-14"
-        rotated_date: "2026-11-30"
       - code: "KC_0054470001200011_E"
         title: "第10話前編"
+        updated: "2026-11-30"
         access_modes: ["free"]
         free_until: "2026-12-14"
-        rotated_date: "2026-11-30"
       - code: "KC_0054470001100021_E"
         title: "第9話後編"
+        updated: "2026-11-30"
         access_modes: ["free"]
         free_until: "2026-12-14"
-        rotated_date: "2026-11-30"
       - code: "KC_0054470001100011_E"
         title: "第9話前編"
+        updated: "2026-11-30"
         access_modes: ["free"]
         free_until: "2026-12-14"
-        rotated_date: "2026-11-30"
       - code: "KC_0054470001000021_E"
         title: "第8話後編"
+        updated: "2026-11-30"
         access_modes: ["free"]
         free_until: "2026-12-14"
-        rotated_date: "2026-11-30"
       - code: "KC_0054470001000011_E"
         title: "第8話前編"
+        updated: "2026-11-30"
         access_modes: ["free"]
         free_until: "2026-12-14"
-        rotated_date: "2026-11-30"
       - code: "KC_0054470000900011_E"
         title: "休載イラスト"
         updated: "2024-07-13"
         access_modes: ["free"]
       - code: "KC_0054470000800011_E"
         title: "第7話"
+        updated: "2026-11-30"
         access_modes: ["free"]
         free_until: "2026-12-14"
-        rotated_date: "2026-11-30"
       - code: "KC_0054470000700021_E"
         title: "第6話後編"
+        updated: "2026-11-30"
         access_modes: ["free"]
         free_until: "2026-12-14"
-        rotated_date: "2026-11-30"
       - code: "KC_0054470000700011_E"
         title: "第6話前編"
+        updated: "2026-11-30"
         access_modes: ["free"]
         free_until: "2026-12-14"
-        rotated_date: "2026-11-30"
       - code: "KC_0054470000600011_E"
         title: "第5話"
+        updated: "2026-11-30"
         access_modes: ["free"]
         free_until: "2026-12-14"
-        rotated_date: "2026-11-30"
       - code: "KC_0054470000500011_E"
         title: "第4話"
+        updated: "2026-11-30"
         access_modes: ["free"]
         free_until: "2026-12-14"
-        rotated_date: "2026-11-30"
       - code: "KC_0054470000400011_E"
         title: "第3話"
         updated: "2024-04-20"
@@ -25305,9 +25318,13 @@ works:
     tags: ["コミカライズ", "異世界", "現代", "ドラマ", "女主人公", "ドキドキハラハラ", "シリアス", "ダーク", "ゲーム原作"]
     authors: ["冬眠結", "橙々"]
     stated_schedule:
-      next_update: "2026-12-05"
-    chapter_count: 61
+      next_update: "2026-12-12"
+    chapter_count: 62
     chapters:
+      - code: "KC_0061800002200011_E"
+        title: "閑話～その２～"
+        updated: "2026-12-05"
+        access_modes: ["free"]
       - code: "KC_0061800002100031_E"
         title: "第１７話③"
         updated: "2026-11-07"
@@ -25326,8 +25343,6 @@ works:
       - code: "KC_0061800002000011_E"
         title: "閑話"
         updated: "2026-10-03"
-        access_modes: ["free"]
-        free_until: "2026-12-05"
       - code: "KC_0061800001900031_E"
         title: "第１６話③"
         updated: "2026-09-05"

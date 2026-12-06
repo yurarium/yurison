@@ -16491,12 +16491,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: English written in hiragana, so the English is recovery.
-    reading: コミックガールズ
-    reading_at: '2026-08-12'
+    reading: コミック ガールズ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: It is the English words comic and girls written in hiragana, so the two words are split.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   こみっくがーるずアンソロジーコミック:
     basis: translated
@@ -17094,11 +17096,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: サエチャンノトナリ
-    reading_at: '2026-08-02'
+    reading: サエチャン ノ トナリ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title splits into the name サエチャン, the particle ノ and トナリ (next to).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   さかさまロリポップ:
     basis: translated
@@ -19902,10 +19907,13 @@ names:
     en_source: yurarium
     en_source_kind: derived
     reading: ツマラナイ
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-04'
     reading_basis: surface
+    reading_note: It is a single word (boring), so it is returned as it arrived.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   つめあと:
     basis: translated
@@ -21129,12 +21137,14 @@ names:
     en_source_kind: derived
     note: なでしこ is the pink, the flower, and 大和撫子 is the phrase for a woman held up as traditionally Japanese.
       The rest is the solfège with fa left out.
-    reading: ナデシコドレミソラ
-    reading_at: '2026-08-12'
+    reading: ナデシコ ドレミソラ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is ナデシコ (nadeshiko, a flower and a name) followed by the solfège run ドレミソラ.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   なとりとしずは:
     basis: translated
@@ -32805,11 +32815,13 @@ names:
     en_url: https://mediaarts-db.artmuseums.go.jp/id/madb-t-c65f90bddebc
     note: The parallel title MADB records after ' = ', which ISBD transcribes from the book's own title
       page. The publisher printed this English name; the bibliography copied it.
-    reading: ギャングスタガールズ
-    reading_at: '2026-08-02'
+    reading: ギャングスタ ガールズ
+    reading_at: '2026-08-07'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: It is the English words gangsta and girls, so the two words are split.
+    reading_reviewed: '2026-08-07'
+    reading_source_kind: derived
     translation_note: Our own rendering, kept beside the attested one because EN_ORDER is the reader's
       to set and a reader who moves the work's own English down is asking for exactly this form. It was
       a second entry under the same key until 2026-08-10, one quoted and one bare, so YAML kept whichever
@@ -34294,11 +34306,12 @@ names:
     note: Not a word or a name attested anywhere reachable about this series; kept in transliteration
       rather than guessed at.
     reading: サバーキ
-    reading_at: '2026-08-05'
+    reading_at: '2026-08-07'
     reading_basis: surface
+    reading_note: It is a single coined word, so it is returned as it arrived.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-07'
+    reading_source_kind: derived
     translation_refused: The title artwork prints Собаки under the katakana, Russian for dogs, and turning
       that into Dogs would be our translation of a word the work chose to print in Cyrillic. The entry's
       own note rules that the romanisation stands until the work publishes Latin letters.
@@ -35875,12 +35888,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: ステラ is the game-making club the girls belong to. まほう in hiragana is the ordinary word for magic.
-    reading: ステラノマホウ
-    reading_at: '2026-08-12'
+    reading: ステラ ノ マホウ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title splits into the name ステラ, the particle ノ and マホウ (magic).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ステラのまほうアンソロジーコミック:
     basis: translated
@@ -37452,14 +37467,14 @@ names:
     en_source_kind: derived
     note: The suffix is Champion Cross's own oneshot marker, present in the page's own title tag; dropped
       as promotional framing rather than part of the title.
-    reading: ダブルピース
-    reading_at: '2026-11-20'
+    reading: ダブル ピース
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: It is the English words double and peace (as in the V sign), so the two words are split.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ダメ犬彼女:
     basis: translated
@@ -38406,11 +38421,13 @@ names:
       title card, and the publisher''s page has the hero as exactly that: a man of overwhelming strength
       who uses it to commit atrocities. サーガ is the borrowed saga.'
     reading: ドキュンサーガ
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: It is a single compound coinage (ドキュン plus サーガ), so it is returned as it arrived.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ドラマチックLOVE:
     basis: translated
@@ -39159,11 +39176,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ノゾミトカナエ
-    reading_at: '2026-08-02'
+    reading: ノゾミ ト カナエ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: Two names joined by the particle ト (and).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ノンアルコール -Saturday:
     basis: translated
@@ -40956,12 +40976,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: ピエタ is the Pietà, the image of the mother holding her son's body, used here as a name.
-    reading: ピエタトトランジ
-    reading_at: '2026-08-12'
+    reading: ピエタ ト トランジ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: Two names joined by the particle ト (and).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ピュア百合アンソロジーひらり、無料マガジン:
     basis: translated
@@ -45224,11 +45246,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: リリートキャラメル
-    reading_at: '2026-08-02'
+    reading: リリー ト キャラメル
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: Two names joined by the particle ト (and).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   リリーズ【タテスク】:
     basis: official-jp

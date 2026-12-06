@@ -9,7 +9,7 @@
 source: webpages
 platform: nicovideo
 platform_name: ニコニコ漫画
-retrieved: 2026-12-06
+retrieved: 2026-12-07
 record_type: work_update_dates
 identification_mode: discovery-candidate
 granularity: work
@@ -82,6 +82,7 @@ works:
     comic_id: "34558"
     updated: "2026-12-05"
     started: "2018-05-10"
+    no_public_episodes: true
     channel: "もっとやわらかスピリッツ"
     channel_slug: "yawaspi"
   - work_title: "不器用ビンボーダンス　３"
@@ -292,6 +293,7 @@ works:
     comic_id: "22191"
     updated: "2026-12-01"
     started: "2016-06-30"
+    no_public_episodes: true
     channel: "もっとやわらかスピリッツ"
     channel_slug: "yawaspi"
   - work_title: "ガールズ・スキャット・オーケストラ！"

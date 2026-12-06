@@ -922,6 +922,26 @@ def _plant_an_app_only_route_a_reader_is_sent_to(c):
     c["series"].append({"work": "カナリア", "sources": [{"platform": "ニコニコ漫画", "url": u}]})
 
 
+def _plant_an_app_only_route_in_the_feed(c):
+    """Both passes agree the route is app-only, and the feed carries an update addressed, as every
+    real ニコニコ row is, by an episode's /watch/ page rather than the work's own."""
+    u = "https://manga.nicovideo.jp/comic/99996"
+    c["nicovideo_channels"].append({"url": u, "work_title": "カナリア", "app_only_route": True})
+    c["nicovideo_work_chapters"].append(
+        {"url": u, "chapters": [{"title": "カナリア", "app_only": True}]})
+    c["releases"].append({"id": "nicovideo:99996:2026-12-05", "work": "カナリア",
+                          "url": "https://manga.nicovideo.jp/watch/mg99996"})
+
+
+
+def _plant_an_update_to_a_page_with_nothing_to_read(c):
+    """The page pass says the work has no public episode, and the feed still carries an update."""
+    u = "https://manga.nicovideo.jp/comic/99997"
+    c["nicovideo_channels"].append({"url": u, "work_title": "カナリア",
+                                    "no_public_episodes": True})
+    c["releases"].append({"id": "nicovideo:99997:2026-12-05", "work": "カナリア",
+                          "url": "https://manga.nicovideo.jp/watch/mg99997"})
+
 #: What status.html renders, as against what the catalogue serves. A refusal is named in these and
 #: in none of the others, which is the difference between a control somebody can observe and a
 #: filter that drops rows silently (STANDING-INSTRUCTIONS §13).
@@ -1952,9 +1972,13 @@ def inv_no_app_only_route_is_published_as_web_reading(ctx):
             for s in (r.get("sources") or []):
                 if str(s.get("url") or "") in barred:
                     out.append(f"{r.get('work')!r} publishes {s.get('url')} as a reading source")
+        # BY THE WORK, NOT THE ADDRESS. A row's `url` is the newest episode's /watch/ page where
+        # the capture named one, which every ニコニコ row in the feed does, so comparing it with a
+        # /comic/ address could never match. The comic id is in every row's id.
+        barred_ids = {_nico_comic_id(u) for u in barred} - {None}
         for rel in (ctx["releases"] or []):
-            if str(rel.get("url") or "") in barred:
-                out.append(f"the feed carries {rel.get('url')} as a {rel.get('web') or 'release'}")
+            if _nico_release_comic_id(rel) in barred_ids:
+                out.append(f"the feed carries {rel.get('id')} as a {rel.get('web') or 'release'}")
 
     # AND WHAT THE ROUTE SAID SURVIVES WHERE A READER MEETS IT. Excluding the chapters does not
     # disbelieve the byline, and the first attempt kept the name somewhere nobody looks: the credit
@@ -1971,6 +1995,40 @@ def inv_no_app_only_route_is_published_as_web_reading(ctx):
                 out.append(f"{r.get('work')!r} keeps {c.get('name')!r} from an excluded route "
                            f"where its byline does not name them")
     return out
+
+
+#: A ニコニコ work's own address, and the id a feed row carries for it, `nicovideo:{comic}:{date}`.
+_NICO_COMIC = re.compile(r"manga\.nicovideo\.jp/comic/(\d+)")
+_NICO_ROW = re.compile(r"^nicovideo:(\d+):")
+
+
+def _nico_comic_id(url):
+    m = _NICO_COMIC.search(str(url or ""))
+    return m.group(1) if m else None
+
+
+def _nico_release_comic_id(rel):
+    m = _NICO_ROW.match(str(rel.get("id") or ""))
+    return m.group(1) if m else None
+
+
+def inv_no_update_is_published_for_a_page_with_nothing_to_read(ctx):
+    """A ニコニコ work whose page states it has no public episode puts no update in the feed.
+
+    THE FAULT. おやすみシェヘラザード and 柚子森さん are finished works whose episodes were all
+    taken down; the page says `この作品には公開中のエピソードがありません` where the tiles would be.
+    Its work-level 更新 date kept moving every few days, and each move was published as a chapter
+    update, 37 of them from August to December 2026. A reader who followed one found nothing.
+
+    The page pass states it (`releases.parse` writes `no_public_episodes`) and the build drops the
+    row. This asks the shipped feed, so the build forgetting is a failure and not a quiet row.
+    """
+    barred = {str(w.get("comic_id") or "") or _nico_comic_id(w.get("url"))
+              for w in (ctx["nicovideo_channels"] or []) if w.get("no_public_episodes")}
+    barred.discard(None)
+    barred.discard("")
+    return [f"the feed carries {rel.get('id')!r}, an update to a page with no public episode"
+            for rel in (ctx["releases"] or []) if _nico_release_comic_id(rel) in barred]
 
 
 def inv_the_pipeline_runs_from_a_clean_checkout(ctx):
@@ -2150,6 +2208,12 @@ def inv_completion_verdicts_can_be_applied(ctx, path=None):
 
 INVARIANTS = [
     ("no machine tells in reader text", inv_no_machine_tells_in_reader_text),
+    # The first had self-test canaries from the start and was never registered, so the gate did
+    # not run it until it was registered beside the second.
+    ("no app-only route is published as web reading",
+     inv_no_app_only_route_is_published_as_web_reading),
+    ("no update is published for a page with nothing to read",
+     inv_no_update_is_published_for_a_page_with_nothing_to_read),
     ("completion verdicts can be applied", inv_completion_verdicts_can_be_applied),
     ("ruby covers its surface", inv_ruby_covers_its_surface),
     ("a kana name's reading spells it", inv_kana_reading_spells_its_name),
@@ -5986,6 +6050,14 @@ def self_test():
         ("no app-only route is published as web reading",
          inv_no_app_only_route_is_published_as_web_reading,
          _plant_an_app_only_route_a_reader_is_sent_to),
+        # AND ONE IN THE FEED, where a row is addressed by its episode and not by the work.
+        ("no app-only route is published as web reading",
+         inv_no_app_only_route_is_published_as_web_reading,
+         _plant_an_app_only_route_in_the_feed),
+        # A WORK-LEVEL DATE ON A PAGE THAT SAYS IT HAS NOTHING TO READ, published as an update.
+        ("no update is published for a page with nothing to read",
+         inv_no_update_is_published_for_a_page_with_nothing_to_read,
+         _plant_an_update_to_a_page_with_nothing_to_read),
         # AND THE NAME KEPT WHERE NOBODY LOOKS, which is the state this shipped in for one build:
         # the credit recorded and the byline empty, so the work page drew nothing.
         ("no app-only route is published as web reading",

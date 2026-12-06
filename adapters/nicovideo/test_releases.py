@@ -67,6 +67,20 @@ def main(s):
     s.check(nv.parse(fixtures.load("nicovideo/work-app-only-route"))["app_only_route"],
             "a work with no browser-readable episode anywhere is an app-only route")
 
+    # A ROUTE WITH NO EPISODE AT ALL. おやすみシェヘラザード's page renders no tiles and says
+    # この作品には公開中のエピソードがありません instead, while its 更新 date goes on moving. The
+    # statement is what marks it: the date is still read, because the page does state it.
+    gone = nv.parse(fixtures.load("nicovideo/work-no-public-episodes"))
+    s.check(gone.get("no_public_episodes") is True,
+            "a page stating it has no public episode says so in the record")
+    s.check(gone.get("updated"), "and its 更新 date is still read, since the page states one")
+    s.check("app_only_route" not in gone, "it is not an app-only route, which has tiles")
+    # NEVER FROM THE ABSENCE. A page we failed to read renders no tiles either, and calling it a
+    # page with nothing to read would drop a work's updates on a parsing fault.
+    s.check("no_public_episodes" not in nv.parse('<div class="meta_info">2026年8月3日更新</div>'),
+            "no tiles and no statement is not a page with nothing to read")
+    s.check("no_public_episodes" not in whole, "and a page with tiles is not one")
+
     # THE REAL BLOCK IS NOT ONE LINE. The invented version read
     # `2026年07月16日更新 2025年06月19日開始 [ 5話 無料 ]` as a single run of text. The page puts
     # each date on its own line, wraps the free-episode count in a span, and hangs the favourite

@@ -102,6 +102,13 @@ EP_NUMBER = re.compile(r'data-number="(\d+)"')
 # the header would take web-readable chapters away from works that have them. An episode says for
 # itself, and one that says nothing is one the page is offering.
 EP_APP_ONLY = re.compile(r'class="selling_label[^"]*"[^>]*>\s*アプリで読める')
+# THE PAGE SAYING IT HAS NOTHING TO READ, in place of an episode list. おやすみシェヘラザード and
+# 柚子森さん are finished works whose episodes were all taken down, and their pages render
+# `この作品には公開中のエピソードがありません` where the tiles would be. The work-level 更新 date
+# goes on moving all the same, every few days, so each move was published as a chapter update
+# that no reader could find: 37 rows across August to December. An empty tile list alone is not
+# this statement, because a page we failed to read renders no tiles either.
+NO_PUBLIC_EPISODES = re.compile(r"この作品には公開中のエピソードがありません")
 # The breadcrumb, which is the only element on the page that names the channel THIS work is in.
 # Everything else carrying an /official/ address is navigation to somebody else's.
 PANKUZU = re.compile(r'<ul class="sg_pankuzu">(.*?)</ul>', re.S)
@@ -225,6 +232,11 @@ def parse(html):
     _eps = episodes(html)
     if _eps and all(e.get("app_only") for e in _eps):
         out["app_only_route"] = True
+    # AND A ROUTE WITH NO EPISODE AT ALL, which `all` above cannot see because it asks the tiles
+    # and there are none. Recorded only where the page states it, never inferred from the
+    # absence (NO_PUBLIC_EPISODES).
+    if not _eps and NO_PUBLIC_EPISODES.search(html):
+        out["no_public_episodes"] = True
     fm = re.search(r"\[([^\]]*マンガ)\]", txt)
     if fm:
         out["format"] = fm.group(1).strip()
@@ -349,8 +361,8 @@ def main():
     for w in sorted(works, key=lambda w: w["updated"], reverse=True):
         L.append(f"  - work_title: {js(w['title'])}")
         for k in ("author", "url", "comic_id", "updated", "started", "episode_count",
-                  "free_episodes", "app_only_route", "format", "channel", "channel_slug",
-                  "latest_episode", "latest_episode_url", "read"):
+                  "free_episodes", "app_only_route", "no_public_episodes", "format", "channel",
+                  "channel_slug", "latest_episode", "latest_episode_url", "read"):
             if w.get(k) not in (None, ""):
                 L.append(f"    {k}: {js(w[k])}")
     L.append("")

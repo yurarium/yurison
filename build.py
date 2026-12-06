@@ -4711,6 +4711,12 @@ def main():
         d = yaml.safe_load(nf.read_text()) or {}
         for w in d.get("works") or []:
             u = str(w.get("updated") or "")[:10]
+            # A PAGE THAT STATES IT HAS NO PUBLIC EPISODE has no chapter its 更新 date could be
+            # about. ニコニコ moves that date every few days on works whose every episode was taken
+            # down, and each move was published as an update (`releases.NO_PUBLIC_EPISODES`). It
+            # is not a latest date for the work either, so it leaves before that is recorded.
+            if w.get("no_public_episodes"):
+                continue
             # THE DATE THE PLATFORM STATES FOR THE WORK, kept whether or not it is feed-recent,
             # READER-PLAN items 2 and 10. ニコニコ漫画 is a work-level platform: it says when a
             # work last updated and never which chapter, so the row has no chapters and its

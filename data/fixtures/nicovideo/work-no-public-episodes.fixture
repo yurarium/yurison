@@ -1,0 +1,58 @@
+agrees_with: adapters/nicovideo/releases.py:parse
+body_sha256: fd602e2008f80a432294723d05b4a06b3d0daef681e75f98ec5d14177b083bde
+cached_as: nico-cache/manga_nicovideo_jp__https___manga_nicovideo_jp_comic_34558__d2e2edef23ca1224
+captured: '2026-12-06'
+format: html
+keep:
+- <title>
+- <ul class="sg_pankuzu">
+- <div class="meta_info">
+- <div id="episode_list"
+redact: []
+redact_over: 0
+retrieved: '2026-08-08'
+sample: []
+source_bytes: 117173
+source_sha256: 7ba8a6ec629b1643c6b0615bf78875df0c391528670139e71d5c1e2b8a8df53a
+trim: []
+url: https://manga.nicovideo.jp/comic/34558
+why: 'おやすみシェヘラザード, a finished work whose episodes were all taken down. Where the tiles
+  would be, the page says この作品には公開中のエピソードがありません, and the 更新 date in meta_info goes
+  on moving regardless: it moved every few days from August to December 2026 and each
+  move was published as a chapter update. The statement is what marks the route, and
+  the episode list is kept because it is where the page makes it.'
+---
+<title>
+      おやすみシェヘラザード / 篠房六郎 おすすめ無料漫画 - ニコニコ漫画
+  </title>
+<ul class="sg_pankuzu">
+                        <li itemscope itemtype="http://data-vocabulary.org/Breadcrumb"><a href="/manga/" itemprop="url"><span itemprop="title">マンガ</span></a></li>
+                    <li itemscope itemtype="http://data-vocabulary.org/Breadcrumb"><a href="/official/yawaspi" itemprop="url"><span itemprop="title">[公式] もっとやわらかスピリッツ</span></a></li>
+                    <li class="active" itemscope itemtype="http://data-vocabulary.org/Breadcrumb"><span itemprop="title">おやすみシェヘラザード</span></li>
+            </ul>
+<div class="meta_info">
+          2026年08月06日更新
+          2018年05月10日開始
+          <span style="padding-left: 16px">
+            [
+              アプリで読める
+            ]
+          </span>
+                    <span style="padding-left: 16px">
+            <a href="/manga/list?category=%E9%9D%92%E5%B9%B4%E3%83%9E%E3%83%B3%E3%82%AC">
+              [<span class="category">青年マンガ</span>]
+            </a>
+          </span>
+                    <div id="ko_favorite_top">
+            <div class="meta_info__favorite">
+              <a class="btn favorite"
+                 data-bind="click: toggleState, css: {active: favorite}, attr: {title: favorite()? '作品のお気に入りを解除' : '作品をお気に入りに登録', rel: favorite()? 'tooltip' : 'tooltip_remove'}">
+                <span class="icon_watchlist_add"></span>
+                <span class="text" data-bind="text: favorite()? 'お気に入りに追加済み' : '作品をお気に入りに登録'" sheep-class="text">作品をお気に入りに登録</span>
+              </a>
+            </div>
+          </div>
+        </div>
+<div id="episode_list" class=" inner tile_view ">
+                          <div style="margin: 0 auto; text-align: center;">この作品には公開中のエピソードがありません</div>
+              </div>

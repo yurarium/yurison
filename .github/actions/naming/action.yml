@@ -68,6 +68,12 @@ runs:
       shell: bash
       run: |
         python3 adapters/naming/items.py --limit "${{ inputs.limit }}" --out "$RUNNER_TEMP/items.json"
+        # WHAT EACH TITLE'S PAGES SAY, read by our own fetcher within robots.txt. Some platforms
+        # refuse the job's fetch and answer ours, and ヤンマガWeb's 403 left 魔女とJK declined on five
+        # runs. A page that refuses us too adds nothing, and the job reads it itself as before.
+        # THREE MINUTES OF READING, kept when they run out; five minutes is the backstop.
+        timeout 300 python3 adapters/naming/describe.py --items "$RUNNER_TEMP/items.json" \
+          || echo "::warning::the pages of the titles to name could not be read for a synopsis"
         # THE SECOND QUESTION: single-instalment works whose one-shot status nobody has stated.
         python3 adapters/naming/status_items.py --limit "${{ inputs.limit }}" --out "$RUNNER_TEMP/status-items.json"
         cat "$RUNNER_TEMP/items.json" "$RUNNER_TEMP/status-items.json"

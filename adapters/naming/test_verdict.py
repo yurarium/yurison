@@ -68,6 +68,14 @@ def main(s):
          "a verdict the status session wrote is counted as reviewed, not as a name")
     s.eq(v.record({}, 7, "sonnet", "nothing", "", "2026-10-16")["turns"], None,
          "a run that produced no result still records itself")
+    asked = {"structured_output": {"names": [
+        {"key": "魔女とJK", "skip": "The page returned 403."},
+        {"key": "名前", "en": "Name", "basis": "translated"}, {"key": "", "skip": "no key"},
+        "not an entry"]}}
+    s.eq(v.record(asked, 7, "sonnet", "committed", "", "2026-12-07")["declined"], ["魔女とJK"],
+         "the titles the session declined are recorded by key, and a named one is not")
+    s.eq(v.record(asked, 7, "sonnet", "committed", "", "2026-12-07", job="status")["declined"], [],
+         "the one-shot session's answers are not names, so it declines no title")
 
     # THE WORKING TREE IS READ AS GIT SEES IT, untracked files included, so a file the job wrote
     # outside the allowed three cannot slip past by never having been added.

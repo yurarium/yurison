@@ -6,6 +6,11 @@ Each title arrives with `key` (the Japanese title, which you return unchanged), 
 `platforms`, `pages` to read, and `related`: titles already named that share its start. A volume,
 sequel or sister series of a related title is named the way that title was.
 
+A title may also arrive with `synopsis`: what its own pages state about the work, read by the
+database's fetcher, with the page each text came from. Some platforms refuse your fetch and answer
+the database's, so a page that will not load for you may still be described here. Read it as you
+would the page, and name the page it came from in the note.
+
 A title with `volume_of` is one book's own title inside a work: a collection's second book, an
 anthology's volume, a doujin series' issue. `volume_of` gives the work's Japanese title and the
 English it shows, and `volume` is what the record calls the book. Name the book so it reads under

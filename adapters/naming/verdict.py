@@ -164,6 +164,16 @@ def record(result, run, model, outcome, diff_text, today=None, job="names"):
     inducted, added = counts(diff_text)
     named, divided = named_and_divided(diff_text) if job == "names" else (0, 0)
     reviewed = 0 if job == "names" else added
+    # WHAT THE SESSION DECLINED, BY KEY. A title the job cannot settle is asked again on the next
+    # run, and 魔女とJK was declined on five runs in a row with nothing but a line in each run's log
+    # to say so. Kept here, in the one record every run commits whatever its outcome, so a title
+    # declined run after run can be counted.
+    # An answer that is not an entry is passed over, because this line is written whatever the run
+    # did and must not be lost to a malformed answer.
+    import integrate
+    declined = sorted({str(a.get("key")) for a in integrate.answers_of(result)
+                       if isinstance(a, dict) and a.get("skip") and a.get("key")}
+                      ) if job == "names" else []
     return {"date": today or datetime.date.today().isoformat(), "run": str(run), "job": job,
             "model": model, "outcome": outcome, "turns": result.get("num_turns"),
             "input_tokens": (u.get("input_tokens") or 0) + (u.get("cache_read_input_tokens") or 0)
@@ -176,7 +186,8 @@ def record(result, run, model, outcome, diff_text, today=None, job="names"):
             "cache_read_tokens": u.get("cache_read_input_tokens") or 0,
             "cache_write_tokens": u.get("cache_creation_input_tokens") or 0,
             "duration_ms": result.get("duration_ms"), "inducted": inducted, "named": named,
-            "divided": divided, "reviewed": reviewed, "error": bool(result.get("is_error"))}
+            "divided": divided, "reviewed": reviewed, "declined": declined,
+            "error": bool(result.get("is_error"))}
 
 
 def main(argv=None):

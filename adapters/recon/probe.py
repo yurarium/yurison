@@ -103,7 +103,13 @@ def robots_rules(host):
 
 
 def allowed(path, dis):
-    return not any(path.startswith(d.rstrip("*")) for d in dis if d and d != "/")
+    """Whether `path` falls outside every disallowed prefix.
+
+    `Disallow: /` REFUSES THE WHOLE HOST. This used to pass it over, so that a host publishing one
+    would not be excluded, which is reading a refusal as permission. A host serving one is not
+    fetched.
+    """
+    return not any(path.startswith(d.rstrip("*")) for d in dis if d)
 
 
 def probe(name, host, work_url):

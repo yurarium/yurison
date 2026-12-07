@@ -29,15 +29,14 @@ def main(s):
             "a homepage returned with 200 is not a feed")
     s.check(not probe.is_feed(None, None), "nothing is not a feed, and does not raise")
 
-    # Disallow rules. A prefix match, with "/" ignored because a blanket disallow would otherwise
-    # exclude every host that publishes one.
+    # Disallow rules. A prefix match, and a blanket "/" refuses everything on the host.
     dis = ["/private", "/tmp*"]
     s.check(probe.allowed("/series/1", dis), "an unlisted path is allowed")
     s.check(not probe.allowed("/private/x", dis), "a disallowed prefix is refused")
     s.check(not probe.allowed("/tmp/x", dis), "a trailing wildcard is stripped before matching")
     s.check(probe.allowed("/anything", []), "no rules means allowed")
-    s.check(probe.allowed("/anything", ["/"]),
-            "a blanket / is ignored, or every host publishing one would be excluded")
+    s.check(not probe.allowed("/anything", ["/"]), "a blanket / refuses the whole host")
+    s.check(probe.allowed("/anything", ["", "/private"]), "an empty Disallow refuses nothing")
 
     # NDL SEARCH, QUOTED FROM https://ndlsearch.ndl.go.jp/robots.txt AS SERVED 2026-08-05, cut to
     # the shape that mattered: a long list of rules with the one that governs the API near the end.

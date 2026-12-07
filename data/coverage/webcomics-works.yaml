@@ -7,9 +7,9 @@
 # Distinct from webcomics-gap.yaml, which lists only what is NOT yet reachable.
 source: webcomics.jp
 role: discovery-only
-retrieved: 2026-12-07
+retrieved: 2026-12-08
 record_type: candidate_works
-works: 312
+works: 313
 candidates:
   - title: "0088/2022年10月期JUMP新世界漫画賞"
     platforms: ["少年ジャンプ+"]
@@ -314,6 +314,10 @@ candidates:
   - title: "#うちらが最強 ～陰キャ除霊師とギャルJK～"
     platforms: ["カドコミ"]
     urls: ["https://comic-walker.com/detail/KC_006225_S"]
+  - title: "うちら世界救ったじゃん、覚えてる?"
+    platforms: ["ゼノン編集部"]
+    urls: ["https://comic-zenon.com/episode/12207421984576569436"]
+    tags: ["百合", "読み切り"]
   - title: "うまいものだけ食べて生きます。"
     platforms: ["ヤングアニマルWeb"]
     urls: ["https://younganimal.com/series/061d7bbd35a86"]

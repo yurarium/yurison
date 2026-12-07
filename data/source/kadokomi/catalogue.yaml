@@ -7,13 +7,13 @@
 # this is neither. Results are embedded in the page, so the disallowed API is not called.
 source: kadokomi
 role: attesting
-retrieved: 2026-12-07
+retrieved: 2026-12-08
 record_type: platform_yuri_catalogue
 tags_enumerated:
-  - { name: 百合, uuid: 018b8a02-f3d9-7a59-969d-288cb905f0fc, listed: 375 }
+  - { name: 百合, uuid: 018b8a02-f3d9-7a59-969d-288cb905f0fc, listed: 376 }
   - { name: GL, uuid: 018b8a02-f448-7b77-b194-cafcc706ed85, listed: 8 }
-total_reported: 383
-works_enumerated: 377
+total_reported: 384
+works_enumerated: 378
 works:
   - code: "KC_000031_S"
     title: "もし、恋が見えたなら"
@@ -1532,7 +1532,7 @@ works:
     marketing_label: yuri
   - code: "KC_008266_S"
     title: "ライバルアライバル"
-    status: "ongoing"
+    status: "finished"
     tag: "百合"
     marketing_label: yuri
   - code: "KC_008317_S"
@@ -1898,5 +1898,10 @@ works:
   - code: "KC_021734_S"
     title: "ふたりの距離の測りかた"
     status: "ongoing"
+    tag: "百合"
+    marketing_label: yuri
+  - code: "KC_021781_S"
+    title: "部活動百合アンソロジー"
+    status: "unknown"
     tag: "百合"
     marketing_label: yuri

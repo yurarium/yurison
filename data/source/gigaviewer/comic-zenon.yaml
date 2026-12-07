@@ -6,11 +6,27 @@ source: gigaviewer
 platform: comic-zenon
 platform_name: "コミックゼノン"
 publisher: "コアミックス"
-retrieved: 2026-12-07
+retrieved: 2026-12-08
 record_type: web_releases
 identification_mode: known-works
 yuri_series_count: 0
 releases:
+  - release_id: "zenon:episode:12207421984576569436"
+    work_title: "うちら世界救ったじゃん、覚えてる？"
+    web_status: "serialised"
+    identified_via: "discovery-candidate"
+    episode_title: "読切 うちら世界救ったじゃん、覚えてる？"
+    release_type: "oneshot"
+    date: "2026-12-07"
+    date_basis: "observed"
+    first_seen: "2026-12-08"
+    first_reported: "2026-12-07T03:00:00Z"
+    platform_updated: "2026-12-07T03:00:00Z"
+    date_confidence: "reported"
+    url: "https://comic-zenon.com/episode/12207421984576569436"
+    author: "坂本寺"
+    free_term_start: "2026-12-07T03:00:00Z"
+    advances_narrative: true
   - release_id: "zenon:episode:12207421984039817859"
     in_current_window: false
     work_title: "予行練習"

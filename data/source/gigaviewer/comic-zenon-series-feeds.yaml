@@ -10,11 +10,11 @@ source: gigaviewer
 platform: comic-zenon
 platform_name: "コミックゼノン"
 publisher: "コアミックス"
-retrieved: 2026-12-07
+retrieved: 2026-12-08
 record_type: web_work_chapters
 identification_mode: platform-genre
-series_resolved: 15
-series_held: 15
+series_resolved: 16
+series_held: 16
 works:
   - work_title: "My Friend Mana"
     series_id: "3269754496817875492"
@@ -27,6 +27,19 @@ works:
         author: "monotone_ink"
         url: "https://comic-zenon.com/episode/3269754496817930030"
         free_from: 2022-03-18
+        access_modes: ["free"]
+  - work_title: "うちら世界救ったじゃん、覚えてる?"
+    series_id: "12207421984576315483"
+    url: "https://comic-zenon.com/atom/series/12207421984576315483"
+    chapter_count: 1
+    chapters:
+      - title: "読切 うちら世界救ったじゃん、覚えてる？"
+        updated: 2026-12-07
+        citation: "第2回一点突破大漫画賞「期待賞」受賞作！ 世界を救うために仲良し3人組のかこ・まいこ・ともろーが時間を巻き戻した…！ 「もし互いの存在を忘れていても必ず思い出させる！」と誓ったものの、まいこだけが全てを忘れてしまっていて——。"
+        content_id: "y_R0545_s0001-0"
+        author: "坂本寺"
+        url: "https://comic-zenon.com/episode/12207421984576569436"
+        free_from: 2026-12-07
         access_modes: ["free"]
   - work_title: "かっこいい彼女"
     series_id: "2550689798333966515"

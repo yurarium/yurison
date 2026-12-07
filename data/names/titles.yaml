@@ -11440,6 +11440,30 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  うちら世界救ったじゃん、覚えてる?:
+    basis: romaji
+    furigana_spans:
+    - - うちら
+      - null
+    - - 世界
+      - せかい
+    - - 救
+      - すく
+    - - ったじゃん、
+      - null
+    - - 覚
+      - おぼ
+    - - えてる?
+      - null
+    reading: ウチラ セカイ スクッタ ジャン、 オボエテル?
+    reading_at: '2026-12-07'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   うつゆり 【電子限定 完全版】:
     basis: translated
     en: Depression Yuri (digital complete edition)

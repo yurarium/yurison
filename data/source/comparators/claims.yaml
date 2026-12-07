@@ -8,11 +8,23 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-07
+retrieved: 2026-12-08
 record_type: update_claims
 window_days: 60
-claims: 444
+claims: 443
 updates:
+  - work: "ヒモお姉さん、餌付け中。 春露彗"
+    platform: "くらげバンチ"
+    date: 2026-12-08
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "ときときチャンネル とこみち/宮澤伊織"
+    platform: "カドコミ"
+    date: 2026-12-08
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "私の焦がれる彼女"
     platform: "フラコミlike!"
     date: 2026-12-07
@@ -41,6 +53,41 @@ updates:
     provenance: claimed
     url: "https://ynjn.jp/title/16787"
     listing_tags: ["百合", "ブロ・シスマンス", "女子高生", "車", "旅・紀行", "青春"]
+  - work: "フレンドガールフレンド"
+    platform: "花とゆめ+"
+    date: 2026-12-07
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://hanayume.com/series/f3ce082d639de"
+    listing_tags: ["百合", "女子高生", "うぶ恋・ピュア恋"]
+  - work: "なとりとしずは"
+    platform: "サンデーうぇぶり"
+    date: 2026-12-07
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.sunday-webry.com/episode/12207421983745504350"
+    listing_tags: ["百合", "女子高生", "運動系部活", "柔道"]
+  - work: "しゅがー・みーつ・がーる!"
+    platform: "COMIC FUZ"
+    date: 2026-12-07
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/3108"
+    listing_tags: ["百合", "学園", "料理・グルメ", "女子高生"]
+  - work: "うちら世界救ったじゃん、覚えてる?"
+    platform: "ゼノン編集部"
+    date: 2026-12-07
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-zenon.com/episode/12207421984576569436"
+    listing_tags: ["読み切り", "百合"]
+  - work: "#ギャルとギャルの百合"
+    platform: "サンデーうぇぶり"
+    date: 2026-12-07
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.sunday-webry.com/episode/2550912965814192510"
+    listing_tags: ["百合", "女子高生", "恋愛"]
   - work: "裏世界ピクニック"
     platform: "ガンガンONLINE"
     date: 2026-12-06
@@ -737,13 +784,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_006778_S"
     listing_tags: ["百合", "女子高生", "学園"]
-  - work: "フレンドガールフレンド"
-    platform: "花とゆめ+"
-    date: 2026-11-30
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://hanayume.com/series/f3ce082d639de"
-    listing_tags: ["百合", "女子高生", "うぶ恋・ピュア恋"]
   - work: "タイムトラベル少女 ～ミライのサキ～"
     platform: "ニコニコ漫画"
     date: 2026-11-30
@@ -1437,13 +1477,6 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/53991"
     listing_tags: ["百合", "女子高生", "4コマ", "アニメ化"]
-  - work: "しゅがー・みーつ・がーる!"
-    platform: "COMIC FUZ"
-    date: 2026-11-24
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3108"
-    listing_tags: ["百合", "学園", "料理・グルメ", "女子高生"]
   - work: "きみが死ぬまで恋をしたい"
     platform: "ニコニコ漫画"
     date: 2026-11-24
@@ -1451,13 +1484,6 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/56065"
     listing_tags: ["ファンタジー", "百合", "学園", "アニメ化"]
-  - work: "#ギャルとギャルの百合"
-    platform: "サンデーうぇぶり"
-    date: 2026-11-24
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://www.sunday-webry.com/episode/2550912965814192510"
-    listing_tags: ["百合", "女子高生", "恋愛"]
   - work: "運命は役に立たない"
     platform: "花とゆめ+"
     date: 2026-11-23
@@ -2424,13 +2450,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "なとりとしずは"
-    platform: "サンデーうぇぶり"
-    date: 2026-11-10
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://www.sunday-webry.com/episode/12207421983745504350"
-    listing_tags: ["百合", "女子高生", "運動系部活", "柔道"]
   - work: "ごきげんよう、一局いかが? 卯花つかさ"
     platform: "きららベース"
     date: 2026-11-10
@@ -2968,31 +2987,3 @@ updates:
     provenance: claimed
     url: "https://takecomic.jp/series/d8e8c084c4c6c"
     listing_tags: ["百合"]
-  - work: "魔性の乙女の役廻り"
-    platform: "竹コミ‎‏‎"
-    date: 2026-10-08
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://takecomic.jp/series/2706e9d937d5f"
-    listing_tags: ["百合", "女子中学生", "完結"]
-  - work: "彩純ちゃんはレズ風俗に興味があります!"
-    platform: "一迅プラス"
-    date: 2026-10-08
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/2550912965923204004"
-    listing_tags: ["性風俗・娼館", "百合", "エロ"]
-  - work: "バカに告白"
-    platform: "カドコミ"
-    date: 2026-10-08
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_006660_S"
-    listing_tags: ["百合", "学園", "ラブコメ", "女子高生"]
-  - work: "ささやくように恋を唄う"
-    platform: "一迅プラス"
-    date: 2026-10-08
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/2550912965923203770"
-    listing_tags: ["百合", "女子高生", "アニメ化"]

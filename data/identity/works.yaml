@@ -23495,6 +23495,15 @@ works:
       - anchor: "web:https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
         basis: "the work-level address of https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK/d85e9fb57a715e2e00957ddc059fca1a, which is the same serialisation at an address that does not change when it publishes"
         retrieved: 2026-12-05
+  - id: w03581
+    title: "うちら世界救ったじゃん、覚えてる?"
+    anchors:
+      - "web:https://comic-zenon.com/episode/12207421984576569436"
+      - "web:https://comic-zenon.com/atom/series/12207421984576315483"
+    attached:
+      - anchor: "web:https://comic-zenon.com/atom/series/12207421984576315483"
+        basis: "the chapter page at https://comic-zenon.com/episode/12207421984576569436 links its own series feed at https://comic-zenon.com/atom/series/12207421984576315483, so the platform places this chapter in series 12207421984576315483"
+        retrieved: 2026-12-07
 related:
   - a: w00156
     b: w00486

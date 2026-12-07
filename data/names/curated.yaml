@@ -1040,6 +1040,13 @@ titles:
     note: >-
       The parallel title MADB records after ' = ', which ISBD transcribes from the book's
       own title page. The publisher printed this English name; the bibliography copied it.
+    reading: シンデレラ コスプレイション
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The title joins Cinderella to コスプレイション, a coinage from cosplay and a -tion ending, so there
+      are two words.
 
   "パパのセクシードール":
     translation: "Papa's Sexy Doll"
@@ -1057,6 +1064,12 @@ titles:
     note: >-
       The parallel title MADB records after ' = ', which ISBD transcribes from the book's
       own title page. The publisher printed this English name; the bibliography copied it.
+    reading: パパ ノ セクシー ドール
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The title is パパ, the particle の, and the loanwords セクシー and ドール (sexy doll).
 
   "毎月庭つき大家つき":
     translation: "With a Garden Included, and a Landlady Too"
@@ -7881,6 +7894,11 @@ titles:
       as the plural of vampire. It is a coinage on peers, which the book's own gloss spells out, so
       the translation was wrong about the word as well as outranked. The series address first cited
       here answers 404; the first episode page carries the same art as its series image.
+    reading: ヴァンピアーズ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_note: >-
+      The title is a single coinage (vampire plus peers), so it is one word.
 
   ヲトメは義母に恋してる:
     en: The Maiden Is in Love with Her Stepmother
@@ -8218,6 +8236,11 @@ titles:
     reviewed: '2026-08-04'
     note: >-
       Not a Japanese word; reads as an invented Latinate name in the original already, so transliterated as the coined word it is rather than translated as if it meant something.
+    reading: マーモリス
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_note: >-
+      The title is a single coinage or name, so it is one word.
 
   マーメイドライン:
     en: Mermaid Line
@@ -8418,6 +8441,12 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: ファッション ガール ヒーロー
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The title is three English loanwords, Fashion, Girl and Hero, so the words fall between them.
 
   ファインダーの先に:
     en: Beyond the Viewfinder
@@ -8922,6 +8951,12 @@ titles:
       where it was decided to take it as the title.
     translation_refused: Our rendering was Suicide Age, which is the publisher's name in different letters,
       spacing or punctuation rather than a second form.
+    reading: スーサイド エイジ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The title is the English loanwords Suicide and Age, so the words fall between them.
 
   スロー・ステップ！:
     en: Throwing Step!
@@ -9044,6 +9079,12 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: シンデレラ クエスト
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The title is the loanwords Cinderella and Quest.
 
 
   シュナイダーラリー:
@@ -9079,6 +9120,12 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: シャトル シスターズ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The title is the loanwords Shuttle and Sisters.
 
   シャッターチャンス:
     en: Shutter Chance
@@ -9088,6 +9135,12 @@ titles:
     reviewed: '2026-08-04'
     note: >-
       The Japanese loanword for a photo opportunity, built from shutter rather than the English phrase; kept literal since a synopsis wasn't reachable to argue for anything else.
+    reading: シャッター チャンス
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The title is the loanwords Shutter and Chance.
 
   シャイなあの子に懐かれたい:
     en: I Want the Shy Girl to Get Attached to Me
@@ -9143,6 +9196,12 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: サウナ ニ ハマリマシタ
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The words are サウナ, the particle に, and the verb ハマりました (got hooked).
 
   コンカフェ嬢は恋を着る:
     en: The Concept Café Girl Wears Love
@@ -9294,6 +9353,12 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: キラキラ サン
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The title is the sparkle mimetic キラキラ followed by the honorific さん.
 
   キュートアグレッション:
     en: Cute Aggression
@@ -10855,6 +10920,12 @@ titles:
     source: yurarium
     source_kind: derived
     reviewed: '2026-08-04'
+    reading: キーチャン ト モンモン
+    reading_basis: surface
+    reading_source_kind: derived
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: >-
+      The title is two nicknames, きーちゃん and もんもん, joined by the particle と.
 
   きみのためなら:
     en: For Your Sake

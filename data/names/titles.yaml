@@ -11441,7 +11441,12 @@ names:
     reading_source_kind: analyser
     verified: false
   うちら世界救ったじゃん、覚えてる?:
-    basis: romaji
+    basis: translated
+    en: We Saved the World, Remember?
+    en_at: '2026-12-07'
+    en_reviewed: '2026-12-07'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - うちら
       - null
@@ -11455,6 +11460,10 @@ names:
       - おぼ
     - - えてる?
       - null
+    note: The title is casual speech meaning roughly 'We saved the world, you know? Remember?'. The Comic
+      Zenon page describes a one-shot where three friends turn back time to save the world and promise
+      to remember each other, but only Maiko loses her memories. The page shows no English title, so the
+      name is a direct translation that keeps the casual tone.
     reading: ウチラ セカイ スクッタ ジャン、 オボエテル?
     reading_at: '2026-12-07'
     reading_basis: analyser
@@ -12223,11 +12232,13 @@ names:
     en_url: https://mediaarts-db.artmuseums.go.jp/id/C434160
     note: The parallel title MADB records after ' = ', which ISBD transcribes from the book's own title
       page. The publisher printed this English name; the bibliography copied it.
-    reading: オトナニナッテモ
-    reading_at: '2026-08-02'
+    reading: オトナ ニ ナッテモ
+    reading_at: '2026-08-07'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are おとな (adult), the particle に and なっても (even if one becomes).
+    reading_reviewed: '2026-08-07'
+    reading_source_kind: derived
     verified: true
   おとなになっても = Even if we become adults:
     basis: official-jp
@@ -13927,11 +13938,14 @@ names:
     note: 姉妹 written in hiragana against a family name, which softens what would otherwise read as a register
       entry.
     reading: カミネグシマイ
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: It reads as a single proper name and no word boundary is visible in the kana, so it
+      is returned unchanged.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   からふるキューシート！:
     basis: translated
@@ -19949,11 +19963,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ツメアト
-    reading_at: '2026-08-02'
+    reading: ツメ アト
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are つめ (claw or nail) and あと (mark).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   つめたくて甘い:
     basis: translated
@@ -20328,11 +20345,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: トキメキライラック
-    reading_at: '2026-08-02'
+    reading: トキメキ ライラック
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are ときめき (heart flutter) and ライラック (lilac).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ときめく、はじめての。:
     basis: translated
@@ -21531,12 +21551,13 @@ names:
     en_url: https://deliver.cdn.nicomanga.jp/ogp-images/comics/62379
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: ノケモノノマチ
-    reading_at: '2026-08-12'
+    reading: ノケモノ ノ マチ
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are のけもの (outcast), the particle の and まち (town).
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_note: Our own rendering, which stood here until the series art was read. のけもの is the one
       left out of a group, a playground word before it is anything else.
     verified: true
@@ -21856,11 +21877,14 @@ names:
     note: 花城, the widow's surname, opens with 花, flower, the same word the title's はな spells out; the
       newly cosmetics-curious grandmother story makes both the name and the flower reading plausible at
       once.
-    reading: ハナモノガタリ
-    reading_at: '2026-08-02'
+    reading: ハナ モノガタリ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are はな (a name or flower) and ものがたり (story).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   はなれずの鍵:
     basis: translated
@@ -23685,11 +23709,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ホシクズプラネタリウム
-    reading_at: '2026-08-02'
+    reading: ホシクズ プラネタリウム
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are ほしくず (stardust) and プラネタリウム (planetarium).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ほのぼの呪詛ライフ:
     basis: translated
@@ -25156,11 +25183,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: モットヒーローニナリタイ
-    reading_at: '2026-08-02'
+    reading: モット ヒーロー ニ ナリタイ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are もっと (more), ヒーロー (hero), the particle に and なりたい (want to become).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   もっと半熟女子:
     basis: translated
@@ -25767,11 +25797,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ユメミルガラクタ
-    reading_at: '2026-08-02'
+    reading: ユメミル ガラクタ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are ゆめみる (dreaming) and がらくた (junk).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ゆめゆめうつつ:
     basis: translated
@@ -30049,10 +30082,13 @@ names:
     en_source: yurarium
     en_source_kind: derived
     reading: エンパシー
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-04'
     reading_basis: surface
+    reading_note: It is a single borrowed word, empathy, so it is returned as it arrived.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   オカルトタイムズ:
     basis: translated
@@ -42630,11 +42666,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: マイゾンビシスター
-    reading_at: '2026-08-02'
+    reading: マイ ゾンビ シスター
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are the English borrowings my, zombie and sister.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   マイナスりてらしー:
     basis: translated
@@ -45746,10 +45785,13 @@ names:
     en_source: yurarium
     en_source_kind: derived
     reading: レチタティーヴォ
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-04'
     reading_basis: surface
+    reading_note: It is a single word, the musical term recitativo, so no spaces are added.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   レディーズメイド:
     basis: translated

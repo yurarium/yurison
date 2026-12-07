@@ -98558,12 +98558,22 @@ names:
       distinct from the plainer 魔女.
     verified: false
   魔女とJK:
-    basis: romaji
+    basis: translated
+    en: The Witch and the Schoolgirl
+    en_at: '2026-12-07'
+    en_reviewed: '2026-12-07'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - 魔女
       - まじょ
     - - とJK
       - null
+    note: The title means 'the witch and the JK', JK being a high school girl. The ヤンマガWeb page describes
+      寧々 following her childhood friend エミ into the mountains after school, and calls it a friendship
+      story of two JKs, so the witch is one of the two girls. JK is Schoolgirl, as in 人妻とJK. The series
+      art carries no English. The naming job declined this title on five runs because ヤンマガWeb refused
+      its fetches, so it was named by hand from the page read with the project's own fetcher.
     reading: マジョ ト JK
     reading_at: '2026-12-05'
     reading_basis: analyser

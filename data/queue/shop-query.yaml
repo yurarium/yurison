@@ -40,11 +40,11 @@ record_type: shop_work_query
 retrieved: 2026-12-07
 key: work_url
 counts:
-  hits_agreeing_on_a_creator: 273
+  hits_agreeing_on_a_creator: 274
   hits_on_the_title_alone: 116
-  hits_stating_a_print_edition_date: 223
-  works_asked: 989
-  works_with_a_hit: 294
+  hits_stating_a_print_edition_date: 224
+  works_asked: 990
+  works_with_a_hit: 295
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
     id: "w03552"
@@ -2574,6 +2574,22 @@ works:
         printed: "2026/1/25"
         agreement: "creator"
         volumes_stated: 2
+        completed_marker: false
+  - work_url: "https://comic-gardo.com/episode/12207421984607007097"
+    id: "w03270"
+    work: "優等生がアダルトグッズを買いに来た"
+    author: "コナタエル"
+    platform: "コミックガルド"
+    query: "author"
+    retrieved: "2026-12-07"
+    hits:
+      - series_url: null
+        title_listed: "優等生がアダルトグッズを買いに来た 1"
+        shop_author: "コナタエル"
+        imprint: "ガルドコミックス"
+        publisher: "オーバーラップ"
+        printed: "2026/11/20"
+        agreement: "creator"
         completed_marker: false
   - work_url: "https://comic-growl.com/series/3b60fbd61d3f8"
     id: "w03419"

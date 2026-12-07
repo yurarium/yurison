@@ -11,28 +11,43 @@ role: provisional-claims
 retrieved: 2026-12-07
 record_type: update_claims
 window_days: 60
-claims: 445
+claims: 444
 updates:
-  - work: "安達としまむら 柚原もけ/入間人間"
-    platform: "カドコミ"
+  - work: "私の焦がれる彼女"
+    platform: "フラコミlike!"
     date: 2026-12-07
-    source: "yurinavi"
+    source: "webcomics.jp"
     provenance: claimed
-    raw_cell: true   # title and author unsplit
+    url: "https://flowercomics.jp/title/6162"
+    listing_tags: ["百合"]
+  - work: "私のブルーガーネット"
+    platform: "マンガPark"
+    date: 2026-12-07
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga-park.com/title/98459"
+    listing_tags: ["百合", "エロ"]
+  - work: "優等生がアダルトグッズを買いに来た"
+    platform: "コミックガルド"
+    date: 2026-12-07
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-gardo.com/episode/12207421984094260425"
+    listing_tags: ["百合"]
+  - work: "ベイビー車中ハッカーズ"
+    platform: "ヤンジャン+"
+    date: 2026-12-07
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ynjn.jp/title/16787"
+    listing_tags: ["百合", "ブロ・シスマンス", "女子高生", "車", "旅・紀行", "青春"]
   - work: "裏世界ピクニック"
     platform: "ガンガンONLINE"
     date: 2026-12-06
     source: "webcomics.jp"
     provenance: claimed
     url: "https://www.ganganonline.com/title/38"
-    listing_tags: ["最近のコメント数"]
-  - work: "私のブルーガーネット"
-    platform: "マンガPark"
-    date: 2026-12-06
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga-park.com/title/98459"
-    listing_tags: ["百合", "エロ"]
+    listing_tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
   - work: "百合のはじまりは奴隷から"
     platform: "pixivコミック"
     date: 2026-12-06
@@ -1456,20 +1471,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "優等生がアダルトグッズを買いに来た"
-    platform: "コミックガルド"
-    date: 2026-11-23
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-gardo.com/episode/12207421984094260425"
-    listing_tags: ["百合"]
-  - work: "ベイビー車中ハッカーズ"
-    platform: "ヤンジャン+"
-    date: 2026-11-23
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ynjn.jp/title/16787"
-    listing_tags: ["百合", "ブロ・シスマンス", "女子高生", "車", "旅・紀行", "青春"]
   - work: "きょうはなにしよう？ サスケ"
     platform: "カドコミ"
     date: 2026-11-23
@@ -2596,13 +2597,6 @@ updates:
     provenance: claimed
     url: "https://kuragebunch.com/episode/12207421984452460688"
     listing_tags: ["百合", "読み切り"]
-  - work: "私の焦がれる彼女"
-    platform: "フラコミlike!"
-    date: 2026-11-02
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://flowercomics.jp/title/6162"
-    listing_tags: ["百合"]
   - work: "オタクには人生を積むことしかできない"
     platform: "コミックDAYS"
     date: 2026-11-02

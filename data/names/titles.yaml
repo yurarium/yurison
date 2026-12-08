@@ -9483,13 +9483,16 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: アノコノニオイ
-    reading_at: '2026-08-02'
+    reading: アノ コ ノ ニオイ
+    reading_at: '2026-08-04'
     reading_basis: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
     reading_corroborated:
     - mangaupdates
-    reading_pass: 1
-    reading_source: surface
+    reading_note: The words are あの (that), 子 (girl), の and 匂い (scent).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   あのこの冷蔵庫:
     basis: translated
@@ -10299,13 +10302,16 @@ names:
     note: あやし, あやかし, and あけみ chain together on their shared opening sound; あやかし, a catch-all term for
       Japanese supernatural apparitions, kept rather than translated so the echo across all three words
       survives.
-    reading: アヤシアヤカシアケミチャン
-    reading_at: '2026-08-02'
+    reading: アヤシ アヤカシ アケミチャン
+    reading_at: '2026-08-04'
     reading_basis: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
     reading_corroborated:
     - mangaupdates
-    reading_pass: 1
-    reading_source: surface
+    reading_note: The words are 怪し (suspicious), 妖 (ayakashi) and the name Akemi-chan.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   あやの浮気者っ！:
     basis: translated
@@ -15068,11 +15074,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ギュットニギッテ
-    reading_at: '2026-08-02'
+    reading: ギュット ニギッテ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are the adverb ぎゅっと (tightly) and the verb にぎって (hold).
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ぎるてぃらいぶらり:
     basis: translated
@@ -15861,11 +15870,15 @@ names:
     note: Reads as playing on 言葉, kotoba, words, broken into こと and は the way 音楽（ことば）, music glossed as
       words, is glossed directly in the synopsis, and possibly also on 琴, koto, the instrument; kept in
       transliteration since the exact shape of the wordplay isn't confirmed by anything reachable.
-    reading: コトノコトノハ
-    reading_at: '2026-08-02'
+    reading: コト ノ コトノハ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words fall as a name Koto, the particle の, and 言の葉 (words), which is also a pun
+      on the name.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     translation_note: 言の葉 is an old word for words, and the title folds こと back on itself to reach it.
       The romanisation keeps the fold and loses the word.
     verified: true
@@ -19514,10 +19527,14 @@ names:
     en_source_kind: derived
     note: 旅未満 is a journey short of being one, on the pattern of 恋人未満, and the hiragana hides the join.
     reading: タビミマン
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: A coined word built on 旅 and 未満 (less than), so it is a single word and the reading
+      is unchanged.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   たぶん、好き:
     basis: translated
@@ -24179,12 +24196,14 @@ names:
     en_url: https://sevenseasentertainment.com/series/the-demon-girl-next-door/
     note: Seven Seas Entertainment's own catalogue entry, which states the Japanese title as まちカドまぞく.
       That is the name an English reader meets the work under.
-    reading: マチカドマゾク
-    reading_at: '2026-08-12'
+    reading: マチカド マゾク
+    reading_at: '2026-08-08'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is 町角 (street corner) plus 魔族 (demon), so it reads as two words, マチカド and
+      マゾク.
+    reading_reviewed: '2026-08-08'
+    reading_source_kind: derived
     translation_note: 'まちカド is 街角, a street corner, and まぞく is 魔族, the demon kind. Both are written part
       in kana to soften them, and the joke is the scale: a demon met on the corner of an ordinary street.
       The licensor''s Demon Girl Next Door keeps the scale and loses the corner.'
@@ -27699,18 +27718,19 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: サキュバス is the succubus in katakana.
-    reading: ワタシハサキュバストキスヲシタ
-    reading_at: '2026-12-01'
+    reading: ワタシ ハ サキュバス ト キス ヲ シタ
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
     reading_conflicts:
     - basis: analyser
       source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
       value: ワタシ ワ サキュバス ト キス ヲ シタ
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_note: The sentence splits into わたし, は, サキュバス, と, キス, を and した, with the particles as separate
+      words.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   わたしは赤い糸を信じてる:
     basis: translated
@@ -34807,11 +34827,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: シスターグレイ
-    reading_at: '2026-08-02'
+    reading: シスター グレイ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words Sister and Grey, so the space falls between them.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   シナジー:
     basis: translated
@@ -39289,12 +39312,13 @@ names:
     en_url: https://deliver.cdn.nicomanga.jp/ogp-images/comics/30607
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: ハイパーウルトラガーリッシュ
-    reading_at: '2026-08-12'
+    reading: ハイパー ウルトラ ガーリッシュ
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the three English words Hyper, Ultra and Girlish.
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_refused: Our rendering was Hyper Ultra Girlish, which is the publisher's name in different
       letters, spacing or punctuation rather than a second form. Three English words in katakana, stacked,
       which is the whole effect.
@@ -39448,12 +39472,14 @@ names:
     en_source_kind: derived
     note: 箱入り is being kept indoors and protected, said of a daughter, and the katakana holds it against
       the English verb.
-    reading: ハコイリクリエイト
-    reading_at: '2026-08-12'
+    reading: ハコイリ クリエイト
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are 箱入り (sheltered, boxed) and the English Create.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ハッピーアワーガールズ:
     basis: translated
@@ -43831,11 +43857,14 @@ names:
     en_source_kind: derived
     note: The synopsis's protagonist was literally a top model before the invasion began, so the title's
       ordinary meaning (a product's next revision) sits over the word's other sense on purpose.
-    reading: モデルチェンジ
-    reading_at: '2026-08-02'
+    reading: モデル チェンジ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words Model and Change, so the space falls between them.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   モノクロ-おなじゆめをみてる-:
     basis: translated
@@ -44908,11 +44937,14 @@ names:
     en_reviewed: '2026-08-04'
     en_source: yurarium
     en_source_kind: derived
-    reading: ランドエスケープ
-    reading_at: '2026-08-02'
+    reading: ランド エスケープ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words Land and Escape, so the space falls between them.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ラヴ・バズ　新装版:
     basis: translated

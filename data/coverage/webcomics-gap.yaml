@@ -10,7 +10,7 @@ pages_sampled: 8
 record_type: coverage_gap
 listings: 400
 distinct_works: 313
-works_on_watched_platform: 288
+works_on_watched_platform: 287
 platforms_total: 51
 platforms_watched: 40
 # ranked by works reachable on NO watched platform
@@ -32,6 +32,8 @@ platforms_missing:
   - platform: "pixivコミックマガジン"
     works: 1
   - platform: "きら星ポータル"
+    works: 1
+  - platform: "裏サンデー"
     works: 1
 works_missing:
   - title: "しゅがー・みーつ・がーる!"
@@ -174,6 +176,16 @@ works_missing:
     url: "https://comic-boost.com/content/01780001"
     antenna_id: "216014"
     tags: ["百合", "読み切り"]
+  - title: "新米姉妹のふたりごはん"
+    platform: "pixivコミック"
+    url: "https://comic.pixiv.net/works/3287"
+    antenna_id: "89016"
+    tags: ["料理・グルメ", "女子高生", "実写化", "百合", "レシピ", "義理の兄弟姉妹"]
+  - title: "私に天使が舞い降りた!"
+    platform: "pixivコミック"
+    url: "https://comic.pixiv.net/works/4810"
+    antenna_id: "88637"
+    tags: ["百合", "アニメ化", "4コマ"]
   - title: "百合のはじまりは奴隷から"
     platform: "pixivコミック"
     url: "https://comic.pixiv.net/works/13537"
@@ -229,16 +241,6 @@ works_missing:
     url: "https://comic.pixiv.net/works/13373"
     antenna_id: "211154"
     tags: ["百合"]
-  - title: "新米姉妹のふたりごはん"
-    platform: "pixivコミック"
-    url: "https://comic.pixiv.net/works/3287"
-    antenna_id: "89016"
-    tags: ["料理・グルメ", "女子高生", "実写化", "百合", "レシピ", "義理の兄弟姉妹"]
-  - title: "私に天使が舞い降りた!"
-    platform: "pixivコミック"
-    url: "https://comic.pixiv.net/works/4810"
-    antenna_id: "88637"
-    tags: ["百合", "アニメ化", "4コマ"]
   - title: "ステラ・ステップ"
     platform: "pixivコミック"
     url: "https://comic.pixiv.net/works/10790"
@@ -284,6 +286,21 @@ works_missing:
     url: "https://tonarinoyj.jp/episode/12207421984537962123"
     antenna_id: "218502"
     tags: ["百合", "読み切り"]
+  - title: "ときときチャンネル"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_007121_S"
+    antenna_id: "197088"
+    tags: ["最近のコメント数"]
+  - title: "ホームセンターごと呼び出された私の大迷宮リノベーション!"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_006431_S"
+    antenna_id: "185280"
+    tags: ["ファンタジー", "異世界", "ダンジョン", "百合", "手芸・工作・DIY", "召喚", "犬", "猫"]
+  - title: "彼女のカノジョと不純な初恋"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_009359_S"
+    antenna_id: "208406"
+    tags: ["百合", "恋愛"]
   - title: "君になれたら"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_008317_S"
@@ -349,11 +366,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_009488_S"
     antenna_id: "208982"
     tags: ["百合"]
-  - title: "彼女のカノジョと不純な初恋"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_009359_S"
-    antenna_id: "208406"
-    tags: ["百合", "恋愛"]
   - title: "人妻教師が教え子の女子高生にドはまりする話"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006978_S"
@@ -509,11 +521,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_007014_S"
     antenna_id: "195108"
     tags: ["百合"]
-  - title: "ホームセンターごと呼び出された私の大迷宮リノベーション!"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_006431_S"
-    antenna_id: "185280"
-    tags: ["ファンタジー", "異世界", "ダンジョン", "百合", "手芸・工作・DIY", "召喚", "犬", "猫"]
   - title: "紅魔館の女たち"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_002973_S"
@@ -544,11 +551,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_006660_S"
     antenna_id: "188798"
     tags: ["百合", "学園", "ラブコメ", "女子高生"]
-  - title: "ときときチャンネル"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_007121_S"
-    antenna_id: "197088"
-    tags: ["百合", "SF", "動画配信者", "シュール", "現代", "同居人・居候", "ギャグ・コメディ", "コミカライズ"]
   - title: "妄執女と芥川"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_007176_S"
@@ -689,11 +691,6 @@ works_missing:
     url: "https://gorakuweb.com/episode/4632579990158199795"
     antenna_id: "189767"
     tags: ["アニメ化", "百合", "格闘技"]
-  - title: "うちら世界救ったじゃん、覚えてる?"
-    platform: "ゼノン編集部"
-    url: "https://comic-zenon.com/episode/12207421984576569436"
-    antenna_id: "219383"
-    tags: ["読み切り", "百合"]
   - title: "Killer♡Twinkle～アンチはステージに上がれません♡～"
     platform: "チャンピオンクロス"
     url: "https://championcross.jp/series/21fe5b3d50300"
@@ -714,6 +711,16 @@ works_missing:
     url: "https://championcross.jp/series/ae4257e66bab5"
     antenna_id: "87443"
     tags: ["百合", "大学生", "アニメ化"]
+  - title: "球詠"
+    platform: "ニコニコ漫画"
+    url: "https://manga.nicovideo.jp/comic/22768"
+    antenna_id: "52268"
+    tags: ["アニメ化", "スポーツ", "百合", "野球", "女子高生"]
+  - title: "ばっどがーる"
+    platform: "ニコニコ漫画"
+    url: "https://manga.nicovideo.jp/comic/53991"
+    antenna_id: "121994"
+    tags: ["百合", "女子高生", "4コマ", "アニメ化"]
   - title: "私を喰べたい、ひとでなし"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/49677"
@@ -779,16 +786,6 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/70738"
     antenna_id: "178754"
     tags: ["百合", "女子高生"]
-  - title: "球詠"
-    platform: "ニコニコ漫画"
-    url: "https://manga.nicovideo.jp/comic/22768"
-    antenna_id: "52268"
-    tags: ["アニメ化", "スポーツ", "百合", "野球", "女子高生"]
-  - title: "ばっどがーる"
-    platform: "ニコニコ漫画"
-    url: "https://manga.nicovideo.jp/comic/53991"
-    antenna_id: "121994"
-    tags: ["百合", "女子高生", "4コマ", "アニメ化"]
   - title: "新米姉妹のふたりごはん"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/18981"
@@ -999,11 +996,6 @@ works_missing:
     url: "https://manga-one.com/viewer/70173"
     antenna_id: "180171"
     tags: ["百合", "大学生", "実写化"]
-  - title: "妖怪殲滅のサイコリリー"
-    platform: "マンガワン"
-    url: "https://manga-one.com/viewer/225633"
-    antenna_id: "180170"
-    tags: ["百合", "ホラー", "オカルト", "女子高生"]
   - title: "最恐呪物令嬢 〜彼女は呪物を愛しすぎている〜"
     platform: "ヤングアニマルWeb"
     url: "https://younganimal.com/series/060a6130e55b2"

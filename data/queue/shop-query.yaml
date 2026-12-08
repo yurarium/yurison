@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 274
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 990
+  works_asked: 991
   works_with_a_hit: 295
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -4499,6 +4499,16 @@ works:
     notes:
       - "author query answered nothing"
       - "title query returned no title this database recognises"
+  - work_url: "https://comic-zenon.com/episode/12207421984576569436"
+    id: "w03581"
+    work: "うちら世界救ったじゃん、覚えてる?"
+    author: "坂本寺"
+    platform: "コミックゼノン"
+    retrieved: "2026-12-08"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query answered nothing"
   - work_url: "https://comic-zenon.com/episode/14079602755346320251"
     id: "w00802"
     work: "神様の手"

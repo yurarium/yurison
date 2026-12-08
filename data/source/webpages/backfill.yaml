@@ -16,6 +16,11 @@ retrieved: 2026-12-08
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "獄門撫子此処ニ在リ"
+    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
+    url: "https://www.corocoro.jp/title/773"
+    platform_name: "コロコロオンライン"
+    route: "author-link"
   - work_title: "#ギャルとギャルの百合"
     author: "イノウエ"
     url: "https://www.sunday-webry.com/episode/12207421984625808920"
@@ -105,11 +110,6 @@ works:
       - title: "第1話 もう一度"
         updated: 2026-05-26
         access_modes: ["free"]
-  - work_title: "獄門撫子此処ニ在リ"
-    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
-    url: "https://www.corocoro.jp/title/773"
-    platform_name: "コロコロオンライン"
-    route: "author-link"
   - work_title: "雨夜の月"
     author: "くずしろ"
     url: "https://comic-days.com/episode/12207421983645810087"
@@ -814,7 +814,7 @@ works:
         access_modes: ["purchase"]
       - title: "第2話②　飼い猫契約とトマトリゾット"
         updated: 2026-11-18
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第2話①　飼い猫契約とトマトリゾット"
         updated: 2026-11-10
         access_modes: ["free"]

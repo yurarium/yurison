@@ -23504,6 +23504,15 @@ works:
       - anchor: "web:https://comic-zenon.com/atom/series/12207421984576315483"
         basis: "the chapter page at https://comic-zenon.com/episode/12207421984576569436 links its own series feed at https://comic-zenon.com/atom/series/12207421984576315483, so the platform places this chapter in series 12207421984576315483"
         retrieved: 2026-12-07
+  - id: w03582
+    title: "放課後刺激倶楽部"
+    anchors:
+      - "web:https://www.sunday-webry.com/episode/12207421984598766189"
+      - "web:https://www.sunday-webry.com/atom/series/12207421984598762375"
+    attached:
+      - anchor: "web:https://www.sunday-webry.com/atom/series/12207421984598762375"
+        basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984598766189 links its own series feed at https://www.sunday-webry.com/atom/series/12207421984598762375, so the platform places this chapter in series 12207421984598762375"
+        retrieved: 2026-12-08
 related:
   - a: w00156
     b: w00486

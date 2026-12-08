@@ -37,13 +37,13 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-08
+retrieved: 2026-12-09
 key: work_url
 counts:
   hits_agreeing_on_a_creator: 274
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 991
+  works_asked: 996
   works_with_a_hit: 295
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -8263,6 +8263,16 @@ works:
         agreement: "creator"
         volumes_stated: 2
         completed_marker: false
+  - work_url: "https://pocket.shonenmagazine.com/title/03196/episode/447919"
+    id: "w00198"
+    work: "怪獣ロマンティクス"
+    author: "じぃと"
+    platform: "マガポケ"
+    retrieved: "2026-12-09"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://pocket.shonenmagazine.com/title/03273/episode/442380"
     id: "w03170"
     work: "アイ・ヘイ・チュー"
@@ -8369,6 +8379,16 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
+  - work_url: "https://pocket.shonenmagazine.com/title/03292/episode/447910"
+    id: "w03310"
+    work: "御贖事処 煮るばあな"
+    author: "城生"
+    platform: "マガポケ"
+    retrieved: "2026-12-09"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://pocket.shonenmagazine.com/title/03301/episode/440916"
     id: "w03326"
     work: "姫野姫子の奴隷みてえな彼氏"
@@ -8465,6 +8485,16 @@ works:
     author: "イマイ悠"
     platform: "マガポケ"
     retrieved: "2026-11-25"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://pocket.shonenmagazine.com/title/03338/episode/448021"
+    id: "w03314"
+    work: "怨霊日和"
+    author: "イマイ悠"
+    platform: "マガポケ"
+    retrieved: "2026-12-09"
     hits: []
     notes:
       - "author query returned no title this database recognises"
@@ -11663,6 +11693,26 @@ works:
         agreement: "creator"
         volumes_stated: 2
         completed_marker: false
+  - work_url: "https://www.sunday-webry.com/episode/12207421984624483831"
+    id: "w00131"
+    work: "なとりとしずは"
+    author: "鮎川あお"
+    platform: "サンデーうぇぶり"
+    retrieved: "2026-12-09"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://www.sunday-webry.com/episode/12207421984625808920"
+    id: "w00060"
+    work: "#ギャルとギャルの百合"
+    author: "イノウエ"
+    platform: "サンデーうぇぶり"
+    retrieved: "2026-12-09"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://www.sunday-webry.com/episode/14079602755180542200"
     id: "w00815"
     work: "君に惹かれた理由"

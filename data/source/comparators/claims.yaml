@@ -8,7 +8,7 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-08
+retrieved: 2026-12-09
 record_type: update_claims
 window_days: 60
 claims: 445
@@ -69,6 +69,20 @@ updates:
     provenance: claimed
     url: "https://comic.pixiv.net/works/3287"
     listing_tags: ["料理・グルメ", "女子高生", "実写化", "百合", "レシピ", "義理の兄弟姉妹"]
+  - work: "放課後刺激倶楽部"
+    platform: "サンデーうぇぶり"
+    date: 2026-12-08
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.sunday-webry.com/episode/12207421984598766189"
+    listing_tags: ["百合", "読み切り"]
+  - work: "怨霊日和"
+    platform: "マガポケ"
+    date: 2026-12-08
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/03125"
+    listing_tags: ["ホラー", "幽霊", "百合", "女子高生"]
   - work: "彼女のカノジョと不純な初恋"
     platform: "カドコミ"
     date: 2026-12-08
@@ -76,6 +90,13 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_009359_S"
     listing_tags: ["百合", "恋愛"]
+  - work: "好都合セミフレンド"
+    platform: "COMIC FUZ"
+    date: 2026-12-08
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/3397"
+    listing_tags: ["百合", "女子高生", "4コマ"]
   - work: "ホームセンターごと呼び出された私の大迷宮リノベーション!"
     platform: "カドコミ"
     date: 2026-12-08
@@ -83,13 +104,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_006431_S"
     listing_tags: ["ファンタジー", "異世界", "ダンジョン", "百合", "手芸・工作・DIY", "召喚", "犬", "猫"]
-  - work: "フレンドガールフレンド"
-    platform: "花とゆめ+"
-    date: 2026-12-08
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://hanayume.com/series/f3ce082d639de"
-    listing_tags: ["百合", "女子高生", "うぶ恋・ピュア恋"]
   - work: "ヒモお姉さん、餌付け中。 春露彗"
     platform: "くらげバンチ"
     date: 2026-12-08
@@ -102,6 +116,34 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://kuragebunch.com/episode/12207421984481017713"
+    listing_tags: ["百合"]
+  - work: "ドリーム☆ジャンボ☆ガール"
+    platform: "マガポケ"
+    date: 2026-12-08
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/02758"
+    listing_tags: ["ギャグ・コメディ", "マネー", "百合"]
+  - work: "サタノファニ"
+    platform: "ヤンマガWeb"
+    date: 2026-12-08
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://yanmaga.jp/comics/%E3%82%B5%E3%82%BF%E3%83%8E%E3%83%95%E3%82%A1%E3%83%8B"
+    listing_tags: ["最近のコメント数"]
+  - work: "アイドラトリィ"
+    platform: "マガポケ"
+    date: 2026-12-08
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/02901"
+    listing_tags: ["百合", "アイドル", "推し活"]
+  - work: "ゆりひめ@ピクシブ"
+    platform: "pixivコミックマガジン"
+    date: 2026-12-08
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic.pixiv.net/magazines/206"
     listing_tags: ["百合"]
   - work: "ばっどがーる"
     platform: "ニコニコ漫画"
@@ -144,13 +186,6 @@ updates:
     provenance: claimed
     url: "https://comic.pixiv.net/works/5758"
     listing_tags: ["百合", "アニメ化", "女子高生", "音楽"]
-  - work: "うちら世界救ったじゃん、覚えてる?"
-    platform: "ゼノン編集部"
-    date: 2026-12-08
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-zenon.com/episode/12207421984576569436"
-    listing_tags: ["読み切り", "百合"]
   - work: "#ギャルとギャルの百合"
     platform: "サンデーうぇぶり"
     date: 2026-12-08
@@ -186,6 +221,20 @@ updates:
     provenance: claimed
     url: "https://ynjn.jp/title/16787"
     listing_tags: ["百合", "ブロ・シスマンス", "女子高生", "車", "旅・紀行", "青春"]
+  - work: "フレンドガールフレンド"
+    platform: "花とゆめ+"
+    date: 2026-12-07
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://hanayume.com/series/f3ce082d639de"
+    listing_tags: ["百合", "女子高生", "うぶ恋・ピュア恋"]
+  - work: "うちら世界救ったじゃん、覚えてる?"
+    platform: "ゼノン編集部"
+    date: 2026-12-07
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-zenon.com/episode/12207421984576569436"
+    listing_tags: ["読み切り", "百合"]
   - work: "裏世界ピクニック"
     platform: "ガンガンONLINE"
     date: 2026-12-06
@@ -255,7 +304,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["エロ", "ギャグ・コメディ", "女子高生", "魔女", "百合"]
   - work: "雨夜の月"
     platform: "コミックDAYS"
     date: 2026-12-05
@@ -648,13 +697,6 @@ updates:
     provenance: claimed
     url: "https://comic-days.com/episode/12207421984407366672"
     listing_tags: ["百合", "妖怪", "サキュバス"]
-  - work: "怨霊日和"
-    platform: "マガポケ"
-    date: 2026-12-02
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/03125"
-    listing_tags: ["ホラー", "幽霊", "百合", "女子高生"]
   - work: "忍者と殺し屋のふたりぐらし"
     platform: "ニコニコ漫画"
     date: 2026-12-02
@@ -676,13 +718,6 @@ updates:
     provenance: claimed
     url: "https://youngchampion.jp/series/86c1162f34a04"
     listing_tags: ["ファンタジー", "令嬢", "百合"]
-  - work: "ドリーム☆ジャンボ☆ガール"
-    platform: "マガポケ"
-    date: 2026-12-02
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/02758"
-    listing_tags: ["ギャグ・コメディ", "マネー", "百合"]
   - work: "ガールズ×ヴァンパイア みかみてれん/千種みのり"
     platform: "カドコミ"
     date: 2026-12-02
@@ -703,13 +738,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021488_S"
     listing_tags: ["百合"]
-  - work: "アイドラトリィ"
-    platform: "マガポケ"
-    date: 2026-12-02
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/02901"
-    listing_tags: ["百合", "アイドル", "推し活"]
   - work: "黒の世界は白墨に染まる"
     platform: "マンガよもんが"
     date: 2026-12-01
@@ -984,13 +1012,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "ゆりひめ@ピクシブ"
-    platform: "pixivコミックマガジン"
-    date: 2026-11-28
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic.pixiv.net/magazines/206"
-    listing_tags: ["百合"]
   - work: "ひなちゃんが生きてるなら"
     platform: "pixivコミック"
     date: 2026-11-28
@@ -2410,20 +2431,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "好都合セミフレンド"
-    platform: "COMIC FUZ"
-    date: 2026-11-11
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3397"
-    listing_tags: ["百合", "女子高生", "4コマ"]
-  - work: "サタノファニ"
-    platform: "ヤンマガWeb"
-    date: 2026-11-11
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://yanmaga.jp/comics/%E3%82%B5%E3%82%BF%E3%83%8E%E3%83%95%E3%82%A1%E3%83%8B"
-    listing_tags: ["エロ", "バトル", "裏社会", "雑学・豆知識", "偉人・歴史上の人物", "百合"]
   - work: "らぶぶいっ！ 芽瑠藻"
     platform: "カドコミ"
     date: 2026-11-11
@@ -2994,10 +3001,3 @@ updates:
     provenance: claimed
     url: "https://ichicomi.com/episode/12207421983584564641"
     listing_tags: ["百合", "女子高生"]
-  - work: "白き乙女の人狼"
-    platform: "竹コミ‎‏‎"
-    date: 2026-10-09
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://takecomic.jp/series/d8e8c084c4c6c"
-    listing_tags: ["百合"]

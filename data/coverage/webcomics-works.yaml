@@ -7,7 +7,7 @@
 # Distinct from webcomics-gap.yaml, which lists only what is NOT yet reachable.
 source: webcomics.jp
 role: discovery-only
-retrieved: 2026-12-08
+retrieved: 2026-12-09
 record_type: candidate_works
 works: 313
 candidates:
@@ -3163,6 +3163,10 @@ candidates:
     platforms: ["サンデーうぇぶり"]
     urls: ["https://www.sunday-webry.com/episode/12207421984204046950"]
     tags: ["百合", "読み切り"]
+  - title: "放課後刺激倶楽部"
+    platforms: ["サンデーうぇぶり"]
+    urls: ["https://www.sunday-webry.com/episode/12207421984598766189"]
+    tags: ["百合", "読み切り"]
   - title: "散らないで菊"
     platforms: ["ゼノン編集部"]
     urls: ["https://comic-zenon.com/episode/12207421983944323839"]
@@ -4355,7 +4359,7 @@ candidates:
   - title: "魔女とJK"
     platforms: ["ヤンマガWeb"]
     urls: ["https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"]
-    tags: ["最近のコメント数"]
+    tags: ["エロ", "ギャグ・コメディ", "女子高生", "最近のコメント数", "百合", "魔女"]
   - title: "魔女とくゅらす"
     platforms: ["HERO'S Web"]
     urls: ["https://heros-web.com/series/2b64bc0622a2a"]

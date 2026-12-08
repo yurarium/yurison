@@ -10,7 +10,7 @@ source: webpages
 platform: pixivcomic
 platform_name: "pixivコミック"
 publisher: "ピクシブ"
-retrieved: 2026-12-08
+retrieved: 2026-12-09
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -36,8 +36,12 @@ works:
   - work_title: "現実世界でも幸せにしてくださいね?"
     author: "しぼりかすこ"
     url: "https://comic.pixiv.net/works/11079"
-    chapter_count: 3
+    chapter_count: 4
     chapters:
+      - title: "EPISODE.19 大切な気持ち"
+        updated: 2026-12-08
+        access_modes: ["free"]
+        date_basis: rendered
       - title: "EPISODE.18 特別な大好き"
         updated: 2026-11-08
         access_modes: ["free"]
@@ -55,12 +59,12 @@ works:
     url: "https://comic.pixiv.net/works/11080"
     chapter_count: 4
     chapters:
-      - title: "第16話 アストラ"
-        updated: 2026-11-08
+      - title: "第17話 それぞれの意志"
+        updated: 2026-12-08
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第15話 目覚め"
-        updated: 2026-10-08
+      - title: "第16話 アストラ"
+        updated: 2026-11-08
         access_modes: ["free"]
         date_basis: rendered
       - title: "第2話 重大な欠陥"
@@ -97,12 +101,12 @@ works:
     url: "https://comic.pixiv.net/works/4810"
     chapter_count: 8
     chapters:
-      - title: "第124話"
-        updated: 2026-11-08
+      - title: "第125話"
+        updated: 2026-12-08
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第123話"
-        updated: 2026-10-08
+      - title: "第124話"
+        updated: 2026-11-08
         access_modes: ["free"]
         date_basis: rendered
       - title: "第5話"
@@ -134,8 +138,8 @@ works:
     url: "https://comic.pixiv.net/works/5758"
     chapter_count: 4
     chapters:
-      - title: "第62話 説明と、想い出と、手紙と。"
-        updated: 2026-10-08
+      - title: "第63話 焼肉と、報告と、未来と。"
+        updated: 2026-12-08
         access_modes: ["free"]
         date_basis: rendered
       - title: "第3話 放課後、2人の時間。"
@@ -187,12 +191,12 @@ works:
     url: "https://comic.pixiv.net/works/7319"
     chapter_count: 4
     chapters:
-      - title: "第60話 本心"
-        updated: 2026-11-08
+      - title: "第61話 拒絶"
+        updated: 2026-12-08
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第59話 運命と選択"
-        updated: 2026-10-08
+      - title: "第60話 本心"
+        updated: 2026-11-08
         access_modes: ["free"]
         date_basis: rendered
       - title: "第2話 最初の勝負①"
@@ -206,14 +210,10 @@ works:
   - work_title: "平良深姉妹はどっちもヤんでる"
     author: "金子ある"
     url: "https://comic.pixiv.net/works/9380"
-    chapter_count: 4
+    chapter_count: 3
     chapters:
       - title: "#28"
         updated: 2026-11-08
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "#27"
-        updated: 2026-10-08
         access_modes: ["free"]
         date_basis: rendered
       - title: "#2"
@@ -229,12 +229,12 @@ works:
     url: "https://comic.pixiv.net/works/9888"
     chapter_count: 4
     chapters:
-      - title: "♥27 「文化祭前の夜の学校の特別感はきっと写真には写らない」"
-        updated: 2026-11-08
+      - title: "♥28 「世のイベント主催者もきっと創造と興行の狭間で葛藤している」"
+        updated: 2026-12-08
         access_modes: ["free"]
         date_basis: rendered
-      - title: "♥26 「信じていいのは多分、料理研究家とふわふわの犬だけ」"
-        updated: 2026-10-08
+      - title: "♥27 「文化祭前の夜の学校の特別感はきっと写真には写らない」"
+        updated: 2026-11-08
         access_modes: ["free"]
         date_basis: rendered
       - title: "♥2 「結局好きな人に撮ってもらうのが一番盛れる」"

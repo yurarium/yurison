@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-08
+retrieved: 2026-12-09
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -27,15 +27,20 @@ platforms_missing:
     works: 2
   - platform: "comicブースト"
     works: 2
-  - platform: "ゴラクエッグ"
-    works: 1
   - platform: "pixivコミックマガジン"
+    works: 1
+  - platform: "ゴラクエッグ"
     works: 1
   - platform: "きら星ポータル"
     works: 1
   - platform: "裏サンデー"
     works: 1
 works_missing:
+  - title: "好都合セミフレンド"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3397"
+    antenna_id: "159994"
+    tags: ["百合", "女子高生", "4コマ"]
   - title: "しゅがー・みーつ・がーる!"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3108"
@@ -81,11 +86,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/2391"
     antenna_id: "102691"
     tags: ["百合", "フェチ・性癖"]
-  - title: "好都合セミフレンド"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3397"
-    antenna_id: "159994"
-    tags: ["百合", "女子高生", "4コマ"]
   - title: "エイティエイトを2でわって"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3423"
@@ -691,6 +691,11 @@ works_missing:
     url: "https://gorakuweb.com/episode/4632579990158199795"
     antenna_id: "189767"
     tags: ["アニメ化", "百合", "格闘技"]
+  - title: "放課後刺激倶楽部"
+    platform: "サンデーうぇぶり"
+    url: "https://www.sunday-webry.com/episode/12207421984598766189"
+    antenna_id: "219397"
+    tags: ["百合", "読み切り"]
   - title: "Killer♡Twinkle～アンチはステージに上がれません♡～"
     platform: "チャンピオンクロス"
     url: "https://championcross.jp/series/21fe5b3d50300"
@@ -916,6 +921,11 @@ works_missing:
     url: "https://flowercomics.jp/title/2780"
     antenna_id: "193062"
     tags: ["百合"]
+  - title: "怨霊日和"
+    platform: "マガポケ"
+    url: "https://pocket.shonenmagazine.com/title/03125"
+    antenna_id: "202785"
+    tags: ["ホラー", "幽霊", "百合", "女子高生"]
   - title: "瑠夏と杏珠の逃避行"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/03368"
@@ -926,11 +936,6 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/03349"
     antenna_id: "216326"
     tags: ["お色気・微エロ", "百合", "カップル", "ギャグ・コメディ"]
-  - title: "怨霊日和"
-    platform: "マガポケ"
-    url: "https://pocket.shonenmagazine.com/title/03125"
-    antenna_id: "202785"
-    tags: ["ホラー", "幽霊", "百合", "女子高生"]
   - title: "私に天使が舞い降りた!"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/01052"
@@ -1035,7 +1040,7 @@ works_missing:
     platform: "ヤンマガWeb"
     url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
     antenna_id: "219254"
-    tags: ["最近のコメント数"]
+    tags: ["エロ", "ギャグ・コメディ", "女子高生", "魔女", "百合"]
   - title: "先生ェェェェ服着て下さい!!"
     platform: "ヤンマガWeb"
     url: "https://yanmaga.jp/comics/%E5%85%88%E7%94%9F%E3%82%A7%E3%82%A7%E3%82%A7%E3%82%A7%E6%9C%8D%E7%9D%80%E3%81%A6%E4%B8%8B%E3%81%95%E3%81%84"

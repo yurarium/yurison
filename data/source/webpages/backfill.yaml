@@ -12,10 +12,82 @@
 source: webpages
 platform: backfill
 platform_name: ""
-retrieved: 2026-12-08
+retrieved: 2026-12-09
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "アイ・ヘイ・チュー"
+    author: "長門知大"
+    url: "https://pocket.shonenmagazine.com/title/03273/episode/446667"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 2
+    chapters:
+      - title: "【第7話】餅の焼く先"
+        updated: 2026-11-09
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03273/episode/446667"
+      - title: "【第8話】これより無法"
+        updated: 2026-12-09
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03273/episode/447918"
+  - work_title: "オカルトタイムズ"
+    author: "いどんち"
+    url: "https://pocket.shonenmagazine.com/title/03282/episode/446245"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 2
+    chapters:
+      - title: "【第27話】百人一首がおにあいどす"
+        updated: 2026-11-11
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03282/episode/446245"
+      - title: "【第28話】かるた死合い"
+        updated: 2026-12-09
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03282/episode/447807"
+  - work_title: "御贖事処 煮るばあな"
+    author: "城生"
+    url: "https://pocket.shonenmagazine.com/title/03292/episode/446658"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 3
+    chapters:
+      - title: "【四膳目(1)】覚醒"
+        updated: 2026-11-09
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03292/episode/446658"
+      - title: "【四膳目(2)】覚醒"
+        updated: 2026-11-09
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03292/episode/446659"
+      - title: "【五膳目】敗北の味"
+        updated: 2026-12-09
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03292/episode/447910"
+  - work_title: "怪獣ロマンティクス"
+    author: "じぃと"
+    url: "https://pocket.shonenmagazine.com/title/03196/episode/446665"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 4
+    chapters:
+      - title: "【第5話(1)】ふれっしゅ初陣！これが私のステージデビュー!?"
+        updated: 2026-11-09
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/03196/episode/446665"
+      - title: "【第5話(2)】ふれっしゅ初陣！これが私のステージデビュー!?"
+        updated: 2026-11-09
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03196/episode/446666"
+      - title: "【第6話(1)】嗚呼…あこがれの共同作業！たえ、参ります！"
+        updated: 2026-12-09
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03196/episode/447919"
+      - title: "【第6話(2)】嗚呼…あこがれの共同作業！たえ、参ります！"
+        updated: 2026-12-09
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03196/episode/447920"
   - work_title: "獄門撫子此処ニ在リ"
     author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
     url: "https://www.corocoro.jp/title/773"
@@ -877,11 +949,11 @@ works:
         url: "https://pocket.shonenmagazine.com/title/02758/episode/445472"
       - title: "【第61話】最強☆親友☆ガール"
         updated: 2026-10-21
-        access_modes: ["purchase"]
+        access_modes: ["free-timed"]
         url: "https://pocket.shonenmagazine.com/title/02758/episode/445807"
       - title: "【第62話】有能☆後輩☆ガール"
         updated: 2026-10-28
-        access_modes: ["free"]
+        access_modes: ["purchase"]
         url: "https://pocket.shonenmagazine.com/title/02758/episode/446039"
       - title: "【第63話】先輩は☆過去の女☆ガール"
         updated: 2026-11-04
@@ -1059,15 +1131,15 @@ works:
       - title: "第142話 トールと力の儀"
         updated: 2024-04-02
         access_modes: ["purchase"]
-      - title: "第141話 小林とロキⅡ"
-        updated: 2024-03-26
-        access_modes: ["purchase"]
-      - title: "外伝 前編"
-        updated: 2025-02-11
-        access_modes: ["free"]
       - title: "外伝 後編"
         updated: 2025-02-14
         access_modes: ["free"]
+      - title: "外伝 前編"
+        updated: 2025-02-11
+        access_modes: ["free"]
+      - title: "第141話 小林とロキⅡ"
+        updated: 2024-03-26
+        access_modes: ["purchase"]
       - title: "第140話 ドラゴンとミニマムフォーム"
         updated: 2024-03-19
         access_modes: ["purchase"]
@@ -4463,17 +4535,6 @@ works:
       - title: "[特別読切] あのこの冷蔵庫"
         updated: 2026-11-12
         access_modes: ["free"]
-  - work_title: "オカルトタイムズ"
-    author: "いどんち"
-    url: "https://pocket.shonenmagazine.com/title/03282/episode/446245"
-    platform_name: "マガポケ"
-    route: "magapoke-episode"
-    chapter_count: 1
-    chapters:
-      - title: "【第27話】百人一首がおにあいどす"
-        updated: 2026-11-11
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/03282/episode/446245"
   - work_title: "[特別読切] 燕のあやかし画帳"
     author: "サスケ"
     url: "https://tonarinoyj.jp/episode/12207421984447306235"
@@ -4484,17 +4545,6 @@ works:
       - title: "[特別読切] 燕のあやかし画帳"
         updated: 2026-11-06
         access_modes: ["free"]
-  - work_title: "アイ・ヘイ・チュー"
-    author: "長門知大"
-    url: "https://pocket.shonenmagazine.com/title/03273/episode/446667"
-    platform_name: "マガポケ"
-    route: "magapoke-episode"
-    chapter_count: 1
-    chapters:
-      - title: "【第7話】餅の焼く先"
-        updated: 2026-11-09
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/03273/episode/446667"
   - work_title: "オカルトタイムズ"
     author: "いどんち"
     url: "https://comic-days.com/episode/12207421984440227169"
@@ -4568,21 +4618,6 @@ works:
       - title: "第１話　ハザマ学園怪奇新聞部"
         updated: 2025-12-09
         access_modes: ["free"]
-  - work_title: "御贖事処 煮るばあな"
-    author: "城生"
-    url: "https://pocket.shonenmagazine.com/title/03292/episode/446658"
-    platform_name: "マガポケ"
-    route: "magapoke-episode"
-    chapter_count: 2
-    chapters:
-      - title: "【四膳目(1)】覚醒"
-        updated: 2026-11-09
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/03292/episode/446658"
-      - title: "【四膳目(2)】覚醒"
-        updated: 2026-11-09
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/03292/episode/446659"
   - work_title: "怪獣ロマンティクス"
     author: "じぃと"
     url: "https://comic-days.com/episode/12207421984435356104"
@@ -4602,21 +4637,6 @@ works:
       - title: "第１話　ぐっすん！　ドキドキ！別れは出会いのシグナル"
         updated: 2026-11-09
         access_modes: ["free"]
-  - work_title: "怪獣ロマンティクス"
-    author: "じぃと"
-    url: "https://pocket.shonenmagazine.com/title/03196/episode/446665"
-    platform_name: "マガポケ"
-    route: "magapoke-episode"
-    chapter_count: 2
-    chapters:
-      - title: "【第5話(1)】ふれっしゅ初陣！これが私のステージデビュー!?"
-        updated: 2026-11-09
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/03196/episode/446665"
-      - title: "【第5話(2)】ふれっしゅ初陣！これが私のステージデビュー!?"
-        updated: 2026-11-09
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/03196/episode/446666"
   - work_title: "上杉くんは女の子をやめたい"
     author: "やぶうち優"
     url: "https://www.sunday-webry.com/episode/12207421984485539224"
@@ -4695,8 +4715,11 @@ works:
     url: "https://comic-days.com/episode/12207421983566481774"
     platform_name: "コミックDAYS"
     route: "gigaviewer-feed"
-    chapter_count: 348
+    chapter_count: 349
     chapters:
+      - title: "第３４６話　「作戦」"
+        updated: 2026-12-09
+        access_modes: ["purchase"]
       - title: "第３４５話　「戦争」"
         updated: 2026-11-11
         access_modes: ["purchase"]
@@ -4705,13 +4728,13 @@ works:
         access_modes: ["purchase"]
       - title: "第３４３話②　「可哀想な人」"
         updated: 2026-10-28
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第３４３話①　「可哀想な人」"
         updated: 2026-10-21
         access_modes: ["free"]
       - title: "第３４２話　「逸した洞察」"
         updated: 2026-10-14
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "第３４１話　「エンペラーオブレイパー」"
         updated: 2026-10-07
         access_modes: ["purchase"]
@@ -7296,11 +7319,11 @@ works:
       - title: "第10話"
         updated: 2025-12-18
         access_modes: ["purchase"]
-      - title: "第8話"
-        updated: 2025-11-01
-        access_modes: ["purchase"]
       - title: "第9話"
         updated: 2025-11-18
+        access_modes: ["purchase"]
+      - title: "第8話"
+        updated: 2025-11-01
         access_modes: ["purchase"]
       - title: "第7話"
         updated: 2025-10-17

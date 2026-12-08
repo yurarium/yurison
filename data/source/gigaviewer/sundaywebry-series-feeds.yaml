@@ -10,11 +10,11 @@ source: gigaviewer
 platform: sundaywebry
 platform_name: "サンデーうぇぶり"
 publisher: "小学館"
-retrieved: 2026-12-08
+retrieved: 2026-12-09
 record_type: web_work_chapters
 identification_mode: platform-genre
-series_resolved: 71
-series_held: 71
+series_resolved: 72
+series_held: 72
 works:
   - work_title: "contact"
     series_id: "3270296674373045696"
@@ -474,11 +474,11 @@ works:
     url: "https://www.sunday-webry.com/atom/series/12207421983745469823"
     chapter_count: 4
     chapters:
-      - title: "第11話 らしさ"
-        updated: 2026-11-10
+      - title: "おまけ"
+        updated: 2026-12-08
         author: "鮎川あお"
-        url: "https://www.sunday-webry.com/episode/12207421984486227239"
-        free_from: 2026-11-09
+        url: "https://www.sunday-webry.com/episode/12207421984624483831"
+        free_from: 2026-12-07
         access_modes: ["free"]
       - title: "第3話 負けず嫌い"
         updated: 2026-06-23
@@ -1469,11 +1469,11 @@ works:
     url: "https://www.sunday-webry.com/atom/series/2550912965813599150"
     chapter_count: 21
     chapters:
-      - title: "#31 #足したかったのよ"
-        updated: 2026-11-24
+      - title: "#32 #しましょう"
+        updated: 2026-12-08
         author: "イノウエ"
-        url: "https://www.sunday-webry.com/episode/12207421984549118480"
-        free_from: 2026-11-23
+        url: "https://www.sunday-webry.com/episode/12207421984625808920"
+        free_from: 2026-12-07
         access_modes: ["free"]
       - title: "#特別編 #炎上しちゃう"
         updated: 2025-12-26
@@ -2112,6 +2112,18 @@ works:
         author: "両備イエリ/竹内和成"
         url: "https://www.sunday-webry.com/episode/12207421984204046950"
         free_from: 2026-09-07
+        access_modes: ["free"]
+  - work_title: "放課後刺激倶楽部"
+    series_id: "12207421984598762375"
+    url: "https://www.sunday-webry.com/atom/series/12207421984598762375"
+    chapter_count: 1
+    chapters:
+      - title: "放課後刺激倶楽部"
+        updated: 2026-12-08
+        content_id: "252516"
+        author: "ほかしざくら"
+        url: "https://www.sunday-webry.com/episode/12207421984598766189"
+        free_from: 2026-12-07
         access_modes: ["free"]
   - work_title: "星の指輪"
     series_id: "3269754496872126208"

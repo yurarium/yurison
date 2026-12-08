@@ -4,7 +4,7 @@
 source: gigaviewer
 platform: comic-days
 platform_name: "コミックDAYS"
-retrieved: "2026-12-08"
+retrieved: "2026-12-09"
 record_type: web_work_chapters
 identification_mode: known-works
 date_basis: stated
@@ -1330,7 +1330,7 @@ works:
   - work_title: "サタノファニ"
     series_id: "13932016480029395540"
     url: "https://comic-days.com/atom/series/13932016480029395540"
-    chapter_count: 348
+    chapter_count: 349
     chapters:
       - title: "第１話　「甘城千歌」"
         updated: "2018-02-01"
@@ -2707,7 +2707,7 @@ works:
       - title: "第３４２話　「逸した洞察」"
         updated: "2026-10-14"
         url: "https://comic-days.com/episode/12207421983566481761"
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "第３４３話①　「可哀想な人」"
         updated: "2026-10-21"
         url: "https://comic-days.com/episode/12207421983566481766"
@@ -2715,7 +2715,7 @@ works:
       - title: "第３４３話②　「可哀想な人」"
         updated: "2026-10-28"
         url: "https://comic-days.com/episode/12207421983566481770"
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第３４４話　「大義のために」"
         updated: "2026-11-04"
         url: "https://comic-days.com/episode/12207421983566481774"
@@ -2723,6 +2723,10 @@ works:
       - title: "第３４５話　「戦争」"
         updated: "2026-11-11"
         url: "https://comic-days.com/episode/12207421983566481778"
+        access_modes: ["purchase"]
+      - title: "第３４６話　「作戦」"
+        updated: "2026-12-09"
+        url: "https://comic-days.com/episode/12207421983566481781"
         access_modes: ["purchase"]
   - work_title: "愛されてもいいんだよ"
     series_id: "13933686331609651836"

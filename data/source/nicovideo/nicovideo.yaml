@@ -9,21 +9,102 @@
 source: webpages
 platform: nicovideo
 platform_name: ニコニコ漫画
-retrieved: 2026-12-08
+retrieved: 2026-12-09
 record_type: work_update_dates
 identification_mode: discovery-candidate
 granularity: work
 works_resolved: 501
 works_carried: 2
 works:
+  - work_title: "ばっどがーる"
+    author: "肉丸"
+    url: "https://manga.nicovideo.jp/comic/53991"
+    comic_id: "53991"
+    updated: "2026-12-08"
+    started: "2021-07-27"
+    episode_count: 47
+    free_episodes: 47
+    channel: "きららベース"
+    channel_slug: "kirara"
+    latest_episode: "優谷さんも一緒にいたい"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1184937"
+  - work_title: "球詠"
+    author: "マウンテンプクイチ"
+    url: "https://manga.nicovideo.jp/comic/22768"
+    comic_id: "22768"
+    updated: "2026-12-08"
+    started: "2016-08-13"
+    episode_count: 5
+    free_episodes: 5
+    channel: "きららベース"
+    channel_slug: "kirara"
+    latest_episode: "第122球：無念を乗り越えて(前編)"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1173901"
+  - work_title: "陰キャギャルでもイキがりたい！"
+    author: "かしわぎつきこ"
+    url: "https://manga.nicovideo.jp/comic/65853"
+    comic_id: "65853"
+    updated: "2026-12-08"
+    started: "2023-10-12"
+    episode_count: 3
+    free_episodes: 3
+    channel: "ニコニコ百合姫"
+    channel_slug: "nico-yurihime"
+    latest_episode: "第29話　バナナジュースの賞味期限より短いモテ期でもないよりは多分マシ"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182370"
+  - work_title: "ごきげんよう、一局いかが?"
+    author: "卯花つかさ"
+    url: "https://manga.nicovideo.jp/comic/59722"
+    comic_id: "59722"
+    updated: "2026-12-08"
+    started: "2022-09-13"
+    episode_count: 5
+    free_episodes: 5
+    channel: "きららベース"
+    channel_slug: "kirara"
+    latest_episode: "第44話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181878"
+  - work_title: "おやすみシェヘラザード"
+    author: "篠房六郎"
+    url: "https://manga.nicovideo.jp/comic/34558"
+    comic_id: "34558"
+    updated: "2026-12-08"
+    started: "2018-05-10"
+    no_public_episodes: true
+    channel: "もっとやわらかスピリッツ"
+    channel_slug: "yawaspi"
+  - work_title: "ざこのみなさんお大事に"
+    author: "薗田かんきつ"
+    url: "https://manga.nicovideo.jp/comic/74042"
+    comic_id: "74042"
+    updated: "2026-12-08"
+    started: "2025-09-09"
+    episode_count: 4
+    free_episodes: 4
+    channel: "きららベース"
+    channel_slug: "kirara"
+    latest_episode: "第17話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181898"
+  - work_title: "女子高生の無駄づかい"
+    author: "ビーノ(著者)"
+    url: "https://manga.nicovideo.jp/comic/18905"
+    comic_id: "18905"
+    updated: "2026-12-08"
+    started: "2015-12-07"
+    episode_count: 34
+    free_episodes: 34
+    channel: "コミックNewtype"
+    channel_slug: "comicnewtype"
+    latest_episode: "ばんがいへん"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182811"
   - work_title: "魔法少女三十路"
     author: "三倉ゆめ"
     url: "https://manga.nicovideo.jp/comic/80236"
     comic_id: "80236"
     updated: "2026-12-07"
     started: "2026-06-15"
-    episode_count: 2
-    free_episodes: 2
+    episode_count: 16
+    free_episodes: 16
     channel: "ニコニコヒーローズ"
     channel_slug: "niconicoheros"
     latest_episode: "第48話　もし35歳魔法少女が美少女姿になってたら（後編）"
@@ -88,15 +169,6 @@ works:
     channel_slug: "maoh"
     latest_episode: "第１８話①"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182255"
-  - work_title: "おやすみシェヘラザード"
-    author: "篠房六郎"
-    url: "https://manga.nicovideo.jp/comic/34558"
-    comic_id: "34558"
-    updated: "2026-12-05"
-    started: "2018-05-10"
-    no_public_episodes: true
-    channel: "もっとやわらかスピリッツ"
-    channel_slug: "yawaspi"
   - work_title: "不器用ビンボーダンス　３"
     author: "なをををををを"
     url: "https://manga.nicovideo.jp/comic/70296"
@@ -542,18 +614,6 @@ works:
     channel_slug: "nico-yurihime"
     latest_episode: "第42話　わたしの恋"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1175463"
-  - work_title: "ばっどがーる"
-    author: "肉丸"
-    url: "https://manga.nicovideo.jp/comic/53991"
-    comic_id: "53991"
-    updated: "2026-11-24"
-    started: "2021-07-27"
-    episode_count: 46
-    free_episodes: 46
-    channel: "きららベース"
-    channel_slug: "kirara"
-    latest_episode: "第65話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1171628"
   - work_title: "ひなちゃんが生きてるなら"
     author: "紬めめ"
     url: "https://manga.nicovideo.jp/comic/78555"
@@ -602,18 +662,6 @@ works:
     channel_slug: "nico-yurihime"
     latest_episode: "EPISODE.19　大切な気持ち"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1175468"
-  - work_title: "球詠"
-    author: "マウンテンプクイチ"
-    url: "https://manga.nicovideo.jp/comic/22768"
-    comic_id: "22768"
-    updated: "2026-11-24"
-    started: "2016-08-13"
-    episode_count: 4
-    free_episodes: 4
-    channel: "きららベース"
-    channel_slug: "kirara"
-    latest_episode: "第121球：手を下すかもしれない(後編)"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1173898"
   - work_title: "保健室の鍵閉めてっ"
     author: "蕗屋文字"
     url: "https://manga.nicovideo.jp/comic/70758"
@@ -702,8 +750,8 @@ works:
     comic_id: "71212"
     updated: "2026-11-20"
     started: "2025-04-30"
-    episode_count: 4
-    free_episodes: 4
+    episode_count: 12
+    free_episodes: 12
     channel: "ニコニコボックス"
     channel_slug: "niconicobox"
     latest_episode: "第32話"
@@ -898,42 +946,6 @@ works:
     channel_slug: "dradraflat"
     latest_episode: "第15話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1175278"
-  - work_title: "彩純ちゃんはレズ風俗に興味があります！"
-    author: "伊月クロ"
-    url: "https://manga.nicovideo.jp/comic/56286"
-    comic_id: "56286"
-    updated: "2026-11-10"
-    started: "2021-12-09"
-    episode_count: 4
-    free_episodes: 4
-    channel: "ニコニコ百合姫"
-    channel_slug: "nico-yurihime"
-    latest_episode: "34夜目"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1173273"
-  - work_title: "陰キャギャルでもイキがりたい！"
-    author: "かしわぎつきこ"
-    url: "https://manga.nicovideo.jp/comic/65853"
-    comic_id: "65853"
-    updated: "2026-11-10"
-    started: "2023-10-12"
-    episode_count: 3
-    free_episodes: 3
-    channel: "ニコニコ百合姫"
-    channel_slug: "nico-yurihime"
-    latest_episode: "第28話　世のイベント主催者もきっと創造と興行の狭間で葛藤している"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1173262"
-  - work_title: "骨に願いを、星に呪いを"
-    author: "いくたはな"
-    url: "https://manga.nicovideo.jp/comic/82893"
-    comic_id: "82893"
-    updated: "2026-11-10"
-    started: "2026-07-14"
-    episode_count: 3
-    free_episodes: 3
-    channel: "ニコニコ百合姫"
-    channel_slug: "nico-yurihime"
-    latest_episode: "第5片"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1173279"
   - work_title: "セーラー服と関西弁"
     author: "ライムマン"
     url: "https://manga.nicovideo.jp/comic/69929"
@@ -946,42 +958,6 @@ works:
     channel_slug: "kirara"
     latest_episode: "第24話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1171579"
-  - work_title: "ごきげんよう、一局いかが?"
-    author: "卯花つかさ"
-    url: "https://manga.nicovideo.jp/comic/59722"
-    comic_id: "59722"
-    updated: "2026-11-10"
-    started: "2022-09-13"
-    episode_count: 5
-    free_episodes: 5
-    channel: "きららベース"
-    channel_slug: "kirara"
-    latest_episode: "第43話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1171572"
-  - work_title: "ざこのみなさんお大事に"
-    author: "薗田かんきつ"
-    url: "https://manga.nicovideo.jp/comic/74042"
-    comic_id: "74042"
-    updated: "2026-11-10"
-    started: "2025-09-09"
-    episode_count: 4
-    free_episodes: 4
-    channel: "きららベース"
-    channel_slug: "kirara"
-    latest_episode: "第16話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1171575"
-  - work_title: "女子高生の無駄づかい"
-    author: "ビーノ(著者)"
-    url: "https://manga.nicovideo.jp/comic/18905"
-    comic_id: "18905"
-    updated: "2026-11-10"
-    started: "2015-12-07"
-    episode_count: 35
-    free_episodes: 35
-    channel: "コミックNewtype"
-    channel_slug: "comicnewtype"
-    latest_episode: "第151話　まほう"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1173633"
   - work_title: "どれが恋かがわからない"
     author: "奥たまむし(著者)"
     url: "https://manga.nicovideo.jp/comic/56504"
@@ -1298,6 +1274,18 @@ works:
     channel_slug: "kadocomi"
     latest_episode: "最終話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1131148"
+  - work_title: "骨に願いを、星に呪いを"
+    author: "いくたはな"
+    url: "https://manga.nicovideo.jp/comic/82893"
+    comic_id: "82893"
+    updated: "2026-08-11"
+    started: "2026-07-14"
+    episode_count: 2
+    free_episodes: 2
+    channel: "ニコニコ百合姫"
+    channel_slug: "nico-yurihime"
+    latest_episode: "第2片"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1117416"
   - work_title: "わたしが恋人になれるわけないじゃん、ムリムリ！（※ムリじゃなかった!?）"
     author: "漫画／むっしゅ 原作／みかみてれん キャラクター原案／竹嶋えく"
     url: "https://manga.nicovideo.jp/comic/47265"
@@ -3857,6 +3845,18 @@ works:
     channel_slug: "nicofuz"
     latest_episode: "第1話 ひみつの扉を開いたら (1)"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg616246"
+  - work_title: "彩純ちゃんはレズ風俗に興味があります！"
+    author: "伊月クロ"
+    url: "https://manga.nicovideo.jp/comic/56286"
+    comic_id: "56286"
+    updated: "2022-01-21"
+    started: "2021-12-09"
+    episode_count: 3
+    free_episodes: 3
+    channel: "ニコニコ百合姫"
+    channel_slug: "nico-yurihime"
+    latest_episode: "3夜目"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg620772"
   - work_title: "推しが武道館いってくれたら死ぬ"
     author: "平尾アウリ"
     url: "https://manga.nicovideo.jp/comic/45194"

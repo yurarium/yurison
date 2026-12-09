@@ -28,8 +28,8 @@ record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: platform-stated
 date_confidence: reported
-series_fetched: 43
-series_held: 43
+series_fetched: 44
+series_held: 44
 works:
   - work_title: "CUTE vs. COOL"
     title_id: "3099"
@@ -3439,6 +3439,16 @@ works:
         updated: 2025-05-28
         author: "ヒロユキ"
         url: "https://pocket.shonenmagazine.com/title/02758/episode/418285"
+  - work_title: "ハラカラ"
+    title_id: "3387"
+    url: "https://pocket.shonenmagazine.com/title/03387"
+    feed: "https://mgpk-cdn.magazinepocket.com/static/rss/3387/feed.xml"
+    chapter_count: 1
+    chapters:
+      - title: "【第一話】終着駅"
+        updated: 2026-12-09
+        author: "とみもと祐理"
+        url: "https://pocket.shonenmagazine.com/title/03387/episode/447909"
   - work_title: "ハロー、メランコリック！"
     title_id: "1544"
     url: "https://pocket.shonenmagazine.com/title/01544"

@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 274
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 996
+  works_asked: 998
   works_with_a_hit: 295
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -8273,6 +8273,16 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
+  - work_url: "https://pocket.shonenmagazine.com/title/03196/episode/447920"
+    id: "w00198"
+    work: "怪獣ロマンティクス"
+    author: "じぃと"
+    platform: "マガポケ"
+    retrieved: "2026-12-09"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://pocket.shonenmagazine.com/title/03273/episode/442380"
     id: "w03170"
     work: "アイ・ヘイ・チュー"
@@ -11693,6 +11703,16 @@ works:
         agreement: "creator"
         volumes_stated: 2
         completed_marker: false
+  - work_url: "https://www.sunday-webry.com/episode/12207421984598766189"
+    id: "w03582"
+    work: "放課後刺激倶楽部"
+    author: "ほかしざくら"
+    platform: "サンデーうぇぶり"
+    retrieved: "2026-12-09"
+    hits: []
+    notes:
+      - "author query answered nothing"
+      - "title query returned no title this database recognises"
   - work_url: "https://www.sunday-webry.com/episode/12207421984624483831"
     id: "w00131"
     work: "なとりとしずは"

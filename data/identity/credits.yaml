@@ -10,7 +10,7 @@
 # the survivor, because an address published once has to keep working.
 #
 # See adapters/credit_identity.py and data/identity/credit-rulings.yaml.
-generated: 2026-12-08
+generated: 2026-12-09
 credits:
   - id: c00001
     credit: "クール教信者"
@@ -11348,6 +11348,10 @@ credits:
     credit: "坂本寺"
     anchors:
       - "credit:坂本寺"
+  - id: c02504
+    credit: "ほかしざくら"
+    anchors:
+      - "credit:ほかしざくら"
 
 # Credits sharing one reading that were examined and KEPT APART. Recorded so the
 # question is not re-derived at every capture and so the reasoning is not lost each

@@ -23513,6 +23513,15 @@ works:
       - anchor: "web:https://www.sunday-webry.com/atom/series/12207421984598762375"
         basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984598766189 links its own series feed at https://www.sunday-webry.com/atom/series/12207421984598762375, so the platform places this chapter in series 12207421984598762375"
         retrieved: 2026-12-08
+  - id: w03583
+    title: "ハラカラ"
+    anchors:
+      - "web:https://pocket.shonenmagazine.com/title/03387/episode/447909"
+      - "web:https://pocket.shonenmagazine.com/title/03387"
+    attached:
+      - anchor: "web:https://pocket.shonenmagazine.com/title/03387"
+        basis: "the work-level address of https://pocket.shonenmagazine.com/title/03387/episode/447909, which is the same serialisation at an address that does not change when it publishes"
+        retrieved: 2026-12-09
 related:
   - a: w00156
     b: w00486

@@ -16,6 +16,22 @@ retrieved: 2026-12-09
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "ハラカラ"
+    author: "とみもと祐理"
+    url: "https://pocket.shonenmagazine.com/title/03387/episode/447909"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 1
+    chapters:
+      - title: "【第一話】終着駅"
+        updated: 2026-12-09
+        access_modes: ["free"]
+        url: "https://pocket.shonenmagazine.com/title/03387/episode/447909"
+  - work_title: "獄門撫子此処ニ在リ"
+    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
+    url: "https://www.corocoro.jp/title/773"
+    platform_name: "コロコロオンライン"
+    route: "author-link"
   - work_title: "アイ・ヘイ・チュー"
     author: "長門知大"
     url: "https://pocket.shonenmagazine.com/title/03273/episode/446667"
@@ -88,11 +104,6 @@ works:
         updated: 2026-12-09
         access_modes: ["purchase"]
         url: "https://pocket.shonenmagazine.com/title/03196/episode/447920"
-  - work_title: "獄門撫子此処ニ在リ"
-    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
-    url: "https://www.corocoro.jp/title/773"
-    platform_name: "コロコロオンライン"
-    route: "author-link"
   - work_title: "#ギャルとギャルの百合"
     author: "イノウエ"
     url: "https://www.sunday-webry.com/episode/12207421984625808920"

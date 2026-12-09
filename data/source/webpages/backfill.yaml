@@ -12,10 +12,15 @@
 source: webpages
 platform: backfill
 platform_name: ""
-retrieved: 2026-12-09
+retrieved: 2026-12-10
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "獄門撫子此処ニ在リ"
+    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
+    url: "https://www.corocoro.jp/title/773"
+    platform_name: "コロコロオンライン"
+    route: "author-link"
   - work_title: "ハラカラ"
     author: "とみもと祐理"
     url: "https://pocket.shonenmagazine.com/title/03387/episode/447909"
@@ -27,11 +32,6 @@ works:
         updated: 2026-12-09
         access_modes: ["free"]
         url: "https://pocket.shonenmagazine.com/title/03387/episode/447909"
-  - work_title: "獄門撫子此処ニ在リ"
-    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
-    url: "https://www.corocoro.jp/title/773"
-    platform_name: "コロコロオンライン"
-    route: "author-link"
   - work_title: "アイ・ヘイ・チュー"
     author: "長門知大"
     url: "https://pocket.shonenmagazine.com/title/03273/episode/446667"
@@ -4715,11 +4715,11 @@ works:
     chapters:
       - title: "【第4話】言いなり"
         updated: 2026-10-22
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
         url: "https://pocket.shonenmagazine.com/title/03349/episode/445525"
       - title: "【第6話】1年で1番多い日"
         updated: 2026-11-05
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
         url: "https://pocket.shonenmagazine.com/title/03349/episode/446085"
   - work_title: "サタノファニ"
     author: "山田恵庸"

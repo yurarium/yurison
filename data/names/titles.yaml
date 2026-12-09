@@ -15042,12 +15042,13 @@ names:
       identification is made here on the creator the page credits and on what the series is. Credited
       to Yui Hara, which is 原悠衣. The licensor romanises rather than translating, so Kiniro stands where
       きんいろ, golden, does. The synopsis names Alice, Shino, Aya, Youko, Karen and Honoka.
-    reading: キンイロモザイク
-    reading_at: '2026-08-12'
+    reading: キンイロ モザイク
+    reading_at: '2026-08-08'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is きんいろ (golden) followed by モザイク (mosaic).
+    reading_reviewed: '2026-08-08'
+    reading_source_kind: derived
     translation_note: きんいろ is the colour, written in kana and meaning gold; the licensor kept the Japanese
       as Kiniro, so an English reader is told nothing by it.
     verified: true
@@ -17167,12 +17168,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: さかさま is being the wrong way up. ロリポップ is English in katakana.
-    reading: サカサマロリポップ
-    reading_at: '2026-08-12'
+    reading: サカサマ ロリポップ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is さかさま (upside down) followed by ロリポップ (lollipop).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   さかなでは足もつかない:
     basis: translated
@@ -17464,10 +17467,13 @@ names:
     en_source: yurarium
     en_source_kind: derived
     reading: サヨナラ
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-04'
     reading_basis: surface
+    reading_note: The title is a single word, so the reading is unchanged.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   さよなら、私の神様:
     basis: translated
@@ -23174,18 +23180,17 @@ names:
     en_url: https://sevenseasentertainment.com/series/the-two-of-them-are-pretty-much-like-this/
     note: The licensor's own catalogue entry, which states the Japanese title as ふたりはだいたいこんなかんじ. An English
       reader meets the work under this name.
-    reading: フタリハダイタイコンナカンジ
-    reading_at: '2026-12-01'
+    reading: フタリ ハ ダイタイ コンナ カンジ
+    reading_at: '2026-08-05'
     reading_basis: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
     reading_conflicts:
     - basis: analyser
       source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
       value: フタリ ワ ダイタイ コンナ カンジ
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_note: 'The hiragana title is a plain sentence: ふたり, は, だいたい, こんな, かんじ.'
+    reading_reviewed: '2026-08-05'
+    reading_source_kind: derived
     translation_note: Our own rendering, kept beside the attested one because EN_ORDER is the reader's
       to set and a reader who moves the work's own English down is asking for exactly this form. It was
       a second entry under the same key until 2026-08-10, one quoted and one bare, so YAML kept whichever
@@ -23511,10 +23516,13 @@ names:
     en_source: yurarium
     en_source_kind: derived
     reading: フワモミ
-    reading_at: '2026-08-02'
+    reading_at: '2026-08-04'
     reading_basis: surface
+    reading_note: The title is a single coinage of two sound words fused, so the reading is unchanged.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ふわり:
     basis: translated
@@ -25096,12 +25104,14 @@ names:
     en_source_kind: derived
     note: 'Two doubled onomatopoeia, neither of which names anything: もいもい is a baby''s babble and すいすい
       is moving through something without resistance.'
-    reading: モイモイスイスイ
-    reading_at: '2026-08-12'
+    reading: モイモイ スイスイ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is two repeated sound words, もいもい and スイスイ.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   もうひとつのユリトピア:
     basis: translated
@@ -37468,12 +37478,13 @@ names:
     en_url: https://deliver.cdn.nicomanga.jp/ogp-images/comics/39439
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: タプリスシュガーステップ
-    reading_at: '2026-08-12'
+    reading: タプリス シュガー ステップ
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the name Tapris followed by the English words Sugar Step.
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_refused: Our rendering was Tapris Sugar Step, which is the publisher's name in different
       letters, spacing or punctuation rather than a second form. Katakana throughout, and タプリス is a coinage
       that keeps たっぷり, plentifully, in its first syllables.
@@ -38007,12 +38018,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: Two names joined by と, chosen to chime.
-    reading: ティラトケラ
-    reading_at: '2026-08-12'
+    reading: ティラ ト ケラ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: Two names joined by the particle と.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   テレビを見る間に起きたこと:
     basis: translated
@@ -39679,11 +39692,13 @@ names:
       Seven Seas publish it in English under the same romanisation, but their catalogue answered 403 to
       our user agent, so this is not recorded as a licensed title.'
     reading: ハナヤマタ
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-07'
     reading_basis: surface
+    reading_note: The title is a single coinage, so the reading is unchanged.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-07'
+    reading_source: yurarium
+    reading_source_kind: derived
     translation_refused: The name is the four leads' names run together, so there is no word to render
       and our rendering is the romanisation.
     verified: true
@@ -39773,15 +39788,24 @@ names:
     reading_source: surface
     verified: true
   ハラカラ:
-    basis: romaji
+    basis: translated
+    en: Kindred
+    en_at: '2026-12-09'
+    en_reviewed: '2026-12-09'
+    en_source: yurarium
+    en_source_kind: derived
+    note: ハラカラ is the katakana form of はらから, an old word for siblings or those born of the same mother,
+      and by extension kin. The synopsis on the マガポケ first-episode page describes two girls born on the
+      same day with the same face, so a word for blood relations fits, and "Kindred" carries that sense
+      in English.
     reading: ハラカラ
     reading_at: '2026-12-09'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
+    reading_note: The title is a single word (はらから), so the reading is unchanged.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-12-09'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ハラスメントが怖いマキ先輩!:
     basis: translated
@@ -40297,11 +40321,13 @@ names:
       with the title 「バニーズクエスト = BUNNIE'S QUEST」, which pairs the Japanese with BUNNIE'S QUEST. That is
       the work's own English name and §5 puts it above ours. Kept verbatim, apostrophe included, though
       a plural would read Bunnies'. Where the book spells its own name we do not correct it.
-    reading: バニーズクエスト
-    reading_at: '2026-08-02'
+    reading: バニーズ クエスト
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words Bunnie's and Quest in katakana.
+    reading_reviewed: '2026-08-06'
+    reading_source_kind: derived
     verified: true
   バニーズクエスト = BUNNIE'S QUEST:
     basis: official-jp
@@ -43138,11 +43164,14 @@ names:
     en_source_kind: derived
     note: テイラ could be tailor or the name Taylor; the synopsis, a post-apocalyptic story of two girls
       from warring species, gives no anchor for either, so kept as the plainer common-noun reading.
-    reading: マルジナルテイラ
-    reading_at: '2026-08-02'
+    reading: マルジナル テイラ
+    reading_at: '2026-08-04'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words Marginal and Tailor in katakana.
+    reading_reviewed: '2026-08-04'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   マルボロスカート:
     basis: translated
@@ -43172,12 +43201,13 @@ names:
     en_url: https://deliver.cdn.nicomanga.jp/ogp-images/comics/55582
     note: The work's own Latin title, set on its series art. Read off the artwork and recorded in data/queue/cover-names.yaml,
       where it was decided to take it as the title.
-    reading: マーブルビターチョコレート
-    reading_at: '2026-08-12'
+    reading: マーブル ビター チョコレート
+    reading_at: '2026-11-11'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words marble, bitter and chocolate in katakana.
+    reading_reviewed: '2026-11-11'
+    reading_source_kind: derived
     translation_refused: Our rendering was Marble Bitter Chocolate, which is the publisher's name in different
       letters, spacing or punctuation rather than a second form. Three borrowed English words in a row,
       so the English is recovery. Marbled and bitter are both descriptions of the chocolate rather than

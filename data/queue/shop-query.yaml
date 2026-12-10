@@ -37,13 +37,13 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-10
+retrieved: 2026-12-11
 key: work_url
 counts:
   hits_agreeing_on_a_creator: 274
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 1000
+  works_asked: 1001
   works_with_a_hit: 295
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -12580,6 +12580,16 @@ works:
     author: "山本さほ"
     platform: "ヤングアニマルWeb"
     retrieved: "2026-09-01"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://younganimal.com/series/26750d8462a8d"
+    id: "w03584"
+    work: "ハッピーファンシーマジカルクズ"
+    author: "かもしか"
+    platform: "ヤングアニマルWeb"
+    retrieved: "2026-12-11"
     hits: []
     notes:
       - "author query returned no title this database recognises"

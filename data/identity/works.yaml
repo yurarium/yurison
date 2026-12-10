@@ -23474,18 +23474,6 @@ works:
       - anchor: "web:https://magcomi.com/atom/series/12207421984602995052"
         basis: "the chapter page at https://magcomi.com/episode/12207421984603042365 links its own series feed at https://magcomi.com/atom/series/12207421984602995052, so the platform places this chapter in series 12207421984602995052"
         retrieved: 2026-12-04
-
-# Related works. A relation and not a merge: whether a one-shot beside a
-# serialisation is a distinct work, an instalment the run absorbed, or a story a
-# later chapter retells differs case by case, and relating them says what the
-# evidence supports. Continuations belong here too, citrus and citrus+ among them.
-#
-# `precedes` is optional and is set by hand. It is NOT derived from the dates we
-# hold, because those carry import stamps in exactly the cases where order matters:
-# 超深宇宙より愛をこめて's 読み切り版 has one date, 2025-08-08, which is the day
-# 一迅プラス imported its catalogue, while the serialisation's real start of
-# 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
-# one-shot after the run it came before.
   - id: w03580
     title: "魔女とJK"
     anchors:
@@ -23500,19 +23488,27 @@ works:
     anchors:
       - "web:https://comic-zenon.com/episode/12207421984576569436"
       - "web:https://comic-zenon.com/atom/series/12207421984576315483"
+      - "web:https://comic-zenon.com/series/12207421984576315483/first_episode"
     attached:
       - anchor: "web:https://comic-zenon.com/atom/series/12207421984576315483"
         basis: "the chapter page at https://comic-zenon.com/episode/12207421984576569436 links its own series feed at https://comic-zenon.com/atom/series/12207421984576315483, so the platform places this chapter in series 12207421984576315483"
         retrieved: 2026-12-07
+      - anchor: "web:https://comic-zenon.com/series/12207421984576315483/first_episode"
+        basis: "the chapter page at https://comic-zenon.com/episode/12207421984576569436 links its own series feed at https://comic-zenon.com/atom/series/12207421984576315483, so the platform places this chapter in series 12207421984576315483, and the og:title there names the work: うちら世界救ったじゃん、覚えてる？ - 坂本寺 / 読切 うちら世界救ったじゃん、覚えてる？ | ゼノンプラス. https://comic-zenon.com/series/12207421984576315483/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+        retrieved: 2026-12-10
   - id: w03582
     title: "放課後刺激倶楽部"
     anchors:
       - "web:https://www.sunday-webry.com/episode/12207421984598766189"
       - "web:https://www.sunday-webry.com/atom/series/12207421984598762375"
+      - "web:https://www.sunday-webry.com/series/12207421984598762375/first_episode"
     attached:
       - anchor: "web:https://www.sunday-webry.com/atom/series/12207421984598762375"
         basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984598766189 links its own series feed at https://www.sunday-webry.com/atom/series/12207421984598762375, so the platform places this chapter in series 12207421984598762375"
         retrieved: 2026-12-08
+      - anchor: "web:https://www.sunday-webry.com/series/12207421984598762375/first_episode"
+        basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984598766189 links its own series feed at https://www.sunday-webry.com/atom/series/12207421984598762375, so the platform places this chapter in series 12207421984598762375, and the og:title there names the work: 放課後刺激倶楽部 / 放課後刺激倶楽部 - ほかしざくら | サンデーうぇぶり. https://www.sunday-webry.com/series/12207421984598762375/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+        retrieved: 2026-12-10
   - id: w03583
     title: "ハラカラ"
     anchors:
@@ -23526,6 +23522,18 @@ works:
     title: "ハッピーファンシーマジカルクズ"
     anchors:
       - "web:https://younganimal.com/series/26750d8462a8d"
+
+# Related works. A relation and not a merge: whether a one-shot beside a
+# serialisation is a distinct work, an instalment the run absorbed, or a story a
+# later chapter retells differs case by case, and relating them says what the
+# evidence supports. Continuations belong here too, citrus and citrus+ among them.
+#
+# `precedes` is optional and is set by hand. It is NOT derived from the dates we
+# hold, because those carry import stamps in exactly the cases where order matters:
+# 超深宇宙より愛をこめて's 読み切り版 has one date, 2025-08-08, which is the day
+# 一迅プラス imported its catalogue, while the serialisation's real start of
+# 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
+# one-shot after the run it came before.
 related:
   - a: w00156
     b: w00486

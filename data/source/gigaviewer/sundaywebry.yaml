@@ -6,11 +6,45 @@ source: gigaviewer
 platform: sundaywebry
 platform_name: "サンデーうぇぶり"
 publisher: "小学館"
-retrieved: 2026-12-10
+retrieved: 2026-12-11
 record_type: web_releases
 identification_mode: known-works
 yuri_series_count: 0
 releases:
+  - release_id: "sunday_webry:episode:12207421984639104910"
+    work_title: "てくのぱにっくゆにばーす"
+    web_status: "serialised"
+    identified_via: "discovery-candidate"
+    episode_title: "ショートショート キメラ重機"
+    release_type: "unclassified"
+    date: "2026-12-11"
+    date_basis: "observed"
+    first_seen: "2026-12-11"
+    first_reported: "2026-12-10T15:00:00Z"
+    platform_updated: "2026-12-10T15:00:00Z"
+    date_confidence: "reported"
+    url: "https://www.sunday-webry.com/episode/12207421984639104910"
+    author: "伏見ダイキ"
+    free_term_start: "2026-12-10T15:00:00Z"
+    raw_title: "ショートショート キメラ重機"
+    advances_narrative: false
+  - release_id: "sunday_webry:episode:12207421984637605824"
+    work_title: "メイド＆ロイドはお嬢様のお役に立ちたい！"
+    web_status: "serialised"
+    identified_via: "discovery-candidate"
+    episode_title: "Memory9 さなの開花予想 (2)"
+    release_type: "unclassified"
+    date: "2026-12-11"
+    date_basis: "observed"
+    first_seen: "2026-12-11"
+    first_reported: "2026-12-10T15:00:00Z"
+    platform_updated: "2026-12-10T15:00:00Z"
+    date_confidence: "reported"
+    url: "https://www.sunday-webry.com/episode/12207421984637605824"
+    author: "みやしろ"
+    free_term_start: "2026-12-10T15:00:00Z"
+    raw_title: "Memory9 さなの開花予想 (2)"
+    advances_narrative: false
   - release_id: "sunday_webry:episode:12207421984625808920"
     work_title: "#ギャルとギャルの百合"
     web_status: "serialised"
@@ -77,6 +111,7 @@ releases:
     free_term_start: "2026-12-04T15:00:00Z"
     advances_narrative: true
   - release_id: "sunday_webry:episode:12207421984606195096"
+    in_current_window: false
     work_title: "てくのぱにっくゆにばーす"
     web_status: "serialised"
     identified_via: "discovery-candidate"

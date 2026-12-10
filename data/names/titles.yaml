@@ -39588,15 +39588,25 @@ names:
     reading_source_kind: analyser
     verified: true
   ハッピーファンシーマジカルクズ:
-    basis: romaji
-    reading: ハッピーファンシーマジカルクズ
+    basis: translated
+    en: Happy Fancy Magical Scum
+    en_at: '2026-12-10'
+    en_reviewed: '2026-12-10'
+    en_source: yurarium
+    en_source_kind: derived
+    note: The title strings together the English words happy, fancy and magical with クズ (scum, a good-for-nothing).
+      That fits the premise on the Young Animal Web page, where the strongest magical girl is really a
+      booze-loving adult, and her teammates are yuri, smoker and other kinds of クズ. I rendered クズ as "Scum"
+      to keep the pun on the magical-girl genre.
+    reading: ハッピー ファンシー マジカル クズ
     reading_at: '2026-12-10'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is three katakana English words (happy, fancy, magical) followed by the Japanese
+      word クズ.
+    reading_reviewed: '2026-12-10'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ハッピー同棲百合漫画日和:
     basis: translated
@@ -44207,11 +44217,13 @@ names:
     note: 百合 plus the clipped コン of コンベンション, a fan convention, the way コミケ is built. English has the same
       clipping.
     reading: ユリコン
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: The title is a single coinage, so it has no word breaks.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ユリップchu:
     basis: translated
@@ -44301,11 +44313,13 @@ names:
     en_source_kind: derived
     note: 百合 folded into トリビュート, tribute, sharing the リ. English can make the same join.
     reading: ユリビュート
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: The title is a single coinage blending yuri and tribute, so it has no word breaks.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ユリポップ:
     basis: translated
@@ -44340,12 +44354,14 @@ names:
       which answers the question of whether the katakana hides a loanword and leaves the description''s
       own gloss on the table. 愛でる is to admire or appreciate, 部 is a school club, and yuri stays yuri
       because the club is the genre''s own joke.'
-    reading: ユリメデルブ
+    reading: ユリ メデル ブ
     reading_at: '2026-08-12'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title reads as ユリ (yuri), 愛でる (to adore) and 部 (club).
+    reading_reviewed: '2026-08-12'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ユリログ:
     basis: translated
@@ -44357,14 +44373,14 @@ names:
     note: The katakana title is a blend of yuri and log, spelled here as the English it borrows. The BOOK☆WALKER
       page shows it is a collection of the author's earlier doujin yuri shorts, listed as Yurilog The
       First.
-    reading: ユリログ
-    reading_at: '2026-10-15'
+    reading: ユリ ログ
+    reading_at: '2026-10-17'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the words ユリ (yuri) and ログ (log).
+    reading_reviewed: '2026-10-17'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ユリ恋・short short:
     basis: translated
@@ -44423,12 +44439,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: Borrowed English run together as one katakana string, so the English is recovery.
-    reading: ユーアーマイペット
-    reading_at: '2026-08-12'
+    reading: ユー アー マイ ペット
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English phrase you are my pet, written as four words.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ユードットエフエム:
     basis: translated
@@ -44455,11 +44473,13 @@ names:
     en_source_kind: derived
     note: 四事 in katakana, which makes the count into a name.
     reading: ヨツコト
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: The title is a single coinage, so it has no word breaks.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ヨドヨドな助走たち。:
     basis: translated
@@ -44790,12 +44810,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: English in katakana, and in tennis love is nothing, which the title is aware of.
-    reading: ラブスコア
-    reading_at: '2026-08-12'
+    reading: ラブ スコア
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words love and score.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ラブデス。 ～短期集中連載集～:
     basis: translated
@@ -45093,11 +45115,13 @@ names:
     en_source_kind: derived
     note: Katakana English, so the English is recovery and not interpretation.
     reading: リバティ
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: The title is the single English word liberty.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   リバティ【合本版】:
     basis: translated
@@ -45132,12 +45156,14 @@ names:
     en_source_kind: derived
     note: のあいだ is the space between two things, so the title places itself in the gap. The rest is borrowed
       vocabulary, and a galette is the buckwheat pancake the word already means in English.
-    reading: リビドートチョコパンケーキガレットノアイダ
-    reading_at: '2026-08-12'
+    reading: リビドー ト チョコパンケーキガレット ノ アイダ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The particles と and の separate the nouns リビドー, チョコパンケーキガレット and あいだ.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   リフレクション！！　百合短編集:
     basis: translated
@@ -45281,12 +45307,13 @@ names:
       title page prints it. openBD is publisher-supplied, so this is the work's own name rather than a
       rendering made here, and it is kept verbatim including its own capitalisation and spacing. This
       row is the same work under its Japanese title alone.
-    reading: リリィシステム
-    reading_at: '2026-08-12'
+    reading: リリィ システム
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words lily and system.
+    reading_reviewed: '2026-08-06'
+    reading_source_kind: derived
     translation_note: リリィ is the lily the genre is named for, and the publisher sets both words in capitals.
     translation_refused: The kana are the two English words the publisher prints in capitals, so ours
       re- typesets the attributed name.
@@ -45501,8 +45528,11 @@ names:
     reading: リンケージ
     reading_at: '2026-08-05'
     reading_basis: surface
+    reading_note: The title is the single English word linkage.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-05'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   'リンケージ : 完全版':
     basis: translated
@@ -45904,12 +45934,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: English in katakana, the household position.
-    reading: レディーズメイド
-    reading_at: '2026-08-12'
+    reading: レディーズ メイド
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the English words lady's and maid.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   レベル1の最強テイマー ～幸運極振りの初心者ゲーマーはもふもふ軍団を従え最強へ至ります～:
     basis: translated

@@ -23522,6 +23522,10 @@ works:
       - anchor: "web:https://pocket.shonenmagazine.com/title/03387"
         basis: "the work-level address of https://pocket.shonenmagazine.com/title/03387/episode/447909, which is the same serialisation at an address that does not change when it publishes"
         retrieved: 2026-12-09
+  - id: w03584
+    title: "ハッピーファンシーマジカルクズ"
+    anchors:
+      - "web:https://younganimal.com/series/26750d8462a8d"
 related:
   - a: w00156
     b: w00486

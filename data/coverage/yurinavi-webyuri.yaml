@@ -4,12 +4,12 @@
 # criterion. `raw` holds title+author unsplit; separating them needs the platform page.
 source: yurinavi-webyuri
 role: coverage-yardstick
-retrieved: 2026-12-11
+retrieved: 2026-12-12
 record_type: coverage_gap
-works_listed: 142
+works_listed: 143
 platforms_total: 25
 platforms_watched: 16
-works_on_watched_platforms: 102
+works_on_watched_platforms: 103
 platforms:
   - platform: "カドコミ"
     works: 55
@@ -20,11 +20,11 @@ platforms:
   - platform: "一迅プラス"
     works: 17
     watched: true
+  - platform: "竹コミ！"
+    works: 6
+    watched: true
   - platform: "ガンガンONLINE"
     works: 5
-    watched: true
-  - platform: "竹コミ！"
-    works: 4
     watched: true
   - platform: "コミックDAYS"
     works: 4
@@ -53,9 +53,6 @@ platforms:
   - platform: "ニコニコ静画"
     works: 2
     watched: true
-  - platform: "Seasons"
-    works: 2
-    watched: true
   - platform: "一迅社プラス"
     works: 2
     watched: false
@@ -69,6 +66,9 @@ platforms:
     works: 1
     watched: false
   - platform: "COMIC OGYAAA!!"
+    works: 1
+    watched: true
+  - platform: "Seasons"
     works: 1
     watched: true
   - platform: "となりのヤングジャンプ"
@@ -93,12 +93,6 @@ works:
     watched_platform: true
     title: "壊していいよ、すいかちゃん"
     url: "https://comic-ogyaaa.com/episode/12207421983608495081"
-  - raw: "今夜、エーテルで待ちあわせ ヨン"
-    platform: "Seasons"
-    last_update_seen: 12-11
-    watched_platform: true
-    title: "今夜、エーテルで待ちあわせ"
-    url: "https://comic-seasons.com/episode/12207421983858404523"
   - raw: "悪役令嬢のお嫁さま かわのあきこ"
     platform: "Seasons"
     last_update_seen: 11-28
@@ -915,6 +909,18 @@ works:
     watched_platform: true
     title: "夢でフラれてはじまる百合"
     url: "https://takecomic.jp/series/8e32550d65684"
+  - raw: "白き乙女の人狼 アジイチ/王月よう"
+    platform: "竹コミ！"
+    last_update_seen: 12-11
+    watched_platform: true
+    title: "白き乙女の人狼"
+    url: "https://takecomic.jp/series/d8e8c084c4c6c"
+  - raw: "百合神さまの言うとおり！ 橘まなり"
+    platform: "竹コミ！"
+    last_update_seen: 12-11
+    watched_platform: true
+    title: "百合神さまの言うとおり！"
+    url: "https://takecomic.jp/series/5b8e11d2274cc"
   - raw: "魔法少女にあこがれて 小野中彰大"
     platform: "竹コミ！"
     last_update_seen: 11-20

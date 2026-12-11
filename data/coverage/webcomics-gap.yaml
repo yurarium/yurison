@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-11
+retrieved: 2026-12-12
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -155,7 +155,7 @@ works_missing:
     platform: "HERO'S Web"
     url: "https://heros-web.com/series/2b64bc0622a2a"
     antenna_id: "186534"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "魔女", "現代ファンタジー", "お色気・微エロ", "ギャグ・コメディ", "日常", "群像劇"]
   - title: "死に戻り王女は生き延びるために百合ハーレムを作ることにした"
     platform: "HERO'S Web"
     url: "https://heros-web.com/series/ec09a10dc9490"
@@ -701,6 +701,11 @@ works_missing:
     url: "https://championcross.jp/series/ae4257e66bab5"
     antenna_id: "87443"
     tags: ["百合", "大学生", "アニメ化"]
+  - title: "見えてますよ!愛沢さん"
+    platform: "ニコニコ漫画"
+    url: "https://manga.nicovideo.jp/comic/60277"
+    antenna_id: "141380"
+    tags: ["百合", "アイドル", "幽霊"]
   - title: "拝啓、在りし日に咲く花たちへ"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/70738"
@@ -841,11 +846,6 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/51899"
     antenna_id: "114759"
     tags: ["百合"]
-  - title: "見えてますよ!愛沢さん"
-    platform: "ニコニコ漫画"
-    url: "https://manga.nicovideo.jp/comic/60277"
-    antenna_id: "141380"
-    tags: ["百合", "アイドル", "幽霊"]
   - title: "負けませんからと言い張る顔のいい女の子を、全力で屈服させる百合のお話"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/73060"
@@ -906,6 +906,11 @@ works_missing:
     url: "https://flowercomics.jp/title/2780"
     antenna_id: "193062"
     tags: ["百合"]
+  - title: "瑠夏と杏珠の逃避行"
+    platform: "マガポケ"
+    url: "https://pocket.shonenmagazine.com/title/03368"
+    antenna_id: "218095"
+    tags: ["百合", "女子中学生", "障害者"]
   - title: "私に天使が舞い降りた!"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/01052"
@@ -926,11 +931,6 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/03125"
     antenna_id: "202785"
     tags: ["最近のコメント数"]
-  - title: "瑠夏と杏珠の逃避行"
-    platform: "マガポケ"
-    url: "https://pocket.shonenmagazine.com/title/03368"
-    antenna_id: "218095"
-    tags: ["百合", "女子中学生", "障害者"]
   - title: "踊り場にスカートが鳴る"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/01646"
@@ -995,7 +995,7 @@ works_missing:
     platform: "ヤングアニマルWeb"
     url: "https://younganimal.com/series/26750d8462a8d"
     antenna_id: "219485"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "魔法少女"]
   - title: "最恐呪物令嬢 〜彼女は呪物を愛しすぎている〜"
     platform: "ヤングアニマルWeb"
     url: "https://younganimal.com/series/060a6130e55b2"
@@ -1035,7 +1035,7 @@ works_missing:
     platform: "ヤンマガWeb"
     url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
     antenna_id: "219254"
-    tags: ["エロ", "ギャグ・コメディ", "女子高生", "魔女", "百合"]
+    tags: ["最近のコメント数"]
   - title: "先生ェェェェ服着て下さい!!"
     platform: "ヤンマガWeb"
     url: "https://yanmaga.jp/comics/%E5%85%88%E7%94%9F%E3%82%A7%E3%82%A7%E3%82%A7%E3%82%A7%E6%9C%8D%E7%9D%80%E3%81%A6%E4%B8%8B%E3%81%95%E3%81%84"
@@ -1066,6 +1066,11 @@ works_missing:
     url: "http://neetsha.jp/inside/comic.php?id=24919"
     antenna_id: "161864"
     tags: ["魔法少女", "エロ", "百合"]
+  - title: "百合神さまの言うとおり!"
+    platform: "竹コミ‎‏‎"
+    url: "https://takecomic.jp/series/5b8e11d2274cc"
+    antenna_id: "189396"
+    tags: ["百合"]
   - title: "白き乙女の人狼"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/d8e8c084c4c6c"
@@ -1096,11 +1101,6 @@ works_missing:
     url: "https://takecomic.jp/series/edb5080d3a3a1"
     antenna_id: "201879"
     tags: ["百合", "糖度高め"]
-  - title: "百合神さまの言うとおり!"
-    platform: "竹コミ‎‏‎"
-    url: "https://takecomic.jp/series/5b8e11d2274cc"
-    antenna_id: "189396"
-    tags: ["百合"]
   - title: "夢でフラれてはじまる百合"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/8e32550d65684"

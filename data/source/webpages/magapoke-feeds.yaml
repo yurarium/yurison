@@ -23,7 +23,7 @@ source: magapoke
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-11
+retrieved: 2026-12-12
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: platform-stated
@@ -6263,8 +6263,12 @@ works:
     title_id: "3368"
     url: "https://pocket.shonenmagazine.com/title/03368"
     feed: "https://mgpk-cdn.magazinepocket.com/static/rss/3368/feed.xml"
-    chapter_count: 5
+    chapter_count: 6
     chapters:
+      - title: "【第6話】"
+        updated: 2026-12-12
+        author: "清水幸"
+        url: "https://pocket.shonenmagazine.com/title/03368/episode/447688"
       - title: "【第5話】"
         updated: 2026-12-05
         author: "清水幸"

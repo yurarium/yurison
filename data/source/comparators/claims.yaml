@@ -8,11 +8,48 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-11
+retrieved: 2026-12-12
 record_type: update_claims
 window_days: 60
-claims: 436
+claims: 442
 updates:
+  - work: "子供部屋ドラゴン *sow*"
+    platform: "きららベース"
+    date: 2026-12-12
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "ラブかライクか分からない！ sasa熊"
+    platform: "きららベース"
+    date: 2026-12-12
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "アイ・ヘイ・チュー 長門知大"
+    platform: "マガポケ"
+    date: 2026-12-12
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "このままモブじゃ終われない! 優しい内臓"
+    platform: "きららベース"
+    date: 2026-12-12
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "T.Tラバーズ。 本間リョウタ"
+    platform: "カドコミ"
+    date: 2026-12-12
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "魔女とJK"
+    platform: "ヤンマガWeb"
+    date: 2026-12-11
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
+    listing_tags: ["最近のコメント数"]
   - work: "陰キャ女子でも春したいッ！ 沼地どろまる"
     platform: "カドコミ"
     date: 2026-12-11
@@ -38,6 +75,32 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "見えてますよ!愛沢さん"
+    platform: "ニコニコ漫画"
+    date: 2026-12-11
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga.nicovideo.jp/comic/60277"
+    listing_tags: ["百合", "アイドル", "幽霊"]
+  - work: "百合神さまの言うとおり！ 橘まなり"
+    platform: "竹コミ！"
+    date: 2026-12-11
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "百合神さまの言うとおり!"
+    platform: "竹コミ‎‏‎"
+    date: 2026-12-11
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://takecomic.jp/series/5b8e11d2274cc"
+    listing_tags: ["百合"]
+  - work: "白き乙女の人狼 アジイチ/王月よう"
+    platform: "竹コミ！"
+    date: 2026-12-11
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "白き乙女の人狼"
     platform: "竹コミ‎‏‎"
     date: 2026-12-11
@@ -45,6 +108,13 @@ updates:
     provenance: claimed
     url: "https://takecomic.jp/series/d8e8c084c4c6c"
     listing_tags: ["百合"]
+  - work: "瑠夏と杏珠の逃避行"
+    platform: "マガポケ"
+    date: 2026-12-11
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/03368"
+    listing_tags: ["百合", "女子中学生", "障害者"]
   - work: "球詠"
     platform: "COMIC FUZ"
     date: 2026-12-11
@@ -92,12 +162,6 @@ updates:
     provenance: claimed
     url: "https://comic-ogyaaa.com/episode/4856001361171643976"
     listing_tags: ["百合", "現代", "女子高生"]
-  - work: "今夜、エーテルで待ちあわせ ヨン"
-    platform: "Seasons"
-    date: 2026-12-11
-    source: "yurinavi"
-    provenance: claimed
-    raw_cell: true   # title and author unsplit
   - work: "ロリースイートロリー"
     platform: "pixivコミック"
     date: 2026-12-11
@@ -105,20 +169,13 @@ updates:
     provenance: claimed
     url: "https://comic.pixiv.net/works/13522"
     listing_tags: ["百合"]
-  - work: "ガイド役の天使を殴り倒したら、死霊術師になりました ～激カワゴスロリ魔神様、サイコー!～"
-    platform: "コミック アース・スター"
+  - work: "メイド&ロイドはお嬢様のお役に立ちたい!"
+    platform: "マンガワン"
     date: 2026-12-11
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://comic-earthstar.com/episode/2550912965247413858"
-    listing_tags: ["最近のコメント数"]
-  - work: "ウは宇宙ヤバイのウ!"
-    platform: "竹コミ‎‏‎"
-    date: 2026-12-11
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://takecomic.jp/series/135220287d820"
-    listing_tags: ["百合", "女子高生", "SF", "コミカライズ", "ギャグ・コメディ"]
+    url: "https://manga-one.com/manga/28129/chapter/355684"
+    listing_tags: ["百合"]
   - work: "イジめてイジられて"
     platform: "ニコニコ漫画"
     date: 2026-12-11
@@ -126,6 +183,13 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/83472"
     listing_tags: ["百合", "ラブコメ"]
+  - work: "アイ・ヘイ・チュー"
+    platform: "マガポケ"
+    date: 2026-12-11
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/03273"
+    listing_tags: ["百合", "ラブコメ", "悪魔"]
   - work: "まるせっせんす"
     platform: "COMIC OGYAAA!!"
     date: 2026-12-11
@@ -174,7 +238,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://heros-web.com/series/2b64bc0622a2a"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "魔女", "現代ファンタジー", "お色気・微エロ", "ギャグ・コメディ", "日常", "群像劇"]
   - work: "私の百合はお仕事です！ 未幡"
     platform: "一迅プラス"
     date: 2026-12-10
@@ -260,7 +324,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_020017_S"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "ホラー"]
   - work: "姫虐が止まらない白桃さん"
     platform: "一迅プラス"
     date: 2026-12-10
@@ -300,13 +364,27 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://younganimal.com/series/26750d8462a8d"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "魔法少女"]
+  - work: "ガイド役の天使を殴り倒したら、死霊術師になりました ～激カワゴスロリ魔神様、サイコー!～"
+    platform: "コミック アース・スター"
+    date: 2026-12-10
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-earthstar.com/episode/2550912965247413858"
+    listing_tags: ["VR", "アクション", "ネクロマンサー", "百合", "宗教", "犬", "バブみ"]
   - work: "ウは宇宙ヤバイのウ！ 宮澤伊織/ぴよぴよ丸"
     platform: "竹コミ！"
     date: 2026-12-10
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "ウは宇宙ヤバイのウ!"
+    platform: "竹コミ‎‏‎"
+    date: 2026-12-10
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://takecomic.jp/series/135220287d820"
+    listing_tags: ["百合", "女子高生", "SF", "コミカライズ", "ギャグ・コメディ"]
   - work: "アイドルビーバック！ はんざわかおり"
     platform: "きららベース"
     date: 2026-12-10
@@ -691,13 +769,6 @@ updates:
     provenance: claimed
     url: "https://comic-fuz.com/manga/3818"
     listing_tags: ["自然科学・科学技術", "学問・研究", "大学生", "百合", "タイムスリップ"]
-  - work: "魔女とJK"
-    platform: "ヤンマガWeb"
-    date: 2026-12-05
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
-    listing_tags: ["エロ", "ギャグ・コメディ", "女子高生", "魔女", "百合"]
   - work: "雨夜の月 くずしろ"
     platform: "コミックDAYS"
     date: 2026-12-05
@@ -718,13 +789,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_003258_S"
     listing_tags: ["異種族・人外", "百合", "女子高生", "妖怪", "アニメ化"]
-  - work: "瑠夏と杏珠の逃避行"
-    platform: "マガポケ"
-    date: 2026-12-05
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/03368"
-    listing_tags: ["百合", "女子中学生", "障害者"]
   - work: "怨霊日和"
     platform: "pixivコミック"
     date: 2026-12-05
@@ -1373,13 +1437,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_006978_S"
     listing_tags: ["百合", "教師", "女子高生", "人妻", "コミカライズ"]
-  - work: "メイド&ロイドはお嬢様のお役に立ちたい!"
-    platform: "マンガワン"
-    date: 2026-11-28
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga-one.com/manga/28129/chapter/355684"
-    listing_tags: ["百合"]
   - work: "オカワリいただけただろうか?"
     platform: "pixivコミック"
     date: 2026-11-28
@@ -1465,13 +1522,6 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_020158_S"
-    listing_tags: ["百合"]
-  - work: "百合神さまの言うとおり!"
-    platform: "竹コミ‎‏‎"
-    date: 2026-11-27
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://takecomic.jp/series/5b8e11d2274cc"
     listing_tags: ["百合"]
   - work: "狼の皮をかぶった羊姫"
     platform: "竹コミ‎‏‎"
@@ -2625,13 +2675,6 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/73060"
     listing_tags: ["百合", "学園", "ラブコメ", "お色気・微エロ", "糖度高め"]
-  - work: "見えてますよ!愛沢さん"
-    platform: "ニコニコ漫画"
-    date: 2026-10-30
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga.nicovideo.jp/comic/60277"
-    listing_tags: ["百合", "アイドル", "幽霊"]
   - work: "聖騎士様のお気に入り"
     platform: "comicブースト"
     date: 2026-10-30
@@ -2947,10 +2990,3 @@ updates:
     provenance: claimed
     url: "https://takecomic.jp/series/2ff377e5bc873"
     listing_tags: ["百合", "ギャグ・コメディ", "おねロリ", "お色気・微エロ", "完結"]
-  - work: "真先輩の前ではかっこつけられない!"
-    platform: "カドコミ"
-    date: 2026-10-12
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_006747_S"
-    listing_tags: ["ラブコメ", "百合"]

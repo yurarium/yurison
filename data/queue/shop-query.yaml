@@ -37,13 +37,13 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-11
+retrieved: 2026-12-12
 key: work_url
 counts:
   hits_agreeing_on_a_creator: 274
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 1001
+  works_asked: 1002
   works_with_a_hit: 295
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -8645,6 +8645,16 @@ works:
     author: "清水幸"
     platform: "マガポケ"
     retrieved: "2026-12-05"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query answered nothing"
+  - work_url: "https://pocket.shonenmagazine.com/title/03368/episode/447688"
+    id: "w03550"
+    work: "瑠夏と杏珠の逃避行"
+    author: "清水幸"
+    platform: "マガポケ"
+    retrieved: "2026-12-12"
     hits: []
     notes:
       - "author query returned no title this database recognises"

@@ -6,7 +6,7 @@
 # and require a human content_tier call — that is the whole reason the queue exists.
 source: yurinavi
 role: discovery-only
-retrieved: 2026-12-11
+retrieved: 2026-12-12
 record_type: discovery_queue
 candidates:
   - work_title: "陽菜ちゃんとチィ"
@@ -17,14 +17,6 @@ candidates:
     platform_code: "12207421984544056532"
     work_url: "https://tonarinoyj.jp/episode/12207421984544056532"
     headline: "飼い猫がお姉さんに…? 主従逆転のドタバタコメディ読み切り「陽菜ちゃんとチィ」WEBで公開"
-    status: unconfirmed
-  - work_title: "声がだせない少女は「彼女が優しすぎる"
-    signal: "adaptation"
-    announced: "Tue, 01 Dec 2026 14:32:32 +0000"
-    url: "https://yurinavi.com/2026/12/01/koekano-anime/"
-    platform: "championcross"
-    work_url: "https://championcross.jp/episodes/9be2fa7797f29"
-    headline: "「声がだせない少女は「彼女が優しすぎる」と思っている」TVアニメ化決定。13巻分が期間限定で無料公開に。"
     status: unconfirmed
   - work_title: "春はめぐる"
     signal: "oneshot"
@@ -61,6 +53,14 @@ candidates:
     platform_code: "KC_021734_S"
     work_url: "https://comic-walker.com/detail/KC_021734_S"
     headline: "人見知りな先輩とイケメン美女な後輩の社会人百合漫画「ふたりの距離の測りかた」WEBで連載開始"
+    status: unconfirmed
+  - work_title: "声がだせない少女は「彼女が優しすぎる"
+    signal: "adaptation"
+    announced: "2026-12-01"
+    url: "https://yurinavi.com/2026/12/01/koekano-anime/"
+    platform: "championcross"
+    work_url: "https://championcross.jp/episodes/9be2fa7797f29"
+    headline: "「声がだせない少女は「彼女が優しすぎる」と思っている」TVアニメ化決定。13巻分が期間限定で無料公開に。"
     status: unconfirmed
   - work_title: "血も涙もある&#x203c;︎"
     signal: "oneshot"

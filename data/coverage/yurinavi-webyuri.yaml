@@ -4,12 +4,12 @@
 # criterion. `raw` holds title+author unsplit; separating them needs the platform page.
 source: yurinavi-webyuri
 role: coverage-yardstick
-retrieved: 2026-12-10
+retrieved: 2026-12-11
 record_type: coverage_gap
-works_listed: 140
+works_listed: 142
 platforms_total: 25
 platforms_watched: 16
-works_on_watched_platforms: 100
+works_on_watched_platforms: 102
 platforms:
   - platform: "カドコミ"
     works: 55
@@ -18,16 +18,16 @@ platforms:
     works: 26
     watched: false
   - platform: "一迅プラス"
-    works: 16
+    works: 17
     watched: true
   - platform: "ガンガンONLINE"
     works: 5
     watched: true
-  - platform: "コミックDAYS"
+  - platform: "竹コミ！"
     works: 4
     watched: true
-  - platform: "竹コミ！"
-    works: 3
+  - platform: "コミックDAYS"
+    works: 4
     watched: true
   - platform: "サンデーうぇぶり"
     works: 3
@@ -617,7 +617,7 @@ works:
     url: "https://comic-walker.com/detail/KC_021577_S"
   - raw: "エデンの塔 ルルチカクーニャと塔の迷宮 matoba"
     platform: "ガンガンONLINE"
-    last_update_seen: 11-26
+    last_update_seen: 12-03
     watched_platform: true
     title: "エデンの塔 ルルチカクーニャと塔の迷宮"
     url: "https://www.ganganonline.com/title/2768"
@@ -861,6 +861,12 @@ works:
     watched_platform: true
     title: "私の推しは悪役令嬢。"
     url: "https://ichicomi.com/episode/12207421984374441877"
+  - raw: "私の百合はお仕事です！ 未幡"
+    platform: "一迅プラス"
+    last_update_seen: 12-10
+    watched_platform: true
+    title: "私の百合はお仕事です！"
+    url: "https://ichicomi.com/episode/12207421984374441885"
   - raw: "誰かオオカミさんのしつけ方知りませんか！？ 餡実ツキ"
     platform: "一迅プラス"
     last_update_seen: 11-26
@@ -897,6 +903,12 @@ works:
     watched_platform: true
     title: "30まで独りだったら一緒に暮らそうって言ったよね？"
     url: "https://takecomic.jp/series/4ad31024142fd"
+  - raw: "ウは宇宙ヤバイのウ！ 宮澤伊織/ぴよぴよ丸"
+    platform: "竹コミ！"
+    last_update_seen: 12-10
+    watched_platform: true
+    title: "ウは宇宙ヤバイのウ！"
+    url: "https://takecomic.jp/series/135220287d820"
   - raw: "夢でフラれてはじまる百合 ヒジキ"
     platform: "竹コミ！"
     last_update_seen: 11-20

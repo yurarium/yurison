@@ -171,6 +171,11 @@ works_missing:
     url: "https://comic-boost.com/content/01780001"
     antenna_id: "216014"
     tags: ["百合", "読み切り"]
+  - title: "ロリースイートロリー"
+    platform: "pixivコミック"
+    url: "https://comic.pixiv.net/works/13522"
+    antenna_id: "213547"
+    tags: ["百合"]
   - title: "新米姉妹のふたりごはん"
     platform: "pixivコミック"
     url: "https://comic.pixiv.net/works/3287"
@@ -251,11 +256,6 @@ works_missing:
     url: "https://comic.pixiv.net/works/13608"
     antenna_id: "214045"
     tags: ["百合"]
-  - title: "ロリースイートロリー"
-    platform: "pixivコミック"
-    url: "https://comic.pixiv.net/works/13522"
-    antenna_id: "213547"
-    tags: ["百合"]
   - title: "ゆりひめ@ピクシブ"
     platform: "pixivコミックマガジン"
     url: "https://comic.pixiv.net/magazines/206"
@@ -281,11 +281,26 @@ works_missing:
     url: "https://tonarinoyj.jp/episode/12207421984537962123"
     antenna_id: "218502"
     tags: ["百合", "読み切り"]
+  - title: "さざめとりお"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_019937_S"
+    antenna_id: "213832"
+    tags: ["百合"]
+  - title: "超かぐや姫!"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_008281_S"
+    antenna_id: "201505"
+    tags: ["百合", "コミカライズ"]
+  - title: "猫に白鳥、蛍に小判"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_006798_S"
+    antenna_id: "192330"
+    tags: ["百合", "女子高生"]
   - title: "拝啓、在りし日に咲く花たちへ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006092_S"
     antenna_id: "178772"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "オムニバス・短編集", "女子高生"]
   - title: "アウトサイダーパラダイス"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021488_S"
@@ -330,11 +345,6 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_020142_S"
     antenna_id: "217061"
-    tags: ["百合"]
-  - title: "さざめとりお"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_019937_S"
-    antenna_id: "213832"
     tags: ["百合"]
   - title: "令嬢VTuberはメイドの夜食に蹂躙される～禁断ご飯で食レポ生配信～"
     platform: "カドコミ"
@@ -411,11 +421,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_008367_S"
     antenna_id: "203364"
     tags: ["百合", "社会人"]
-  - title: "超かぐや姫!"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_008281_S"
-    antenna_id: "201505"
-    tags: ["百合", "コミカライズ"]
   - title: "モブヘブン"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006725_S"
@@ -481,11 +486,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_019660_S"
     antenna_id: "213830"
     tags: ["百合", "筋肉", "ファンタジー", "転生", "ギャグ・コメディ"]
-  - title: "猫に白鳥、蛍に小判"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_006798_S"
-    antenna_id: "192330"
-    tags: ["百合", "女子高生"]
   - title: "志乃と恋"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_000076_S"
@@ -605,7 +605,7 @@ works_missing:
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/29"
     antenna_id: "745"
-    tags: ["最近のコメント数"]
+    tags: ["アニメ化", "女子高生", "日常", "学園", "百合", "ギャグ・コメディ", "現代", "ボーイミーツガール", "同性愛・LGBTQ+"]
   - title: "裏世界ピクニック"
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/38"
@@ -915,7 +915,7 @@ works_missing:
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/03349"
     antenna_id: "216326"
-    tags: ["最近のコメント数"]
+    tags: ["お色気・微エロ", "百合", "カップル", "ギャグ・コメディ"]
   - title: "ハラカラ"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/03387"
@@ -940,7 +940,7 @@ works_missing:
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/02328"
     antenna_id: "159062"
-    tags: ["転生", "百合", "猫", "学園", "バトル", "無自覚チート", "ギャグ・コメディ", "悪役令嬢", "乙女ゲーム", "聖女"]
+    tags: ["最近のコメント数"]
   - title: "世が夜なら!"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/01147"
@@ -995,7 +995,7 @@ works_missing:
     platform: "ヤングアニマルWeb"
     url: "https://younganimal.com/series/26750d8462a8d"
     antenna_id: "219485"
-    tags: ["百合", "魔法少女"]
+    tags: ["最近のコメント数"]
   - title: "最恐呪物令嬢 〜彼女は呪物を愛しすぎている〜"
     platform: "ヤングアニマルWeb"
     url: "https://younganimal.com/series/060a6130e55b2"
@@ -1066,6 +1066,11 @@ works_missing:
     url: "http://neetsha.jp/inside/comic.php?id=24919"
     antenna_id: "161864"
     tags: ["魔法少女", "エロ", "百合"]
+  - title: "白き乙女の人狼"
+    platform: "竹コミ‎‏‎"
+    url: "https://takecomic.jp/series/d8e8c084c4c6c"
+    antenna_id: "134693"
+    tags: ["百合"]
   - title: "ウは宇宙ヤバイのウ!"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/135220287d820"
@@ -1131,11 +1136,6 @@ works_missing:
     url: "https://takecomic.jp/series/2ff377e5bc873"
     antenna_id: "64198"
     tags: ["百合", "ギャグ・コメディ", "おねロリ", "お色気・微エロ", "完結"]
-  - title: "白き乙女の人狼"
-    platform: "竹コミ‎‏‎"
-    url: "https://takecomic.jp/series/d8e8c084c4c6c"
-    antenna_id: "134693"
-    tags: ["百合"]
   - title: "魔性の乙女の役廻り"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/2706e9d937d5f"

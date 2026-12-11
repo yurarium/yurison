@@ -6,7 +6,7 @@
 # and require a human content_tier call — that is the whole reason the queue exists.
 source: yurinavi
 role: discovery-only
-retrieved: 2026-12-10
+retrieved: 2026-12-11
 record_type: discovery_queue
 candidates:
   - work_title: "陽菜ちゃんとチィ"
@@ -26,14 +26,14 @@ candidates:
     work_url: "https://championcross.jp/episodes/9be2fa7797f29"
     headline: "「声がだせない少女は「彼女が優しすぎる」と思っている」TVアニメ化決定。13巻分が期間限定で無料公開に。"
     status: unconfirmed
-  - work_title: "ふたりの距離の測りかた"
-    signal: "new-serial"
-    announced: "Tue, 01 Dec 2026 11:36:08 +0000"
-    url: "https://yurinavi.com/2026/12/01/futarinokyorino-start/"
-    platform: "kadokomi"
-    platform_code: "KC_021734_S"
-    work_url: "https://comic-walker.com/detail/KC_021734_S"
-    headline: "人見知りな先輩とイケメン美女な後輩の社会人百合漫画「ふたりの距離の測りかた」WEBで連載開始"
+  - work_title: "春はめぐる"
+    signal: "oneshot"
+    announced: "Thu, 10 Dec 2026 10:55:22 +0000"
+    url: "https://yurinavi.com/2026/12/10/haruhameguru-yomikiri/"
+    platform: "tonarinoyj"
+    platform_code: "12207421984544056504"
+    work_url: "https://tonarinoyj.jp/episode/12207421984544056504"
+    headline: "卒業間近の恋を描く、先輩と後輩の読み切り百合漫画「春はめぐる」WEBで公開"
     status: unconfirmed
   - work_title: "シアワセとりかえばや"
     signal: "oneshot"
@@ -52,6 +52,24 @@ candidates:
     platform_code: "12207421984537962123"
     work_url: "https://tonarinoyj.jp/episode/12207421984537962123"
     headline: "血を飲むのが怖い吸血鬼と血を飲ませたいお姉さんの読み切り百合漫画「血も涙もある‼︎」WEBで公開"
+    status: unconfirmed
+  - work_title: "ふたりの距離の測りかた"
+    signal: "new-serial"
+    announced: "2026-12-01"
+    url: "https://yurinavi.com/2026/12/01/futarinokyorino-start/"
+    platform: "kadokomi"
+    platform_code: "KC_021734_S"
+    work_url: "https://comic-walker.com/detail/KC_021734_S"
+    headline: "人見知りな先輩とイケメン美女な後輩の社会人百合漫画「ふたりの距離の測りかた」WEBで連載開始"
+    status: unconfirmed
+  - work_title: "血も涙もある&#x203c;︎"
+    signal: "oneshot"
+    announced: "2026-11-30"
+    url: "https://yurinavi.com/2026/11/30/timonamidamo-yomikiri/"
+    platform: "tonarinoyj"
+    platform_code: "12207421984537962123"
+    work_url: "https://tonarinoyj.jp/episode/12207421984537962123"
+    headline: "血を飲むのが怖い吸血鬼と血を飲ませたいお姉さんの読み切り百合漫画「血も涙もある&#x203c;︎」WEBで公開"
     status: unconfirmed
   - work_title: "けもみみ巫女の異世界神社再興記"
     signal: "new-serial"

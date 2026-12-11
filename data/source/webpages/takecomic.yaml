@@ -57,7 +57,7 @@ works:
         updated: "2026-12-04"
         access_modes: ["purchase"]
   - work_title: "OL Vtuberと推しJKちゃん"
-    status: "連載中"
+    status: "完結"
     author: "しのぎあさ"
     url: "https://takecomic.jp/series/0e7fd362c2c11"
     read: "2026-12-11"
@@ -95,10 +95,10 @@ works:
         access_modes: ["free-timed"]
       - title: "11話"
         updated: "2025-10-17"
-        access_modes: ["free-timed"]
+        access_modes: ["purchase"]
       - title: "12話"
         updated: "2025-10-17"
-        access_modes: ["free-timed"]
+        access_modes: ["purchase"]
       - title: "13話"
         updated: "2025-10-17"
         access_modes: ["purchase"]
@@ -119,7 +119,7 @@ works:
         access_modes: ["purchase"]
       - title: "19話"
         updated: "2026-03-27"
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "20話"
         updated: "2026-05-29"
         access_modes: ["purchase"]
@@ -1003,7 +1003,7 @@ works:
     author: "アジイチ,王月よう"
     url: "https://takecomic.jp/series/d8e8c084c4c6c"
     read: "2026-12-11"
-    chapter_count: 50
+    chapter_count: 51
     chapters:
       - title: "1話"
         updated: "2025-10-17"
@@ -1151,16 +1151,19 @@ works:
         access_modes: ["purchase"]
       - title: "45話"
         updated: "2026-09-11"
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "46話"
         updated: "2026-10-09"
+        access_modes: ["free"]
+      - title: "最終話"
+        updated: "2026-12-11"
         access_modes: ["purchase"]
   - work_title: "百合神さまの言うとおり!"
     status: "連載中"
     author: "橘まなり"
     url: "https://takecomic.jp/series/5b8e11d2274cc"
     read: "2026-12-11"
-    chapter_count: 18
+    chapter_count: 19
     chapters:
       - title: "1話"
         updated: "2025-10-17"
@@ -1191,7 +1194,7 @@ works:
         access_modes: ["free-timed"]
       - title: "9話"
         updated: "2026-03-20"
-        access_modes: ["purchase"]
+        access_modes: ["free-timed"]
       - title: "10話"
         updated: "2026-04-24"
         access_modes: ["purchase"]
@@ -1203,7 +1206,7 @@ works:
         access_modes: ["purchase"]
       - title: "13話"
         updated: "2026-08-07"
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "番外編1"
         updated: "2026-08-28"
         access_modes: ["free"]
@@ -1212,10 +1215,13 @@ works:
         access_modes: ["free"]
       - title: "14話"
         updated: "2026-11-06"
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "単行本告知イラスト"
         updated: "2026-11-27"
         access_modes: ["free"]
+      - title: "最終話"
+        updated: "2026-12-11"
+        access_modes: ["purchase"]
   - work_title: "私だけが宮地美雪を愛している"
     status: "連載中"
     author: "スズオ"
@@ -1357,7 +1363,7 @@ works:
         updated: "2026-08-14"
         access_modes: ["purchase"]
   - work_title: "貴女へささげるサディスティック"
-    status: "連載中"
+    status: "完結"
     author: "ななつ藤"
     url: "https://takecomic.jp/series/ae1cf555c8b01"
     read: "2026-12-11"
@@ -1386,19 +1392,19 @@ works:
         access_modes: ["free-timed"]
       - title: "8話"
         updated: "2026-02-13"
-        access_modes: ["free-timed"]
+        access_modes: ["purchase"]
       - title: "9話"
         updated: "2026-03-13"
-        access_modes: ["free-timed"]
+        access_modes: ["purchase"]
       - title: "10話"
         updated: "2026-04-10"
-        access_modes: ["free-timed"]
+        access_modes: ["purchase"]
       - title: "11話"
         updated: "2026-05-08"
-        access_modes: ["free-timed"]
+        access_modes: ["purchase"]
       - title: "12話"
         updated: "2026-06-12"
-        access_modes: ["free-timed"]
+        access_modes: ["purchase"]
       - title: "13話"
         updated: "2026-07-10"
         access_modes: ["purchase"]

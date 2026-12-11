@@ -16,6 +16,11 @@ retrieved: 2026-12-11
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "獄門撫子此処ニ在リ"
+    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
+    url: "https://www.corocoro.jp/title/773"
+    platform_name: "コロコロオンライン"
+    route: "author-link"
   - work_title: "てくのぱにっくゆにばーす"
     author: "伏見ダイキ"
     url: "https://www.sunday-webry.com/episode/12207421984639104910"
@@ -458,11 +463,6 @@ works:
       - title: "[第1打]春雷卓球"
         updated: 2025-12-26
         access_modes: ["free"]
-  - work_title: "獄門撫子此処ニ在リ"
-    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
-    url: "https://www.corocoro.jp/title/773"
-    platform_name: "コロコロオンライン"
-    route: "author-link"
   - work_title: "ハラカラ"
     author: "とみもと祐理"
     url: "https://pocket.shonenmagazine.com/title/03387/episode/447909"
@@ -2196,11 +2196,11 @@ works:
     route: "gigaviewer-feed"
     chapter_count: 22
     chapters:
+      - title: "第20話 後編"
+        updated: 2026-12-11
+        access_modes: ["free"]
       - title: "第20話 前編"
         updated: 2026-11-27
-        access_modes: ["free"]
-      - title: "第19話 後編"
-        updated: 2026-11-13
         access_modes: ["free"]
       - title: "第10話 後編"
         updated: 2025-12-26
@@ -2267,14 +2267,17 @@ works:
     url: "https://comic-trail.com/episode/12207421984313523428"
     platform_name: "コミックトレイル"
     route: "gigaviewer-feed"
-    chapter_count: 28
+    chapter_count: 29
     chapters:
+      - title: "第15話〈１〉"
+        updated: 2026-12-11
+        access_modes: ["free"]
       - title: "第14話〈２〉"
         updated: 2026-11-27
         access_modes: ["free"]
       - title: "第14話〈１〉"
         updated: 2026-11-13
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "第13話〈２〉"
         updated: 2026-10-23
         access_modes: ["purchase"]

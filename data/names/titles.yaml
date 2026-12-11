@@ -37136,11 +37136,13 @@ names:
     en_source_kind: derived
     note: Borrowed English, so the English is the word it came from.
     reading: ソウルメイト
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: Soulmate is one word, so the reading is unchanged.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ソシャゲのお姉ちゃん:
     basis: translated
@@ -38272,12 +38274,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: 友達作り in katakana, which turns the ordinary activity into a procedure.
-    reading: トモダチヅクリ
-    reading_at: '2026-08-12'
+    reading: トモダチ ヅクリ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is トモダチ (friend) plus づくり (making) in its voiced compound form.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   トモダチログイン:
     basis: translated
@@ -38287,12 +38291,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: Both halves in katakana, one Japanese and one English, treated as one compound.
-    reading: トモダチログイン
-    reading_at: '2026-08-12'
+    reading: トモダチ ログイン
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are トモダチ (friend) and ログイン (login).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   トラとハチドリ:
     basis: translated
@@ -38303,14 +38309,14 @@ names:
     en_source_kind: derived
     note: The title means 'the tiger and the hummingbird'. The BookWalker page describes a girl in tiger-print
       clothing who works at an apparel shop. No official English title was found, so it is rendered literally.
-    reading: トラトハチドリ
+    reading: トラ ト ハチドリ
     reading_at: '2026-11-01'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are トラ (tiger), the particle と and ハチドリ (hummingbird).
+    reading_reviewed: '2026-11-01'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   トラにツバサ:
     basis: translated
@@ -38337,12 +38343,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: English in katakana.
-    reading: トランススイッチ
-    reading_at: '2026-08-12'
+    reading: トランス スイッチ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is made of the English loanwords trans and switch.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   トランス細工ガール:
     basis: translated
@@ -38778,10 +38786,13 @@ names:
     note: A katakana coinage with an English-looking ending that spells no English word, so it is rendered
       as it is read rather than resolved into one.
     reading: ナチュリーズ
-    reading_at: '2026-08-05'
+    reading_at: '2026-08-10'
     reading_basis: surface
+    reading_note: The title is a single coinage word, so the reading is unchanged.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-10'
+    reading_source: derived
+    reading_source_kind: derived
     translation_note: The kana are built on nature with an English plural, so the word is legible written
       in Latin letters. The romanisation spells the kana, Nachurīzu, and hides it.
     verified: true
@@ -38794,12 +38805,14 @@ names:
     en_source_kind: derived
     note: おもいで is what is remembered rather than the faculty of remembering, so the plural reads truer
       than memory.
-    reading: ナツコサンノオモイデ
-    reading_at: '2026-08-12'
+    reading: ナツコ サン ノ オモイデ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are the name ナツコ, the honorific さん, the particle の and おもいで (memories).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ナナシの転生:
     basis: translated
@@ -39460,12 +39473,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: から始まる places the hug at the origin, and the verb is intransitive, so nothing is doing the starting.
-    reading: ハグカラハジマル
-    reading_at: '2026-08-12'
+    reading: ハグ カラ ハジマル
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are ハグ (hug), the particle から and はじまる (begins).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ハグフレンド(スピリッツ賞・佳作):
     basis: translated
@@ -39580,12 +39595,14 @@ names:
     en_source_kind: derived
     note: Borrowed English, and Japanese keeps the greeting without the day, which English does not, so
       the possessive comes back.
-    reading: ハッピーバレンタイン
-    reading_at: '2026-08-12'
+    reading: ハッピー バレンタイン
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the two English loanwords Happy and Valentine.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ハッピーファンシーマジカルクズ:
     basis: translated
@@ -40147,12 +40164,15 @@ names:
     en_source_kind: derived
     note: バイト clips アルバイト, the side job, from the German Arbeit. The subject is unstated, as Japanese
       leaves it, and English has to supply one.
-    reading: バイトヤメタイ
-    reading_at: '2026-08-12'
+    reading: バイト ヤメタイ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is バイト (part-time job) followed by やめたい (want to quit), as the kanji-free
+      wording shows.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   バウムクーヘンエイト:
     basis: translated
@@ -40163,12 +40183,14 @@ names:
     en_source_kind: derived
     note: バウムクーヘン is the German ringed cake, which English has taken under the same spelling. エイト is the
       borrowed eight.
-    reading: バウムクーヘンエイト
-    reading_at: '2026-08-12'
+    reading: バウムクーヘン エイト
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title joins the word バウムクーヘン (Baumkuchen) and エイト (eight).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   バカに告白:
     basis: translated
@@ -40328,12 +40350,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: The name is inside the fruit, which is the whole title.
-    reading: バナナノナナ
-    reading_at: '2026-08-12'
+    reading: バナナ ノ ナナ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is バナナ plus the particle の plus the name ナナ, so it splits into three words.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   バニラとセンチメンタル:
     basis: translated

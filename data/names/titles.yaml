@@ -32264,8 +32264,11 @@ names:
     reading: キラキラ
     reading_at: '2026-08-05'
     reading_basis: surface
+    reading_note: A single reduplicated mimetic word (sparkling), so there are no word breaks.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-05'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   キラキラさん:
     basis: translated
@@ -32517,12 +32520,14 @@ names:
     en_source_kind: derived
     note: ぼっち is clipped from 一人ぼっち, being on one's own with nobody, and it is said of a person rather
       than of a state.
-    reading: ギャルトボッチ
-    reading_at: '2026-08-12'
+    reading: ギャル ト ボッチ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: ギャル and ぼっち are joined by the particle と, so it splits as three parts.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ギャルとぼっち～見守り隊は見守りたい～:
     basis: translated
@@ -33085,12 +33090,14 @@ names:
       is how the title page prints it. openBD is publisher-supplied, so this is the work's own name rather
       than a rendering made here, and it is kept verbatim including its own capitalisation and spacing.
       This row is the same work under its Japanese title alone.
-    reading: クダンノフォークロア
-    reading_at: '2026-08-12'
+    reading: クダン ノ フォークロア
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: クダン (kudan), the particle ノ, and フォークロア (folklore), matching the English title FOLKLORE
+      OF KUDAN.
+    reading_reviewed: '2026-08-06'
+    reading_source_kind: derived
     translation_note: 件 is the cow-faced creature of the old reports that speaks one prophecy and dies.
       The publisher's English leaves it a name.
     verified: true
@@ -33281,8 +33288,11 @@ names:
     reading: クローバー
     reading_at: '2026-08-05'
     reading_basis: surface
+    reading_note: A single word (clover), so there are no word breaks.
     reading_pass: 1
-    reading_source: surface
+    reading_reviewed: '2026-08-05'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   クール・エイド:
     basis: translated
@@ -33574,14 +33584,14 @@ names:
     note: こころ is the heroine's name, and it also means heart, which suits the warm story. The BOOK☆WALKER
       page describes Kokoro, a crane-game expert who takes a part-time job at an arcade, so the title
       is rendered directly.
-    reading: ゲームセンターノココロ
-    reading_at: '2026-10-15'
+    reading: ゲームセンター ノ ココロ
+    reading_at: '2026-10-17'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: ゲームセンター (game center), the particle の, and こころ (heart, or the name Kokoro).
+    reading_reviewed: '2026-10-17'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ゲームフレンド:
     basis: official-jp
@@ -33789,17 +33799,16 @@ names:
     en_reviewed: '2026-08-06'
     en_source: yurarium
     en_source_kind: derived
-    furigana_spans:
-    - - コトネまみれ
-      - null
     note: まみれ is being covered in a thing to the point of it being everywhere, said of mud and of blood.
       The English puts the sense in the adverb because no English suffix does it.
-    reading: コトネマミレ
-    reading_at: '2026-08-12'
+    reading: コトネ マミレ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The name Kotone followed by まみれ (covered in), two separate words.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   コピー本総集編2011-2015:
     basis: translated
@@ -33844,12 +33853,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: The imprint's name in katakana English, and シリーズ is the shop's label for the set.
-    reading: コミックシャイニーシリーズ
-    reading_at: '2026-08-12'
+    reading: コミック シャイニー シリーズ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: 'Three borrowed English words: comic, shiny, series.'
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   コミック百合姫:
     basis: translated
@@ -34042,12 +34053,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: Borrowed English, the changing of ends in a game.
-    reading: サイドチェンジ
-    reading_at: '2026-08-12'
+    reading: サイド チェンジ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: Two borrowed English words, side and change, written as a compound.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   サウナにハマりました:
     basis: translated
@@ -34175,11 +34188,13 @@ names:
     note: さくらんぼ is the cherry and ぼっち is being by yourself, and the two share a syllable so the words
       are printed as one.
     reading: サクランボッチ
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: A single wordplay coinage (サクランボ with ぼっち), so it is kept as one word.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ササエルの中には誰もいない:
     basis: official-jp
@@ -34315,12 +34330,13 @@ names:
       with the title 「サチとユーカ = SACHI and YUUKA」, pairing the Japanese with SACHI and YUUKA, which is how
       the title page prints it. openBD is publisher-supplied, so this is the work's own name rather than
       a rendering made here, and it is kept verbatim including its own capitalisation and spacing.
-    reading: サチトユーカ
-    reading_at: '2026-08-12'
+    reading: サチ ト ユーカ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: Two character names joined by the particle と (and), so it splits as サチ, ト, ユーカ.
+    reading_reviewed: '2026-08-06'
+    reading_source_kind: derived
     translation_note: Two given names, which the publisher sets in capitals.
     translation_refused: Two given names the publisher prints in capitals, so ours lowers the letters
       and states nothing further.
@@ -34381,11 +34397,13 @@ names:
       which is the transliteration rather than a translation, so the romanisation is the answer and the
       cover corroborates the spelling. Capitalised to match every other title here.
     reading: サナトクラマ
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-07'
     reading_basis: surface
+    reading_note: A single coinage, so there are no word breaks.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-07'
+    reading_source: yurarium
+    reading_source_kind: derived
     translation_refused: A coined name with no word under it, so our rendering is the romanisation.
     verified: true
   サニーサイド:
@@ -34529,11 +34547,13 @@ names:
     en_source_kind: derived
     note: Borrowed from French through English, so the English is the word it came from.
     reading: サボタージュ
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: A single loanword (sabotage), so there are no word breaks.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   サラダボウル:
     basis: translated

@@ -11,45 +11,122 @@ role: provisional-claims
 retrieved: 2026-12-12
 record_type: update_claims
 window_days: 60
-claims: 442
+claims: 443
 updates:
+  - work: "魔女とJK"
+    platform: "ヤンマガWeb"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
+    listing_tags: ["最近のコメント数"]
+  - work: "見えてますよ!愛沢さん"
+    platform: "ニコニコ漫画"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga.nicovideo.jp/comic/60277"
+    listing_tags: ["百合", "アイドル", "幽霊"]
+  - work: "私の彼女はボディビルダー"
+    platform: "カドコミ"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_021669_S"
+    listing_tags: ["百合", "ギャグ・コメディ", "筋肉", "読み切り", "運動・筋トレ"]
+  - work: "百合神さまの言うとおり!"
+    platform: "竹コミ‎‏‎"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://takecomic.jp/series/5b8e11d2274cc"
+    listing_tags: ["百合"]
+  - work: "瑠夏と杏珠の逃避行"
+    platform: "マガポケ"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/03368"
+    listing_tags: ["百合", "女子中学生", "障害者"]
+  - work: "怨霊日和"
+    platform: "pixivコミック"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic.pixiv.net/works/13946"
+    listing_tags: ["百合"]
   - work: "子供部屋ドラゴン *sow*"
     platform: "きららベース"
     date: 2026-12-12
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "子供部屋ドラゴン"
+    platform: "ニコニコ漫画"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga.nicovideo.jp/comic/72638"
+    listing_tags: ["ドラゴン・竜", "義理の兄弟姉妹", "ギャグ・コメディ", "4コマ", "百合"]
   - work: "ラブかライクか分からない！ sasa熊"
     platform: "きららベース"
     date: 2026-12-12
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "メイド&ロイドはお嬢様のお役に立ちたい!"
+    platform: "マンガワン"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga-one.com/manga/28129/chapter/355684"
+    listing_tags: ["百合"]
+  - work: "ココロメイクコスメティカ"
+    platform: "カドコミ"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_009488_S"
+    listing_tags: ["百合"]
   - work: "アイ・ヘイ・チュー 長門知大"
     platform: "マガポケ"
     date: 2026-12-12
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "アイ・ヘイ・チュー"
+    platform: "マガポケ"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/03273"
+    listing_tags: ["百合", "ラブコメ", "悪魔"]
   - work: "このままモブじゃ終われない! 優しい内臓"
     platform: "きららベース"
     date: 2026-12-12
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "このままモブじゃ終われない!"
+    platform: "ニコニコ漫画"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga.nicovideo.jp/comic/67095"
+    listing_tags: ["百合"]
+  - work: "けもみみ巫女の異世界神社再興記 神様がくれた奇跡の力のせいで祀られすぎて困ってます。"
+    platform: "カドコミ"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_021699_S"
+    listing_tags: ["百合", "ファンタジー", "異世界", "転移", "もふもふ"]
   - work: "T.Tラバーズ。 本間リョウタ"
     platform: "カドコミ"
     date: 2026-12-12
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "魔女とJK"
-    platform: "ヤンマガWeb"
-    date: 2026-12-11
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
-    listing_tags: ["最近のコメント数"]
   - work: "陰キャ女子でも春したいッ！ 沼地どろまる"
     platform: "カドコミ"
     date: 2026-12-11
@@ -75,26 +152,12 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "見えてますよ!愛沢さん"
-    platform: "ニコニコ漫画"
-    date: 2026-12-11
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga.nicovideo.jp/comic/60277"
-    listing_tags: ["百合", "アイドル", "幽霊"]
   - work: "百合神さまの言うとおり！ 橘まなり"
     platform: "竹コミ！"
     date: 2026-12-11
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "百合神さまの言うとおり!"
-    platform: "竹コミ‎‏‎"
-    date: 2026-12-11
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://takecomic.jp/series/5b8e11d2274cc"
-    listing_tags: ["百合"]
   - work: "白き乙女の人狼 アジイチ/王月よう"
     platform: "竹コミ！"
     date: 2026-12-11
@@ -108,13 +171,6 @@ updates:
     provenance: claimed
     url: "https://takecomic.jp/series/d8e8c084c4c6c"
     listing_tags: ["百合"]
-  - work: "瑠夏と杏珠の逃避行"
-    platform: "マガポケ"
-    date: 2026-12-11
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/03368"
-    listing_tags: ["百合", "女子中学生", "障害者"]
   - work: "球詠"
     platform: "COMIC FUZ"
     date: 2026-12-11
@@ -141,7 +197,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://shonenjumpplus.com/episode/17107094912913096422"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["女子高生", "運動系部活", "百合", "スポーツ", "卓球"]
   - work: "悪役令嬢のお嫁さま"
     platform: "Seasons"
     date: 2026-12-11
@@ -169,13 +225,6 @@ updates:
     provenance: claimed
     url: "https://comic.pixiv.net/works/13522"
     listing_tags: ["百合"]
-  - work: "メイド&ロイドはお嬢様のお役に立ちたい!"
-    platform: "マンガワン"
-    date: 2026-12-11
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga-one.com/manga/28129/chapter/355684"
-    listing_tags: ["百合"]
   - work: "イジめてイジられて"
     platform: "ニコニコ漫画"
     date: 2026-12-11
@@ -183,13 +232,6 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/83472"
     listing_tags: ["百合", "ラブコメ"]
-  - work: "アイ・ヘイ・チュー"
-    platform: "マガポケ"
-    date: 2026-12-11
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/03273"
-    listing_tags: ["百合", "ラブコメ", "悪魔"]
   - work: "まるせっせんす"
     platform: "COMIC OGYAAA!!"
     date: 2026-12-11
@@ -444,7 +486,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/03125"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["ホラー", "幽霊", "百合", "女子高生"]
   - work: "好都合セミフレンド"
     platform: "COMIC FUZ"
     date: 2026-12-09
@@ -789,13 +831,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_003258_S"
     listing_tags: ["異種族・人外", "百合", "女子高生", "妖怪", "アニメ化"]
-  - work: "怨霊日和"
-    platform: "pixivコミック"
-    date: 2026-12-05
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic.pixiv.net/works/13946"
-    listing_tags: ["百合"]
   - work: "君になれたら ろここ"
     platform: "カドコミ"
     date: 2026-12-05
@@ -827,13 +862,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "けもみみ巫女の異世界神社再興記 神様がくれた奇跡の力のせいで祀られすぎて困ってます。"
-    platform: "カドコミ"
-    date: 2026-12-05
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_021699_S"
-    listing_tags: ["百合", "ファンタジー", "異世界", "転移", "もふもふ"]
   - work: "お菊さんはいちゃ憑きたい"
     platform: "カドコミ"
     date: 2026-12-05
@@ -1358,13 +1386,6 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-fuz.com/manga/4133"
-    listing_tags: ["百合"]
-  - work: "ココロメイクコスメティカ"
-    platform: "カドコミ"
-    date: 2026-11-29
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_009488_S"
     listing_tags: ["百合"]
   - work: "阿佐ヶ谷サキュバス同人物語 縁山"
     platform: "チャンピオンクロス"
@@ -2430,13 +2451,6 @@ updates:
     provenance: claimed
     url: "https://comic.pixiv.net/works/13373"
     listing_tags: ["百合"]
-  - work: "子供部屋ドラゴン"
-    platform: "ニコニコ漫画"
-    date: 2026-11-14
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga.nicovideo.jp/comic/72638"
-    listing_tags: ["ドラゴン・竜", "義理の兄弟姉妹", "ギャグ・コメディ", "4コマ", "百合"]
   - work: "ダメ犬彼女"
     platform: "カドコミ"
     date: 2026-11-14
@@ -2450,13 +2464,6 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic.pixiv.net/works/13324"
-    listing_tags: ["百合"]
-  - work: "このままモブじゃ終われない!"
-    platform: "ニコニコ漫画"
-    date: 2026-11-14
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga.nicovideo.jp/comic/67095"
     listing_tags: ["百合"]
   - work: "悪役令嬢覇王伝 転生したら身長245cm体重210kgの恵体でした。だから無双します"
     platform: "カドコミ"

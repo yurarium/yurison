@@ -37,13 +37,13 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-12
+retrieved: 2026-12-13
 key: work_url
 counts:
   hits_agreeing_on_a_creator: 274
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 1002
+  works_asked: 1003
   works_with_a_hit: 295
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -12517,6 +12517,16 @@ works:
     retrieved: "2026-12-06"
     hits: []
     notes:
+      - "title query returned no title this database recognises"
+  - work_url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK/fc266ada99fd328b8afc7fa11efb7aec"
+    id: "w03580"
+    work: "魔女とJK"
+    author: "Noise"
+    platform: "ヤンマガWeb"
+    retrieved: "2026-12-13"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
   - work_url: "https://yanmaga.jp/comics/Never_boring_Map/b2d002bf222e62d5b35e298b84f560b4"
     id: "w00631"

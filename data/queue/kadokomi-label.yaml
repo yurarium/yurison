@@ -3,8 +3,8 @@
 # KADOKAWA works カドコミ tags 百合 and serves no episode of, each matched to the
 # BOOK☆WALKER series that sells its volumes. Candidates, in data/queue/: shelfingest.py
 # admits them and the print intake gives them records.
-retrieved: 2026-12-05
-found: 46
+retrieved: 2026-12-12
+found: 47
 items:
   - title: "11番目のねこはねね"
     authors: ["はりかも"]
@@ -464,6 +464,16 @@ items:
       source: "kadokomi"
       url: "https://comic-walker.com/detail/KC_003788_S"
       retrieved: "2026-11-01"
+      label: "百合"
+      note: "The publisher applies its 百合 tag to this work on カドコミ, its own platform, which lists the work and serves no episode of it."
+  - title: "部活動百合アンソロジー 運動部編"
+    authors: ["メレ", "遠野　めざ", "くわばら　たもつ", "大倉　ナタ", "FLOWER CHILD", "薬師寺　うつつ", "霧島　たまぽ", "徒歩10分", "瑠夏子"]
+    url: "https://bookwalker.jp/debc115f65-ed0d-4802-822a-594935f9ad47/"
+    id: "bc115f65-ed0d-4802-822a-594935f9ad47"
+    publisher_label:
+      source: "kadokomi"
+      url: "https://comic-walker.com/detail/KC_021781_S"
+      retrieved: "2026-12-13"
       label: "百合"
       note: "The publisher applies its 百合 tag to this work on カドコミ, its own platform, which lists the work and serves no episode of it."
 checked:

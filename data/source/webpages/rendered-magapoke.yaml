@@ -10,12 +10,63 @@ source: webpages
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-12
+retrieved: 2026-12-13
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
 date_confidence: reported
 works:
+  - work_title: "ファタールゲーム"
+    author: "ばったん"
+    url: "https://pocket.shonenmagazine.com/title/03056"
+    stated_schedule:
+      cadence: "隔週日曜"
+      next_update: "2026-12-27"
+    chapter_count: 10
+    chapters:
+      - title: "【18話(2)】あたしが恋に落ちるには充分な時間だった"
+        updated: 2026-11-25
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【18話(1)】あたしが恋に落ちるには充分な時間だった"
+        updated: 2026-11-25
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【17話(2)】やっぱり叩き潰します!! 漫画で"
+        updated: 2026-10-23
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【17話(1)】やっぱり叩き潰します!! 漫画で"
+        updated: 2026-10-23
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【16話(2)】世界はどうでもいい人と双海さんしかいない"
+        updated: 2026-09-25
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【4話(2)】あたし以外の全部が灰色になっちゃうくらい"
+        updated: 2025-12-11
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【4話(1)】あたし以外の全部が灰色になっちゃうくらい"
+        updated: 2025-12-11
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【3話】神様がわたしのために用意した人"
+        updated: 2025-12-11
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【2話】友達よりも親密だけど恋人じゃない"
+        updated: 2025-12-11
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【1話】地獄だっていけるんです"
+        updated: 2025-12-11
+        access_modes: ["free"]
+        date_basis: rendered
   - work_title: "将来的に死んでくれ"
     author: "長門知大"
     url: "https://pocket.shonenmagazine.com/title/00195"
@@ -1262,7 +1313,7 @@ works:
     author: "やとさきはる"
     url: "https://pocket.shonenmagazine.com/title/02709"
     stated_schedule:
-      cadence: "毎週火曜"
+      cadence: "毎週金曜"
     chapter_count: 10
     chapters:
       - title: "【最終回(2)】聖夜の天使たち"
@@ -1422,57 +1473,6 @@ works:
     chapters:
       - title: "【特別読み切り】"
         updated: 2025-07-16
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "ファタールゲーム"
-    author: "ばったん"
-    url: "https://pocket.shonenmagazine.com/title/03056"
-    stated_schedule:
-      cadence: "隔週日曜"
-      next_update: "2026-12-13"
-    chapter_count: 10
-    chapters:
-      - title: "【18話(2)】あたしが恋に落ちるには充分な時間だった"
-        updated: 2026-11-25
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【18話(1)】あたしが恋に落ちるには充分な時間だった"
-        updated: 2026-11-25
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【17話(2)】やっぱり叩き潰します!! 漫画で"
-        updated: 2026-10-23
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【17話(1)】やっぱり叩き潰します!! 漫画で"
-        updated: 2026-10-23
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【16話(2)】世界はどうでもいい人と双海さんしかいない"
-        updated: 2026-09-25
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【4話(2)】あたし以外の全部が灰色になっちゃうくらい"
-        updated: 2025-12-11
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【4話(1)】あたし以外の全部が灰色になっちゃうくらい"
-        updated: 2025-12-11
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【3話】神様がわたしのために用意した人"
-        updated: 2025-12-11
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【2話】友達よりも親密だけど恋人じゃない"
-        updated: 2025-12-11
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【1話】地獄だっていけるんです"
-        updated: 2025-12-11
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "GURU"

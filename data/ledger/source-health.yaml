@@ -39,11 +39,11 @@ sources:
     consecutive: 0
   cmoa-shelf:
     stage: stage-print
-    consecutive: 125
+    consecutive: 126
     last_failed: '2026-12-13'
     failing_since: '2026-10-16'
     error: 'net.Refused: www.cmoa.jp refused https://www.cmoa.jp/search/result/?genre_id=0000037&sort=14&page=1: HTTP 503 after 5 attempt(s)'
-    last_run: https://github.com/yurarium/yurison/actions/runs/49007110590
+    last_run: https://github.com/yurarium/yurison/actions/runs/49069102891
   cmoa-volumes:
     stage: stage-print
     last_ok: '2026-12-11'
@@ -563,9 +563,9 @@ sources:
   stale:stage-a:gigaviewer-platform-feeds:
     stage: freshness
     last_ok: '2026-12-12'
-    consecutive: 1
+    consecutive: 2
     last_failed: '2026-12-13'
-    last_run: https://github.com/yurarium/yurison/actions/runs/49007110590
+    last_run: https://github.com/yurarium/yurison/actions/runs/49069102891
     failing_since: '2026-12-13'
     error: 2 file(s) past their age, e.g. data/source/gigaviewer/ourfeel-series.yaml dated 2026-12-09
   stale:stage-a:gigaviewer-series-feeds*:
@@ -674,18 +674,18 @@ sources:
     consecutive: 0
   stale:stage-print:cmoa-shelf:
     stage: freshness
-    consecutive: 125
+    consecutive: 126
     last_failed: '2026-12-13'
     failing_since: '2026-10-16'
     error: 1 file(s) past their age, e.g. data/queue/cmoa-yuri.yaml dated 2026-08-04
-    last_run: https://github.com/yurarium/yurison/actions/runs/49007110590
+    last_run: https://github.com/yurarium/yurison/actions/runs/49069102891
   stale:stage-print:cmoa-volumes:
     stage: freshness
-    consecutive: 125
+    consecutive: 126
     last_failed: '2026-12-13'
     failing_since: '2026-10-16'
     error: 1 file(s) past their age, e.g. data/queue/cmoa-volumes.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/49007110590
+    last_run: https://github.com/yurarium/yurison/actions/runs/49069102891
   stale:stage-print:madb-*:
     stage: freshness
     last_ok: '2026-12-13'
@@ -708,11 +708,11 @@ sources:
     consecutive: 0
   stale:stage-print:shop-volume-names:
     stage: freshness
-    consecutive: 73
+    consecutive: 74
     last_failed: '2026-12-13'
     failing_since: '2026-11-09'
     error: 1 file(s) past their age, e.g. data/source/comparators/shop-volume-names.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/49007110590
+    last_run: https://github.com/yurarium/yurison/actions/runs/49069102891
   webcomics-coverage:
     stage: stage-0
     last_ok: '2026-12-13'

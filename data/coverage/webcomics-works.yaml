@@ -7,7 +7,7 @@
 # Distinct from webcomics-gap.yaml, which lists only what is NOT yet reachable.
 source: webcomics.jp
 role: discovery-only
-retrieved: 2026-12-13
+retrieved: 2026-12-14
 record_type: candidate_works
 works: 313
 candidates:
@@ -164,6 +164,9 @@ candidates:
   - title: "Slip Stream!"
     platforms: ["ヤンマガWeb"]
     urls: ["https://yanmaga.jp/comics/Slip_Stream%EF%BC%81"]
+  - title: "SRG!!"
+    platforms: ["カドコミ"]
+    urls: ["https://comic-walker.com/detail/KC_021620_S"]
   - title: "SRG!! My sister is a reincarnated elf from a game!..."
     platforms: ["カドコミ"]
     urls: ["https://comic-walker.com/detail/KC_021620_S"]

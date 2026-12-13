@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-13
+retrieved: 2026-12-14
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -470,7 +470,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_002994_S"
     antenna_id: "102702"
-    tags: ["学園", "ゲーム・eスポーツ", "令嬢", "女子高生", "百合", "アニメ化", "ギャグ・コメディ", "青春", "動画配信者", "メスガキ"]
+    tags: ["最近のコメント数"]
   - title: "ケイヤクシマイ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_001277_S"
@@ -946,16 +946,16 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/01147"
     antenna_id: "105649"
     tags: ["お色気・微エロ", "百合", "異種族・人外", "ギャグ・コメディ", "吸血鬼・ヴァンパイア", "完結"]
-  - title: "ロックは淑女の嗜みでして"
-    platform: "マンガPark"
-    url: "https://manga-park.com/title/67724"
-    antenna_id: "148272"
-    tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
   - title: "私のブルーガーネット"
     platform: "マンガPark"
     url: "https://manga-park.com/title/98459"
     antenna_id: "197977"
     tags: ["百合", "エロ"]
+  - title: "ロックは淑女の嗜みでして"
+    platform: "マンガPark"
+    url: "https://manga-park.com/title/67724"
+    antenna_id: "148272"
+    tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
   - title: "女にはそれぞれ裏がある"
     platform: "マンガよもんが"
     url: "https://www.yomonga.com/titles/2571/"
@@ -1035,7 +1035,7 @@ works_missing:
     platform: "ヤンマガWeb"
     url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
     antenna_id: "219254"
-    tags: ["最近のコメント数"]
+    tags: ["エロ", "ギャグ・コメディ", "女子高生", "魔女", "百合"]
   - title: "先生ェェェェ服着て下さい!!"
     platform: "ヤンマガWeb"
     url: "https://yanmaga.jp/comics/%E5%85%88%E7%94%9F%E3%82%A7%E3%82%A7%E3%82%A7%E3%82%A7%E6%9C%8D%E7%9D%80%E3%81%A6%E4%B8%8B%E3%81%95%E3%81%84"

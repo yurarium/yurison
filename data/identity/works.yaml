@@ -23534,6 +23534,10 @@ works:
 # 一迅プラス imported its catalogue, while the serialisation's real start of
 # 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
 # one-shot after the run it came before.
+  - id: w03585
+    title: "朝食は8時のカフェで"
+    anchors:
+      - "web:https://comic-walker.com/detail/KC_021755_S"
 related:
   - a: w00156
     b: w00486

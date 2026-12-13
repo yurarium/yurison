@@ -10,7 +10,7 @@ source: webpages
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-13
+retrieved: 2026-12-14
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -585,7 +585,7 @@ works:
     author: "まにお"
     url: "https://pocket.shonenmagazine.com/title/01645"
     stated_schedule:
-      cadence: "毎週日曜"
+      cadence: "毎週水曜"
     chapter_count: 10
     chapters:
       - title: "【act.26(5)】"
@@ -1212,7 +1212,7 @@ works:
     author: "月野和青"
     url: "https://pocket.shonenmagazine.com/title/02604"
     stated_schedule:
-      cadence: "毎週月曜"
+      cadence: "毎週火曜"
     chapter_count: 10
     chapters:
       - title: "【第25話】正しい愛し方(後編）"
@@ -1479,7 +1479,7 @@ works:
     author: "陣ノ内康暉"
     url: "https://pocket.shonenmagazine.com/title/03068"
     stated_schedule:
-      cadence: "毎週水曜"
+      cadence: "毎週金曜"
     chapter_count: 10
     chapters:
       - title: "【単行本宣伝話】"
@@ -1652,6 +1652,11 @@ works:
       next_update: "2026-12-19"
     chapter_count: 10
     chapters:
+      - title: "【第28話】かるた死合い"
+        updated: 2026-12-09
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
       - title: "【第27話】百人一首がおにあいどす"
         updated: 2026-11-11
         access_modes: ["purchase"]
@@ -1668,12 +1673,7 @@ works:
         date_basis: rendered
       - title: "【第25話】厄立たずの新聞 後編"
         updated: 2026-09-02
-        access_modes: ["purchase"]
-        access_note: "point price 65"
-        date_basis: rendered
-      - title: "【第24.5話】メイド・イン・学園祭！"
-        updated: 2026-08-05
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
         date_basis: rendered
       - title: "【第5話】UMAい話にご用心"
         updated: 2026-06-30

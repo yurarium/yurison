@@ -8,11 +8,17 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-13
+retrieved: 2026-12-14
 record_type: update_claims
 window_days: 60
-claims: 439
+claims: 438
 updates:
+  - work: "わたしのために脱ぎなさいっ！ 九郎"
+    platform: "カドコミ"
+    date: 2026-12-14
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "転性魔王さまは勇者に勝てない!"
     platform: "ライコミ"
     date: 2026-12-13
@@ -27,13 +33,13 @@ updates:
     provenance: claimed
     url: "https://www.ganganonline.com/title/38"
     listing_tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
-  - work: "英雄少女と呪われの銀姫"
-    platform: "ヤンジャン+"
+  - work: "私のブルーガーネット"
+    platform: "マンガPark"
     date: 2026-12-13
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://ynjn.jp/title/27600"
-    listing_tags: ["百合", "ファンタジー"]
+    url: "https://manga-park.com/title/98459"
+    listing_tags: ["百合", "エロ"]
   - work: "百合のはじまりは奴隷から"
     platform: "pixivコミック"
     date: 2026-12-13
@@ -62,6 +68,13 @@ updates:
     provenance: claimed
     url: "https://comic-fuz.com/manga/4133"
     listing_tags: ["百合"]
+  - work: "ワインガールズ"
+    platform: "キミコミ"
+    date: 2026-12-13
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://kimicomi.com/series/f42014b3e7df6"
+    listing_tags: ["百合", "擬人化"]
   - work: "ロックは淑女の嗜みでして"
     platform: "マンガPark"
     date: 2026-12-13
@@ -82,7 +95,14 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["エロ", "ギャグ・コメディ", "女子高生", "魔女", "百合"]
+  - work: "英雄少女と呪われの銀姫"
+    platform: "ヤンジャン+"
+    date: 2026-12-12
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ynjn.jp/title/27600"
+    listing_tags: ["百合", "ファンタジー"]
   - work: "私の彼女はボディビルダー"
     platform: "カドコミ"
     date: 2026-12-12
@@ -758,13 +778,6 @@ updates:
     provenance: claimed
     url: "https://flowercomics.jp/title/6162"
     listing_tags: ["百合"]
-  - work: "私のブルーガーネット"
-    platform: "マンガPark"
-    date: 2026-12-07
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga-park.com/title/98459"
-    listing_tags: ["百合", "エロ"]
   - work: "優等生がアダルトグッズを買いに来た"
     platform: "コミックガルド"
     date: 2026-12-07
@@ -799,13 +812,6 @@ updates:
     provenance: claimed
     url: "https://comic-zenon.com/episode/12207421984576569436"
     listing_tags: ["読み切り", "百合"]
-  - work: "ワインガールズ"
-    platform: "キミコミ"
-    date: 2026-12-06
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://kimicomi.com/series/f42014b3e7df6"
-    listing_tags: ["百合", "擬人化"]
   - work: "ギャラクシーぷーちゃん 宇宙のはじっこでこんにちは"
     platform: "マンガワン"
     date: 2026-12-06
@@ -2957,17 +2963,3 @@ updates:
     provenance: claimed
     url: "https://ichicomi.com/episode/12207421983456056454"
     listing_tags: ["百合", "SF", "ロボ・人造人間"]
-  - work: "限界OLさんは悪役令嬢さまに仕えたい"
-    platform: "ヤンチャンWeb"
-    date: 2026-10-14
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://youngchampion.jp/series/90af950945671"
-    listing_tags: ["召喚", "乙女ゲーム", "百合", "中世ヨーロッパ風", "悪役令嬢", "ファンタジー"]
-  - work: "ノスフェルワイス"
-    platform: "カドコミ"
-    date: 2026-10-14
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_021441_S"
-    listing_tags: ["百合", "読み切り"]

@@ -183,6 +183,46 @@ def final_mark_gloss(shown):
 # rule has to miss those. It appears once a year, which is why nothing caught it sooner.
 NON_STORY_RE = re.compile(r"告知|お知らせ|カバー|PV|特報|予告|特典|コミックス第[0-9０-９]+巻|重版"
                           r"|暑中見舞|残暑見舞|寒中見舞|年賀")
+#: THE PARTS OF ONE STORY, which a short 読切 is often published in: 殺し屋メイドは茨姫の夢を見る is a
+#: 前編 and a 後編.
+PART_RE = re.compile(r"前編|中編|後編|上巻|下巻|^[上中下]$|[（(][上中下前後][)）]")
+CHAPTER_NO = re.compile(r"第\s*[0-9０-９]+\s*話")
+
+
+def oneshot_speaks_for_work(row, typed=()):
+    """Whether a work's 読切 rows say the WORK is a one-shot, rather than one piece of a series.
+
+    A 読切 AMONG SEVERAL STORIES IS ONE OF THEM, NOT THE WORK. Any release row typed one-shot made
+    its whole work one, so 魔王城の様子がおかしい, a one-person run of short pieces on ニコニコ with 40
+    episodes, became a one-shot when its newest piece was titled 読み切り漫画. And 横槍メンゴ新作読切
+    シリーズ, two 読切 under a title that calls itself a series, was filed as complete in one. Both are
+    series, ruled by the project owner on 2026-12-13.
+
+    BUT THE LINE IS THE PLATFORM'S, NOT A COUNT. The owner added the same day that a short story in
+    two to four parts is often labelled 読み切り, and that label is right. So the 読切 speaks for the
+    work where the work holds one story, where its own title says 読切, or where every story in it is
+    marked 読切 (`typed` holds the episode titles the feed typed one-shot) or is a part of one story
+    (`PART_RE`). A title that says シリーズ is a series whatever its pieces say. Notices and artwork
+    are not stories (`NON_STORY_RE`). A row with no chapter list answers from its count and title.
+    """
+    title = str(row.get("work") or "")
+    stories = [str(c.get("title") or "").strip() for c in row.get("chapters_list") or []]
+    stories = [t for t in stories if not NON_STORY_RE.search(t) and t != "イラスト"]
+    if not row.get("chapters_list"):
+        stories = [None] * (row.get("chapters") or 0)
+    if len(stories) <= 1:
+        return True
+    if "シリーズ" in title:
+        return False
+    if ONESHOT_RE.search(title):
+        return True
+    # A PART OF A NUMBERED CHAPTER IS A SPLIT CHAPTER, NOT A PART OF ONE STORY: 第5話 前編 is
+    # half of an instalment of a serial. And an untitled row is marked nothing.
+    return all(t and (t in typed or ONESHOT_RE.search(t)
+                      or (PART_RE.search(t) and not CHAPTER_NO.search(t)))
+               for t in stories)
+
+
 # Extras and side stories count on the CHAPTER side: おまけ, 番外編 and 外伝 are content a reader
 # follows the series for, unlike an announcement or a cover reveal. They are instalments of an
 # existing work, so they are never a new series either.
@@ -515,6 +555,16 @@ HIATUS_FRESH_DAYS = 180
 REVIEWED_RUNNING = "reviewed and found still running: "
 
 
+def reviewed_running(rev):
+    """The sentences a review that found a work still running publishes, `(en, ja)`.
+
+    THE READER'S LANGUAGE FIRST, as the completed branch takes it: `basis` is Japanese, and it was
+    reaching the English page as the English sentence. Where the review wrote no English, the
+    Japanese stands in the English field as before and no Japanese sentence is set."""
+    en = f"{REVIEWED_RUNNING}{rev.get('basis_en') or rev['basis']}"
+    return en, (f"確認済み、連載継続中：{rev['basis']}" if rev.get("basis_en") else None)
+
+
 def held_at_last_look(state, basis, basis_ja, merged_latest, best_latest, skips, looks, today):
     """`(state, basis, basis_ja)` for a work no platform has shown us for STALE_LOOK_DAYS (from
     facts/serialisation), or None.
@@ -551,7 +601,9 @@ def held_at_last_look(state, basis, basis_ja, merged_latest, best_latest, skips,
     if held == state:
         return (state,
                 f"{basis}; not checked since {look}" if basis else f"not checked since {look}",
-                f"{basis_ja}。{look}以降は未確認" if basis_ja else None)
+                # ONE STOP BETWEEN TWO SENTENCES. A reviewer's basis ends in 。 as a sentence should,
+                # and joining it with another gave 「…による。。」.
+                f"{basis_ja.rstrip('。')}。{look}以降は未確認" if basis_ja else None)
     # A PERSON'S VERDICT IS KEPT where the rest of the sentence is replaced: it is published nowhere
     # else. A platform's running claim needs no keeping here; it travels as a `state_claims` row.
     verdict = f"; {basis}" if basis and basis.startswith(REVIEWED_RUNNING) else ""
@@ -6970,6 +7022,11 @@ def main():
     _oneshot = {(norm_work(r["work"]), r.get("plat_name") or r.get("plat"))
                 for r in releases if r.get("kind") == "oneshot" or r.get("type") == "oneshot"}
     _oneshot_any = {w for w, _ in _oneshot}
+    _oneshot_eps = {}
+    for r in releases:
+        if r.get("kind") == "oneshot" or r.get("type") == "oneshot":
+            _oneshot_eps.setdefault((norm_work(r["work"]), r.get("plat_name") or r.get("plat")),
+                                    set()).add(str(r.get("ep") or "").strip())
 
     # THE DATE IN JAPAN, WHICH IS THE DATE THIS CORPUS KEEPS, READER-PLAN item 3. It was the
     # machine's own date, so a run after 15:00 UTC stamped itself a day behind the captures the
@@ -6989,9 +7046,11 @@ def main():
                        and norm_work(row.get("latest_ep") or "") == norm_work(row["work"]))
         _rev_one = reviewed.get(norm_work(row.get("work") or ""))
         _rev_one = _rev_one if (_rev_one or {}).get("verdict") == "oneshot" else None
-        _feed_said = (_rowkey in _oneshot
-                      or (row["chapters"] == 1 and not row["partial"]
-                          and norm_work(row["work"]) in _oneshot_any))
+        # A 読切 AMONG SEVERAL STORIES IS ONE OF THEM: see `oneshot_speaks_for_work`.
+        _feed_said = (oneshot_speaks_for_work(row, _oneshot_eps.get(_rowkey, ()))
+                      and (_rowkey in _oneshot
+                                     or (row["chapters"] == 1 and not row["partial"]
+                                         and norm_work(row["work"]) in _oneshot_any)))
         # A ROW STARTING AT 第1話 IS NOT A ONE-SHOT BY INFERENCE, ruled by the owner on
         # 2026-10-14: a first chapter announces a run. A reviewed verdict, the platform's own word
         # and every instalment marked 読切 still decide, being statements rather than readings.
@@ -7222,7 +7281,12 @@ def main():
                 if _rev and _rev.get("verdict") == "continuing":
                     # Looking showed the opposite. Kept, so the next pass does not pay to find it
                     # again, and so the state says a person checked rather than that nobody had.
-                    row["state_basis"] = f"{REVIEWED_RUNNING}{_rev['basis']}"
+                    # THE READER'S LANGUAGE FIRST, as the completed branch above takes it: `basis`
+                    # is Japanese, and it was reaching the English page as the English sentence.
+                    _en, _ja = reviewed_running(_rev)
+                    row["state_basis"] = _en
+                    if _ja:
+                        row["state_basis_ja"] = _ja
                     continue
                 _shop = shop_completed.get(norm_work(row.get("work") or ""))
                 if _shop:

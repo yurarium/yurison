@@ -7,6 +7,21 @@ from one nobody has looked at.
 **How to resume.** Read the table. The first row not marked done is the next one. Each closed row
 names the commit so the reasoning can be found without re-deriving it.
 
+## One rise accepted on 2026-12-13, a page head whose content may not be stored
+
+`adapters/naming/describe.py` (2026-12-07) reads the descriptions a page states in its meta tags
+and hands them to the naming job. Its test holds the shape of ヤンマガWeb's 魔女とJK page head, 286
+characters, and that is the one literal this budget gained. A fixture cannot replace it: the
+fixture library proves a cut page by running the parser on the whole page and the cut and
+requiring the same answer, and this parser's answer is the publisher's synopsis, which REQUIREMENTS
+§2 stores nowhere. The literal now carries a placeholder where the synopsis was, which is what a
+structurally reduced fixture is (REQUIREMENTS, Fixtures); the text first committed with it was the
+page's own blurb and has been taken out.
+
+| budget | was | now | why |
+|---|---:|---:|---|
+| invented markup in tests | 76 | 77 | a meta-tag page head whose only content is a synopsis, which §2 forbids storing as a fixture |
+
 ## One rise accepted on 2026-10-19, two rows back that a run had dropped
 
 The update of 2026-10-19 lost セカンドバレンタイン and 戻らない季節。 from the remaining route's

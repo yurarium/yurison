@@ -11,15 +11,16 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import testkit                                                          # noqa: E402
 import describe as nd                                                   # noqa: E402
 
-# THE HEAD OF ヤンマガWeb's 魔女とJK page as it was served on 2026-12-07, cut to the tags read here,
-# with the synopsis shortened. All three descriptions state the same text.
+# THE SHAPE OF ヤンマガWeb's 魔女とJK page head as it was served on 2026-12-07, cut to the tags read
+# here. All three descriptions stated the same text, as here. The text itself is a placeholder:
+# REQUIREMENTS §2 stores no publisher synopsis, in a fixture or anywhere else.
 YANMAGA = """<html><head>
-<meta name="description" content="魔女とJK。幼馴染であり親友のエミはたまにおかしな行動をとる‥‥。JK二人が繰り広げる新感覚友情譚！">
+<meta name="description" content="魔女とJK。（ここに作品紹介文が入る）">
 <meta property="og:title" content="『魔女とJK』 【無料公開中】 | ヤンマガWeb">
-<meta property="og:description" content="魔女とJK。幼馴染であり親友のエミはたまにおかしな行動をとる‥‥。JK二人が繰り広げる新感覚友情譚！">
-<meta name="twitter:description" content="魔女とJK。幼馴染であり親友のエミはたまにおかしな行動をとる‥‥。JK二人が繰り広げる新感覚友情譚！">
+<meta property="og:description" content="魔女とJK。（ここに作品紹介文が入る）">
+<meta name="twitter:description" content="魔女とJK。（ここに作品紹介文が入る）">
 </head><body></body></html>"""
-TEXT = "魔女とJK。幼馴染であり親友のエミはたまにおかしな行動をとる‥‥。JK二人が繰り広げる新感覚友情譚！"
+TEXT = "魔女とJK。（ここに作品紹介文が入る）"
 
 
 def main(s):

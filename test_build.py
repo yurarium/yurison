@@ -959,6 +959,7 @@ def series_addresses(s):
     volume_merge(s)
     import_dated(s)
     oneshot_sentences(s)
+    one_story(s)
     s.eq([r["n"] for r in b.one_source_per_address([
         {"platform": "P", "url": "u", "chapters": 1, "n": "a"},
         {"platform": "P", "url": "u", "chapters": 3, "n": "b"},
@@ -1214,6 +1215,30 @@ def import_dated(s):
 
 
 
+def one_story(s):
+    """A 読切 row speaks for its work where the work is one story, not one piece of a series."""
+    def L(*ts, work="作品"):
+        return {"work": work, "chapters_list": [{"title": t} for t in ts], "chapters": len(ts)}
+    speaks = b.oneshot_speaks_for_work
+    s.check(speaks(L("読切", "お知らせ", "連載告知")), "a 読切 with notices beside it is one story")
+    s.check(speaks(L("読み切り", "連載予告イラスト！")), "and so is one with artwork")
+    s.check(not speaks(L("百合な出会い", "大臣の受難", "(読み切り漫画）暖かい仮面"),
+                       {"(読み切り漫画）暖かい仮面"}),
+            "a 読切 among other pieces is one of a series, as 魔王城の様子がおかしい is")
+    s.check(not speaks(L("Vol.1", "Vol.2", work="横槍メンゴ新作読切シリーズ"), {"Vol.1", "Vol.2"}),
+            "a title that calls itself a series of 読切 is a series")
+    s.check(speaks(L("前編", "後編")), "a story in parts is one story")
+    s.check(not speaks(L("第5話 前編", "第5話 後編")),
+            "but a numbered chapter split in two is half an instalment of a serial")
+    s.check(not speaks(L("", "", ""), {""}), "and an untitled row is marked nothing")
+    s.check(speaks(L("出会い", "別れ", "再会"), {"出会い", "別れ", "再会"}),
+            "a short run the platform marks 読切 throughout is the platform's one-shot")
+    s.check(speaks(L("第1話", "第2話", work="魔法使いの作庭/よみきり")),
+            "and so is one whose own title says 読切")
+    s.check(speaks({"chapters": 1}) and not speaks({"chapters": 39}),
+            "a row with no list answers from its count")
+
+
 def oneshot_sentences(s):
     """The reason a row is a one-shot names its platform, and each sentence is in its language."""
     en, ja, inferred = b.oneshot_basis("platform-convention", "BOOK☆WALKER")
@@ -1304,8 +1329,17 @@ def a_work_out_of_sight_is_held(s):
          ("slow", "the newest chapter we hold is from 2025-11-01, and no platform has been read "
                   "since 2026-10-01; reviewed and found still running: 連載中"),
          "and kept where the held state's sentence replaces the rest")
-    s.check('f"{REVIEWED_RUNNING}{_rev[\'basis\']}"' in pathlib.Path(__file__).resolve().parent
-            .joinpath("build.py").read_text(encoding="utf-8"),
+    rev = {"basis": "連載は続いている。", "basis_en": "The run continues."}
+    s.eq(b.reviewed_running(rev),
+         ("reviewed and found still running: The run continues.", "確認済み、連載継続中：連載は続いている。"),
+         "a review that found a work running speaks English on the English page and Japanese beside it")
+    s.eq(b.reviewed_running({"basis": "連載中"}), ("reviewed and found still running: 連載中", None),
+         "and one with no English keeps its Japanese where it always was")
+    s.eq(held("slow", "x", "連載は続いている。", "2026-08-01", "2026-08-01", [], "2026-10-22",
+              today)[2], "連載は続いている。2026-10-22以降は未確認",
+         "a basis ending in 。 joins the held sentence with one stop")
+    s.check(held("dormant", b.reviewed_running(rev)[0], None, "2025-11-01", "2025-11-01", [],
+                 "2026-10-01", today)[1].endswith(b.reviewed_running(rev)[0]),
             "the verdict is written with the spelling the hold looks for")
     s.eq(held("slow", "no chapter for 123 days", "123日間", "2026-08-01", "2026-08-01", [],
               "2026-09-01", today),

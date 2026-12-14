@@ -22474,11 +22474,13 @@ names:
       - null
     note: 一年 in the old reading, hitotose, which is the word a poem would use.
     reading: ヒトトセ
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: It is one word, ひととせ (one year), so it is returned unchanged.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ひとひらのサクラスミレ:
     basis: translated
@@ -22489,14 +22491,15 @@ names:
     en_source_kind: derived
     note: ひとひら is a single petal, and サクラスミレ is the sakura violet, a spring flower. The BOOK☆WALKER page
       gives no English title. It describes Chisaki's quiet feelings for Moka, which the petal image suits.
-    reading: ヒトヒラノサクラスミレ
+    reading: ヒトヒラ ノ サクラスミレ
     reading_at: '2026-10-30'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are ひとひら (a single petal), the particle の, and サクラスミレ (sakura violet), a flower
+      name.
+    reading_reviewed: '2026-10-30'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ひとりと話すので精一杯:
     basis: translated
@@ -22797,14 +22800,14 @@ names:
     note: The BOOK☆WALKER series page gives no English title. The title joins the two leads' names, Hime
       and Yuyo, with と (and), and also echoes the kana row ya-yu-yo. The English gives the names with
       'and'.
-    reading: ヒメトヤユヨ
-    reading_at: '2026-10-15'
+    reading: ヒメ ト ヤユヨ
+    reading_at: '2026-10-18'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The particle と joins two names, Hime and Yuyo (the latter from the kana row や・ゆ・よ).
+    reading_reviewed: '2026-10-18'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ひよ&びびっと!:
     basis: romaji
@@ -23240,11 +23243,14 @@ names:
     note: ぼっち is being by yourself, and putting two in front of it is the contradiction the title is built
       on.
     reading: フタリポッチ
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: It is a single coined word, ふたり (two people) plus ぽっち on the model of ひとりぼっち, so it
+      is returned unchanged.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ふたりエスケープ:
     basis: licensed
@@ -23417,12 +23423,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: ふつう is ordinary, and the whole question of the work is whether it is.
-    reading: フツウノトモダチ
-    reading_at: '2026-08-12'
+    reading: フツウ ノ トモダチ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are ふつう (ordinary), the particle の, and ともだち (friend).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ふらちな倫理ちゃん:
     basis: translated
@@ -23476,12 +23484,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: 風呂 in hiragana against ラン, run, in katakana. The work is about running to the bathhouse.
-    reading: フロラン
-    reading_at: '2026-08-12'
+    reading: フロ ラン
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title joins ふろ (bath) and ラン (run), the English word in katakana.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ふわふわのきもち:
     basis: translated
@@ -23492,12 +23502,14 @@ names:
     en_source_kind: derived
     note: ふわふわ is the doubled onomatopoeia for something soft and not solid, said of a mood as much as
       of a texture.
-    reading: フワフワノキモチ
-    reading_at: '2026-08-12'
+    reading: フワフワ ノ キモチ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are ふわふわ (fluffy), the particle の, and きもち (feeling).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ふわふわ・ふたしか・夢みたい:
     basis: translated
@@ -24052,12 +24064,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: ぽんこつ is a thing that has stopped working properly, said of cars first and of people after.
-    reading: ポンコツヒーローアイリーン
-    reading_at: '2026-08-12'
+    reading: ポンコツ ヒーロー アイリーン
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are ぽんこつ (useless), ヒーロー (hero) and the name アイリーン (Irene).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   まい・えんぷてぃ・らぶ:
     basis: translated
@@ -24333,14 +24347,14 @@ names:
     note: The title is the names of the two heroines joined by と (and). The BOOK☆WALKER series page gives
       no English title and describes a couple's first love-hotel visit and role-play. English keeps the
       names and translates the particle.
-    reading: マミヤトアオイ
+    reading: マミヤ ト アオイ
     reading_at: '2026-10-30'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The particle と joins two names, Mamiya and Aoi.
+    reading_reviewed: '2026-10-30'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   まめコーデ:
     basis: translated
@@ -24436,12 +24450,14 @@ names:
     en_source_kind: derived
     note: まりさ is a character's name and stays one. なつやすみ is the long school break, which English states
       as the holiday it is.
-    reading: マリサノナツヤスミ
-    reading_at: '2026-08-12'
+    reading: マリサ ノ ナツヤスミ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The name Marisa, the possessive の, and なつやすみ (summer holiday) as one word.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   まるせっせんす:
     basis: official-jp
@@ -24865,12 +24881,13 @@ names:
       is how the title page prints it. openBD is publisher-supplied, so this is the work's own name rather
       than a rendering made here, and it is kept verbatim including its own capitalisation and spacing.
       This row is the same work under its Japanese title alone.
-    reading: ミーチャントアイリ
-    reading_at: '2026-08-12'
+    reading: ミーチャン ト アイリ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The particle と joins two names, Mi-chan and Airi, as in the English already given.
+    reading_reviewed: '2026-08-06'
+    reading_source_kind: derived
     translation_refused: Two given names joined by と. Our rendering is Mi-chan and Airi, which is what
       the publisher printed, so there is no second form for a reader to fall through to.
     verified: true
@@ -25637,12 +25654,15 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: やればできる is the encouragement said to a child, and the title turns it into a noun.
-    reading: ヤレバデキルコト
-    reading_at: '2026-08-12'
+    reading: ヤレバ デキル コト
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are やれば (if you do it), できる (can be done) and こと (thing), which fall apart
+      naturally.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   やわらかな命日:
     basis: translated

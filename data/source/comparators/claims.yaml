@@ -8,11 +8,50 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-14
+retrieved: 2026-12-15
 record_type: update_claims
 window_days: 60
-claims: 438
+claims: 440
 updates:
+  - work: "一畳間まんきつ暮らし！ ひさまくまこ"
+    platform: "きららベース"
+    date: 2026-12-15
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "ラブかライクか分からない！ sasa熊"
+    platform: "きららベース"
+    date: 2026-12-15
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "なーんもうまくいかん！ ミナミト"
+    platform: "きららベース"
+    date: 2026-12-15
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "雨夜の月"
+    platform: "マガポケ"
+    date: 2026-12-14
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/02202"
+    listing_tags: ["障害者", "女子高生", "百合"]
+  - work: "限界社会人さんを救えるのはクソデカ感情ストーカーちゃんだけでした"
+    platform: "ガンガンONLINE"
+    date: 2026-12-14
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.ganganonline.com/title/2349"
+    listing_tags: ["百合", "ヤンデレ"]
+  - work: "踊り場にスカートが鳴る"
+    platform: "マガポケ"
+    date: 2026-12-14
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/01646"
+    listing_tags: ["百合", "女子高生", "運動系部活", "男装"]
   - work: "私のブルーガーネット"
     platform: "マンガPark"
     date: 2026-12-14
@@ -26,7 +65,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_006778_S"
-    listing_tags: ["百合", "女子高生", "学園"]
+    listing_tags: ["最近のコメント数"]
   - work: "君めく夜に焦がれて"
     platform: "きら星ポータル"
     date: 2026-12-14
@@ -34,13 +73,13 @@ updates:
     provenance: claimed
     url: "https://kirapo.jp/ambre/titles/kimimeku"
     listing_tags: ["百合", "不良・ヤンキー"]
-  - work: "ワインガールズ"
-    platform: "キミコミ"
+  - work: "乙女のおかず"
+    platform: "ヤンマガWeb"
     date: 2026-12-14
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://kimicomi.com/series/f42014b3e7df6"
-    listing_tags: ["百合", "擬人化"]
+    url: "https://yanmaga.jp/comics/%E4%B9%99%E5%A5%B3%E3%81%AE%E3%81%8A%E3%81%8B%E3%81%9A"
+    listing_tags: ["最近のコメント数"]
   - work: "わたしのために脱ぎなさいっ！ 九郎"
     platform: "カドコミ"
     date: 2026-12-14
@@ -54,6 +93,13 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_000188_S"
     listing_tags: ["最近のコメント数"]
+  - work: "ささやくように恋を唄う"
+    platform: "マガポケ"
+    date: 2026-12-14
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/01045"
+    listing_tags: ["百合", "女子高生", "音楽", "アニメ化"]
   - work: "転性魔王さまは勇者に勝てない!"
     platform: "ライコミ"
     date: 2026-12-13
@@ -96,6 +142,13 @@ updates:
     provenance: claimed
     url: "https://comic-fuz.com/manga/4133"
     listing_tags: ["百合"]
+  - work: "ワインガールズ"
+    platform: "キミコミ"
+    date: 2026-12-13
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://kimicomi.com/series/f42014b3e7df6"
+    listing_tags: ["百合", "擬人化"]
   - work: "ロックは淑女の嗜みでして"
     platform: "マンガPark"
     date: 2026-12-13
@@ -110,6 +163,13 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/03056"
     listing_tags: ["百合", "漫画家・絵描き"]
+  - work: "お局様は甘やかし上手"
+    platform: "なみコミ"
+    date: 2026-12-13
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://namicomic.jp/series/548c0ea1765bd"
+    listing_tags: ["百合"]
   - work: "魔女とJK"
     platform: "ヤンマガWeb"
     date: 2026-12-12
@@ -1315,13 +1375,6 @@ updates:
     provenance: claimed
     url: "https://championcross.jp/series/e1aa05ff39ede/"
     listing_tags: ["百合"]
-  - work: "乙女のおかず"
-    platform: "ヤンマガWeb"
-    date: 2026-12-01
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://yanmaga.jp/comics/%E4%B9%99%E5%A5%B3%E3%81%AE%E3%81%8A%E3%81%8B%E3%81%9A"
-    listing_tags: ["エロ", "女子高生", "日常", "ギャグ・コメディ", "百合", "フェチ・性癖"]
   - work: "リリィズコンプレックス 館山けーた"
     platform: "カドコミ"
     date: 2026-12-01
@@ -1362,13 +1415,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021734_S"
     listing_tags: ["百合"]
-  - work: "ささやくように恋を唄う"
-    platform: "マガポケ"
-    date: 2026-12-01
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/01045"
-    listing_tags: ["百合", "女子高生", "音楽", "アニメ化"]
   - work: "このままモブじゃ終われない!"
     platform: "COMIC FUZ"
     date: 2026-12-01
@@ -2382,20 +2428,6 @@ updates:
     provenance: claimed
     url: "https://ichicomi.com/episode/2550912965923204125"
     listing_tags: ["日常", "癒やし・ほっこり", "女子中学生", "架空の部活", "百合"]
-  - work: "雨夜の月"
-    platform: "マガポケ"
-    date: 2026-11-17
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/02202"
-    listing_tags: ["障害者", "女子高生", "百合"]
-  - work: "限界社会人さんを救えるのはクソデカ感情ストーカーちゃんだけでした"
-    platform: "ガンガンONLINE"
-    date: 2026-11-17
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://www.ganganonline.com/title/2349"
-    listing_tags: ["百合", "ヤンデレ"]
   - work: "私の可愛いボーイッシュちゃん"
     platform: "カドコミ"
     date: 2026-11-17
@@ -2865,13 +2897,6 @@ updates:
     provenance: claimed
     url: "https://comic-earthstar.com/episode/12207421984388736593"
     listing_tags: ["百合", "読み切り"]
-  - work: "踊り場にスカートが鳴る"
-    platform: "マガポケ"
-    date: 2026-10-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/01646"
-    listing_tags: ["百合", "女子高生", "運動系部活", "男装"]
   - work: "平良深姉妹はどっちもヤんでる"
     platform: "ニコニコ漫画"
     date: 2026-10-20
@@ -2949,17 +2974,3 @@ updates:
     provenance: claimed
     url: "https://feelweb.jp/episode/3269754496401056068"
     listing_tags: ["百合"]
-  - work: "百合の間に挟まる梅田ダンジョン"
-    platform: "一迅プラス"
-    date: 2026-10-15
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/12207421984354015835"
-    listing_tags: ["百合", "読み切り"]
-  - work: "残骸少女、きらきらな世界の底"
-    platform: "一迅プラス"
-    date: 2026-10-15
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/12207421983456056454"
-    listing_tags: ["百合", "SF", "ロボ・人造人間"]

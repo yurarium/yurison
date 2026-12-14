@@ -6,7 +6,7 @@
 # and require a human content_tier call — that is the whole reason the queue exists.
 source: yurinavi
 role: discovery-only
-retrieved: 2026-12-14
+retrieved: 2026-12-15
 record_type: discovery_queue
 candidates:
   - work_title: "春はめぐる"
@@ -17,15 +17,6 @@ candidates:
     platform_code: "12207421984544056504"
     work_url: "https://tonarinoyj.jp/episode/12207421984544056504"
     headline: "卒業間近の恋を描く、先輩と後輩の読み切り百合漫画「春はめぐる」WEBで公開"
-    status: unconfirmed
-  - work_title: "シアワセとりかえばや"
-    signal: "oneshot"
-    announced: "Thu, 03 Dec 2026 11:45:02 +0000"
-    url: "https://yurinavi.com/2026/12/03/shiawasetorikaebaya-yomikiri/"
-    platform: "magcomi"
-    platform_code: "12207421984482234304"
-    work_url: "https://magcomi.com/episode/12207421984482234304"
-    headline: "大嫌いな姫と侍女の入れ替わりを描く読み切り漫画「シアワセとりかえばや」WEBで公開"
     status: unconfirmed
   - work_title: "SRG!!"
     signal: "oneshot"
@@ -44,6 +35,15 @@ candidates:
     platform_code: "12207421984537962123"
     work_url: "https://tonarinoyj.jp/episode/12207421984537962123"
     headline: "血を飲むのが怖い吸血鬼と血を飲ませたいお姉さんの読み切り百合漫画「血も涙もある‼︎」WEBで公開"
+    status: unconfirmed
+  - work_title: "シアワセとりかえばや"
+    signal: "oneshot"
+    announced: "2026-12-03"
+    url: "https://yurinavi.com/2026/12/03/shiawasetorikaebaya-yomikiri/"
+    platform: "magcomi"
+    platform_code: "12207421984482234304"
+    work_url: "https://magcomi.com/episode/12207421984482234304"
+    headline: "大嫌いな姫と侍女の入れ替わりを描く読み切り漫画「シアワセとりかえばや」WEBで公開"
     status: unconfirmed
   - work_title: "陽菜ちゃんとチィ"
     signal: "oneshot"

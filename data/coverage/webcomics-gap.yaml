@@ -5,13 +5,13 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-14
+retrieved: 2026-12-15
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
 distinct_works: 313
-works_on_watched_platform: 287
-platforms_total: 51
+works_on_watched_platform: 286
+platforms_total: 52
 platforms_watched: 40
 # ranked by works reachable on NO watched platform
 platforms_missing:
@@ -26,6 +26,8 @@ platforms_missing:
   - platform: "comicブースト"
     works: 2
   - platform: "きら星ポータル"
+    works: 1
+  - platform: "なみコミ"
     works: 1
   - platform: "ゴラクエッグ"
     works: 1
@@ -281,11 +283,16 @@ works_missing:
     url: "https://tonarinoyj.jp/episode/12207421984537962123"
     antenna_id: "218502"
     tags: ["百合", "読み切り"]
+  - title: "お局様は甘やかし上手"
+    platform: "なみコミ"
+    url: "https://namicomic.jp/series/548c0ea1765bd"
+    antenna_id: "219672"
+    tags: ["百合"]
   - title: "堕天使そぷらのちゃんの復讐"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006778_S"
     antenna_id: "190226"
-    tags: ["百合", "女子高生", "学園"]
+    tags: ["最近のコメント数"]
   - title: "わたしのために脱ぎなさいっ!"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_000188_S"
@@ -475,7 +482,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_002994_S"
     antenna_id: "102702"
-    tags: ["最近のコメント数"]
+    tags: ["学園", "ゲーム・eスポーツ", "令嬢", "女子高生", "百合", "アニメ化", "ギャグ・コメディ", "青春", "動画配信者", "メスガキ"]
   - title: "ケイヤクシマイ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_001277_S"
@@ -601,6 +608,11 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_007254_S"
     antenna_id: "198357"
     tags: ["百合", "不動産", "同人活動"]
+  - title: "限界社会人さんを救えるのはクソデカ感情ストーカーちゃんだけでした"
+    platform: "ガンガンONLINE"
+    url: "https://www.ganganonline.com/title/2349"
+    antenna_id: "194497"
+    tags: ["百合", "ヤンデレ"]
   - title: "裏世界ピクニック"
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/38"
@@ -616,11 +628,6 @@ works_missing:
     url: "https://www.ganganonline.com/title/2286"
     antenna_id: "189564"
     tags: ["百合", "読み切り", "サトリ"]
-  - title: "限界社会人さんを救えるのはクソデカ感情ストーカーちゃんだけでした"
-    platform: "ガンガンONLINE"
-    url: "https://www.ganganonline.com/title/2349"
-    antenna_id: "194497"
-    tags: ["百合", "ヤンデレ"]
   - title: "ワインガールズ"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/f42014b3e7df6"
@@ -906,6 +913,11 @@ works_missing:
     url: "https://flowercomics.jp/title/2780"
     antenna_id: "193062"
     tags: ["百合"]
+  - title: "踊り場にスカートが鳴る"
+    platform: "マガポケ"
+    url: "https://pocket.shonenmagazine.com/title/01646"
+    antenna_id: "137359"
+    tags: ["百合", "女子高生", "運動系部活", "男装"]
   - title: "瑠夏と杏珠の逃避行"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/03368"
@@ -931,11 +943,6 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/03125"
     antenna_id: "202785"
     tags: ["最近のコメント数"]
-  - title: "踊り場にスカートが鳴る"
-    platform: "マガポケ"
-    url: "https://pocket.shonenmagazine.com/title/01646"
-    antenna_id: "137359"
-    tags: ["百合", "女子高生", "運動系部活", "男装"]
   - title: "念願の悪役令嬢(ラスボス)の身体を手に入れたぞ!"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/02328"

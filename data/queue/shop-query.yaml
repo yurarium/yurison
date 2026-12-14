@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 274
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 1003
+  works_asked: 1004
   works_with_a_hit: 295
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -4417,6 +4417,16 @@ works:
     author: "みかん氏"
     platform: "カドコミ"
     retrieved: "2026-12-02"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://comic-walker.com/detail/KC_021755_S"
+    id: "w03585"
+    work: "朝食は8時のカフェで"
+    author: "真くん"
+    platform: "カドコミ"
+    retrieved: "2026-12-14"
     hits: []
     notes:
       - "author query returned no title this database recognises"

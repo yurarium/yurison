@@ -25,13 +25,13 @@ platforms_missing:
     works: 2
   - platform: "comicブースト"
     works: 2
+  - platform: "きら星ポータル"
+    works: 1
   - platform: "ゴラクエッグ"
     works: 1
   - platform: "pixivコミックマガジン"
     works: 1
   - platform: "COMIC ポルタ"
-    works: 1
-  - platform: "きら星ポータル"
     works: 1
   - platform: "裏サンデー"
     works: 1
@@ -281,6 +281,16 @@ works_missing:
     url: "https://tonarinoyj.jp/episode/12207421984537962123"
     antenna_id: "218502"
     tags: ["百合", "読み切り"]
+  - title: "堕天使そぷらのちゃんの復讐"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_006778_S"
+    antenna_id: "190226"
+    tags: ["百合", "女子高生", "学園"]
+  - title: "わたしのために脱ぎなさいっ!"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_000188_S"
+    antenna_id: "76553"
+    tags: ["最近のコメント数"]
   - title: "私の彼女はボディビルダー"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021669_S"
@@ -381,11 +391,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_005531_S"
     antenna_id: "168421"
     tags: ["百合", "エロ"]
-  - title: "堕天使そぷらのちゃんの復讐"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_006778_S"
-    antenna_id: "190226"
-    tags: ["百合", "女子高生", "学園"]
   - title: "人妻教師が教え子の女子高生にドはまりする話"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006978_S"
@@ -501,11 +506,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_001190_S"
     antenna_id: "131238"
     tags: ["百合", "大学生", "恋愛"]
-  - title: "わたしのために脱ぎなさいっ!"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_000188_S"
-    antenna_id: "76553"
-    tags: ["百合", "エロ", "漫画家・絵描き", "女子高生"]
   - title: "ひとりみです"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006607_S"
@@ -701,6 +701,11 @@ works_missing:
     url: "https://championcross.jp/series/ae4257e66bab5"
     antenna_id: "87443"
     tags: ["百合", "大学生", "アニメ化"]
+  - title: "わたしのために脱ぎなさいっ!"
+    platform: "ニコニコ漫画"
+    url: "https://manga.nicovideo.jp/comic/34328"
+    antenna_id: "77574"
+    tags: ["百合", "エロ", "漫画家・絵描き", "女子高生"]
   - title: "このままモブじゃ終われない!"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/67095"
@@ -826,11 +831,6 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/37662"
     antenna_id: "83290"
     tags: ["女子高生", "オカルト", "ホラー", "幽霊", "百合"]
-  - title: "わたしのために脱ぎなさいっ!"
-    platform: "ニコニコ漫画"
-    url: "https://manga.nicovideo.jp/comic/34328"
-    antenna_id: "77574"
-    tags: ["百合", "エロ", "漫画家・絵描き", "女子高生"]
   - title: "どれが恋かがわからない"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/56504"
@@ -930,7 +930,7 @@ works_missing:
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/03125"
     antenna_id: "202785"
-    tags: ["ホラー", "幽霊", "百合", "女子高生"]
+    tags: ["最近のコメント数"]
   - title: "踊り場にスカートが鳴る"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/01646"
@@ -1045,7 +1045,7 @@ works_missing:
     platform: "ライコミ"
     url: "https://comicride.jp/series/0ff97eb531021"
     antenna_id: "215346"
-    tags: ["最近のコメント数"]
+    tags: ["TS", "お色気・微エロ", "百合"]
   - title: "「お前ごときが魔王に勝てると思うな」と勇者パーティを追放されたので、王都で気ままに暮らしたい"
     platform: "ライコミ"
     url: "https://comicride.jp/series/7b86cbca64ebe"

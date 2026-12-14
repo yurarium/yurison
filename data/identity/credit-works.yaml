@@ -8,7 +8,7 @@
 # this pass: the works list carries credit fields with the notation already taken off, so
 # 3,076 of its 3,077 rows name nobody's job. The labels come from the release rows, which
 # keep the field as the platform wrote it. See docs/GAPS.md.
-generated: 2026-12-13
+generated: 2026-12-14
 count: 2470
 credits:
   - id: c00001
@@ -50,6 +50,7 @@ credits:
       - id: w02793
       - id: w02933
       - id: w03311
+      - id: w03585
   - id: c00009
     works:
       - id: w00037

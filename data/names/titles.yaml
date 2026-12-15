@@ -14253,12 +14253,14 @@ names:
     en_source_kind: derived
     note: 冠 is the crown, and it is also the radical that sits on top of a character, which the hiragana
       leaves open.
-    reading: カンムリフタツ
-    reading_at: '2026-08-12'
+    reading: カンムリ フタツ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: かんむり (crown) and ふたつ (two) are two words, matching Two Crowns.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   か～～～～えろっ！:
     basis: translated
@@ -14765,18 +14767,18 @@ names:
     en_source_kind: derived
     note: シュガー is the borrowed sugar, used as a term of endearment the way English uses it, which is what
       the flat copula is setting up.
-    reading: キミハシュガー
-    reading_at: '2026-12-01'
+    reading: キミ ハ シュガー
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
     reading_conflicts:
     - basis: analyser
       source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
       value: キミ ワ シュガー
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_note: きみ (you), the particle は, and the loanword シュガー (sugar), matching You Are Sugar.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   きみは終末:
     basis: official-jp
@@ -15344,11 +15346,13 @@ names:
     note: Written in hiragana with no join showing, and it reaches 暗い, dark, 食らう, to eat, and the English
       cry. Nothing settles it, so the English does not either.
     reading: クライル
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: A single word or coinage with no particles or separable words, so it is returned unchanged.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   くるい咲く乙女たちへ:
     basis: translated
@@ -15369,11 +15373,13 @@ names:
     en_source_kind: derived
     note: 黒嫁 in hiragana, and 嫁 is the bride as the husband's family speaks of her.
     reading: クロヨメ
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: A compound of くろ (black) and よめ (bride), read as one word, so it is not split.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ぐがぐもぐるてん:
     basis: romaji
@@ -15780,14 +15786,15 @@ names:
     note: The title is a coinage built on the heroine's name Kokoro with a rhythmic ココロリ ending, like
       a sound-play on 'heart'. The BOOK☆WALKER page describes Kokoro meeting Shiomi at a lolita fashion
       shop.
-    reading: ココロココロリ
-    reading_at: '2026-10-15'
+    reading: ココロ ココロリ
+    reading_at: '2026-10-18'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: こころ (heart) followed by the coined ココロリ, a play on kokoro, written in mixed hiragana
+      and katakana.
+    reading_reviewed: '2026-10-18'
+    reading_source: yurarium
+    reading_source_kind: derived
     translation_refused: A rendering would come out as something like 'Heart Heartly', which is only the
       name Kokoro repeated, so the romanised name is the same title.
     verified: true
@@ -16569,12 +16576,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: The anthology drawn around こみっくがーるず, which is English written in hiragana.
-    reading: コミックガールズアンソロジーコミック
-    reading_at: '2026-08-12'
+    reading: コミックガールズ アンソロジーコミック
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The series name Comic Girls (こみっくがーるず) followed by アンソロジーコミック (anthology comic).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   こもぐちゃんに食べられたい！:
     basis: translated
@@ -16794,14 +16803,14 @@ names:
       of pain. The BOOK☆WALKER page describes Ageha, who sees frightening creatures that vanish when she
       kisses Kagari. I rendered it as a charm against scary things, in the same spirit. The wording is
       a loose rendering of an unclear phrase.
-    reading: コワクノコワイノ
-    reading_at: '2026-10-15'
+    reading: コワク ノ コワイ ノ
+    reading_at: '2026-10-18'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: Words are こわく (scary, adverbial form), の, こわい (scary), の, a nominalising phrase.
+    reading_reviewed: '2026-10-18'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   こんがりパンより焦がれる恋:
     basis: translated
@@ -17275,12 +17284,15 @@ names:
     en_source_kind: derived
     note: しおり is a bookmark and also the printed guide handed out before a school event, and the hiragana
       keeps both.
-    reading: サクラノシオリ
-    reading_at: '2026-08-12'
+    reading: サクラ ノ シオリ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: A name or word さくら, the possessive の, then しおり (bookmark), as the English title Sakura's
+      Bookmark reads.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   さくらマイマイ:
     basis: translated
@@ -17576,12 +17588,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: クローゼット is the wardrobe in katakana, and it carries the English sense of being in one.
-    reading: サヨナラクローゼット
-    reading_at: '2026-08-12'
+    reading: サヨナラ クローゼット
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: さよなら (goodbye) and the loanword クローゼット (closet) are two separate words.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   さよならフォークロア:
     basis: translated
@@ -18001,11 +18015,13 @@ names:
     note: 姉妹 with the English -ism ending, written in hiragana so the join does not show. English can
       make the same word.
     reading: シマイズム
-    reading_at: '2026-08-12'
+    reading_at: '2026-08-06'
     reading_basis: surface
+    reading_note: A single coined word, しまい (sisters) plus ism, so it is not split.
     reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   しましまライオン:
     basis: translated
@@ -18015,12 +18031,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: しましま is the doubled onomatopoeia for stripes, which is a child's word for them.
-    reading: シマシマライオン
-    reading_at: '2026-08-12'
+    reading: シマシマ ライオン
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: しましま (striped) is a reduplicated adjective word followed by the loanword ライオン (lion).
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   しゅうまつに結婚しよう:
     basis: translated
@@ -18573,12 +18591,15 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: Two names joined by と, chosen to chime with one another.
-    reading: センコトセンリ
-    reading_at: '2026-08-12'
+    reading: センコ ト センリ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: Two names joined by the particle と (and), as the English title Senko and Senri also
+      reads.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   せんぱいあい。:
     basis: translated

@@ -10,7 +10,7 @@ source: webpages
 platform: pixivcomic
 platform_name: "pixivコミック"
 publisher: "ピクシブ"
-retrieved: 2026-12-15
+retrieved: 2026-12-16
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -52,27 +52,6 @@ works:
         date_basis: rendered
       - title: "第1話 最強のボーイッシュ女子"
         updated: 2025-09-15
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "ふたりべや"
-    author: "雪子"
-    url: "https://comic.pixiv.net/works/5364"
-    chapter_count: 4
-    chapters:
-      - title: "第７１話 後編"
-        updated: 2026-12-15
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第３話"
-        updated: 2018-12-18
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第２話"
-        updated: 2018-12-18
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第１話"
-        updated: 2018-12-18
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "作りたい女と食べたい女"
@@ -1189,6 +1168,27 @@ works:
         date_basis: rendered
       - title: "第1話 アイは止まらない"
         updated: 2018-10-08
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "ふたりべや"
+    author: "雪子"
+    url: "https://comic.pixiv.net/works/5364"
+    chapter_count: 4
+    chapters:
+      - title: "第７１話 後編"
+        updated: 2026-12-15
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第３話"
+        updated: 2018-12-18
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第２話"
+        updated: 2018-12-18
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第１話"
+        updated: 2018-12-18
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "惑星クローゼット"

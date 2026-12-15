@@ -4,15 +4,15 @@
 # criterion. `raw` holds title+author unsplit; separating them needs the platform page.
 source: yurinavi-webyuri
 role: coverage-yardstick
-retrieved: 2026-12-15
+retrieved: 2026-12-16
 record_type: coverage_gap
-works_listed: 144
+works_listed: 145
 platforms_total: 25
 platforms_watched: 16
-works_on_watched_platforms: 104
+works_on_watched_platforms: 105
 platforms:
   - platform: "カドコミ"
-    works: 56
+    works: 57
     watched: true
   - platform: "きららベース"
     works: 26
@@ -333,6 +333,12 @@ works:
     watched_platform: true
     title: "どれが恋かがわからない"
     url: "https://comic-walker.com/detail/KC_001190_S"
+  - raw: "ふたりの距離の測りかた みかん氏"
+    platform: "カドコミ"
+    last_update_seen: 12-15
+    watched_platform: true
+    title: "ふたりの距離の測りかた"
+    url: "https://comic-walker.com/detail/KC_021734_S"
   - raw: "らぶぶいっ！ 芽瑠藻"
     platform: "カドコミ"
     last_update_seen: 11-25

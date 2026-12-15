@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-15
+retrieved: 2026-12-16
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -288,11 +288,16 @@ works_missing:
     url: "https://namicomic.jp/series/548c0ea1765bd"
     antenna_id: "219672"
     tags: ["百合"]
+  - title: "リリィズコンプレックス"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_005531_S"
+    antenna_id: "168421"
+    tags: ["百合", "エロ"]
   - title: "堕天使そぷらのちゃんの復讐"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006778_S"
     antenna_id: "190226"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "女子高生", "学園"]
   - title: "わたしのために脱ぎなさいっ!"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_000188_S"
@@ -393,11 +398,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_021632_S"
     antenna_id: "219038"
     tags: ["百合", "ガンダム", "ゲーム・eスポーツ"]
-  - title: "リリィズコンプレックス"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_005531_S"
-    antenna_id: "168421"
-    tags: ["百合", "エロ"]
   - title: "人妻教師が教え子の女子高生にドはまりする話"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006978_S"

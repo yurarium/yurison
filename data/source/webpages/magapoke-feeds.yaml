@@ -23,7 +23,7 @@ source: magapoke
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-15
+retrieved: 2026-12-16
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: platform-stated
@@ -2525,8 +2525,12 @@ works:
     title_id: "2901"
     url: "https://pocket.shonenmagazine.com/title/02901"
     feed: "https://mgpk-cdn.magazinepocket.com/static/rss/2901/feed.xml"
-    chapter_count: 69
+    chapter_count: 70
     chapters:
+      - title: "【#64】Melody"
+        updated: 2026-12-16
+        author: "原作/大鷹シン 漫画/ホマレ"
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/447952"
       - title: "【#63】Piano"
         updated: 2026-12-09
         author: "原作/大鷹シン 漫画/ホマレ"

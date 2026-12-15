@@ -40,11 +40,11 @@ record_type: shop_work_query
 retrieved: 2026-12-15
 key: work_url
 counts:
-  hits_agreeing_on_a_creator: 274
+  hits_agreeing_on_a_creator: 275
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 1004
-  works_with_a_hit: 295
+  works_asked: 1005
+  works_with_a_hit: 296
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
     id: "w03552"
@@ -9921,6 +9921,21 @@ works:
     platform: "となりのヤングジャンプ"
     query: "author"
     retrieved: "2026-12-02"
+    hits:
+      - series_url: null
+        title_listed: "英雄少女と呪われの銀姫 1"
+        shop_author: "アルト(Story) 絵本奈央(Comic)"
+        imprint: "ヤングジャンプコミックスDIGITAL"
+        publisher: "集英社"
+        agreement: "creator"
+        completed_marker: false
+  - work_url: "https://tonarinoyj.jp/episode/12207421984570878736"
+    id: "w00130"
+    work: "英雄少女と呪われの銀姫"
+    author: "アルト / 絵本奈央"
+    platform: "となりのヤングジャンプ"
+    query: "author"
+    retrieved: "2026-12-15"
     hits:
       - series_url: null
         title_listed: "英雄少女と呪われの銀姫 1"

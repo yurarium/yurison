@@ -1421,11 +1421,14 @@ works:
     url: "https://comic-action.com/episode/12207421984440039145"
     platform_name: "webアクション"
     route: "gigaviewer-feed"
-    chapter_count: 198
+    chapter_count: 199
     chapters:
+      - title: "第197話 小林と月曜会議"
+        updated: 2026-12-15
+        access_modes: ["purchase"]
       - title: "第196話 山野と謝罪"
         updated: 2026-12-01
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第195話 ファフニールとフラゲ"
         updated: 2026-11-03
         access_modes: ["free"]
@@ -2044,8 +2047,11 @@ works:
     url: "https://tonarinoyj.jp/episode/12207421984570878731"
     platform_name: "となりのヤングジャンプ"
     route: "gigaviewer-feed"
-    chapter_count: 12
+    chapter_count: 13
     chapters:
+      - title: "[第10話 後編] 英雄少女と呪われの銀姫"
+        updated: 2026-12-15
+        access_modes: ["free"]
       - title: "[第10話 前編] 英雄少女と呪われの銀姫"
         updated: 2026-12-01
         access_modes: ["free"]
@@ -4581,17 +4587,20 @@ works:
     url: "https://magcomi.com/episode/12207421984374937414"
     platform_name: "MAGCOMI"
     route: "gigaviewer-feed"
-    chapter_count: 23
+    chapter_count: 24
     chapters:
+      - title: "第24話「感情迷路」"
+        updated: 2026-12-15
+        access_modes: ["purchase"]
       - title: "第23話「シュガー＆ソルト withバニラ」"
         updated: 2026-11-17
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第22話「決闘スタンバイ（後編）」"
         updated: 2026-10-20
         access_modes: ["free"]
       - title: "第21話「決闘スタンバイ（中編）」"
         updated: 2026-10-06
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "第20話「決闘スタンバイ（前編）」"
         updated: 2026-09-01
         access_modes: ["purchase"]

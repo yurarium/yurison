@@ -173,14 +173,20 @@ works:
   - work_title: "ボイタボイネ"
     series_id: "2551460909687430106"
     url: "https://magcomi.com/atom/series/2551460909687430106"
-    chapter_count: 23
+    chapter_count: 24
     chapters:
+      - title: "第24話「感情迷路」"
+        updated: 2026-12-15
+        author: "夏草"
+        url: "https://magcomi.com/episode/12207421984531648104"
+        free_from: 2027-01-19
+        access_modes: ["purchase"]
       - title: "第23話「シュガー＆ソルト withバニラ」"
         updated: 2026-11-17
         author: "夏草"
         url: "https://magcomi.com/episode/12207421984374937414"
         free_from: 2026-12-15
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第22話「決闘スタンバイ（後編）」"
         updated: 2026-10-20
         author: "夏草"
@@ -191,8 +197,7 @@ works:
         updated: 2026-10-06
         author: "夏草"
         url: "https://magcomi.com/episode/12207421984304225718"
-        free_from: 2026-10-20
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "第20話「決闘スタンバイ（前編）」"
         updated: 2026-09-01
         author: "夏草"

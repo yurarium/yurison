@@ -13,6 +13,55 @@ record_type: update_claims
 window_days: 60
 claims: 437
 updates:
+  - work: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
+    platform: "ヤンチャンWeb"
+    date: 2026-12-16
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://youngchampion.jp/series/e95df2815bad1"
+    listing_tags: ["百合", "女子高生", "コミカライズ"]
+  - work: "咲きそめコンプレックス"
+    platform: "カドコミ"
+    date: 2026-12-16
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_006662_S"
+    listing_tags: ["百合", "おねロリ", "女子高生", "女子小学生", "年の差"]
+  - work: "リリィズコンプレックス"
+    platform: "カドコミ"
+    date: 2026-12-16
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_005531_S"
+    listing_tags: ["百合", "エロ"]
+  - work: "ステラ・ステップ"
+    platform: "キミコミ"
+    date: 2026-12-16
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://kimicomi.com/series/8acb58b98ca8f"
+    listing_tags: ["百合"]
+  - work: "サタノファニ"
+    platform: "ヤンマガWeb"
+    date: 2026-12-16
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://yanmaga.jp/comics/%E3%82%B5%E3%82%BF%E3%83%8E%E3%83%95%E3%82%A1%E3%83%8B"
+    listing_tags: ["最近のコメント数"]
+  - work: "アウトサイダーパラダイス"
+    platform: "カドコミ"
+    date: 2026-12-16
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_021488_S"
+    listing_tags: ["最近のコメント数"]
+  - work: "アイドラトリィ"
+    platform: "マガポケ"
+    date: 2026-12-16
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/02901"
+    listing_tags: ["百合", "アイドル", "推し活"]
   - work: "黒の世界は白墨に染まる"
     platform: "マンガよもんが"
     date: 2026-12-15
@@ -74,7 +123,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021614_S"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合"]
   - work: "小林さんちのメイドラゴン"
     platform: "webアクション"
     date: 2026-12-15
@@ -102,20 +151,13 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://yanmaga.jp/comics/%E4%B9%99%E5%A5%B3%E3%81%AE%E3%81%8A%E3%81%8B%E3%81%9A"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["エロ", "女子高生", "日常", "ギャグ・コメディ", "百合", "フェチ・性癖"]
   - work: "一畳間まんきつ暮らし！ ひさまくまこ"
     platform: "きららベース"
     date: 2026-12-15
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "リリィズコンプレックス"
-    platform: "カドコミ"
-    date: 2026-12-15
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_005531_S"
-    listing_tags: ["百合", "エロ"]
   - work: "ラブかライクか分からない！ sasa熊"
     platform: "きららベース"
     date: 2026-12-15
@@ -142,14 +184,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://hanayume.com/series/f3ce082d639de"
-    listing_tags: ["最近のコメント数"]
-  - work: "サタノファニ"
-    platform: "ヤンマガWeb"
-    date: 2026-12-15
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://yanmaga.jp/comics/%E3%82%B5%E3%82%BF%E3%83%8E%E3%83%95%E3%82%A1%E3%83%8B"
-    listing_tags: ["エロ", "バトル", "裏社会", "雑学・豆知識", "偉人・歴史上の人物", "百合"]
+    listing_tags: ["百合", "女子高生", "うぶ恋・ピュア恋"]
   - work: "ふたりべや"
     platform: "pixivコミック"
     date: 2026-12-15
@@ -791,20 +826,6 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/02758"
     listing_tags: ["ギャグ・コメディ", "マネー", "百合"]
-  - work: "アウトサイダーパラダイス"
-    platform: "カドコミ"
-    date: 2026-12-09
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_021488_S"
-    listing_tags: ["百合"]
-  - work: "アイドラトリィ"
-    platform: "マガポケ"
-    date: 2026-12-09
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/02901"
-    listing_tags: ["百合", "アイドル", "推し活"]
   - work: "らぶぶいっ!"
     platform: "カドコミ"
     date: 2026-12-09
@@ -1376,13 +1397,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "咲きそめコンプレックス"
-    platform: "カドコミ"
-    date: 2026-12-02
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_006662_S"
-    listing_tags: ["百合", "おねロリ", "女子高生", "女子小学生", "年の差"]
   - work: "ガールズ×ヴァンパイア みかみてれん/千種みのり"
     platform: "カドコミ"
     date: 2026-12-02
@@ -2776,13 +2790,6 @@ updates:
     provenance: claimed
     url: "https://comic.pixiv.net/works/13345"
     listing_tags: ["百合", "サスペンス"]
-  - work: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
-    platform: "ヤンチャンWeb"
-    date: 2026-10-28
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://youngchampion.jp/series/e95df2815bad1"
-    listing_tags: ["百合", "女子高生", "コミカライズ"]
   - work: "マユノウタ"
     platform: "pixivコミック"
     date: 2026-10-28
@@ -2790,13 +2797,6 @@ updates:
     provenance: claimed
     url: "https://comic.pixiv.net/works/12673"
     listing_tags: ["百合", "ホラー"]
-  - work: "ステラ・ステップ"
-    platform: "キミコミ"
-    date: 2026-10-28
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://kimicomi.com/series/8acb58b98ca8f"
-    listing_tags: ["百合"]
   - work: "ぜんぶ壊して地獄で愛して"
     platform: "pixivコミック"
     date: 2026-10-28

@@ -8483,12 +8483,15 @@ names:
     en_source_kind: derived
     note: 愛され in kana is the passive as a standing quality, being on the receiving end of affection. こめいじ
       is a family name in the setting and stays as it is read. まとめ is the gathering up of scattered pieces.
-    reading: アイサレコメイジノマトメ
-    reading_at: '2026-08-12'
+    reading: アイサレ コメイジ ノ マトメ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are 愛され (beloved), the name Komeiji, の and まとめ (collection), so it splits
+      as アイサレ コメイジ ノ マトメ.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   あいらいく俳句:
     basis: translated
@@ -8551,12 +8554,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: Two names, one the madder and one the violet, which are both plants and both girls here.
-    reading: アカネトスミレ
-    reading_at: '2026-08-12'
+    reading: アカネ ト スミレ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title joins two names with the particle と, so it splits as アカネ ト スミレ.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   あかりファミリー:
     basis: translated
@@ -9409,12 +9414,14 @@ names:
     en_source: yurarium
     en_source_kind: derived
     note: 姉の娘 written in hiragana, which softens a phrase that is otherwise a family register entry.
-    reading: アネノムスメ
-    reading_at: '2026-08-12'
+    reading: アネ ノ ムスメ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are 姉 の 娘 (sister's daughter), so it splits as アネ ノ ムスメ.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   あのこがわたしを女にする:
     basis: translated
@@ -10183,12 +10190,14 @@ names:
     en_source_kind: derived
     note: 飴と鞭 is candy and the whip, and English keeps the pair by its own idiom instead, since the phrase
       is doing the same work in both languages.
-    reading: アメトムチ
-    reading_at: '2026-08-12'
+    reading: アメ ト ムチ
+    reading_at: '2026-08-06'
     reading_basis: surface
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the phrase 飴と鞭, candy and whip, so it splits as アメ ト ムチ.
+    reading_reviewed: '2026-08-06'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   あめのちゆき:
     basis: translated
@@ -12219,7 +12228,12 @@ names:
     reading_source_kind: analyser
     verified: false
   おつかれ☆魔法少女:
-    basis: romaji
+    basis: translated
+    en: Good Work, Magical Girl
+    en_at: '2026-12-16'
+    en_reviewed: '2026-12-16'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - おつかれ☆
       - null
@@ -12227,6 +12241,10 @@ names:
       - まほう
     - - 少女
       - しょうじょ
+    note: おつかれ is the everyday "good work today" said to a tired colleague, which fits the page's story
+      of magical girl Mirai fighting monsters and cleaner Setsuna handling the aftermath. I rendered it
+      as "Good Work, Magical Girl" to keep the workplace tone. The 花とゆめ+ series page shows no English
+      title.
     reading: オ ツカレ ☆ マホウ ショウジョ
     reading_at: '2026-12-16'
     reading_basis: analyser

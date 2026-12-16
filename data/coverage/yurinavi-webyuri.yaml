@@ -4,15 +4,15 @@
 # criterion. `raw` holds title+author unsplit; separating them needs the platform page.
 source: yurinavi-webyuri
 role: coverage-yardstick
-retrieved: 2026-12-16
+retrieved: 2026-12-17
 record_type: coverage_gap
-works_listed: 145
-platforms_total: 25
+works_listed: 147
+platforms_total: 26
 platforms_watched: 16
-works_on_watched_platforms: 105
+works_on_watched_platforms: 106
 platforms:
   - platform: "カドコミ"
-    works: 57
+    works: 58
     watched: true
   - platform: "きららベース"
     works: 26
@@ -86,6 +86,9 @@ platforms:
   - platform: "ビビビコミック"
     works: 1
     watched: true
+  - platform: "チャンピオン"
+    works: 1
+    watched: false
 works:
   - raw: "壊していいよ、すいかちゃん 虫歯"
     platform: "COMIC OGYAAA!!"
@@ -387,6 +390,12 @@ works:
     watched_platform: true
     title: "ハウリング・ブレイズ 葬焔の剣士と不死の魔女"
     url: "https://comic-walker.com/detail/KC_019658_S"
+  - raw: "ハルのレジスタ 槌居"
+    platform: "カドコミ"
+    last_update_seen: 12-16
+    watched_platform: true
+    title: "ハルのレジスタ"
+    url: "https://comic-walker.com/detail/KC_005710_S"
   - raw: "バクガタリzzZ 鰤尾みちる"
     platform: "カドコミ"
     last_update_seen: 11-20
@@ -729,6 +738,12 @@ works:
     watched_platform: false
     title: "春雷卓球"
     url: "https://shonenjumpplus.com/episode/17107094912913096422"
+  - raw: "ガールズ×ヴァンパイア みかみてれん/千種みのり"
+    platform: "チャンピオン"
+    last_update_seen: 12-16
+    watched_platform: false
+    title: "ガールズ×ヴァンパイア"
+    url: "https://championcross.jp/series/f30e2f58bbbdf"
   - raw: "上伊那ぼたん、酔へる姿は百合の花 塀"
     platform: "チャンピオンクロス"
     last_update_seen: 11-24

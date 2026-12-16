@@ -5,12 +5,12 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-16
+retrieved: 2026-12-17
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
 distinct_works: 313
-works_on_watched_platform: 286
+works_on_watched_platform: 287
 platforms_total: 52
 platforms_watched: 40
 # ranked by works reachable on NO watched platform
@@ -18,7 +18,7 @@ platforms_missing:
   - platform: "マガポケ"
     works: 10
   - platform: "ヤンジャン+"
-    works: 4
+    works: 3
   - platform: "COMICリュウライブ"
     works: 3
   - platform: "マンガPark"
@@ -38,6 +38,11 @@ platforms_missing:
   - platform: "裏サンデー"
     works: 1
 works_missing:
+  - title: "IDOL×IDOL STORY!"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3140"
+    antenna_id: "138856"
+    tags: ["百合", "アイドル"]
   - title: "君が一等星に光るまで"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/4133"
@@ -58,11 +63,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/441"
     antenna_id: "88071"
     tags: ["野球", "女子高生", "アニメ化", "百合"]
-  - title: "IDOL×IDOL STORY!"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3140"
-    antenna_id: "138856"
-    tags: ["百合", "アイドル"]
   - title: "好都合セミフレンド"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3397"
@@ -312,7 +312,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021669_S"
     antenna_id: "214234"
-    tags: ["百合", "ギャグ・コメディ", "筋肉", "読み切り", "運動・筋トレ"]
+    tags: ["百合", "ギャグ・コメディ", "筋肉", "運動・筋トレ"]
   - title: "ココロメイクコスメティカ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_009488_S"
@@ -617,7 +617,7 @@ works_missing:
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/29"
     antenna_id: "745"
-    tags: ["アニメ化", "女子高生", "日常", "学園", "百合", "ギャグ・コメディ", "現代", "ボーイミーツガール", "同性愛・LGBTQ+"]
+    tags: ["最近のコメント数"]
   - title: "香り屋さんの纏さん"
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/2286"
@@ -683,16 +683,16 @@ works_missing:
     url: "https://gorakuweb.com/episode/4632579990158199795"
     antenna_id: "189767"
     tags: ["アニメ化", "百合", "格闘技"]
+  - title: "ガールズ×ヴァンパイア"
+    platform: "チャンピオンクロス"
+    url: "https://championcross.jp/series/f30e2f58bbbdf"
+    antenna_id: "200285"
+    tags: ["最近のコメント数"]
   - title: "Killer♡Twinkle～アンチはステージに上がれません♡～"
     platform: "チャンピオンクロス"
     url: "https://championcross.jp/series/21fe5b3d50300"
     antenna_id: "199771"
     tags: ["百合", "アイドル"]
-  - title: "ガールズ×ヴァンパイア"
-    platform: "チャンピオンクロス"
-    url: "https://championcross.jp/series/f30e2f58bbbdf"
-    antenna_id: "200285"
-    tags: ["百合", "吸血鬼・ヴァンパイア"]
   - title: "声がだせない少女は『彼女が優しすぎる』と思っている"
     platform: "チャンピオンクロス"
     url: "https://championcross.jp/series/e1aa05ff39ede/"
@@ -1003,11 +1003,6 @@ works_missing:
     url: "https://ynjn.jp/title/16787"
     antenna_id: "174151"
     tags: ["百合", "ブロ・シスマンス", "女子高生", "車", "旅・紀行", "青春"]
-  - title: "エリオと電気人形"
-    platform: "ヤンジャン+"
-    url: "https://ynjn.jp/title/6108"
-    antenna_id: "173220"
-    tags: ["百合", "ロボ・人造人間"]
   - title: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
     platform: "ヤンチャンWeb"
     url: "https://youngchampion.jp/series/e95df2815bad1"
@@ -1158,6 +1153,11 @@ works_missing:
     url: "https://hanayume.com/series/f3ce082d639de"
     antenna_id: "206108"
     tags: ["百合", "女子高生", "うぶ恋・ピュア恋"]
+  - title: "おつかれ☆魔法少女"
+    platform: "花とゆめ+"
+    url: "https://hanayume.com/series/991142318f415"
+    antenna_id: "219666"
+    tags: ["魔法少女", "百合"]
   - title: "りのちゃんの好きなこと"
     platform: "花とゆめ+"
     url: "https://hanayume.com/series/e8423800e9e02"

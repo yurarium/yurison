@@ -12218,6 +12218,24 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  おつかれ☆魔法少女:
+    basis: romaji
+    furigana_spans:
+    - - おつかれ☆
+      - null
+    - - 魔法
+      - まほう
+    - - 少女
+      - しょうじょ
+    reading: オ ツカレ ☆ マホウ ショウジョ
+    reading_at: '2026-12-16'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   おとぎ話のライバル王女に転生したようですが、王子の様子が変です:
     basis: translated
     en: I Seem to Have Been Reincarnated as the Rival Princess in a Fairy Tale, but the Prince Is Acting

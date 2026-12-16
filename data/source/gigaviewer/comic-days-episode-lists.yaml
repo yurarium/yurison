@@ -4,7 +4,7 @@
 source: gigaviewer
 platform: comic-days
 platform_name: "コミックDAYS"
-retrieved: "2026-12-16"
+retrieved: "2026-12-17"
 record_type: web_work_chapters
 identification_mode: known-works
 date_basis: stated
@@ -1334,7 +1334,7 @@ works:
   - work_title: "サタノファニ"
     series_id: "13932016480029395540"
     url: "https://comic-days.com/atom/series/13932016480029395540"
-    chapter_count: 349
+    chapter_count: 350
     chapters:
       - title: "第１話　「甘城千歌」"
         updated: "2018-02-01"
@@ -2715,7 +2715,7 @@ works:
       - title: "第３４３話①　「可哀想な人」"
         updated: "2026-10-21"
         url: "https://comic-days.com/episode/12207421983566481766"
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "第３４３話②　「可哀想な人」"
         updated: "2026-10-28"
         url: "https://comic-days.com/episode/12207421983566481770"
@@ -2723,7 +2723,7 @@ works:
       - title: "第３４４話　「大義のために」"
         updated: "2026-11-04"
         url: "https://comic-days.com/episode/12207421983566481774"
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第３４５話　「戦争」"
         updated: "2026-11-11"
         url: "https://comic-days.com/episode/12207421983566481778"
@@ -2731,6 +2731,10 @@ works:
       - title: "第３４６話　「作戦」"
         updated: "2026-12-09"
         url: "https://comic-days.com/episode/12207421983566481781"
+        access_modes: ["purchase"]
+      - title: "第３４７話　「混乱」"
+        updated: "2026-12-16"
+        url: "https://comic-days.com/episode/12207421983566481784"
         access_modes: ["purchase"]
   - work_title: "愛されてもいいんだよ"
     series_id: "13933686331609651836"
@@ -5577,19 +5581,19 @@ works:
       - title: "第２話　やりたいこと☆無限大☆ガール"
         updated: "2025-08-12"
         url: "https://comic-days.com/episode/2550912966036644657"
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第３話　かわいい☆メイド☆ガール"
         updated: "2025-08-12"
         url: "https://comic-days.com/episode/2550912966036645663"
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第４話　全力☆推し活☆ガール"
         updated: "2025-08-12"
         url: "https://comic-days.com/episode/2550912966036646426"
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第５話　芸能事務所☆突撃☆ガール"
         updated: "2025-08-12"
         url: "https://comic-days.com/episode/2550912966036647158"
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第６話　推しの自宅☆突撃☆ガール"
         updated: "2025-10-17"
         url: "https://comic-days.com/episode/2551460909660574955"

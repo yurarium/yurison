@@ -6,10 +6,10 @@ source: yurinavi-webyuri
 role: coverage-yardstick
 retrieved: 2026-12-17
 record_type: coverage_gap
-works_listed: 147
+works_listed: 150
 platforms_total: 26
 platforms_watched: 16
-works_on_watched_platforms: 106
+works_on_watched_platforms: 108
 platforms:
   - platform: "カドコミ"
     works: 58
@@ -18,7 +18,7 @@ platforms:
     works: 26
     watched: false
   - platform: "一迅プラス"
-    works: 17
+    works: 19
     watched: true
   - platform: "竹コミ！"
     works: 6
@@ -33,6 +33,9 @@ platforms:
     works: 3
     watched: false
   - platform: "マガポケ"
+    works: 3
+    watched: false
+  - platform: "一迅社プラス"
     works: 3
     watched: false
   - platform: "コミックオギャー!!"
@@ -53,9 +56,6 @@ platforms:
   - platform: "ニコニコ静画"
     works: 2
     watched: true
-  - platform: "一迅社プラス"
-    works: 2
-    watched: false
   - platform: "ジャンプ+"
     works: 1
     watched: false
@@ -828,6 +828,12 @@ works:
     watched_platform: true
     title: "ひなちゃんが生きてるなら"
     url: "https://ichicomi.com/episode/12207421984374441760"
+  - raw: "ゆるゆり なもり"
+    platform: "一迅プラス"
+    last_update_seen: 12-17
+    watched_platform: true
+    title: "ゆるゆり"
+    url: "https://ichicomi.com/episode/12207421984643181607"
   - raw: "キミが吠えるための歌を、 樫風"
     platform: "一迅プラス"
     last_update_seen: 12-03
@@ -852,6 +858,12 @@ works:
     watched_platform: true
     title: "君のせいなんだから、責任とってよね。"
     url: "https://ichicomi.com/episode/12207421984374441754"
+  - raw: "大室家 なもり"
+    platform: "一迅プラス"
+    last_update_seen: 12-17
+    watched_platform: true
+    title: "大室家"
+    url: "https://ichicomi.com/episode/12207421984643181603"
   - raw: "小春と湊 わたしのパートナーは女の子 ひあるろん＆達磨"
     platform: "一迅プラス"
     last_update_seen: 12-03
@@ -912,6 +924,12 @@ works:
     watched_platform: false
     title: "だって恋は月夜に灯るから"
     url: "https://ichicomi.com/episode/12207421984514053275"
+  - raw: "残骸少女、きらきらな世界の底 うさみみき"
+    platform: "一迅社プラス"
+    last_update_seen: 12-17
+    watched_platform: false
+    title: "残骸少女、きらきらな世界の底"
+    url: "https://ichicomi.com/episode/12207421984514053296"
   - raw: "聖なる姫のかくしごと 葵季むつみ"
     platform: "一迅社プラス"
     last_update_seen: 12-17

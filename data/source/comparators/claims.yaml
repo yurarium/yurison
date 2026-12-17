@@ -11,7 +11,7 @@ role: provisional-claims
 retrieved: 2026-12-17
 record_type: update_claims
 window_days: 60
-claims: 446
+claims: 451
 updates:
   - work: "運命のヤマダダダダダダダダダダ おにぎりパクパク"
     platform: "きららベース"
@@ -19,42 +19,165 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "運命のヤマダダダダダダダダダダ"
+    platform: "ニコニコ漫画"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga.nicovideo.jp/comic/72312"
+    listing_tags: ["百合", "ギャグ・コメディ"]
   - work: "聖なる姫のかくしごと 葵季むつみ"
     platform: "一迅社プラス"
     date: 2026-12-17
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "聖なる姫のかくしごと"
+    platform: "一迅プラス"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ichicomi.com/episode/12207421984151786081"
+    listing_tags: ["最近のコメント数"]
   - work: "神は私を撮りたいって言ってます！ 散葉ちんみ"
     platform: "一迅プラス"
     date: 2026-12-17
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "神は私を撮りたいって言ってます!"
+    platform: "一迅プラス"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ichicomi.com/episode/12207421984038651597"
+    listing_tags: ["百合", "コスプレ"]
+  - work: "残骸少女、きらきらな世界の底 うさみみき"
+    platform: "一迅社プラス"
+    date: 2026-12-17
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "残骸少女、きらきらな世界の底"
+    platform: "一迅プラス"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ichicomi.com/episode/12207421983456056454"
+    listing_tags: ["百合", "SF", "ロボ・人造人間"]
+  - work: "新刊100億冊ください"
+    platform: "コミックDAYS"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-days.com/episode/2550912965415315207"
+    listing_tags: ["オタク", "同人活動", "百合", "漫画家・絵描き", "中二病", "ブロ・シスマンス", "姪", "推し活"]
+  - work: "大室家 なもり"
+    platform: "一迅プラス"
+    date: 2026-12-17
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "大室家"
+    platform: "一迅プラス"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ichicomi.com/episode/2550912965923203895"
+    listing_tags: ["スピンオフ・外伝", "日常", "癒やし・ほっこり", "姉妹", "百合"]
+  - work: "公爵令嬢の籠絡ミッション～魔王との政略結婚が、人類最後の切り札です!…って、魔王が女の子の場合はどう..."
+    platform: "ヤンチャンWeb"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://youngchampion.jp/series/86c1162f34a04"
+    listing_tags: ["ファンタジー", "令嬢", "百合"]
   - work: "バリキャリJKモネ先輩 椋木ななつ"
     platform: "一迅プラス"
     date: 2026-12-17
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "バリキャリJKモネ先輩"
+    platform: "一迅プラス"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ichicomi.com/episode/12207421984038651592"
+    listing_tags: ["百合", "コスプレ", "ギャグ・コメディ"]
+  - work: "ドール喫茶のメイドたち"
+    platform: "一迅プラス"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ichicomi.com/episode/12207421984548802842"
+    listing_tags: ["百合", "フィギュア・ドール"]
+  - work: "ガールズ×ヴァンパイア"
+    platform: "チャンピオンクロス"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://championcross.jp/series/f30e2f58bbbdf"
+    listing_tags: ["最近のコメント数"]
   - work: "アフタヌーンティーはいかがですか？ 私と先輩の、不純で一途なふたり暮らし 文尾文/桃田ロウ"
     platform: "カドコミ"
     date: 2026-12-17
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "アフタヌーンティーはいかがですか? 私と先輩の、不純で一途なふたり暮らし"
+    platform: "カドコミ"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_007220_S"
+    listing_tags: ["百合"]
+  - work: "ゆるゆり なもり"
+    platform: "一迅プラス"
+    date: 2026-12-17
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "ゆるゆり"
+    platform: "一迅プラス"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ichicomi.com/episode/2550912965923204125"
+    listing_tags: ["日常", "癒やし・ほっこり", "女子中学生", "架空の部活", "百合"]
   - work: "だって恋は月夜に灯るから meji"
     platform: "一迅社プラス"
     date: 2026-12-17
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "だって恋は月夜に灯るから"
+    platform: "一迅プラス"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ichicomi.com/episode/12207421984336824147"
+    listing_tags: ["百合"]
+  - work: "ぎるてぃらいぶらり"
+    platform: "マガポケ"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/03349"
+    listing_tags: ["最近のコメント数"]
   - work: "きみとボドゲが作りたい！ 赤城ナツイチ"
     platform: "きららベース"
     date: 2026-12-17
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "IDOL×IDOL STORY!"
+    platform: "COMIC FUZ"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/3140"
+    listing_tags: ["百合", "アイドル"]
   - work: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
     platform: "ヤンチャンWeb"
     date: 2026-12-16
@@ -62,13 +185,6 @@ updates:
     provenance: claimed
     url: "https://youngchampion.jp/series/e95df2815bad1"
     listing_tags: ["百合", "女子高生", "コミカライズ"]
-  - work: "大室家"
-    platform: "一迅プラス"
-    date: 2026-12-16
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/2550912965923203895"
-    listing_tags: ["スピンオフ・外伝", "日常", "癒やし・ほっこり", "姉妹", "百合"]
   - work: "咲きそめコンプレックス"
     platform: "カドコミ"
     date: 2026-12-16
@@ -95,27 +211,20 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://yanmaga.jp/comics/%E3%82%B5%E3%82%BF%E3%83%8E%E3%83%95%E3%82%A1%E3%83%8B"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["エロ", "バトル", "裏社会", "雑学・豆知識", "偉人・歴史上の人物", "百合"]
   - work: "ガールズ×ヴァンパイア みかみてれん/千種みのり"
     platform: "チャンピオン"
     date: 2026-12-16
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "ガールズ×ヴァンパイア"
-    platform: "チャンピオンクロス"
-    date: 2026-12-16
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://championcross.jp/series/f30e2f58bbbdf"
-    listing_tags: ["最近のコメント数"]
   - work: "アウトサイダーパラダイス"
     platform: "カドコミ"
     date: 2026-12-16
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021488_S"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合"]
   - work: "アイドラトリィ"
     platform: "マガポケ"
     date: 2026-12-16
@@ -123,20 +232,6 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/02901"
     listing_tags: ["百合", "アイドル", "推し活"]
-  - work: "ゆるゆり"
-    platform: "一迅プラス"
-    date: 2026-12-16
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/2550912965923204125"
-    listing_tags: ["日常", "癒やし・ほっこり", "女子中学生", "架空の部活", "百合"]
-  - work: "IDOL×IDOL STORY!"
-    platform: "COMIC FUZ"
-    date: 2026-12-16
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3140"
-    listing_tags: ["百合", "アイドル"]
   - work: "黒の世界は白墨に染まる"
     platform: "マンガよもんが"
     date: 2026-12-15
@@ -859,13 +954,6 @@ updates:
     provenance: claimed
     url: "https://ichicomi.com/episode/2550912965923203770"
     listing_tags: ["百合", "女子高生", "アニメ化"]
-  - work: "ぎるてぃらいぶらり"
-    platform: "マガポケ"
-    date: 2026-12-10
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/03349"
-    listing_tags: ["お色気・微エロ", "百合", "カップル", "ギャグ・コメディ"]
   - work: "最恐呪物令嬢 〜彼女は呪物を愛しすぎている〜"
     platform: "ヤングアニマルWeb"
     date: 2026-12-09
@@ -879,7 +967,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/03125"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["ホラー", "幽霊", "百合", "女子高生"]
   - work: "好都合セミフレンド"
     platform: "COMIC FUZ"
     date: 2026-12-09
@@ -887,13 +975,6 @@ updates:
     provenance: claimed
     url: "https://comic-fuz.com/manga/3397"
     listing_tags: ["百合", "女子高生", "4コマ"]
-  - work: "公爵令嬢の籠絡ミッション～魔王との政略結婚が、人類最後の切り札です!…って、魔王が女の子の場合はどう..."
-    platform: "ヤンチャンWeb"
-    date: 2026-12-09
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://youngchampion.jp/series/86c1162f34a04"
-    listing_tags: ["ファンタジー", "令嬢", "百合"]
   - work: "ハラカラ"
     platform: "マガポケ"
     date: 2026-12-09
@@ -1380,13 +1461,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "新刊100億冊ください"
-    platform: "コミックDAYS"
-    date: 2026-12-03
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-days.com/episode/2550912965415315207"
-    listing_tags: ["オタク", "同人活動", "百合", "漫画家・絵描き", "中二病", "ブロ・シスマンス", "姪", "推し活"]
   - work: "小春と湊 わたしのパートナーは女の子 ひあるろん＆達磨"
     platform: "一迅プラス"
     date: 2026-12-03
@@ -2452,27 +2526,6 @@ updates:
     provenance: claimed
     url: "https://www.sunday-webry.com/episode/12207421984535360459"
     listing_tags: ["百合"]
-  - work: "運命のヤマダダダダダダダダダダ"
-    platform: "ニコニコ漫画"
-    date: 2026-11-19
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga.nicovideo.jp/comic/72312"
-    listing_tags: ["百合", "ギャグ・コメディ"]
-  - work: "聖なる姫のかくしごと"
-    platform: "一迅プラス"
-    date: 2026-11-19
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/12207421984151786081"
-    listing_tags: ["百合", "エロ", "ファンタジー", "聖女", "女騎士・姫騎士"]
-  - work: "神は私を撮りたいって言ってます!"
-    platform: "一迅プラス"
-    date: 2026-11-19
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/12207421984038651597"
-    listing_tags: ["百合", "コスプレ"]
   - work: "対ありでした。 ～お嬢さまは格闘ゲームなんてしない～"
     platform: "ニコニコ漫画"
     date: 2026-11-19
@@ -2487,20 +2540,6 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/63674"
     listing_tags: ["百合", "女子高生", "エロ", "同性愛・LGBTQ+"]
-  - work: "バリキャリJKモネ先輩"
-    platform: "一迅プラス"
-    date: 2026-11-19
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/12207421984038651592"
-    listing_tags: ["百合", "コスプレ", "ギャグ・コメディ"]
-  - work: "アフタヌーンティーはいかがですか? 私と先輩の、不純で一途なふたり暮らし"
-    platform: "カドコミ"
-    date: 2026-11-19
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_007220_S"
-    listing_tags: ["百合"]
   - work: "どこへでも行けるなら宇宙に行きたい"
     platform: "コミックDAYS"
     date: 2026-11-19
@@ -2508,13 +2547,6 @@ updates:
     provenance: claimed
     url: "https://comic-days.com/episode/12207421984453651455"
     listing_tags: ["百合", "読み切り"]
-  - work: "だって恋は月夜に灯るから"
-    platform: "一迅プラス"
-    date: 2026-11-19
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/12207421984336824147"
-    listing_tags: ["百合"]
   - work: "いじめてくれる君がすき"
     platform: "一迅プラス"
     date: 2026-11-19

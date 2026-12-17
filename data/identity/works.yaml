@@ -23542,6 +23542,15 @@ works:
     title: "おつかれ☆魔法少女"
     anchors:
       - "web:https://hanayume.com/series/991142318f415"
+  - id: w03587
+    title: "ドール喫茶のメイドたち"
+    anchors:
+      - "web:https://ichicomi.com/episode/12207421984548802842"
+      - "web:https://ichicomi.com/atom/series/12207421984548802140"
+    attached:
+      - anchor: "web:https://ichicomi.com/atom/series/12207421984548802140"
+        basis: "the chapter page at https://ichicomi.com/episode/12207421984548802842 links its own series feed at https://ichicomi.com/atom/series/12207421984548802140, so the platform places this chapter in series 12207421984548802140"
+        retrieved: 2026-12-17
 related:
   - a: w00156
     b: w00486

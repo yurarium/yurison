@@ -11,8 +11,8 @@ record_type: coverage_gap
 listings: 400
 distinct_works: 313
 works_on_watched_platform: 287
-platforms_total: 52
-platforms_watched: 40
+platforms_total: 51
+platforms_watched: 39
 # ranked by works reachable on NO watched platform
 platforms_missing:
   - platform: "マガポケ"
@@ -93,11 +93,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/3423"
     antenna_id: "187224"
     tags: ["百合", "ギャグ・コメディ", "音楽", "4コマ"]
-  - title: "愛でたいセンセイ"
-    platform: "COMIC Y-OURS"
-    url: "https://comic-y-ours.com/episode/2551460909791888785"
-    antenna_id: "201134"
-    tags: ["百合", "教師", "完結"]
   - title: "誰が駒鳥逃がしたの?"
     platform: "COMIC ポルタ"
     url: "https://comic-porta.com/series/8449/"
@@ -283,11 +278,16 @@ works_missing:
     url: "https://namicomic.jp/series/548c0ea1765bd"
     antenna_id: "219672"
     tags: ["百合"]
+  - title: "アフタヌーンティーはいかがですか? 私と先輩の、不純で一途なふたり暮らし"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_007220_S"
+    antenna_id: "198866"
+    tags: ["百合"]
   - title: "アウトサイダーパラダイス"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021488_S"
     antenna_id: "217263"
-    tags: ["最近のコメント数"]
+    tags: ["百合"]
   - title: "咲きそめコンプレックス"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006662_S"
@@ -468,11 +468,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_003240_S"
     antenna_id: "128693"
     tags: ["転生", "異種族・人外", "百合", "アウトロー", "障害者", "反社・ヤクザ", "残酷・グロテスク", "チートなし", "ファンタジー", "タイムスリップ"]
-  - title: "アフタヌーンティーはいかがですか? 私と先輩の、不純で一途なふたり暮らし"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_007220_S"
-    antenna_id: "198866"
-    tags: ["百合"]
   - title: "対ありでした。 ～お嬢さまは格闘ゲームなんてしない～"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_002994_S"
@@ -703,6 +698,11 @@ works_missing:
     url: "https://championcross.jp/series/ae4257e66bab5"
     antenna_id: "87443"
     tags: ["百合", "大学生", "アニメ化"]
+  - title: "運命のヤマダダダダダダダダダダ"
+    platform: "ニコニコ漫画"
+    url: "https://manga.nicovideo.jp/comic/72312"
+    antenna_id: "189669"
+    tags: ["百合", "ギャグ・コメディ"]
   - title: "咲きそめコンプレックス"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/72944"
@@ -823,11 +823,6 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/63674"
     antenna_id: "152986"
     tags: ["百合", "女子高生", "エロ", "同性愛・LGBTQ+"]
-  - title: "運命のヤマダダダダダダダダダダ"
-    platform: "ニコニコ漫画"
-    url: "https://manga.nicovideo.jp/comic/72312"
-    antenna_id: "189669"
-    tags: ["百合", "ギャグ・コメディ"]
   - title: "見える子ちゃん"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/37662"
@@ -908,6 +903,11 @@ works_missing:
     url: "https://flowercomics.jp/title/2780"
     antenna_id: "193062"
     tags: ["百合"]
+  - title: "ぎるてぃらいぶらり"
+    platform: "マガポケ"
+    url: "https://pocket.shonenmagazine.com/title/03349"
+    antenna_id: "216326"
+    tags: ["最近のコメント数"]
   - title: "踊り場にスカートが鳴る"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/01646"
@@ -923,11 +923,6 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/01052"
     antenna_id: "101434"
     tags: ["4コマ", "百合", "アニメ化", "日常", "女子小学生"]
-  - title: "ぎるてぃらいぶらり"
-    platform: "マガポケ"
-    url: "https://pocket.shonenmagazine.com/title/03349"
-    antenna_id: "216326"
-    tags: ["お色気・微エロ", "百合", "カップル", "ギャグ・コメディ"]
   - title: "ハラカラ"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/03387"
@@ -1003,16 +998,16 @@ works_missing:
     url: "https://ynjn.jp/title/16787"
     antenna_id: "174151"
     tags: ["百合", "ブロ・シスマンス", "女子高生", "車", "旅・紀行", "青春"]
-  - title: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
-    platform: "ヤンチャンWeb"
-    url: "https://youngchampion.jp/series/e95df2815bad1"
-    antenna_id: "171118"
-    tags: ["百合", "女子高生", "コミカライズ"]
   - title: "公爵令嬢の籠絡ミッション～魔王との政略結婚が、人類最後の切り札です!…って、魔王が女の子の場合はどう..."
     platform: "ヤンチャンWeb"
     url: "https://youngchampion.jp/series/86c1162f34a04"
     antenna_id: "197348"
     tags: ["ファンタジー", "令嬢", "百合"]
+  - title: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
+    platform: "ヤンチャンWeb"
+    url: "https://youngchampion.jp/series/e95df2815bad1"
+    antenna_id: "171118"
+    tags: ["百合", "女子高生", "コミカライズ"]
   - title: "スカベンジャーズアナザースカイ"
     platform: "ヤンチャンWeb"
     url: "https://youngchampion.jp/series/81d9b296d7bc7"
@@ -1048,6 +1043,11 @@ works_missing:
     url: "https://comicride.jp/series/b95a6b1493469"
     antenna_id: "165083"
     tags: ["百合", "武士・侍", "ファンタジー", "ブロ・シスマンス"]
+  - title: "ドール喫茶のメイドたち"
+    platform: "一迅プラス"
+    url: "https://ichicomi.com/episode/12207421984548802842"
+    antenna_id: "219808"
+    tags: ["百合", "フィギュア・ドール"]
   - title: "姫虐が止まらない白桃さん"
     platform: "一迅プラス"
     url: "https://ichicomi.com/episode/12207421983584564641"

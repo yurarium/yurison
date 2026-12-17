@@ -4,7 +4,7 @@
 source: gigaviewer
 platform: ichicomi
 platform_name: "一迅プラス"
-retrieved: "2026-12-17"
+retrieved: "2026-12-18"
 record_type: web_work_chapters
 identification_mode: known-works
 date_basis: stated
@@ -922,6 +922,19 @@ works:
         updated: "2026-10-30"
         url: "https://ichicomi.com/episode/12207421984387218979"
         access_modes: ["free"]
+  - work_title: "ドール喫茶のメイドたち"
+    series_id: "12207421984548802140"
+    url: "https://ichicomi.com/atom/series/12207421984548802140"
+    chapter_count: 2
+    chapters:
+      - title: "第1話"
+        updated: "2026-12-17"
+        url: "https://ichicomi.com/episode/12207421984548802842"
+        access_modes: ["free"]
+      - title: "第2話"
+        updated: "2026-12-17"
+        url: "https://ichicomi.com/episode/12207421984643181524"
+        access_modes: ["purchase"]
   - work_title: "私の小さなおひめさま"
     series_id: "2550912965913086122"
     url: "https://ichicomi.com/atom/series/2550912965913086122"

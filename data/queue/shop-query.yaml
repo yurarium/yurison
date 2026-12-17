@@ -37,13 +37,13 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-17
+retrieved: 2026-12-18
 key: work_url
 counts:
   hits_agreeing_on_a_creator: 275
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 1008
+  works_asked: 1009
   works_with_a_hit: 296
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -5823,6 +5823,16 @@ works:
         publisher: "一迅社"
         agreement: "creator"
         completed_marker: false
+  - work_url: "https://ichicomi.com/episode/12207421984643181524"
+    id: "w03587"
+    work: "ドール喫茶のメイドたち"
+    author: "こるせ"
+    platform: "一迅プラス"
+    retrieved: "2026-12-18"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://ichicomi.com/episode/2550912965913104445"
     id: "w00481"
     work: "今宵、悪役令嬢の手をとれたら"

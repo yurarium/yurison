@@ -96176,6 +96176,24 @@ names:
     note: 実録 means a true account, and 社会人百合 means yuri between working adults. Murasaki Toishi is the
       name of the protagonist or narrator, and Saturday is kept from the work's English title.
     verified: false
+  部活動百合アンソロジー:
+    basis: romaji
+    furigana_spans:
+    - - 部活動
+      - ぶかつどう
+    - - 百合
+      - ゆり
+    - - アンソロジー
+      - null
+    reading: ブカツドウ ユリ アンソロジー
+    reading_at: '2026-12-17'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   部長に終りはありません:
     basis: translated
     en: There Is No End to Being Club President

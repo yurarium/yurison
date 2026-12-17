@@ -1,0 +1,33 @@
+# Source-layer record. Stored as fetched; never hand-edited (REQUIREMENTS §5).
+#
+# BOOK☆WALKER states no ISBN, so no catalogue record stands behind this one: what the
+# shop says is all there is. Joined presumptively on its title, and a title that
+# already names a work we hold went to data/queue/bw-review.yaml instead of here.
+source: bookwalker
+retrieved: 2026-08-05
+work_id: "bw-bc115f65-ed0d-4802-822a-594935f9ad47"
+record_type: retailer_work_record
+shop_id: "bc115f65-ed0d-4802-822a-594935f9ad47"
+shop_url: "https://bookwalker.jp/debc115f65-ed0d-4802-822a-594935f9ad47/"
+title:
+  ja: "部活動百合アンソロジー"
+creator: "メレ / 遠野めざ / くわばら たもつ / 大倉ナタ / FLOWERCHILD / 薬師寺　うつつ / 霧島　たまぽ / 徒歩10分 / 瑠夏子"
+publisher: "KADOKAWA"
+imprint: "カドコミ"
+volume_count: 1
+first_published: "2026-12-07"
+venue: "KADOKAWA"
+completed: false
+volumes:
+  - title: "部活動百合アンソロジー 運動部編"
+    designation: "運動部編"
+    published: "2026-12-07"
+    delivered: "2026-12-07"
+marketing_label: yuri
+marketing_label_basis:
+  source: "kadokomi"
+  url: "https://comic-walker.com/detail/KC_021781_S"
+  retrieved: 2026-12-13
+  note: >-
+    The publisher applies its 百合 tag to this work on カドコミ, its own platform. The
+    volumes and their dates are BOOK☆WALKER's, which sells the publisher's edition.

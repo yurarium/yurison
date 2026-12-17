@@ -3,72 +3,72 @@
 # adapters/gigaviewer/id_conventions.py; see its docstring for what `keeps` licenses.
 source: gigaviewer
 role: platform-convention
-retrieved: '2026-11-17'
+retrieved: '2026-12-17'
 platforms:
   一迅プラス:
+    running: 29
+    numbered: 29
+    keeps: true
+  くらげバンチ:
     running: 19
     numbered: 19
     keeps: true
-  くらげバンチ:
-    running: 28
-    numbered: 28
-    keeps: true
   コミックゼノン:
-    running: 25
-    numbered: 25
+    running: 22
+    numbered: 22
     keeps: true
   マンガクロス:
     running: 0
     numbered: 0
     keeps: false
   コミックDAYS:
-    running: 18
-    numbered: 18
-    keeps: true
+    running: 2
+    numbered: 2
+    keeps: false
   となりのヤングジャンプ:
-    running: 23
-    numbered: 21
+    running: 19
+    numbered: 17
     keeps: false
   MAGCOMI:
-    running: 19
-    numbered: 19
-    keeps: true
+    running: 8
+    numbered: 8
+    keeps: false
   コミックトレイル:
-    running: 5
+    running: 0
     numbered: 0
     keeps: false
   少年ジャンプ+:
-    running: 3
+    running: 24
     numbered: 0
     keeps: false
   サンデーうぇぶり:
-    running: 28
+    running: 12
     numbered: 0
     keeps: false
   webアクション:
-    running: 22
-    numbered: 22
+    running: 13
+    numbered: 13
     keeps: true
   comicブースト:
     running: 0
     numbered: 0
     keeps: false
   COMIC OGYAAA!!:
-    running: 6
-    numbered: 5
+    running: 0
+    numbered: 0
     keeps: false
   コミック アース・スター:
-    running: 28
-    numbered: 1
+    running: 18
+    numbered: 0
     keeps: false
   コミックガルド:
     running: 30
     numbered: 0
     keeps: false
   FEEL web:
-    running: 11
-    numbered: 11
-    keeps: true
+    running: 0
+    numbered: 0
+    keeps: false
   ちゃおプラス:
     running: 0
     numbered: 0
@@ -78,11 +78,11 @@ platforms:
     numbered: 0
     keeps: false
   COMIC Y-OURS:
-    running: 24
-    numbered: 24
+    running: 11
+    numbered: 11
     keeps: true
   まんがタイムSquare:
-    running: 8
+    running: 0
     numbered: 0
     keeps: false
   コミックボーダー:
@@ -90,8 +90,8 @@ platforms:
     numbered: 0
     keeps: false
   Seasons:
-    running: 7
-    numbered: 6
+    running: 0
+    numbered: 0
     keeps: false
   路草:
     running: 0
@@ -106,9 +106,9 @@ platforms:
     numbered: 0
     keeps: false
   OUR FEEL:
-    running: 0
-    numbered: 0
-    keeps: false
+    running: 22
+    numbered: 22
+    keeps: true
   栞:
     running: 0
     numbered: 0

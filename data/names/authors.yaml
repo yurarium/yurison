@@ -11984,6 +11984,14 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  メレ:
+    basis: romaji
+    reading: メレ
+    reading_at: '2026-12-17'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   モんぺ:
     basis: romaji
     reading: モンペ
@@ -23341,6 +23349,17 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I032035379
     verified: true
+  徒歩10分:
+    basis: romaji
+    reading: トホ10プン
+    reading_at: '2026-12-17'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   得能正太郎:
     basis: romaji
     en: Shōtarō Tokunō
@@ -41372,6 +41391,23 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/57232
+    verified: false
+  霧島　たまぽ:
+    basis: romaji
+    furigana_spans:
+    - - 霧島
+      - きりしま
+    - - 　たまぽ
+      - null
+    reading: キリシマ タマポ
+    reading_at: '2026-12-17'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   霰屋こん:
     basis: romaji

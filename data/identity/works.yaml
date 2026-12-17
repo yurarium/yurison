@@ -22081,6 +22081,15 @@ works:
     title: "怨霊日和"
     anchors:
       - "web:https://pocket.shonenmagazine.com/title/03338"
+      - "web:https://comic-days.com/atom/series/12207421984606995355"
+      - "web:https://comic-days.com/series/12207421984606995355/first_episode"
+    attached:
+      - anchor: "web:https://comic-days.com/atom/series/12207421984606995355"
+        basis: "the chapter page at https://comic-days.com/episode/12207421984607035953 links its own series feed at https://comic-days.com/atom/series/12207421984606995355, so the platform places this chapter in series 12207421984606995355, and the og:title there names the work: 怨霊日和 - イマイ悠 / 第１話　呪い髪の女 | コミックDAYS"
+        retrieved: 2026-12-17
+      - anchor: "web:https://comic-days.com/series/12207421984606995355/first_episode"
+        basis: "the chapter page at https://comic-days.com/episode/12207421984607035953 links its own series feed at https://comic-days.com/atom/series/12207421984606995355, so the platform places this chapter in series 12207421984606995355, and the og:title there names the work: 怨霊日和 - イマイ悠 / 第１話　呪い髪の女 | コミックDAYS. https://comic-days.com/series/12207421984606995355/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+        retrieved: 2026-12-17
   - id: w03315
     title: "忍者アシスタントとアナログ漫画家"
     anchors:
@@ -23522,18 +23531,6 @@ works:
     title: "ハッピーファンシーマジカルクズ"
     anchors:
       - "web:https://younganimal.com/series/26750d8462a8d"
-
-# Related works. A relation and not a merge: whether a one-shot beside a
-# serialisation is a distinct work, an instalment the run absorbed, or a story a
-# later chapter retells differs case by case, and relating them says what the
-# evidence supports. Continuations belong here too, citrus and citrus+ among them.
-#
-# `precedes` is optional and is set by hand. It is NOT derived from the dates we
-# hold, because those carry import stamps in exactly the cases where order matters:
-# 超深宇宙より愛をこめて's 読み切り版 has one date, 2025-08-08, which is the day
-# 一迅プラス imported its catalogue, while the serialisation's real start of
-# 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
-# one-shot after the run it came before.
   - id: w03585
     title: "朝食は8時のカフェで"
     anchors:
@@ -23551,6 +23548,18 @@ works:
       - anchor: "web:https://ichicomi.com/atom/series/12207421984548802140"
         basis: "the chapter page at https://ichicomi.com/episode/12207421984548802842 links its own series feed at https://ichicomi.com/atom/series/12207421984548802140, so the platform places this chapter in series 12207421984548802140"
         retrieved: 2026-12-17
+
+# Related works. A relation and not a merge: whether a one-shot beside a
+# serialisation is a distinct work, an instalment the run absorbed, or a story a
+# later chapter retells differs case by case, and relating them says what the
+# evidence supports. Continuations belong here too, citrus and citrus+ among them.
+#
+# `precedes` is optional and is set by hand. It is NOT derived from the dates we
+# hold, because those carry import stamps in exactly the cases where order matters:
+# 超深宇宙より愛をこめて's 読み切り版 has one date, 2025-08-08, which is the day
+# 一迅プラス imported its catalogue, while the serialisation's real start of
+# 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
+# one-shot after the run it came before.
 related:
   - a: w00156
     b: w00486

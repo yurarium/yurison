@@ -16,34 +16,149 @@
 # Written by adapters/gigaviewer/workaddress.py. READ BY: identity.py --attachments.
 source: data/build/series.json
 role: address-stabilise
-retrieved: 2026-12-10
+retrieved: 2026-12-17
 record_type: stable_address
 joins:
-  - id: w00054
-    title: "サタノファニ"
-    url: "https://comic-days.com/episode/12207421983566481781"
-    anchor: "web:https://comic-days.com/atom/series/13932016480029395540"
-    basis: "the chapter page at https://comic-days.com/episode/12207421983566481781 links its own series feed at https://comic-days.com/atom/series/13932016480029395540, so the platform places this chapter in series 13932016480029395540, and the og:title there names the work: サタノファニ - 山田恵庸 / 第３４６話　「作戦」 | コミックDAYS"
-  - id: w00054
-    title: "サタノファニ"
-    url: "https://comic-days.com/episode/12207421983566481781"
-    anchor: "web:https://comic-days.com/series/13932016480029395540/first_episode"
-    basis: "the chapter page at https://comic-days.com/episode/12207421983566481781 links its own series feed at https://comic-days.com/atom/series/13932016480029395540, so the platform places this chapter in series 13932016480029395540, and the og:title there names the work: サタノファニ - 山田恵庸 / 第３４６話　「作戦」 | コミックDAYS. https://comic-days.com/series/13932016480029395540/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
   - id: w00145
     title: "ささやくように恋を唄う"
     url: "https://ichicomi.com/episode/12207421984514053365"
     anchor: "web:https://ichicomi.com/atom/series/2550912965923184113"
     basis: "the chapter page at https://ichicomi.com/episode/12207421984514053365 links its own series feed at https://ichicomi.com/atom/series/2550912965923184113, so the platform places this chapter in series 2550912965923184113, and the og:title there names the work: ささやくように恋を唄う - 竹嶋えく / 第67話 | 一迅プラス"
+  - id: w00174
+    title: "ゆるゆり"
+    url: "https://ichicomi.com/episode/12207421984643181607"
+    anchor: "web:https://ichicomi.com/atom/series/2550912965923183706"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984643181607 links its own series feed at https://ichicomi.com/atom/series/2550912965923183706, so the platform places this chapter in series 2550912965923183706, and the og:title there names the work: ゆるゆり - なもり / 第241話 | 一迅プラス"
+  - id: w00150
+    title: "大室家"
+    url: "https://ichicomi.com/episode/12207421984643181603"
+    anchor: "web:https://ichicomi.com/atom/series/2550912965923183988"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984643181603 links its own series feed at https://ichicomi.com/atom/series/2550912965923183988, so the platform places this chapter in series 2550912965923183988, and the og:title there names the work: 大室家 - なもり / 第141話 | 一迅プラス"
+  - id: w00164
+    title: "私の百合はお仕事です！"
+    url: "https://ichicomi.com/episode/12207421984374441885"
+    anchor: "web:https://ichicomi.com/atom/series/2550912965923183893"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984374441885 links its own series feed at https://ichicomi.com/atom/series/2550912965923183893, so the platform places this chapter in series 2550912965923183893, and the og:title there names the work: 私の百合はお仕事です！ - 未幡 / 第77話 | 一迅プラス"
   - id: w00165
     title: "私の推しは悪役令嬢。"
     url: "https://ichicomi.com/episode/12207421984514053359"
     anchor: "web:https://ichicomi.com/atom/series/2550912965923183996"
     basis: "the chapter page at https://ichicomi.com/episode/12207421984514053359 links its own series feed at https://ichicomi.com/atom/series/2550912965923183996, so the platform places this chapter in series 2550912965923183996, and the og:title there names the work: 私の推しは悪役令嬢。 - 青乃下/いのり。/花ヶ田 / 第66話 | 一迅プラス"
-  - id: w00244
-    title: "陰キャギャルでもイキがりたい！"
-    url: "https://ichicomi.com/episode/12207421984374441860"
-    anchor: "web:https://ichicomi.com/atom/series/2550912965923183908"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984374441860 links its own series feed at https://ichicomi.com/atom/series/2550912965923183908, so the platform places this chapter in series 2550912965923183908, and the og:title there names the work: 陰キャギャルでもイキがりたい！ - かしわぎつきこ / 第33話 | 一迅プラス"
+  - id: w00167
+    title: "新刊100億冊ください"
+    url: "https://comic-days.com/episode/12207421983484134502"
+    anchor: "web:https://comic-days.com/atom/series/2550912965415291249"
+    basis: "the chapter page at https://comic-days.com/episode/12207421983484134502 links its own series feed at https://comic-days.com/atom/series/2550912965415291249, so the platform places this chapter in series 2550912965415291249, and the og:title there names the work: 新刊１００億冊ください - 破賀ミチル / ４０冊目：誕プレという名の迷宮 | モーニング・ツー"
+  - id: w00167
+    title: "新刊100億冊ください"
+    url: "https://comic-days.com/episode/12207421983484134502"
+    anchor: "web:https://comic-days.com/series/2550912965415291249/first_episode"
+    basis: "the chapter page at https://comic-days.com/episode/12207421983484134502 links its own series feed at https://comic-days.com/atom/series/2550912965415291249, so the platform places this chapter in series 2550912965415291249, and the og:title there names the work: 新刊１００億冊ください - 破賀ミチル / ４０冊目：誕プレという名の迷宮 | モーニング・ツー. https://comic-days.com/series/2550912965415291249/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00166
+    title: "小春と湊 わたしのパートナーは女の子"
+    url: "https://ichicomi.com/episode/12207421984514053348"
+    anchor: "web:https://ichicomi.com/atom/series/2550912965923184269"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053348 links its own series feed at https://ichicomi.com/atom/series/2550912965923184269, so the platform places this chapter in series 2550912965923184269, and the og:title there names the work: 小春と湊 わたしのパートナーは女の子 - ひあるろん＆達磨 / 第41話 | 一迅プラス"
+  - id: w00243
+    title: "彩純ちゃんはレズ風俗に興味があります！"
+    url: "https://ichicomi.com/episode/12207421984514053340"
+    anchor: "web:https://ichicomi.com/atom/series/2550912965923183967"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053340 links its own series feed at https://ichicomi.com/atom/series/2550912965923183967, so the platform places this chapter in series 2550912965923183967, and the og:title there names the work: 彩純ちゃんはレズ風俗に興味があります！ - 伊月クロ / 第36話 | 一迅プラス"
+  - id: w00245
+    title: "映しちゃダメな顔"
+    url: "https://ichicomi.com/episode/12207421984374441848"
+    anchor: "web:https://ichicomi.com/atom/series/2550912965919360561"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984374441848 links its own series feed at https://ichicomi.com/atom/series/2550912965919360561, so the platform places this chapter in series 2550912965919360561, and the og:title there names the work: 映しちゃダメな顔 - FLOWERCHILD / 第23話 | 一迅プラス"
+  - id: w00246
+    title: "キミが吠えるための歌を、"
+    url: "https://ichicomi.com/episode/12207421984514053336"
+    anchor: "web:https://ichicomi.com/atom/series/2550912965923184070"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053336 links its own series feed at https://ichicomi.com/atom/series/2550912965923184070, so the platform places this chapter in series 2550912965923184070, and the og:title there names the work: キミが吠えるための歌を、 - 樫風 / 第23話 | 一迅プラス"
+  - id: w00169
+    title: "無力聖女と無能王女～魔力ゼロで召喚された聖女の異世界救国記～"
+    url: "https://ichicomi.com/episode/12207421984514053331"
+    anchor: "web:https://ichicomi.com/atom/series/2550912965923184114"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053331 links its own series feed at https://ichicomi.com/atom/series/2550912965923184114, so the platform places this chapter in series 2550912965923184114, and the og:title there names the work: 無力聖女と無能王女～魔力ゼロで召喚された聖女の異世界救国記～ - 玉崎たま / 第22話 | 一迅プラス"
+  - id: w00066
+    title: "ひなちゃんが生きてるなら"
+    url: "https://ichicomi.com/episode/12207421984374441760"
+    anchor: "web:https://ichicomi.com/atom/series/2551460909862285568"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984374441760 links its own series feed at https://ichicomi.com/atom/series/2551460909862285568, so the platform places this chapter in series 2551460909862285568, and the og:title there names the work: ひなちゃんが生きてるなら - 紬めめ / 第10話 | 一迅プラス"
+  - id: w00068
+    title: "骨に願いを、星に呪いを"
+    url: "https://ichicomi.com/episode/12207421984514053315"
+    anchor: "web:https://ichicomi.com/atom/series/2551460909961393327"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053315 links its own series feed at https://ichicomi.com/atom/series/2551460909961393327, so the platform places this chapter in series 2551460909961393327, and the og:title there names the work: 骨に願いを、星に呪いを - いくたはな / 第10話 | 一迅プラス"
+  - id: w00070
+    title: "たゆたう恋の散り際に"
+    url: "https://ichicomi.com/episode/12207421984514053304"
+    anchor: "web:https://ichicomi.com/atom/series/2551460909671366556"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053304 links its own series feed at https://ichicomi.com/atom/series/2551460909671366556, so the platform places this chapter in series 2551460909671366556, and the og:title there names the work: たゆたう恋の散り際に - ゆあま / 第9話 | 一迅プラス"
+  - id: w00171
+    title: "残骸少女、きらきらな世界の底"
+    url: "https://ichicomi.com/episode/12207421984514053296"
+    anchor: "web:https://ichicomi.com/atom/series/12207421983455891616"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053296 links its own series feed at https://ichicomi.com/atom/series/12207421983455891616, so the platform places this chapter in series 12207421983455891616, and the og:title there names the work: 残骸少女、きらきらな世界の底 - うさみみき / 第6話 | 一迅プラス"
+  - id: w03252
+    title: "バリキャリJKモネ先輩"
+    url: "https://ichicomi.com/episode/12207421984514053285"
+    anchor: "web:https://ichicomi.com/atom/series/12207421984038648336"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053285 links its own series feed at https://ichicomi.com/atom/series/12207421984038648336, so the platform places this chapter in series 12207421984038648336, and the og:title there names the work: バリキャリJKモネ先輩 - 椋木ななつ / 第5話 | 一迅プラス"
+  - id: w03275
+    title: "聖なる姫のかくしごと"
+    url: "https://ichicomi.com/episode/12207421984514053281"
+    anchor: "web:https://ichicomi.com/atom/series/12207421984115848531"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053281 links its own series feed at https://ichicomi.com/atom/series/12207421984115848531, so the platform places this chapter in series 12207421984115848531, and the og:title there names the work: 聖なる姫のかくしごと - 葵季むつみ / 第4話 | 一迅プラス"
+  - id: w03440
+    title: "だって恋は月夜に灯るから"
+    url: "https://ichicomi.com/episode/12207421984514053275"
+    anchor: "web:https://ichicomi.com/atom/series/12207421984241417494"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053275 links its own series feed at https://ichicomi.com/atom/series/12207421984241417494, so the platform places this chapter in series 12207421984241417494, and the og:title there names the work: だって恋は月夜に灯るから - meji / 第3話 | 一迅プラス"
+  - id: w03276
+    title: "いじめてくれる君がすき"
+    url: "https://ichicomi.com/episode/12207421984374441699"
+    anchor: "web:https://ichicomi.com/atom/series/12207421984115848527"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984374441699 links its own series feed at https://ichicomi.com/atom/series/12207421984115848527, so the platform places this chapter in series 12207421984115848527, and the og:title there names the work: いじめてくれる君がすき - まにお / 第2話 | 一迅プラス"
+  - id: w03587
+    title: "ドール喫茶のメイドたち"
+    url: "https://ichicomi.com/episode/12207421984643181524"
+    anchor: "web:https://ichicomi.com/atom/series/12207421984548802140"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984643181524 links its own series feed at https://ichicomi.com/atom/series/12207421984548802140, so the platform places this chapter in series 12207421984548802140, and the og:title there names the work: ドール喫茶のメイドたち - こるせ / 第2話 | 一迅プラス"
+  - id: w00054
+    title: "サタノファニ"
+    url: "https://comic-days.com/episode/12207421983566481784"
+    anchor: "web:https://comic-days.com/atom/series/13932016480029395540"
+    basis: "the chapter page at https://comic-days.com/episode/12207421983566481784 links its own series feed at https://comic-days.com/atom/series/13932016480029395540, so the platform places this chapter in series 13932016480029395540, and the og:title there names the work: サタノファニ - 山田恵庸 / 第３４７話　「混乱」 | コミックDAYS"
+  - id: w00054
+    title: "サタノファニ"
+    url: "https://comic-days.com/episode/12207421983566481784"
+    anchor: "web:https://comic-days.com/series/13932016480029395540/first_episode"
+    basis: "the chapter page at https://comic-days.com/episode/12207421983566481784 links its own series feed at https://comic-days.com/atom/series/13932016480029395540, so the platform places this chapter in series 13932016480029395540, and the og:title there names the work: サタノファニ - 山田恵庸 / 第３４７話　「混乱」 | コミックDAYS. https://comic-days.com/series/13932016480029395540/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00051
+    title: "バカ女26時"
+    url: "https://tonarinoyj.jp/episode/12207421984638295895"
+    anchor: "web:https://tonarinoyj.jp/atom/series/14079602755420764820"
+    basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984638295895 links its own series feed at https://tonarinoyj.jp/atom/series/14079602755420764820, so the platform places this chapter in series 14079602755420764820, and the og:title there names the work: [第35話] バカ女26時 - 遠野めざ/彩乃浦助 | となりのヤングジャンプ"
+  - id: w00051
+    title: "バカ女26時"
+    url: "https://tonarinoyj.jp/episode/12207421984638295895"
+    anchor: "web:https://tonarinoyj.jp/series/14079602755420764820/first_episode"
+    basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984638295895 links its own series feed at https://tonarinoyj.jp/atom/series/14079602755420764820, so the platform places this chapter in series 14079602755420764820, and the og:title there names the work: [第35話] バカ女26時 - 遠野めざ/彩乃浦助 | となりのヤングジャンプ. https://tonarinoyj.jp/series/14079602755420764820/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w03537
+    title: "ヒモお姉さん、餌付け中。"
+    url: "https://kuragebunch.com/episode/12207421984571366792"
+    anchor: "web:https://kuragebunch.com/atom/series/12207421984481011289"
+    basis: "the chapter page at https://kuragebunch.com/episode/12207421984571366792 links its own series feed at https://kuragebunch.com/atom/series/12207421984481011289, so the platform places this chapter in series 12207421984481011289, and the og:title there names the work: ヒモお姉さん、餌付け中。 - 春露彗 / 第3話②　ケンカのあとは焼肉パーティー | くらげバンチ"
+  - id: w03537
+    title: "ヒモお姉さん、餌付け中。"
+    url: "https://kuragebunch.com/episode/12207421984571366792"
+    anchor: "web:https://kuragebunch.com/series/12207421984481011289/first_episode"
+    basis: "the chapter page at https://kuragebunch.com/episode/12207421984571366792 links its own series feed at https://kuragebunch.com/atom/series/12207421984481011289, so the platform places this chapter in series 12207421984481011289, and the og:title there names the work: ヒモお姉さん、餌付け中。 - 春露彗 / 第3話②　ケンカのあとは焼肉パーティー | くらげバンチ. https://kuragebunch.com/series/12207421984481011289/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00205
+    title: "小林さんちのメイドラゴン"
+    url: "https://comic-action.com/episode/12207421984566842068"
+    anchor: "web:https://comic-action.com/atom/series/13933686331613280406"
+    basis: "the chapter page at https://comic-action.com/episode/12207421984566842068 links its own series feed at https://comic-action.com/atom/series/13933686331613280406, so the platform places this chapter in series 13933686331613280406, and the og:title there names the work: 第197話 小林と月曜会議 / 小林さんちのメイドラゴン - クール教信者 | webアクション"
   - id: w00060
     title: "#ギャルとギャルの百合"
     url: "https://www.sunday-webry.com/episode/12207421984625808920"
@@ -54,16 +169,121 @@ joins:
     url: "https://www.sunday-webry.com/episode/12207421984625808920"
     anchor: "web:https://www.sunday-webry.com/series/2550912965813599150/first_episode"
     basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984625808920 links its own series feed at https://www.sunday-webry.com/atom/series/2550912965813599150, so the platform places this chapter in series 2550912965813599150, and the og:title there names the work: #32 #しましょう / #ギャルとギャルの百合 - イノウエ | サンデーうぇぶり. https://www.sunday-webry.com/series/2550912965813599150/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00128
+    title: "ボイタボイネ"
+    url: "https://magcomi.com/episode/12207421984531648104"
+    anchor: "web:https://magcomi.com/atom/series/2551460909687430106"
+    basis: "the chapter page at https://magcomi.com/episode/12207421984531648104 links its own series feed at https://magcomi.com/atom/series/2551460909687430106, so the platform places this chapter in series 2551460909687430106, and the og:title there names the work: ボイタボイネ - 夏草 / 第24話「感情迷路」 | マグコミ"
+  - id: w00130
+    title: "英雄少女と呪われの銀姫"
+    url: "https://tonarinoyj.jp/episode/12207421984570878736"
+    anchor: "web:https://tonarinoyj.jp/atom/series/2551460910044574466"
+    basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984570878736 links its own series feed at https://tonarinoyj.jp/atom/series/2551460910044574466, so the platform places this chapter in series 2551460910044574466, and the og:title there names the work: [第10話 後編] 英雄少女と呪われの銀姫 - アルト/絵本奈央 | となりのヤングジャンプ"
+  - id: w00130
+    title: "英雄少女と呪われの銀姫"
+    url: "https://tonarinoyj.jp/episode/12207421984570878736"
+    anchor: "web:https://tonarinoyj.jp/series/2551460910044574466/first_episode"
+    basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984570878736 links its own series feed at https://tonarinoyj.jp/atom/series/2551460910044574466, so the platform places this chapter in series 2551460910044574466, and the og:title there names the work: [第10話 後編] 英雄少女と呪われの銀姫 - アルト/絵本奈央 | となりのヤングジャンプ. https://tonarinoyj.jp/series/2551460910044574466/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00091
+    title: "笑顔のたえない職場です。"
+    url: "https://comic-days.com/episode/12207421983484134853"
+    anchor: "web:https://comic-days.com/atom/series/10834108156652406186"
+    basis: "the chapter page at https://comic-days.com/episode/12207421983484134853 links its own series feed at https://comic-days.com/atom/series/10834108156652406186, so the platform places this chapter in series 10834108156652406186, and the og:title there names the work: 笑顔のたえない職場です。 - くずしろ / 第１２７話　大人ってなに...！？ | コミックDAYS"
+  - id: w00091
+    title: "笑顔のたえない職場です。"
+    url: "https://comic-days.com/episode/12207421983484134853"
+    anchor: "web:https://comic-days.com/series/10834108156652406186/first_episode"
+    basis: "the chapter page at https://comic-days.com/episode/12207421983484134853 links its own series feed at https://comic-days.com/atom/series/10834108156652406186, so the platform places this chapter in series 10834108156652406186, and the og:title there names the work: 笑顔のたえない職場です。 - くずしろ / 第１２７話　大人ってなに...！？ | コミックDAYS. https://comic-days.com/series/10834108156652406186/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00095
+    title: "メイド&ロイドはお嬢様のお役に立ちたい!"
+    url: "https://www.sunday-webry.com/episode/12207421984637605824"
+    anchor: "web:https://www.sunday-webry.com/atom/series/12207421983529006653"
+    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984637605824 links its own series feed at https://www.sunday-webry.com/atom/series/12207421983529006653, so the platform places this chapter in series 12207421983529006653, and the og:title there names the work: Memory9 さなの開花予想 (2) / メイド＆ロイドはお嬢様のお役に立ちたい！ - みやしろ | サンデーうぇぶり"
+  - id: w00095
+    title: "メイド&ロイドはお嬢様のお役に立ちたい!"
+    url: "https://www.sunday-webry.com/episode/12207421984637605824"
+    anchor: "web:https://www.sunday-webry.com/series/12207421983529006653/first_episode"
+    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984637605824 links its own series feed at https://www.sunday-webry.com/atom/series/12207421983529006653, so the platform places this chapter in series 12207421983529006653, and the og:title there names the work: Memory9 さなの開花予想 (2) / メイド＆ロイドはお嬢様のお役に立ちたい！ - みやしろ | サンデーうぇぶり. https://www.sunday-webry.com/series/12207421983529006653/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00029
+    title: "春雷卓球"
+    url: "https://shonenjumpplus.com/episode/9253191258174208658"
+    anchor: "web:https://shonenjumpplus.com/atom/series/17107094912912919707"
+    basis: "the chapter page at https://shonenjumpplus.com/episode/9253191258174208658 links its own series feed at https://shonenjumpplus.com/atom/series/17107094912912919707, so the platform places this chapter in series 17107094912912919707, and the og:title there names the work: [第30打]春雷卓球 - 平方昌宏 | 少年ジャンプ＋"
+  - id: w00029
+    title: "春雷卓球"
+    url: "https://shonenjumpplus.com/episode/9253191258174208658"
+    anchor: "web:https://shonenjumpplus.com/series/17107094912912919707/first_episode"
+    basis: "the chapter page at https://shonenjumpplus.com/episode/9253191258174208658 links its own series feed at https://shonenjumpplus.com/atom/series/17107094912912919707, so the platform places this chapter in series 17107094912912919707, and the og:title there names the work: [第30打]春雷卓球 - 平方昌宏 | 少年ジャンプ＋. https://shonenjumpplus.com/series/17107094912912919707/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00102
+    title: "てくのぱにっくゆにばーす"
+    url: "https://www.sunday-webry.com/episode/12207421984639104910"
+    anchor: "web:https://www.sunday-webry.com/atom/series/2551460909679434702"
+    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984639104910 links its own series feed at https://www.sunday-webry.com/atom/series/2551460909679434702, so the platform places this chapter in series 2551460909679434702, and the og:title there names the work: ショートショート キメラ重機 / てくのぱにっくゆにばーす - 伏見ダイキ | サンデーうぇぶり"
+  - id: w00102
+    title: "てくのぱにっくゆにばーす"
+    url: "https://www.sunday-webry.com/episode/12207421984639104910"
+    anchor: "web:https://www.sunday-webry.com/series/2551460909679434702/first_episode"
+    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984639104910 links its own series feed at https://www.sunday-webry.com/atom/series/2551460909679434702, so the platform places this chapter in series 2551460909679434702, and the og:title there names the work: ショートショート キメラ重機 / てくのぱにっくゆにばーす - 伏見ダイキ | サンデーうぇぶり. https://www.sunday-webry.com/series/2551460909679434702/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00188
+    title: "恋より青く"
+    url: "https://comic-ogyaaa.com/episode/12207421984630179924"
+    anchor: "web:https://comic-ogyaaa.com/atom/series/4856001361171639719"
+    basis: "the chapter page at https://comic-ogyaaa.com/episode/12207421984630179924 links its own series feed at https://comic-ogyaaa.com/atom/series/4856001361171639719, so the platform places this chapter in series 4856001361171639719, and the og:title there names the work: 『恋より青く』第45話 - 深海 紺 | COMIC OGYAAA!!"
+  - id: w00188
+    title: "恋より青く"
+    url: "https://comic-ogyaaa.com/episode/12207421984630179924"
+    anchor: "web:https://comic-ogyaaa.com/series/4856001361171639719/first_episode"
+    basis: "the chapter page at https://comic-ogyaaa.com/episode/12207421984630179924 links its own series feed at https://comic-ogyaaa.com/atom/series/4856001361171639719, so the platform places this chapter in series 4856001361171639719, and the og:title there names the work: 『恋より青く』第45話 - 深海 紺 | COMIC OGYAAA!!. https://comic-ogyaaa.com/series/4856001361171639719/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00106
+    title: "悪役令嬢のお嫁さま"
+    url: "https://comic-seasons.com/episode/12207421984567301331"
+    anchor: "web:https://comic-seasons.com/atom/series/2550912965184685912"
+    basis: "the chapter page at https://comic-seasons.com/episode/12207421984567301331 links its own series feed at https://comic-seasons.com/atom/series/2550912965184685912, so the platform places this chapter in series 2550912965184685912, and the og:title there names the work: 悪役令嬢のお嫁さま - かわのあきこ / 第20話 後編 | Seasons"
+  - id: w00106
+    title: "悪役令嬢のお嫁さま"
+    url: "https://comic-seasons.com/episode/12207421984567301331"
+    anchor: "web:https://comic-seasons.com/series/2550912965184685912/first_episode"
+    basis: "the chapter page at https://comic-seasons.com/episode/12207421984567301331 links its own series feed at https://comic-seasons.com/atom/series/2550912965184685912, so the platform places this chapter in series 2550912965184685912, and the og:title there names the work: 悪役令嬢のお嫁さま - かわのあきこ / 第20話 後編 | Seasons. https://comic-seasons.com/series/2550912965184685912/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00155
+    title: "お嬢様、懺悔する。"
+    url: "https://comic-trail.com/episode/12207421984500243840"
+    anchor: "web:https://comic-trail.com/atom/series/2551460909751842548"
+    basis: "the chapter page at https://comic-trail.com/episode/12207421984500243840 links its own series feed at https://comic-trail.com/atom/series/2551460909751842548, so the platform places this chapter in series 2551460909751842548, and the og:title there names the work: 第15話〈１〉  / お嬢様、懺悔する。 - しる | コミックトレイル｜漫画とつながるフェス空間！"
+  - id: w00155
+    title: "お嬢様、懺悔する。"
+    url: "https://comic-trail.com/episode/12207421984500243840"
+    anchor: "web:https://comic-trail.com/series/2551460909751842548/first_episode"
+    basis: "the chapter page at https://comic-trail.com/episode/12207421984500243840 links its own series feed at https://comic-trail.com/atom/series/2551460909751842548, so the platform places this chapter in series 2551460909751842548, and the og:title there names the work: 第15話〈１〉  / お嬢様、懺悔する。 - しる | コミックトレイル｜漫画とつながるフェス空間！. https://comic-trail.com/series/2551460909751842548/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w03101
+    title: "きょうもバレずに過ごせた！"
+    url: "https://www.sunday-webry.com/episode/12207421984637702308"
+    anchor: "web:https://www.sunday-webry.com/atom/series/2551460910093832609"
+    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984637702308 links its own series feed at https://www.sunday-webry.com/atom/series/2551460910093832609, so the platform places this chapter in series 2551460910093832609, and the og:title there names the work: 20にちめ：休みボケ…!? / きょうもバレずに過ごせた！ - はづき | サンデーうぇぶり"
+  - id: w03101
+    title: "きょうもバレずに過ごせた！"
+    url: "https://www.sunday-webry.com/episode/12207421984637702308"
+    anchor: "web:https://www.sunday-webry.com/series/2551460910093832609/first_episode"
+    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984637702308 links its own series feed at https://www.sunday-webry.com/atom/series/2551460910093832609, so the platform places this chapter in series 2551460910093832609, and the og:title there names the work: 20にちめ：休みボケ…!? / きょうもバレずに過ごせた！ - はづき | サンデーうぇぶり. https://www.sunday-webry.com/series/2551460910093832609/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00043
+    title: "ガイド役の天使を殴り倒したら、死霊術師になりました ～激カワゴスロリ魔神様、サイコー!～"
+    url: "https://comic-earthstar.com/episode/12207421984575615805"
+    anchor: "web:https://comic-earthstar.com/atom/series/2550912965247410451"
+    basis: "the chapter page at https://comic-earthstar.com/episode/12207421984575615805 links its own series feed at https://comic-earthstar.com/atom/series/2550912965247410451, so the platform places this chapter in series 2550912965247410451, and the og:title there names the work: 第16話② / ガイド役の天使を殴り倒したら、死霊術師になりました　～激カワゴスロリ魔神様、サイコー！～ - 漫画：でかいるか/原作：エリーゼ/キャラクター原案：がわこ | コミック アース・スター"
+  - id: w00043
+    title: "ガイド役の天使を殴り倒したら、死霊術師になりました ～激カワゴスロリ魔神様、サイコー!～"
+    url: "https://comic-earthstar.com/episode/12207421984575615805"
+    anchor: "web:https://comic-earthstar.com/series/2550912965247410451/first_episode"
+    basis: "the chapter page at https://comic-earthstar.com/episode/12207421984575615805 links its own series feed at https://comic-earthstar.com/atom/series/2550912965247410451, so the platform places this chapter in series 2550912965247410451, and the og:title there names the work: 第16話② / ガイド役の天使を殴り倒したら、死霊術師になりました　～激カワゴスロリ魔神様、サイコー！～ - 漫画：でかいるか/原作：エリーゼ/キャラクター原案：がわこ | コミック アース・スター. https://comic-earthstar.com/series/2550912965247410451/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w00244
+    title: "陰キャギャルでもイキがりたい！"
+    url: "https://ichicomi.com/episode/12207421984374441860"
+    anchor: "web:https://ichicomi.com/atom/series/2550912965923183908"
+    basis: "the chapter page at https://ichicomi.com/episode/12207421984374441860 links its own series feed at https://ichicomi.com/atom/series/2550912965923183908, so the platform places this chapter in series 2550912965923183908, and the og:title there names the work: 陰キャギャルでもイキがりたい！ - かしわぎつきこ / 第33話 | 一迅プラス"
   - id: w00168
     title: "現実世界でも幸せにしてくださいね？"
     url: "https://ichicomi.com/episode/12207421984222532954"
     anchor: "web:https://ichicomi.com/atom/series/2550912965923183598"
     basis: "the chapter page at https://ichicomi.com/episode/12207421984222532954 links its own series feed at https://ichicomi.com/atom/series/2550912965923183598, so the platform places this chapter in series 2550912965923183598, and the og:title there names the work: 現実世界でも幸せにしてくださいね？ - しぼりかすこ / 第22話 | 一迅プラス"
-  - id: w00169
-    title: "無力聖女と無能王女～魔力ゼロで召喚された聖女の異世界救国記～"
-    url: "https://ichicomi.com/episode/12207421984514053331"
-    anchor: "web:https://ichicomi.com/atom/series/2550912965923184114"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053331 links its own series feed at https://ichicomi.com/atom/series/2550912965923184114, so the platform places this chapter in series 2550912965923184114, and the og:title there names the work: 無力聖女と無能王女～魔力ゼロで召喚された聖女の異世界救国記～ - 玉崎たま / 第22話 | 一迅プラス"
   - id: w00131
     title: "なとりとしずは"
     url: "https://www.sunday-webry.com/episode/12207421984624483831"
@@ -124,26 +344,6 @@ joins:
     url: "https://www.sunday-webry.com/episode/12207421984610793084"
     anchor: "web:https://www.sunday-webry.com/series/2550912964699074885/first_episode"
     basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984610793084 links its own series feed at https://www.sunday-webry.com/atom/series/2550912964699074885, so the platform places this chapter in series 2550912964699074885, and the og:title there names the work: 第38話 / 上杉くんは女の子をやめたい - やぶうち優 | サンデーうぇぶり. https://www.sunday-webry.com/series/2550912964699074885/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00029
-    title: "春雷卓球"
-    url: "https://shonenjumpplus.com/episode/9253191258174207773"
-    anchor: "web:https://shonenjumpplus.com/atom/series/17107094912912919707"
-    basis: "the chapter page at https://shonenjumpplus.com/episode/9253191258174207773 links its own series feed at https://shonenjumpplus.com/atom/series/17107094912912919707, so the platform places this chapter in series 17107094912912919707, and the og:title there names the work: [おまけ21]春雷卓球 - 平方昌宏 | 少年ジャンプ＋"
-  - id: w00029
-    title: "春雷卓球"
-    url: "https://shonenjumpplus.com/episode/9253191258174207773"
-    anchor: "web:https://shonenjumpplus.com/series/17107094912912919707/first_episode"
-    basis: "the chapter page at https://shonenjumpplus.com/episode/9253191258174207773 links its own series feed at https://shonenjumpplus.com/atom/series/17107094912912919707, so the platform places this chapter in series 17107094912912919707, and the og:title there names the work: [おまけ21]春雷卓球 - 平方昌宏 | 少年ジャンプ＋. https://shonenjumpplus.com/series/17107094912912919707/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00102
-    title: "てくのぱにっくゆにばーす"
-    url: "https://www.sunday-webry.com/episode/12207421984606195096"
-    anchor: "web:https://www.sunday-webry.com/atom/series/2551460909679434702"
-    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984606195096 links its own series feed at https://www.sunday-webry.com/atom/series/2551460909679434702, so the platform places this chapter in series 2551460909679434702, and the og:title there names the work: 第１８話 魔法少女も楽じゃない / てくのぱにっくゆにばーす - 伏見ダイキ | サンデーうぇぶり"
-  - id: w00102
-    title: "てくのぱにっくゆにばーす"
-    url: "https://www.sunday-webry.com/episode/12207421984606195096"
-    anchor: "web:https://www.sunday-webry.com/series/2551460909679434702/first_episode"
-    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984606195096 links its own series feed at https://www.sunday-webry.com/atom/series/2551460909679434702, so the platform places this chapter in series 2551460909679434702, and the og:title there names the work: 第１８話 魔法少女も楽じゃない / てくのぱにっくゆにばーす - 伏見ダイキ | サンデーうぇぶり. https://www.sunday-webry.com/series/2551460909679434702/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
   - id: w00170
     title: "腹割るウチらの秘密ごと!"
     url: "https://mangatime-square.com/episode/12207421983715352435"
@@ -159,16 +359,6 @@ joins:
     url: "https://magcomi.com/episode/12207421984603042365"
     anchor: "web:https://magcomi.com/atom/series/12207421984602995052"
     basis: "the chapter page at https://magcomi.com/episode/12207421984603042365 links its own series feed at https://magcomi.com/atom/series/12207421984602995052, so the platform places this chapter in series 12207421984602995052, and the og:title there names the work: 【今日の10ページ】わるい子ぐるぐる - たけの野々 / 今日の10ページ「わるい子ぐるぐる」たけの野々 | マグコミ"
-  - id: w00167
-    title: "新刊100億冊ください"
-    url: "https://comic-days.com/episode/12207421983484134502"
-    anchor: "web:https://comic-days.com/atom/series/2550912965415291249"
-    basis: "the chapter page at https://comic-days.com/episode/12207421983484134502 links its own series feed at https://comic-days.com/atom/series/2550912965415291249, so the platform places this chapter in series 2550912965415291249, and the og:title there names the work: 新刊１００億冊ください - 破賀ミチル / ４０冊目：誕プレという名の迷宮 | モーニング・ツー"
-  - id: w00167
-    title: "新刊100億冊ください"
-    url: "https://comic-days.com/episode/12207421983484134502"
-    anchor: "web:https://comic-days.com/series/2550912965415291249/first_episode"
-    basis: "the chapter page at https://comic-days.com/episode/12207421983484134502 links its own series feed at https://comic-days.com/atom/series/2550912965415291249, so the platform places this chapter in series 2550912965415291249, and the og:title there names the work: 新刊１００億冊ください - 破賀ミチル / ４０冊目：誕プレという名の迷宮 | モーニング・ツー. https://comic-days.com/series/2550912965415291249/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
   - id: w03525
     title: "是騒騒"
     url: "https://comic-days.com/episode/12207421984407366693"
@@ -179,41 +369,6 @@ joins:
     url: "https://comic-days.com/episode/12207421984407366693"
     anchor: "web:https://comic-days.com/series/12207421984407366164/first_episode"
     basis: "the chapter page at https://comic-days.com/episode/12207421984407366693 links its own series feed at https://comic-days.com/atom/series/12207421984407366164, so the platform places this chapter in series 12207421984407366164, and the og:title there names the work: 是騒騒 - 羅川真里茂 / 第２話③ | 月マガ基地. https://comic-days.com/series/12207421984407366164/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w03537
-    title: "ヒモお姉さん、餌付け中。"
-    url: "https://kuragebunch.com/episode/12207421984508916053"
-    anchor: "web:https://kuragebunch.com/atom/series/12207421984481011289"
-    basis: "the chapter page at https://kuragebunch.com/episode/12207421984508916053 links its own series feed at https://kuragebunch.com/atom/series/12207421984481011289, so the platform places this chapter in series 12207421984481011289, and the og:title there names the work: ヒモお姉さん、餌付け中。 - 春露彗 / 第3話①　ケンカのあとは焼肉パーティー | くらげバンチ"
-  - id: w03537
-    title: "ヒモお姉さん、餌付け中。"
-    url: "https://kuragebunch.com/episode/12207421984508916053"
-    anchor: "web:https://kuragebunch.com/series/12207421984481011289/first_episode"
-    basis: "the chapter page at https://kuragebunch.com/episode/12207421984508916053 links its own series feed at https://kuragebunch.com/atom/series/12207421984481011289, so the platform places this chapter in series 12207421984481011289, and the og:title there names the work: ヒモお姉さん、餌付け中。 - 春露彗 / 第3話①　ケンカのあとは焼肉パーティー | くらげバンチ. https://kuragebunch.com/series/12207421984481011289/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00205
-    title: "小林さんちのメイドラゴン"
-    url: "https://comic-action.com/episode/12207421984440039145"
-    anchor: "web:https://comic-action.com/atom/series/13933686331613280406"
-    basis: "the chapter page at https://comic-action.com/episode/12207421984440039145 links its own series feed at https://comic-action.com/atom/series/13933686331613280406, so the platform places this chapter in series 13933686331613280406, and the og:title there names the work: 第196話 山野と謝罪 / 小林さんちのメイドラゴン - クール教信者 | webアクション"
-  - id: w00164
-    title: "私の百合はお仕事です!"
-    url: "https://comic-days.com/episode/12207421984421587362"
-    anchor: "web:https://comic-days.com/atom/series/3269754496319980855"
-    basis: "the chapter page at https://comic-days.com/episode/12207421984421587362 links its own series feed at https://comic-days.com/atom/series/3269754496319980855, so the platform places this chapter in series 3269754496319980855, and the og:title there names the work: 私の百合はお仕事です！ - 未幡 / シフト.77 目指せ、完璧な姉妹(3) | コミックDAYS"
-  - id: w00164
-    title: "私の百合はお仕事です!"
-    url: "https://comic-days.com/episode/12207421984421587362"
-    anchor: "web:https://comic-days.com/series/3269754496319980855/first_episode"
-    basis: "the chapter page at https://comic-days.com/episode/12207421984421587362 links its own series feed at https://comic-days.com/atom/series/3269754496319980855, so the platform places this chapter in series 3269754496319980855, and the og:title there names the work: 私の百合はお仕事です！ - 未幡 / シフト.77 目指せ、完璧な姉妹(3) | コミックDAYS. https://comic-days.com/series/3269754496319980855/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00130
-    title: "英雄少女と呪われの銀姫"
-    url: "https://tonarinoyj.jp/episode/12207421984570878731"
-    anchor: "web:https://tonarinoyj.jp/atom/series/2551460910044574466"
-    basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984570878731 links its own series feed at https://tonarinoyj.jp/atom/series/2551460910044574466, so the platform places this chapter in series 2551460910044574466, and the og:title there names the work: [第10話 前編] 英雄少女と呪われの銀姫 - アルト/絵本奈央 | となりのヤングジャンプ"
-  - id: w00130
-    title: "英雄少女と呪われの銀姫"
-    url: "https://tonarinoyj.jp/episode/12207421984570878731"
-    anchor: "web:https://tonarinoyj.jp/series/2551460910044574466/first_episode"
-    basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984570878731 links its own series feed at https://tonarinoyj.jp/atom/series/2551460910044574466, so the platform places this chapter in series 2551460910044574466, and the og:title there names the work: [第10話 前編] 英雄少女と呪われの銀姫 - アルト/絵本奈央 | となりのヤングジャンプ. https://tonarinoyj.jp/series/2551460910044574466/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
   - id: w00247
     title: "マユノウタ"
     url: "https://ichicomi.com/episode/12207421984514053323"
@@ -244,51 +399,6 @@ joins:
     url: "https://ichicomi.com/episode/12207421984514053319"
     anchor: "web:https://ichicomi.com/atom/series/2551460909791966658"
     basis: "the chapter page at https://ichicomi.com/episode/12207421984514053319 links its own series feed at https://ichicomi.com/atom/series/2551460909791966658, so the platform places this chapter in series 2551460909791966658, and the og:title there names the work: 君のせいなんだから、責任とってよね。 - 当麻 / 第11話 | 一迅プラス"
-  - id: w00095
-    title: "メイド&ロイドはお嬢様のお役に立ちたい!"
-    url: "https://www.sunday-webry.com/episode/12207421984575090230"
-    anchor: "web:https://www.sunday-webry.com/atom/series/12207421983529006653"
-    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984575090230 links its own series feed at https://www.sunday-webry.com/atom/series/12207421983529006653, so the platform places this chapter in series 12207421983529006653, and the og:title there names the work: Memory9 さなの開花予想 (1) / メイド＆ロイドはお嬢様のお役に立ちたい！ - みやしろ | サンデーうぇぶり"
-  - id: w00095
-    title: "メイド&ロイドはお嬢様のお役に立ちたい!"
-    url: "https://www.sunday-webry.com/episode/12207421984575090230"
-    anchor: "web:https://www.sunday-webry.com/series/12207421983529006653/first_episode"
-    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984575090230 links its own series feed at https://www.sunday-webry.com/atom/series/12207421983529006653, so the platform places this chapter in series 12207421983529006653, and the og:title there names the work: Memory9 さなの開花予想 (1) / メイド＆ロイドはお嬢様のお役に立ちたい！ - みやしろ | サンデーうぇぶり. https://www.sunday-webry.com/series/12207421983529006653/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00066
-    title: "ひなちゃんが生きてるなら"
-    url: "https://ichicomi.com/episode/12207421984374441760"
-    anchor: "web:https://ichicomi.com/atom/series/2551460909862285568"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984374441760 links its own series feed at https://ichicomi.com/atom/series/2551460909862285568, so the platform places this chapter in series 2551460909862285568, and the og:title there names the work: ひなちゃんが生きてるなら - 紬めめ / 第10話 | 一迅プラス"
-  - id: w00106
-    title: "悪役令嬢のお嫁さま"
-    url: "https://comic-seasons.com/episode/12207421984567301327"
-    anchor: "web:https://comic-seasons.com/atom/series/2550912965184685912"
-    basis: "the chapter page at https://comic-seasons.com/episode/12207421984567301327 links its own series feed at https://comic-seasons.com/atom/series/2550912965184685912, so the platform places this chapter in series 2550912965184685912, and the og:title there names the work: 悪役令嬢のお嫁さま - かわのあきこ / 第20話 前編 | Seasons"
-  - id: w00106
-    title: "悪役令嬢のお嫁さま"
-    url: "https://comic-seasons.com/episode/12207421984567301327"
-    anchor: "web:https://comic-seasons.com/series/2550912965184685912/first_episode"
-    basis: "the chapter page at https://comic-seasons.com/episode/12207421984567301327 links its own series feed at https://comic-seasons.com/atom/series/2550912965184685912, so the platform places this chapter in series 2550912965184685912, and the og:title there names the work: 悪役令嬢のお嫁さま - かわのあきこ / 第20話 前編 | Seasons. https://comic-seasons.com/series/2550912965184685912/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00155
-    title: "お嬢様、懺悔する。"
-    url: "https://comic-trail.com/episode/12207421984313523428"
-    anchor: "web:https://comic-trail.com/atom/series/2551460909751842548"
-    basis: "the chapter page at https://comic-trail.com/episode/12207421984313523428 links its own series feed at https://comic-trail.com/atom/series/2551460909751842548, so the platform places this chapter in series 2551460909751842548, and the og:title there names the work: 第14話〈２〉  / お嬢様、懺悔する。 - しる | コミックトレイル｜漫画とつながるフェス空間！"
-  - id: w00155
-    title: "お嬢様、懺悔する。"
-    url: "https://comic-trail.com/episode/12207421984313523428"
-    anchor: "web:https://comic-trail.com/series/2551460909751842548/first_episode"
-    basis: "the chapter page at https://comic-trail.com/episode/12207421984313523428 links its own series feed at https://comic-trail.com/atom/series/2551460909751842548, so the platform places this chapter in series 2551460909751842548, and the og:title there names the work: 第14話〈２〉  / お嬢様、懺悔する。 - しる | コミックトレイル｜漫画とつながるフェス空間！. https://comic-trail.com/series/2551460909751842548/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w03101
-    title: "きょうもバレずに過ごせた！"
-    url: "https://www.sunday-webry.com/episode/12207421984576439549"
-    anchor: "web:https://www.sunday-webry.com/atom/series/2551460910093832609"
-    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984576439549 links its own series feed at https://www.sunday-webry.com/atom/series/2551460910093832609, so the platform places this chapter in series 2551460910093832609, and the og:title there names the work: おまけ / きょうもバレずに過ごせた！ - はづき | サンデーうぇぶり"
-  - id: w03101
-    title: "きょうもバレずに過ごせた！"
-    url: "https://www.sunday-webry.com/episode/12207421984576439549"
-    anchor: "web:https://www.sunday-webry.com/series/2551460910093832609/first_episode"
-    basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984576439549 links its own series feed at https://www.sunday-webry.com/atom/series/2551460910093832609, so the platform places this chapter in series 2551460910093832609, and the og:title there names the work: おまけ / きょうもバレずに過ごせた！ - はづき | サンデーうぇぶり. https://www.sunday-webry.com/series/2551460910093832609/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
   - id: w00108
     title: "壊していいよ、すいかちゃん"
     url: "https://comic-ogyaaa.com/episode/12207421984571693526"
@@ -334,16 +444,6 @@ joins:
     url: "https://shonenjumpplus.com/episode/9253191257982514778"
     anchor: "web:https://shonenjumpplus.com/series/9253191257982298110/first_episode"
     basis: "the chapter page at https://shonenjumpplus.com/episode/9253191257982514778 links its own series feed at https://shonenjumpplus.com/atom/series/9253191257982298110, so the platform places this chapter in series 9253191257982298110, and the og:title there names the work: 不倫男殺す同盟 - はまち乃藍 | 少年ジャンプ＋. https://shonenjumpplus.com/series/9253191257982298110/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00043
-    title: "ガイド役の天使を殴り倒したら、死霊術師になりました ～激カワゴスロリ魔神様、サイコー!～"
-    url: "https://comic-earthstar.com/episode/12207421984383092176"
-    anchor: "web:https://comic-earthstar.com/atom/series/2550912965247410451"
-    basis: "the chapter page at https://comic-earthstar.com/episode/12207421984383092176 links its own series feed at https://comic-earthstar.com/atom/series/2550912965247410451, so the platform places this chapter in series 2550912965247410451, and the og:title there names the work: 第16話① / ガイド役の天使を殴り倒したら、死霊術師になりました　～激カワゴスロリ魔神様、サイコー！～ - 漫画：でかいるか/原作：エリーゼ/キャラクター原案：がわこ | コミック アース・スター"
-  - id: w00043
-    title: "ガイド役の天使を殴り倒したら、死霊術師になりました ～激カワゴスロリ魔神様、サイコー!～"
-    url: "https://comic-earthstar.com/episode/12207421984383092176"
-    anchor: "web:https://comic-earthstar.com/series/2550912965247410451/first_episode"
-    basis: "the chapter page at https://comic-earthstar.com/episode/12207421984383092176 links its own series feed at https://comic-earthstar.com/atom/series/2550912965247410451, so the platform places this chapter in series 2550912965247410451, and the og:title there names the work: 第16話① / ガイド役の天使を殴り倒したら、死霊術師になりました　～激カワゴスロリ魔神様、サイコー！～ - 漫画：でかいるか/原作：エリーゼ/キャラクター原案：がわこ | コミック アース・スター. https://comic-earthstar.com/series/2550912965247410451/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
   - id: w00115
     title: "シャドウ・アサシンズ・ワールド ～影は薄いけど、最強忍者やってます～"
     url: "https://comic-days.com/episode/12207421984565861008"
@@ -364,16 +464,6 @@ joins:
     url: "https://tonarinoyj.jp/episode/12207421984544056504"
     anchor: "web:https://tonarinoyj.jp/series/12207421984544055922/first_episode"
     basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984544056504 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984544055922, so the platform places this chapter in series 12207421984544055922, and the og:title there names the work: [テーマ読切：おねえさん] 春はめぐる - 篠崎もちめ | となりのヤングジャンプ. https://tonarinoyj.jp/series/12207421984544055922/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00051
-    title: "バカ女26時"
-    url: "https://tonarinoyj.jp/episode/12207421984516805784"
-    anchor: "web:https://tonarinoyj.jp/atom/series/14079602755420764820"
-    basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984516805784 links its own series feed at https://tonarinoyj.jp/atom/series/14079602755420764820, so the platform places this chapter in series 14079602755420764820, and the og:title there names the work: [第34話] バカ女26時 - 遠野めざ/彩乃浦助 | となりのヤングジャンプ"
-  - id: w00051
-    title: "バカ女26時"
-    url: "https://tonarinoyj.jp/episode/12207421984516805784"
-    anchor: "web:https://tonarinoyj.jp/series/14079602755420764820/first_episode"
-    basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984516805784 links its own series feed at https://tonarinoyj.jp/atom/series/14079602755420764820, so the platform places this chapter in series 14079602755420764820, and the og:title there names the work: [第34話] バカ女26時 - 遠野めざ/彩乃浦助 | となりのヤングジャンプ. https://tonarinoyj.jp/series/14079602755420764820/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
   - id: w03571
     title: "高嶺の花たれ 秘河白蓮"
     url: "https://tonarinoyj.jp/episode/12207421984454510603"
@@ -419,16 +509,6 @@ joins:
     url: "https://kuragebunch.com/episode/12207421984447442950"
     anchor: "web:https://kuragebunch.com/series/12207421983893646743/first_episode"
     basis: "the chapter page at https://kuragebunch.com/episode/12207421984447442950 links its own series feed at https://kuragebunch.com/atom/series/12207421983893646743, so the platform places this chapter in series 12207421983893646743, and the og:title there names the work: ファーストペンギン・レクイエム - タダノなつ / 間話② ヤバガキとチビガキ | くらげバンチ. https://kuragebunch.com/series/12207421983893646743/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00091
-    title: "笑顔のたえない職場です。"
-    url: "https://comic-days.com/episode/12207421983484134850"
-    anchor: "web:https://comic-days.com/atom/series/10834108156652406186"
-    basis: "the chapter page at https://comic-days.com/episode/12207421983484134850 links its own series feed at https://comic-days.com/atom/series/10834108156652406186, so the platform places this chapter in series 10834108156652406186, and the og:title there names the work: 笑顔のたえない職場です。 - くずしろ / 第１２６話　なんかお祭りみたい... | コミックDAYS"
-  - id: w00091
-    title: "笑顔のたえない職場です。"
-    url: "https://comic-days.com/episode/12207421983484134850"
-    anchor: "web:https://comic-days.com/series/10834108156652406186/first_episode"
-    basis: "the chapter page at https://comic-days.com/episode/12207421983484134850 links its own series feed at https://comic-days.com/atom/series/10834108156652406186, so the platform places this chapter in series 10834108156652406186, and the og:title there names the work: 笑顔のたえない職場です。 - くずしろ / 第１２６話　なんかお祭りみたい... | コミックDAYS. https://comic-days.com/series/10834108156652406186/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
   - id: w00158
     title: "あの子とふたりで。"
     url: "https://comic-ogyaaa.com/episode/12207421984535542087"
@@ -499,86 +579,26 @@ joins:
     url: "https://www.sunday-webry.com/episode/12207421984535360459"
     anchor: "web:https://www.sunday-webry.com/series/12207421984535356818/first_episode"
     basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984535360459 links its own series feed at https://www.sunday-webry.com/atom/series/12207421984535356818, so the platform places this chapter in series 12207421984535356818, and the og:title there names the work: 青春には遅すぎる / 青春には遅すぎる - とや | サンデーうぇぶり. https://www.sunday-webry.com/series/12207421984535356818/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00174
-    title: "ゆるゆり"
-    url: "https://ichicomi.com/episode/12207421984514053377"
-    anchor: "web:https://ichicomi.com/atom/series/2550912965923183706"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053377 links its own series feed at https://ichicomi.com/atom/series/2550912965923183706, so the platform places this chapter in series 2550912965923183706, and the og:title there names the work: ゆるゆり - なもり / 第240話 | 一迅プラス"
-  - id: w00150
-    title: "大室家"
-    url: "https://ichicomi.com/episode/12207421984514053373"
-    anchor: "web:https://ichicomi.com/atom/series/2550912965923183988"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053373 links its own series feed at https://ichicomi.com/atom/series/2550912965923183988, so the platform places this chapter in series 2550912965923183988, and the og:title there names the work: 大室家 - なもり / 第140話 | 一迅プラス"
-  - id: w00166
-    title: "小春と湊 わたしのパートナーは女の子"
-    url: "https://ichicomi.com/episode/12207421984514053348"
-    anchor: "web:https://ichicomi.com/atom/series/2550912965923184269"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053348 links its own series feed at https://ichicomi.com/atom/series/2550912965923184269, so the platform places this chapter in series 2550912965923184269, and the og:title there names the work: 小春と湊 わたしのパートナーは女の子 - ひあるろん＆達磨 / 第41話 | 一迅プラス"
-  - id: w00243
-    title: "彩純ちゃんはレズ風俗に興味があります！"
-    url: "https://ichicomi.com/episode/12207421984514053340"
-    anchor: "web:https://ichicomi.com/atom/series/2550912965923183967"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053340 links its own series feed at https://ichicomi.com/atom/series/2550912965923183967, so the platform places this chapter in series 2550912965923183967, and the og:title there names the work: 彩純ちゃんはレズ風俗に興味があります！ - 伊月クロ / 第36話 | 一迅プラス"
-  - id: w00246
-    title: "キミが吠えるための歌を、"
-    url: "https://ichicomi.com/episode/12207421984514053336"
-    anchor: "web:https://ichicomi.com/atom/series/2550912965923184070"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053336 links its own series feed at https://ichicomi.com/atom/series/2550912965923184070, so the platform places this chapter in series 2550912965923184070, and the og:title there names the work: キミが吠えるための歌を、 - 樫風 / 第23話 | 一迅プラス"
   - id: w00156
     title: "超深宇宙より愛をこめて"
     url: "https://ichicomi.com/episode/12207421984374441816"
     anchor: "web:https://ichicomi.com/atom/series/2550912965923183753"
     basis: "the chapter page at https://ichicomi.com/episode/12207421984374441816 links its own series feed at https://ichicomi.com/atom/series/2550912965923183753, so the platform places this chapter in series 2550912965923183753, and the og:title there names the work: 超深宇宙より愛をこめて - アシダカヲズ / 第16話 | 一迅プラス"
-  - id: w00068
-    title: "骨に願いを、星に呪いを"
-    url: "https://ichicomi.com/episode/12207421984514053315"
-    anchor: "web:https://ichicomi.com/atom/series/2551460909961393327"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053315 links its own series feed at https://ichicomi.com/atom/series/2551460909961393327, so the platform places this chapter in series 2551460909961393327, and the og:title there names the work: 骨に願いを、星に呪いを - いくたはな / 第10話 | 一迅プラス"
   - id: w00223
     title: "私だって青春したいですよ、本当は。"
     url: "https://ichicomi.com/episode/12207421984514053308"
     anchor: "web:https://ichicomi.com/atom/series/2550912966077785019"
     basis: "the chapter page at https://ichicomi.com/episode/12207421984514053308 links its own series feed at https://ichicomi.com/atom/series/2550912966077785019, so the platform places this chapter in series 2550912966077785019, and the og:title there names the work: 私だって青春したいですよ、本当は。 - 尾野凛 / 第9話 | 一迅プラス"
-  - id: w00070
-    title: "たゆたう恋の散り際に"
-    url: "https://ichicomi.com/episode/12207421984514053304"
-    anchor: "web:https://ichicomi.com/atom/series/2551460909671366556"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053304 links its own series feed at https://ichicomi.com/atom/series/2551460909671366556, so the platform places this chapter in series 2551460909671366556, and the og:title there names the work: たゆたう恋の散り際に - ゆあま / 第9話 | 一迅プラス"
   - id: w00161
     title: "晴れた日のドレスコード"
     url: "https://ichicomi.com/episode/12207421984514053300"
     anchor: "web:https://ichicomi.com/atom/series/2551460909761988777"
     basis: "the chapter page at https://ichicomi.com/episode/12207421984514053300 links its own series feed at https://ichicomi.com/atom/series/2551460909761988777, so the platform places this chapter in series 2551460909761988777, and the og:title there names the work: 晴れた日のドレスコード - あげはる / 第8話 | 一迅プラス"
-  - id: w00171
-    title: "残骸少女、きらきらな世界の底"
-    url: "https://ichicomi.com/episode/12207421984514053296"
-    anchor: "web:https://ichicomi.com/atom/series/12207421983455891616"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053296 links its own series feed at https://ichicomi.com/atom/series/12207421983455891616, so the platform places this chapter in series 12207421983455891616, and the og:title there names the work: 残骸少女、きらきらな世界の底 - うさみみき / 第6話 | 一迅プラス"
   - id: w03263
     title: "神は私を撮りたいって言ってます！"
     url: "https://ichicomi.com/episode/12207421984514053289"
     anchor: "web:https://ichicomi.com/atom/series/12207421984038648337"
     basis: "the chapter page at https://ichicomi.com/episode/12207421984514053289 links its own series feed at https://ichicomi.com/atom/series/12207421984038648337, so the platform places this chapter in series 12207421984038648337, and the og:title there names the work: 神は私を撮りたいって言ってます！ - 散葉ちんみ / 第5話 | 一迅プラス"
-  - id: w03252
-    title: "バリキャリJKモネ先輩"
-    url: "https://ichicomi.com/episode/12207421984514053285"
-    anchor: "web:https://ichicomi.com/atom/series/12207421984038648336"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053285 links its own series feed at https://ichicomi.com/atom/series/12207421984038648336, so the platform places this chapter in series 12207421984038648336, and the og:title there names the work: バリキャリJKモネ先輩 - 椋木ななつ / 第5話 | 一迅プラス"
-  - id: w03275
-    title: "聖なる姫のかくしごと"
-    url: "https://ichicomi.com/episode/12207421984514053281"
-    anchor: "web:https://ichicomi.com/atom/series/12207421984115848531"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053281 links its own series feed at https://ichicomi.com/atom/series/12207421984115848531, so the platform places this chapter in series 12207421984115848531, and the og:title there names the work: 聖なる姫のかくしごと - 葵季むつみ / 第4話 | 一迅プラス"
-  - id: w03440
-    title: "だって恋は月夜に灯るから"
-    url: "https://ichicomi.com/episode/12207421984514053275"
-    anchor: "web:https://ichicomi.com/atom/series/12207421984241417494"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984514053275 links its own series feed at https://ichicomi.com/atom/series/12207421984241417494, so the platform places this chapter in series 12207421984241417494, and the og:title there names the work: だって恋は月夜に灯るから - meji / 第3話 | 一迅プラス"
-  - id: w00128
-    title: "ボイタボイネ"
-    url: "https://magcomi.com/episode/12207421984374937414"
-    anchor: "web:https://magcomi.com/atom/series/2551460909687430106"
-    basis: "the chapter page at https://magcomi.com/episode/12207421984374937414 links its own series feed at https://magcomi.com/atom/series/2551460909687430106, so the platform places this chapter in series 2551460909687430106, and the og:title there names the work: ボイタボイネ - 夏草 / 第23話「シュガー＆ソルト withバニラ」 | マグコミ"
   - id: w00157
     title: "明日ちゃんのセーラー服"
     url: "https://tonarinoyj.jp/episode/12207421984486492593"
@@ -589,16 +609,6 @@ joins:
     url: "https://tonarinoyj.jp/episode/12207421984486492593"
     anchor: "web:https://tonarinoyj.jp/series/13932016480028984534/first_episode"
     basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984486492593 links its own series feed at https://tonarinoyj.jp/atom/series/13932016480028984534, so the platform places this chapter in series 13932016480028984534, and the og:title there names the work: [第93話] 明日（あけび）ちゃんのセーラー服 - 博（ひろ） | となりのヤングジャンプ. https://tonarinoyj.jp/series/13932016480028984534/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00188
-    title: "恋より青く"
-    url: "https://comic-ogyaaa.com/episode/12207421984504089428"
-    anchor: "web:https://comic-ogyaaa.com/atom/series/4856001361171639719"
-    basis: "the chapter page at https://comic-ogyaaa.com/episode/12207421984504089428 links its own series feed at https://comic-ogyaaa.com/atom/series/4856001361171639719, so the platform places this chapter in series 4856001361171639719, and the og:title there names the work: 『恋より青く』第44話 - 深海 紺 | COMIC OGYAAA!!"
-  - id: w00188
-    title: "恋より青く"
-    url: "https://comic-ogyaaa.com/episode/12207421984504089428"
-    anchor: "web:https://comic-ogyaaa.com/series/4856001361171639719/first_episode"
-    basis: "the chapter page at https://comic-ogyaaa.com/episode/12207421984504089428 links its own series feed at https://comic-ogyaaa.com/atom/series/4856001361171639719, so the platform places this chapter in series 4856001361171639719, and the og:title there names the work: 『恋より青く』第44話 - 深海 紺 | COMIC OGYAAA!!. https://comic-ogyaaa.com/series/4856001361171639719/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
   - id: w00192
     title: "まるせっせんす"
     url: "https://comic-ogyaaa.com/episode/12207421984504089432"
@@ -719,11 +729,6 @@ joins:
     url: "https://www.sunday-webry.com/episode/12207421984388028467"
     anchor: "web:https://www.sunday-webry.com/series/12207421984388025661/first_episode"
     basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984388028467 links its own series feed at https://www.sunday-webry.com/atom/series/12207421984388025661, so the platform places this chapter in series 12207421984388025661, and the og:title there names the work: つるこさん / つるこさん - 馬頭ゆずお | サンデーうぇぶり. https://www.sunday-webry.com/series/12207421984388025661/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w00245
-    title: "映しちゃダメな顔"
-    url: "https://ichicomi.com/episode/12207421984374441848"
-    anchor: "web:https://ichicomi.com/atom/series/2550912965919360561"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984374441848 links its own series feed at https://ichicomi.com/atom/series/2550912965919360561, so the platform places this chapter in series 2550912965919360561, and the og:title there names the work: 映しちゃダメな顔 - FLOWERCHILD / 第23話 | 一迅プラス"
   - id: w00286
     title: "誰かオオカミさんのしつけ方知りませんか！？"
     url: "https://ichicomi.com/episode/12207421984374441730"
@@ -739,11 +744,6 @@ joins:
     url: "https://comic-seasons.com/episode/12207421984209200929"
     anchor: "web:https://comic-seasons.com/series/12207421983858392884/first_episode"
     basis: "the chapter page at https://comic-seasons.com/episode/12207421984209200929 links its own series feed at https://comic-seasons.com/atom/series/12207421983858392884, so the platform places this chapter in series 12207421983858392884, and the og:title there names the work: 今夜、エーテルで待ちあわせ - ヨン / 番外編 | Seasons. https://comic-seasons.com/series/12207421983858392884/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
-  - id: w03276
-    title: "いじめてくれる君がすき"
-    url: "https://ichicomi.com/episode/12207421984374441699"
-    anchor: "web:https://ichicomi.com/atom/series/12207421984115848527"
-    basis: "the chapter page at https://ichicomi.com/episode/12207421984374441699 links its own series feed at https://ichicomi.com/atom/series/12207421984115848527, so the platform places this chapter in series 12207421984115848527, and the og:title there names the work: いじめてくれる君がすき - まにお / 第2話 | 一迅プラス"
   - id: w03321
     title: "百合の間に挟まる梅田ダンジョン"
     url: "https://ichicomi.com/episode/12207421984354015835"
@@ -4824,3 +4824,13 @@ joins:
     url: "https://www.sunday-webry.com/episode/3269754496551508625"
     anchor: "web:https://www.sunday-webry.com/series/3269754496548915374/first_episode"
     basis: "the chapter page at https://www.sunday-webry.com/episode/3269754496551508625 links its own series feed at https://www.sunday-webry.com/atom/series/3269754496548915374, so the platform places this chapter in series 3269754496548915374, and the og:title there names the work: 2. 第2話 駄犬マリア / ガンバレッド×シスターズ - ミトガワワタル | サンデーうぇぶり. https://www.sunday-webry.com/series/3269754496548915374/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
+  - id: w03314
+    title: "怨霊日和"
+    url: "https://comic-days.com/episode/12207421984607035953"
+    anchor: "web:https://comic-days.com/atom/series/12207421984606995355"
+    basis: "the chapter page at https://comic-days.com/episode/12207421984607035953 links its own series feed at https://comic-days.com/atom/series/12207421984606995355, so the platform places this chapter in series 12207421984606995355, and the og:title there names the work: 怨霊日和 - イマイ悠 / 第１話　呪い髪の女 | コミックDAYS"
+  - id: w03314
+    title: "怨霊日和"
+    url: "https://comic-days.com/episode/12207421984607035953"
+    anchor: "web:https://comic-days.com/series/12207421984606995355/first_episode"
+    basis: "the chapter page at https://comic-days.com/episode/12207421984607035953 links its own series feed at https://comic-days.com/atom/series/12207421984606995355, so the platform places this chapter in series 12207421984606995355, and the og:title there names the work: 怨霊日和 - イマイ悠 / 第１話　呪い髪の女 | コミックDAYS. https://comic-days.com/series/12207421984606995355/first_episode returns a page naming the same series, which is the platform's own reader address for the work"

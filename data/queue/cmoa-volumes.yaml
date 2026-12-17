@@ -95,22 +95,23 @@ record_type: retailer_volume_capture
 from_queue: data/queue/admitted.yaml
 key: shop_id
 retrieved: 2026-08-05
-admitted_rows: 1844
-works_captured: 1833
+admitted_rows: 1994
+works_captured: 1980
 counts:
-  with_first_publication_date: 1833
-  volumes_read: 7262
-  volumes_with_print_date: 624
-  volumes_with_isbn: 618
-  marked_completed: 1024
+  with_first_publication_date: 1977
+  volumes_read: 7538
+  volumes_with_print_date: 632
+  volumes_with_isbn: 627
+  marked_completed: 1081
   by_basis_madb_tankobon: 536
   by_basis_publisher_own_page: 47
   by_basis_books_or_jp_registration: 2
-  by_basis_shop_delivery_date: 1176
+  by_basis_shop_delivery_date: 1312
   by_basis_openbd_registration: 28
   by_basis_shop_blurb_print_date: 33
-  by_basis_shop_publication_month: 11
-  followup_unclassified: 965
+  by_basis_shop_publication_month: 19
+  by_basis_isbn_stated_not_catalogued: 3
+  followup_unclassified: 1101
   shop_states_earlier_edition_stated: 174
   shop_states_own_doujin_edition: 79
   followup_earlier_edition_unsourced: 155
@@ -119,8 +120,8 @@ counts:
   blurb_date_month: 24
   events_named: 36
   blurb_date_day: 3
-excluded: {"published on ヤングアンリアルコミックス, an adult imprint": 4, "the shop files it under 青年マンガ 恋愛 百合・GL お色気 ライトアダルト": 3, "the shop files it under 青年マンガ 百合・GL お色気 ライトアダルト": 1, "the shop files it under 青年マンガ 恋愛 学園 百合・GL お色気 ライトアダルト": 1, "the shop files it under 青年マンガ 学園 百合・GL お色気 ライトアダルト": 1, "the shop files it under 青年マンガ 百合・GL 読者体験 お色気 ライトアダルト": 1}
-excluded_ids: ["244158", "244159", "244970", "270604", "270648", "271195", "300231", "309245", "347960", "348544", "348572"]
+excluded: {"published on ヤングアンリアルコミックス, an adult imprint": 4, "the shop files it under 青年マンガ 恋愛 百合・GL お色気 ライトアダルト": 3, "the shop files it under 青年マンガ 百合・GL お色気 ライトアダルト": 1, "the shop files it under 青年マンガ 恋愛 学園 百合・GL お色気 ライトアダルト": 1, "the shop files it under 青年マンガ 学園 百合・GL お色気 ライトアダルト": 1, "the shop files it under 青年マンガ 百合・GL 読者体験 お色気 ライトアダルト": 1, "the shop files it under 青年マンガ 恋愛 百合・GL お色気 ライトアダルト 広告掲載中 サービス停止中に発売された11月配信作品": 1, "the shop files it under 青年マンガ ファンタジー 恋愛 ホラー 百合・GL お色気 ライトアダルト": 1, "the shop files it under 青年マンガ 恋愛 ラブコメ 百合・GL お色気 ライトアダルト": 1}
+excluded_ids: ["244158", "244159", "244970", "270604", "270648", "271195", "300231", "309245", "347960", "348544", "348572", "370455", "371216", "375083"]
 works:
   - shop_id: "1132"
     url: "https://www.cmoa.jp/title/1132/"
@@ -43126,6 +43127,32 @@ works:
         title: "罠 １"
         url: "https://www.cmoa.jp/title/305904/"
         delivered: "2024-10-18"
+  - shop_id: "305906"
+    url: "https://www.cmoa.jp/title/305906/"
+    shelf_title: "ドタイプな後輩を落としたい!"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "ラブコメ", "百合・GL"]
+    completed: false
+    volumes_stated: 2
+    volumes_found: 2
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2024-10-18"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/305906/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ドタイプな後輩を落としたい！ vol.1"
+        url: "https://www.cmoa.jp/title/305906/"
+        delivered: "2024-10-18"
+      - volume: 2
+        title: "ドタイプな後輩を落としたい！ vol.2"
+        url: "https://www.cmoa.jp/title/305906/vol/2/"
   - shop_id: "305911"
     url: "https://www.cmoa.jp/title/305911/"
     shelf_title: "裸手ックスアレルギー"
@@ -58222,6 +58249,29 @@ works:
         title: "陰キャの私が何故かギャルにモテている"
         url: "https://www.cmoa.jp/title/362861/"
         delivered: "2026-05-27"
+  - shop_id: "363364"
+    url: "https://www.cmoa.jp/title/363364/"
+    shelf_title: "元アイドルと保育士さん。"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "ギャンブル", "ラブコメ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/363364/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "元アイドルと保育士さん。 1"
+        url: "https://www.cmoa.jp/title/363364/"
+        delivered: "2026-08-28"
   - shop_id: "363409"
     url: "https://www.cmoa.jp/title/363409/"
     shelf_title: "骨に願いを、星に呪いを"
@@ -58561,6 +58611,29 @@ works:
         title: "ユリ恋・short short"
         url: "https://www.cmoa.jp/title/366877/"
         delivered: "2026-07-03"
+  - shop_id: "367038"
+    url: "https://www.cmoa.jp/title/367038/"
+    shelf_title: "線の上で前を向く"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "人間ドラマ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/367038/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "線の上で前を向く"
+        url: "https://www.cmoa.jp/title/367038/"
+        delivered: "2026-08-28"
   - shop_id: "367051"
     url: "https://www.cmoa.jp/title/367051/"
     shelf_title: "親友が私のことを好きかもしれない"
@@ -58607,6 +58680,44 @@ works:
         title: "林檎はキスで真っ赤に染まる"
         url: "https://www.cmoa.jp/title/367053/"
         delivered: "2026-07-03"
+  - shop_id: "367102"
+    url: "https://www.cmoa.jp/title/367102/"
+    shelf_title: "社会人百合 スゥとアメ"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 6
+    volumes_found: 6
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/367102/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "社会人百合 スゥとアメ1"
+        url: "https://www.cmoa.jp/title/367102/"
+        delivered: "2026-08-28"
+      - volume: 2
+        title: "社会人百合 スゥとアメ デート編"
+        url: "https://www.cmoa.jp/title/367102/vol/2/"
+      - volume: 3
+        title: "社会人百合 スゥとアメ 2"
+        url: "https://www.cmoa.jp/title/367102/vol/3/"
+      - volume: 4
+        title: "社会人百合 スゥとアメ 嫉妬と仲直り編"
+        url: "https://www.cmoa.jp/title/367102/vol/4/"
+      - volume: 5
+        title: "社会人百合 スゥとアメ 3"
+        url: "https://www.cmoa.jp/title/367102/vol/5/"
+      - volume: 6
+        title: "社会人百合 スゥとアメ いちゃいちゃ編"
+        url: "https://www.cmoa.jp/title/367102/vol/6/"
   - shop_id: "368343"
     url: "https://www.cmoa.jp/title/368343/"
     shelf_title: "好キ好キ大好キ死ンデモ愛シテル!"
@@ -58630,6 +58741,55 @@ works:
         title: "好キ好キ大好キ死ンデモ愛シテル！ 1話 悪霊幼女がやってきた"
         url: "https://www.cmoa.jp/title/368343/"
         delivered: "2026-07-17"
+  - shop_id: "368691"
+    url: "https://www.cmoa.jp/title/368691/"
+    shelf_title: "ガールズ×ヴァンパイア"
+    publisher: "秋田書店"
+    imprint: "少年チャンピオン・コミックス"
+    shop_genres: ["少年マンガ", "ギャグ・コメディー", "百合・GL", "電子特典付き"]
+    completed: false
+    volumes_stated: 2
+    volumes_found: 2
+    dates_stated: 1
+    isbns_stated: 1
+    first_publication_date: "2026-08"
+    first_publication_basis: "shop-publication-month"
+    first_publication_country: null
+    first_publication_venue: "秋田書店"
+    volumes:
+      - volume: 1
+        title: "ガールズ×ヴァンパイア【描き下ろし付き電子特別版】 1"
+        url: "https://www.cmoa.jp/title/368691/"
+        isbn: "9784253018715"
+        printed: "2026-08"
+        printed_basis: "shop-publication-month"
+        delivered: "2026-08-06"
+      - volume: 2
+        title: "ガールズ×ヴァンパイア 2"
+        url: "https://www.cmoa.jp/title/368691/vol/2/"
+  - shop_id: "368704"
+    url: "https://www.cmoa.jp/title/368704/"
+    shelf_title: "夏の光と山の闇"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "ホラー", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-07"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/368704/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "夏の光と山の闇 - THE SECRET LIGHT AMOUNG US -"
+        url: "https://www.cmoa.jp/title/368704/"
+        delivered: "2026-08-07"
   - shop_id: "368740"
     url: "https://www.cmoa.jp/title/368740/"
     shelf_title: "私、魔法少女、わたし。"
@@ -58983,3 +59143,3604 @@ works:
         title: "魔性のメロ女に堕とされる百合アンソロジー『光と影のアトリエ』【単話】"
         url: "https://www.cmoa.jp/title/369269/"
         delivered: "2026-07-28"
+  - shop_id: "369559"
+    url: "https://www.cmoa.jp/title/369559/"
+    shelf_title: "Double Clutch Hearts"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "スポーツ", "恋愛", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369559/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "Double Clutch Hearts 1巻"
+        url: "https://www.cmoa.jp/title/369559/"
+        delivered: "2026-08-28"
+  - shop_id: "369560"
+    url: "https://www.cmoa.jp/title/369560/"
+    shelf_title: "きみと目を見て話したい!"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "ラブコメ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369560/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "きみと目を見て話したい！ 本編"
+        url: "https://www.cmoa.jp/title/369560/"
+        delivered: "2026-08-28"
+  - shop_id: "369561"
+    url: "https://www.cmoa.jp/title/369561/"
+    shelf_title: "水曜日の百合。短編集3 あなたとただいま"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "恋愛", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369561/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "水曜日の百合。短編集3 あなたとただいま"
+        url: "https://www.cmoa.jp/title/369561/"
+        delivered: "2026-08-28"
+  - shop_id: "369562"
+    url: "https://www.cmoa.jp/title/369562/"
+    shelf_title: "千年エルフと999回の求婚"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "ファンタジー", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369562/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "千年エルフと999回の求婚"
+        url: "https://www.cmoa.jp/title/369562/"
+        delivered: "2026-08-28"
+  - shop_id: "369563"
+    url: "https://www.cmoa.jp/title/369563/"
+    shelf_title: "気ままなエルフの拠り所"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "ファンタジー", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369563/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "気ままなエルフの拠り所"
+        url: "https://www.cmoa.jp/title/369563/"
+        delivered: "2026-08-28"
+  - shop_id: "369564"
+    url: "https://www.cmoa.jp/title/369564/"
+    shelf_title: "ろくでもないわたしたち わたしのはなし"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369564/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ろくでもないわたしたち わたしのはなし 01"
+        url: "https://www.cmoa.jp/title/369564/"
+        delivered: "2026-08-28"
+  - shop_id: "369565"
+    url: "https://www.cmoa.jp/title/369565/"
+    shelf_title: "そういう被虐的な趣味なの"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "学園", "ラブコメ", "百合・GL", "お色気"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369565/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "そういう被虐的な趣味なの 1"
+        url: "https://www.cmoa.jp/title/369565/"
+        delivered: "2026-08-28"
+  - shop_id: "369566"
+    url: "https://www.cmoa.jp/title/369566/"
+    shelf_title: "静かに生きたい教師とめんどくさいJKの百合"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少年マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369566/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "静かに生きたい教師とめんどくさいJKの百合 1"
+        url: "https://www.cmoa.jp/title/369566/"
+        delivered: "2026-08-28"
+  - shop_id: "369573"
+    url: "https://www.cmoa.jp/title/369573/"
+    shelf_title: "not:just:anymore"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369573/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "not:just:anymore"
+        url: "https://www.cmoa.jp/title/369573/"
+        delivered: "2026-08-28"
+  - shop_id: "369579"
+    url: "https://www.cmoa.jp/title/369579/"
+    shelf_title: "この両思いは未完成~両想いなのに貴女の言葉は信じられないとフられました~"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "ギャグ・コメディー", "ラブコメ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369579/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "この両思いは未完成～両想いなのに貴女の言葉は信じられないとフられました～"
+        url: "https://www.cmoa.jp/title/369579/"
+        delivered: "2026-08-28"
+  - shop_id: "369580"
+    url: "https://www.cmoa.jp/title/369580/"
+    shelf_title: "ワケあり帝王と王子志望"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "ギャグ・コメディー", "4コマ", "ラブコメ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369580/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ワケあり帝王と王子志望"
+        url: "https://www.cmoa.jp/title/369580/"
+        delivered: "2026-08-28"
+  - shop_id: "369583"
+    url: "https://www.cmoa.jp/title/369583/"
+    shelf_title: "恋を知らないふりをして"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369583/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "恋を知らないふりをして １ 恋心は悪意にならない"
+        url: "https://www.cmoa.jp/title/369583/"
+        delivered: "2026-08-28"
+  - shop_id: "369636"
+    url: "https://www.cmoa.jp/title/369636/"
+    shelf_title: "キセツガール"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-17"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369636/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "キセツガール 1"
+        url: "https://www.cmoa.jp/title/369636/"
+        delivered: "2026-08-17"
+  - shop_id: "369641"
+    url: "https://www.cmoa.jp/title/369641/"
+    shelf_title: "友達ってこんなことするんだ。"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "ラブコメ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/369641/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "友達ってこんなことするんだ。 (1)"
+        url: "https://www.cmoa.jp/title/369641/"
+        delivered: "2026-08-28"
+  - shop_id: "369713"
+    url: "https://www.cmoa.jp/title/369713/"
+    shelf_title: "ロリースイートロリー【単行本】【コミックシーモア特典付き】"
+    publisher: "キルタイムコミュニケーション"
+    imprint: "ブリーゼコミックス"
+    shop_genres: ["女性マンガ", "学園", "人間ドラマ", "百合・GL", "広告掲載中", "シーモア限定特典付き", "電子特典付き"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 1
+    first_publication_date: null
+    first_publication_basis: "isbn-stated-not-catalogued"
+    first_publication_country: null
+    first_publication_venue: null
+    volumes:
+      - volume: 1
+        title: "ロリースイートロリー【コミックシーモア特典付き】"
+        url: "https://www.cmoa.jp/title/369713/"
+        isbn: "9784799222072"
+        delivered: "2026-08-12"
+  - shop_id: "370230"
+    url: "https://www.cmoa.jp/title/370230/"
+    shelf_title: "雲海の上のシャーベット【タテヨミ】"
+    publisher: "レジンエンターテインメント"
+    imprint: "アジュール"
+    shop_genres: ["女性マンガ", "ファンタジー", "百合・GL", "フルカラー", "タテヨミ", "サービス停止中に発売された10月配信作品", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 72
+    volumes_found: 80
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-25"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "レジンエンターテインメント"
+    first_publication_source: "https://www.cmoa.jp/title/370230/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "雲海の上のシャーベット【タテヨミ】1"
+        url: "https://www.cmoa.jp/title/370230/"
+        delivered: "2026-08-25"
+      - volume: 2
+        title: "雲海の上のシャーベット【タテヨミ】2"
+        url: "https://www.cmoa.jp/title/370230/vol/2/"
+      - volume: 3
+        title: "雲海の上のシャーベット【タテヨミ】3"
+        url: "https://www.cmoa.jp/title/370230/vol/3/"
+      - volume: 4
+        title: "雲海の上のシャーベット【タテヨミ】4"
+        url: "https://www.cmoa.jp/title/370230/vol/4/"
+      - volume: 5
+        title: "雲海の上のシャーベット【タテヨミ】5"
+        url: "https://www.cmoa.jp/title/370230/vol/5/"
+      - volume: 6
+        title: "雲海の上のシャーベット【タテヨミ】6"
+        url: "https://www.cmoa.jp/title/370230/vol/6/"
+      - volume: 7
+        title: "雲海の上のシャーベット【タテヨミ】7"
+        url: "https://www.cmoa.jp/title/370230/vol/7/"
+      - volume: 8
+        title: "雲海の上のシャーベット【タテヨミ】8"
+        url: "https://www.cmoa.jp/title/370230/vol/8/"
+      - volume: 9
+        title: "雲海の上のシャーベット【タテヨミ】9"
+        url: "https://www.cmoa.jp/title/370230/vol/9/"
+      - volume: 10
+        title: "雲海の上のシャーベット【タテヨミ】10"
+        url: "https://www.cmoa.jp/title/370230/vol/10/"
+      - volume: 11
+        title: "雲海の上のシャーベット【タテヨミ】11"
+        url: "https://www.cmoa.jp/title/370230/vol/11/"
+      - volume: 12
+        title: "雲海の上のシャーベット【タテヨミ】12"
+        url: "https://www.cmoa.jp/title/370230/vol/12/"
+      - volume: 13
+        title: "雲海の上のシャーベット【タテヨミ】13"
+        url: "https://www.cmoa.jp/title/370230/vol/13/"
+      - volume: 14
+        title: "雲海の上のシャーベット【タテヨミ】14"
+        url: "https://www.cmoa.jp/title/370230/vol/14/"
+      - volume: 15
+        title: "雲海の上のシャーベット【タテヨミ】15"
+        url: "https://www.cmoa.jp/title/370230/vol/15/"
+      - volume: 16
+        title: "雲海の上のシャーベット【タテヨミ】16"
+        url: "https://www.cmoa.jp/title/370230/vol/16/"
+      - volume: 17
+        title: "雲海の上のシャーベット【タテヨミ】17"
+        url: "https://www.cmoa.jp/title/370230/vol/17/"
+      - volume: 18
+        title: "雲海の上のシャーベット【タテヨミ】18"
+        url: "https://www.cmoa.jp/title/370230/vol/18/"
+      - volume: 19
+        title: "雲海の上のシャーベット【タテヨミ】19"
+        url: "https://www.cmoa.jp/title/370230/vol/19/"
+      - volume: 20
+        title: "雲海の上のシャーベット【タテヨミ】20"
+        url: "https://www.cmoa.jp/title/370230/vol/20/"
+      - volume: 21
+        title: "雲海の上のシャーベット【タテヨミ】21"
+        url: "https://www.cmoa.jp/title/370230/vol/21/"
+      - volume: 22
+        title: "雲海の上のシャーベット【タテヨミ】22"
+        url: "https://www.cmoa.jp/title/370230/vol/22/"
+      - volume: 23
+        title: "雲海の上のシャーベット【タテヨミ】23"
+        url: "https://www.cmoa.jp/title/370230/vol/23/"
+      - volume: 24
+        title: "雲海の上のシャーベット【タテヨミ】24"
+        url: "https://www.cmoa.jp/title/370230/vol/24/"
+      - volume: 25
+        title: "雲海の上のシャーベット【タテヨミ】25"
+        url: "https://www.cmoa.jp/title/370230/vol/25/"
+      - volume: 26
+        title: "雲海の上のシャーベット【タテヨミ】26"
+        url: "https://www.cmoa.jp/title/370230/vol/26/"
+      - volume: 27
+        title: "雲海の上のシャーベット【タテヨミ】27"
+        url: "https://www.cmoa.jp/title/370230/vol/27/"
+      - volume: 28
+        title: "雲海の上のシャーベット【タテヨミ】28"
+        url: "https://www.cmoa.jp/title/370230/vol/28/"
+      - volume: 29
+        title: "雲海の上のシャーベット【タテヨミ】29"
+        url: "https://www.cmoa.jp/title/370230/vol/29/"
+      - volume: 30
+        title: "雲海の上のシャーベット【タテヨミ】30"
+        url: "https://www.cmoa.jp/title/370230/vol/30/"
+      - volume: 31
+        title: "雲海の上のシャーベット【タテヨミ】31"
+        url: "https://www.cmoa.jp/title/370230/vol/31/"
+      - volume: 32
+        title: "雲海の上のシャーベット【タテヨミ】32"
+        url: "https://www.cmoa.jp/title/370230/vol/32/"
+      - volume: 33
+        title: "雲海の上のシャーベット【タテヨミ】33"
+        url: "https://www.cmoa.jp/title/370230/vol/33/"
+      - volume: 34
+        title: "雲海の上のシャーベット【タテヨミ】34"
+        url: "https://www.cmoa.jp/title/370230/vol/34/"
+      - volume: 35
+        title: "雲海の上のシャーベット【タテヨミ】35"
+        url: "https://www.cmoa.jp/title/370230/vol/35/"
+      - volume: 36
+        title: "雲海の上のシャーベット【タテヨミ】36"
+        url: "https://www.cmoa.jp/title/370230/vol/36/"
+      - volume: 37
+        title: "雲海の上のシャーベット【タテヨミ】37"
+        url: "https://www.cmoa.jp/title/370230/vol/37/"
+      - volume: 38
+        title: "雲海の上のシャーベット【タテヨミ】38"
+        url: "https://www.cmoa.jp/title/370230/vol/38/"
+      - volume: 39
+        title: "雲海の上のシャーベット【タテヨミ】39"
+        url: "https://www.cmoa.jp/title/370230/vol/39/"
+      - volume: 40
+        title: "雲海の上のシャーベット【タテヨミ】40"
+        url: "https://www.cmoa.jp/title/370230/vol/40/"
+      - volume: 41
+        title: "雲海の上のシャーベット【タテヨミ】41"
+        url: "https://www.cmoa.jp/title/370230/vol/41/"
+      - volume: 42
+        title: "雲海の上のシャーベット【タテヨミ】42"
+        url: "https://www.cmoa.jp/title/370230/vol/42/"
+      - volume: 43
+        title: "雲海の上のシャーベット【タテヨミ】43"
+        url: "https://www.cmoa.jp/title/370230/vol/43/"
+      - volume: 44
+        title: "雲海の上のシャーベット【タテヨミ】44"
+        url: "https://www.cmoa.jp/title/370230/vol/44/"
+      - volume: 45
+        title: "雲海の上のシャーベット【タテヨミ】45"
+        url: "https://www.cmoa.jp/title/370230/vol/45/"
+      - volume: 46
+        title: "雲海の上のシャーベット【タテヨミ】46"
+        url: "https://www.cmoa.jp/title/370230/vol/46/"
+      - volume: 47
+        title: "雲海の上のシャーベット【タテヨミ】47"
+        url: "https://www.cmoa.jp/title/370230/vol/47/"
+      - volume: 48
+        title: "雲海の上のシャーベット【タテヨミ】48"
+        url: "https://www.cmoa.jp/title/370230/vol/48/"
+      - volume: 49
+        title: "雲海の上のシャーベット【タテヨミ】49"
+        url: "https://www.cmoa.jp/title/370230/vol/49/"
+      - volume: 50
+        title: "雲海の上のシャーベット【タテヨミ】50"
+        url: "https://www.cmoa.jp/title/370230/vol/50/"
+      - volume: 51
+        title: "雲海の上のシャーベット【タテヨミ】51"
+        url: "https://www.cmoa.jp/title/370230/vol/51/"
+      - volume: 52
+        title: "雲海の上のシャーベット【タテヨミ】52"
+        url: "https://www.cmoa.jp/title/370230/vol/52/"
+      - volume: 53
+        title: "雲海の上のシャーベット【タテヨミ】53"
+        url: "https://www.cmoa.jp/title/370230/vol/53/"
+      - volume: 54
+        title: "雲海の上のシャーベット【タテヨミ】54"
+        url: "https://www.cmoa.jp/title/370230/vol/54/"
+      - volume: 55
+        title: "雲海の上のシャーベット【タテヨミ】55"
+        url: "https://www.cmoa.jp/title/370230/vol/55/"
+      - volume: 56
+        title: "雲海の上のシャーベット【タテヨミ】56"
+        url: "https://www.cmoa.jp/title/370230/vol/56/"
+      - volume: 57
+        title: "雲海の上のシャーベット【タテヨミ】57"
+        url: "https://www.cmoa.jp/title/370230/vol/57/"
+      - volume: 58
+        title: "雲海の上のシャーベット【タテヨミ】58"
+        url: "https://www.cmoa.jp/title/370230/vol/58/"
+      - volume: 59
+        title: "雲海の上のシャーベット【タテヨミ】59"
+        url: "https://www.cmoa.jp/title/370230/vol/59/"
+      - volume: 60
+        title: "雲海の上のシャーベット【タテヨミ】60【1部 完】"
+        url: "https://www.cmoa.jp/title/370230/vol/60/"
+      - volume: 61
+        title: "雲海の上のシャーベット【タテヨミ】エピローグ"
+        url: "https://www.cmoa.jp/title/370230/vol/61/"
+      - volume: 62
+        title: "雲海の上のシャーベット【タテヨミ】61【2部】"
+        url: "https://www.cmoa.jp/title/370230/vol/62/"
+      - volume: 63
+        title: "雲海の上のシャーベット【タテヨミ】62"
+        url: "https://www.cmoa.jp/title/370230/vol/63/"
+      - volume: 64
+        title: "雲海の上のシャーベット【タテヨミ】63"
+        url: "https://www.cmoa.jp/title/370230/vol/64/"
+      - volume: 65
+        title: "雲海の上のシャーベット【タテヨミ】65"
+        url: "https://www.cmoa.jp/title/370230/vol/65/"
+      - volume: 66
+        title: "雲海の上のシャーベット【タテヨミ】66"
+        url: "https://www.cmoa.jp/title/370230/vol/66/"
+      - volume: 67
+        title: "雲海の上のシャーベット【タテヨミ】67"
+        url: "https://www.cmoa.jp/title/370230/vol/67/"
+      - volume: 68
+        title: "雲海の上のシャーベット【タテヨミ】68"
+        url: "https://www.cmoa.jp/title/370230/vol/68/"
+      - volume: 69
+        title: "雲海の上のシャーベット【タテヨミ】69"
+        url: "https://www.cmoa.jp/title/370230/vol/69/"
+      - volume: 70
+        title: "雲海の上のシャーベット【タテヨミ】70"
+        url: "https://www.cmoa.jp/title/370230/vol/70/"
+      - volume: 71
+        title: "雲海の上のシャーベット【タテヨミ】71"
+        url: "https://www.cmoa.jp/title/370230/vol/71/"
+      - volume: 72
+        title: "雲海の上のシャーベット【タテヨミ】72"
+        url: "https://www.cmoa.jp/title/370230/vol/72/"
+      - volume: 73
+        title: "雲海の上のシャーベット【タテヨミ】73"
+        url: "https://www.cmoa.jp/title/370230/vol/73/"
+      - volume: 74
+        title: "雲海の上のシャーベット【タテヨミ】74"
+        url: "https://www.cmoa.jp/title/370230/vol/74/"
+      - volume: 75
+        title: "雲海の上のシャーベット【タテヨミ】75"
+        url: "https://www.cmoa.jp/title/370230/vol/75/"
+      - volume: 76
+        title: "雲海の上のシャーベット【タテヨミ】76"
+        url: "https://www.cmoa.jp/title/370230/vol/76/"
+      - volume: 77
+        title: "雲海の上のシャーベット【タテヨミ】77"
+        url: "https://www.cmoa.jp/title/370230/vol/77/"
+      - volume: 78
+        title: "雲海の上のシャーベット【タテヨミ】78"
+        url: "https://www.cmoa.jp/title/370230/vol/78/"
+      - volume: 79
+        title: "雲海の上のシャーベット【タテヨミ】79"
+        url: "https://www.cmoa.jp/title/370230/vol/79/"
+      - volume: 80
+        title: "雲海の上のシャーベット【タテヨミ】79"
+        url: "https://www.cmoa.jp/title/370230/vol/80/"
+  - shop_id: "370260"
+    url: "https://www.cmoa.jp/title/370260/"
+    shelf_title: "100日後に人を〇す百合カップル"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "ファンタジー", "恋愛", "人間ドラマ", "萌え", "百合・GL", "お色気"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370260/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "100日後に人を〇す百合カップル １"
+        url: "https://www.cmoa.jp/title/370260/"
+        delivered: "2026-08-28"
+  - shop_id: "370312"
+    url: "https://www.cmoa.jp/title/370312/"
+    shelf_title: "魔法なんかいらない"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "ファンタジー", "学園", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370312/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "魔法なんかいらない"
+        url: "https://www.cmoa.jp/title/370312/"
+        delivered: "2026-08-28"
+  - shop_id: "370320"
+    url: "https://www.cmoa.jp/title/370320/"
+    shelf_title: "私の怪談師はポンコツ可愛い 怪談収集はデートに含まれますか?"
+    publisher: "スクウェア・エニックス"
+    imprint: "マンガUP！"
+    shop_genres: ["少年マンガ", "学園", "ホラー", "百合・GL", "ミステリー"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 1
+    isbns_stated: 1
+    first_publication_date: "2026-08"
+    first_publication_basis: "shop-publication-month"
+    first_publication_country: null
+    first_publication_venue: "スクウェア・エニックス"
+    volumes:
+      - volume: 1
+        title: "私の怪談師はポンコツ可愛い 怪談収集はデートに含まれますか？ 1巻"
+        url: "https://www.cmoa.jp/title/370320/"
+        isbn: "9784301006985"
+        printed: "2026-08"
+        printed_basis: "shop-publication-month"
+        delivered: "2026-08-06"
+  - shop_id: "370437"
+    url: "https://www.cmoa.jp/title/370437/"
+    shelf_title: "あらしちゃんときさらちゃん"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "恋愛", "ラブコメ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370437/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "あらしちゃんときさらちゃん"
+        url: "https://www.cmoa.jp/title/370437/"
+        delivered: "2026-08-28"
+  - shop_id: "370438"
+    url: "https://www.cmoa.jp/title/370438/"
+    shelf_title: "あんみき日記。"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370438/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "あんみき日記。"
+        url: "https://www.cmoa.jp/title/370438/"
+        delivered: "2026-08-28"
+  - shop_id: "370441"
+    url: "https://www.cmoa.jp/title/370441/"
+    shelf_title: "こころココロリ"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "4コマ", "百合・GL"]
+    completed: false
+    volumes_stated: 2
+    volumes_found: 2
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370441/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "こころココロリ re1"
+        url: "https://www.cmoa.jp/title/370441/"
+        delivered: "2026-08-28"
+      - volume: 2
+        title: "こころココロリ re2"
+        url: "https://www.cmoa.jp/title/370441/vol/2/"
+  - shop_id: "370449"
+    url: "https://www.cmoa.jp/title/370449/"
+    shelf_title: "ぬくもりブランケット"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少年マンガ", "恋愛", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370449/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ぬくもりブランケット １"
+        url: "https://www.cmoa.jp/title/370449/"
+        delivered: "2026-08-28"
+  - shop_id: "370451"
+    url: "https://www.cmoa.jp/title/370451/"
+    shelf_title: "アップルパイ・コミュニケーション"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "ラブコメ", "グルメ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370451/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "アップルパイ・コミュニケーション"
+        url: "https://www.cmoa.jp/title/370451/"
+        delivered: "2026-08-28"
+  - shop_id: "370452"
+    url: "https://www.cmoa.jp/title/370452/"
+    shelf_title: "アフタープロミス"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "ファンタジー", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370452/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "アフタープロミス 読切"
+        url: "https://www.cmoa.jp/title/370452/"
+        delivered: "2026-08-28"
+  - shop_id: "370453"
+    url: "https://www.cmoa.jp/title/370453/"
+    shelf_title: "エルフはなぜ人間に恋をしたのか"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "ファンタジー", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370453/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "エルフはなぜ人間に恋をしたのか 読切"
+        url: "https://www.cmoa.jp/title/370453/"
+        delivered: "2026-08-28"
+  - shop_id: "370457"
+    url: "https://www.cmoa.jp/title/370457/"
+    shelf_title: "タバコとか吸わなそうな後輩"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少年マンガ", "恋愛", "学園", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 2
+    volumes_found: 2
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370457/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "タバコとか吸わなそうな後輩 1巻"
+        url: "https://www.cmoa.jp/title/370457/"
+        delivered: "2026-08-28"
+      - volume: 2
+        title: "タバコとか吸わなそうな後輩 ２巻"
+        url: "https://www.cmoa.jp/title/370457/vol/2/"
+  - shop_id: "370459"
+    url: "https://www.cmoa.jp/title/370459/"
+    shelf_title: "ルナとヨーコのかわいい日常"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370459/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ルナとヨーコのかわいい日常"
+        url: "https://www.cmoa.jp/title/370459/"
+        delivered: "2026-08-28"
+  - shop_id: "370461"
+    url: "https://www.cmoa.jp/title/370461/"
+    shelf_title: "世界を滅ぼしたい君は麻婆豆腐"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "学園", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370461/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "世界を滅ぼしたい君は麻婆豆腐"
+        url: "https://www.cmoa.jp/title/370461/"
+        delivered: "2026-08-28"
+  - shop_id: "370462"
+    url: "https://www.cmoa.jp/title/370462/"
+    shelf_title: "今日こそ、キスミー!"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "学園", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370462/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "今日こそ、キスミー！"
+        url: "https://www.cmoa.jp/title/370462/"
+        delivered: "2026-08-28"
+  - shop_id: "370463"
+    url: "https://www.cmoa.jp/title/370463/"
+    shelf_title: "今日こそ彼女をドキドキさせたい!"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "学園", "ラブコメ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370463/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "今日こそ彼女をドキドキさせたい！"
+        url: "https://www.cmoa.jp/title/370463/"
+        delivered: "2026-08-28"
+  - shop_id: "370464"
+    url: "https://www.cmoa.jp/title/370464/"
+    shelf_title: "保健室の吸血姫 ~モブと姫との血婚契約~"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少年マンガ", "学園", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370464/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "保健室の吸血姫 ～モブと姫との血婚契約～ 1"
+        url: "https://www.cmoa.jp/title/370464/"
+        delivered: "2026-08-28"
+  - shop_id: "370465"
+    url: "https://www.cmoa.jp/title/370465/"
+    shelf_title: "先輩付き合ってるんですか?"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少年マンガ", "学園", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370465/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "先輩付き合ってるんですか？"
+        url: "https://www.cmoa.jp/title/370465/"
+        delivered: "2026-08-28"
+  - shop_id: "370466"
+    url: "https://www.cmoa.jp/title/370466/"
+    shelf_title: "冬の終わり、春の縫い目 繭、纏う"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370466/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "冬の終わり、春の縫い目 繭、纏う"
+        url: "https://www.cmoa.jp/title/370466/"
+        delivered: "2026-08-28"
+  - shop_id: "370484"
+    url: "https://www.cmoa.jp/title/370484/"
+    shelf_title: "週末はおふたりさま"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370484/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "週末はおふたりさま"
+        url: "https://www.cmoa.jp/title/370484/"
+        delivered: "2026-08-28"
+  - shop_id: "370485"
+    url: "https://www.cmoa.jp/title/370485/"
+    shelf_title: "近所のやさしいおねえさん"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370485/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "近所のやさしいおねえさん"
+        url: "https://www.cmoa.jp/title/370485/"
+        delivered: "2026-08-28"
+  - shop_id: "370629"
+    url: "https://www.cmoa.jp/title/370629/"
+    shelf_title: "一生一緒に!!"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "ギャグ・コメディー", "ラブコメ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370629/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "一生一緒に！！"
+        url: "https://www.cmoa.jp/title/370629/"
+        delivered: "2026-08-28"
+  - shop_id: "370630"
+    url: "https://www.cmoa.jp/title/370630/"
+    shelf_title: "花木姉妹へ愛をこめて"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "学園", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370630/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "花木姉妹へ愛をこめて 1"
+        url: "https://www.cmoa.jp/title/370630/"
+        delivered: "2026-08-28"
+  - shop_id: "370631"
+    url: "https://www.cmoa.jp/title/370631/"
+    shelf_title: "素直の裏顔"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "ラブコメ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370631/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "素直の裏顔 ～巷で噂のダウナー女子”が”沼る話～"
+        url: "https://www.cmoa.jp/title/370631/"
+        delivered: "2026-08-28"
+  - shop_id: "370632"
+    url: "https://www.cmoa.jp/title/370632/"
+    shelf_title: "秒速11.2kmでともに"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "百合・GL", "SF"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370632/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "秒速11.2kmでともに"
+        url: "https://www.cmoa.jp/title/370632/"
+        delivered: "2026-08-28"
+  - shop_id: "370633"
+    url: "https://www.cmoa.jp/title/370633/"
+    shelf_title: "地雷女と聖女様"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "バトル・アクション", "恋愛", "学園", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370633/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "地雷女と聖女様 1"
+        url: "https://www.cmoa.jp/title/370633/"
+        delivered: "2026-08-28"
+  - shop_id: "370634"
+    url: "https://www.cmoa.jp/title/370634/"
+    shelf_title: "天然のあたしと彼女日記"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "恋愛", "ラブコメ", "百合・GL", "読者体験"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370634/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "天然のあたしと彼女日記 1"
+        url: "https://www.cmoa.jp/title/370634/"
+        delivered: "2026-08-28"
+  - shop_id: "370656"
+    url: "https://www.cmoa.jp/title/370656/"
+    shelf_title: "放課後drawing"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "学園", "4コマ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370656/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "放課後drawing 1"
+        url: "https://www.cmoa.jp/title/370656/"
+        delivered: "2026-08-28"
+  - shop_id: "370657"
+    url: "https://www.cmoa.jp/title/370657/"
+    shelf_title: "王子様系女子しかいないアイドルユニット"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "人間ドラマ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370657/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "王子様系女子しかいないアイドルユニット"
+        url: "https://www.cmoa.jp/title/370657/"
+        delivered: "2026-08-28"
+  - shop_id: "370659"
+    url: "https://www.cmoa.jp/title/370659/"
+    shelf_title: "春海に沈むアムネシア"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "サスペンス", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370659/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "春海に沈むアムネシア"
+        url: "https://www.cmoa.jp/title/370659/"
+        delivered: "2026-08-28"
+  - shop_id: "370661"
+    url: "https://www.cmoa.jp/title/370661/"
+    shelf_title: "異夢"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "恋愛", "人間ドラマ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370661/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "異夢"
+        url: "https://www.cmoa.jp/title/370661/"
+        delivered: "2026-08-28"
+  - shop_id: "370662"
+    url: "https://www.cmoa.jp/title/370662/"
+    shelf_title: "夢中"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "学園", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370662/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "夢中 1巻"
+        url: "https://www.cmoa.jp/title/370662/"
+        delivered: "2026-08-28"
+  - shop_id: "370917"
+    url: "https://www.cmoa.jp/title/370917/"
+    shelf_title: "夏みくちゃんとちひろさん"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "恋愛", "ラブコメ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-22"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/370917/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "夏みくちゃんとちひろさん"
+        url: "https://www.cmoa.jp/title/370917/"
+        delivered: "2026-08-22"
+  - shop_id: "370979"
+    url: "https://www.cmoa.jp/title/370979/"
+    shelf_title: "少女狂恋フォリ・ア・ドゥ【電子単行本】"
+    publisher: "viviON"
+    imprint: "comipo comics"
+    shop_genres: ["女性マンガ", "サスペンス", "百合・GL", "ミステリー"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-11"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "viviON"
+    first_publication_source: "https://www.cmoa.jp/title/370979/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "少女狂恋フォリ・ア・ドゥ【電子単行本】1巻"
+        url: "https://www.cmoa.jp/title/370979/"
+        delivered: "2026-09-11"
+  - shop_id: "371027"
+    url: "https://www.cmoa.jp/title/371027/"
+    shelf_title: "仕事の後は色々と"
+    publisher: "イースト・プレス"
+    imprint: null
+    shop_genres: ["女性マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-25"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "イースト・プレス"
+    first_publication_source: "https://www.cmoa.jp/title/371027/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "仕事の後は色々と"
+        url: "https://www.cmoa.jp/title/371027/"
+        delivered: "2026-08-25"
+  - shop_id: "371631"
+    url: "https://www.cmoa.jp/title/371631/"
+    shelf_title: "恋愛ミューティレーション"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-18"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/371631/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "恋愛ミューティレーション"
+        url: "https://www.cmoa.jp/title/371631/"
+        delivered: "2026-08-18"
+  - shop_id: "371632"
+    url: "https://www.cmoa.jp/title/371632/"
+    shelf_title: "彼方、彼方。"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-18"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/371632/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "彼方、彼方。"
+        url: "https://www.cmoa.jp/title/371632/"
+        delivered: "2026-08-18"
+  - shop_id: "371633"
+    url: "https://www.cmoa.jp/title/371633/"
+    shelf_title: "少女は今日も本を借りにくる"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-18"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/371633/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "少女は今日も本を借りにくる"
+        url: "https://www.cmoa.jp/title/371633/"
+        delivered: "2026-08-18"
+  - shop_id: "371634"
+    url: "https://www.cmoa.jp/title/371634/"
+    shelf_title: "ようこそこちらの世界へ"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-18"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/371634/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ようこそこちらの世界へ"
+        url: "https://www.cmoa.jp/title/371634/"
+        delivered: "2026-08-18"
+  - shop_id: "371635"
+    url: "https://www.cmoa.jp/title/371635/"
+    shelf_title: "こわくのこわいの"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-18"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/371635/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "こわくのこわいの"
+        url: "https://www.cmoa.jp/title/371635/"
+        delivered: "2026-08-18"
+  - shop_id: "371636"
+    url: "https://www.cmoa.jp/title/371636/"
+    shelf_title: "冬の終わりに春を待つ"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-18"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/371636/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "冬の終わりに春を待つ"
+        url: "https://www.cmoa.jp/title/371636/"
+        delivered: "2026-08-18"
+  - shop_id: "371766"
+    url: "https://www.cmoa.jp/title/371766/"
+    shelf_title: "君と青と春の欠片"
+    publisher: "クロスフォリオ出版"
+    imprint: "ガレット"
+    shop_genres: ["少女マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-23"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "クロスフォリオ出版"
+    first_publication_source: "https://www.cmoa.jp/title/371766/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "君と青と春の欠片"
+        url: "https://www.cmoa.jp/title/371766/"
+        delivered: "2026-08-23"
+  - shop_id: "372102"
+    url: "https://www.cmoa.jp/title/372102/"
+    shelf_title: "ユリログ"
+    publisher: "クロスフォリオ出版"
+    imprint: "BLIC-GL"
+    shop_genres: ["少女マンガ", "百合・GL", "サービス停止中に発売された10月配信作品"]
+    completed: false
+    volumes_stated: 2
+    volumes_found: 2
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "クロスフォリオ出版"
+    first_publication_source: "https://www.cmoa.jp/title/372102/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ユリログ ザ ファースト"
+        url: "https://www.cmoa.jp/title/372102/"
+        delivered: "2026-08-28"
+      - volume: 2
+        title: "ユリログ ザ セカンド"
+        url: "https://www.cmoa.jp/title/372102/vol/2/"
+  - shop_id: "372103"
+    url: "https://www.cmoa.jp/title/372103/"
+    shelf_title: "狼と子羊はいつだって求めあう"
+    publisher: "クロスフォリオ出版"
+    imprint: "BLIC-GL"
+    shop_genres: ["少年マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "クロスフォリオ出版"
+    first_publication_source: "https://www.cmoa.jp/title/372103/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "狼と子羊はいつだって求めあう"
+        url: "https://www.cmoa.jp/title/372103/"
+        delivered: "2026-08-28"
+  - shop_id: "373054"
+    url: "https://www.cmoa.jp/title/373054/"
+    shelf_title: "ゆれる 百合短編集"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "学園", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/373054/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ゆれる 百合短編集"
+        url: "https://www.cmoa.jp/title/373054/"
+        delivered: "2026-08-28"
+  - shop_id: "373123"
+    url: "https://www.cmoa.jp/title/373123/"
+    shelf_title: "セフレ沼から抜け出せないっ!百合えっちアンソロジー『Are you “mine”?』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373123/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "セフレ沼から抜け出せないっ！百合えっちアンソロジー『Are you “mine”？』【単話】"
+        url: "https://www.cmoa.jp/title/373123/"
+        delivered: "2026-08-28"
+  - shop_id: "373124"
+    url: "https://www.cmoa.jp/title/373124/"
+    shelf_title: "今日、お姉さんとエッチしない? 百合アンソロジー『お姉さまの言うとおり?』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373124/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "今日、お姉さんとエッチしない？ 百合アンソロジー『お姉さまの言うとおり？』【単話】"
+        url: "https://www.cmoa.jp/title/373124/"
+        delivered: "2026-08-28"
+  - shop_id: "373127"
+    url: "https://www.cmoa.jp/title/373127/"
+    shelf_title: "セフレ沼から抜け出せないっ!百合えっちアンソロジー『彼女のコスプレ』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373127/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "セフレ沼から抜け出せないっ！百合えっちアンソロジー『彼女のコスプレ』【単話】"
+        url: "https://www.cmoa.jp/title/373127/"
+        delivered: "2026-08-28"
+  - shop_id: "373128"
+    url: "https://www.cmoa.jp/title/373128/"
+    shelf_title: "セフレ沼から抜け出せないっ!百合えっちアンソロジー『言わせてあげない』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373128/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "セフレ沼から抜け出せないっ！百合えっちアンソロジー『言わせてあげない』【単話】"
+        url: "https://www.cmoa.jp/title/373128/"
+        delivered: "2026-08-28"
+  - shop_id: "373129"
+    url: "https://www.cmoa.jp/title/373129/"
+    shelf_title: "セフレ沼から抜け出せないっ!百合えっちアンソロジー『押してダメなら描いてみろ』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373129/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "セフレ沼から抜け出せないっ！百合えっちアンソロジー『押してダメなら描いてみろ』【単話】"
+        url: "https://www.cmoa.jp/title/373129/"
+        delivered: "2026-08-28"
+  - shop_id: "373130"
+    url: "https://www.cmoa.jp/title/373130/"
+    shelf_title: "セフレ沼から抜け出せないっ!百合えっちアンソロジー『きみの特別になれなくても』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373130/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "セフレ沼から抜け出せないっ！百合えっちアンソロジー『きみの特別になれなくても』【単話】"
+        url: "https://www.cmoa.jp/title/373130/"
+        delivered: "2026-08-28"
+  - shop_id: "373131"
+    url: "https://www.cmoa.jp/title/373131/"
+    shelf_title: "セフレ沼から抜け出せないっ!百合えっちアンソロジー『ワンマン彼女』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373131/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "セフレ沼から抜け出せないっ！百合えっちアンソロジー『ワンマン彼女』【単話】"
+        url: "https://www.cmoa.jp/title/373131/"
+        delivered: "2026-08-28"
+  - shop_id: "373132"
+    url: "https://www.cmoa.jp/title/373132/"
+    shelf_title: "今日、お姉さんとエッチしない? 百合アンソロジー『貝合わせ』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373132/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "今日、お姉さんとエッチしない？ 百合アンソロジー『貝合わせ』【単話】"
+        url: "https://www.cmoa.jp/title/373132/"
+        delivered: "2026-08-28"
+  - shop_id: "373133"
+    url: "https://www.cmoa.jp/title/373133/"
+    shelf_title: "今日、お姉さんとエッチしない? 百合アンソロジー『はなしてつないで』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373133/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "今日、お姉さんとエッチしない？ 百合アンソロジー『はなしてつないで』【単話】"
+        url: "https://www.cmoa.jp/title/373133/"
+        delivered: "2026-08-28"
+  - shop_id: "373134"
+    url: "https://www.cmoa.jp/title/373134/"
+    shelf_title: "今日、お姉さんとエッチしない? 百合アンソロジー『指先蜜のテラリウム』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373134/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "今日、お姉さんとエッチしない？ 百合アンソロジー『指先蜜のテラリウム』【単話】"
+        url: "https://www.cmoa.jp/title/373134/"
+        delivered: "2026-08-28"
+  - shop_id: "373135"
+    url: "https://www.cmoa.jp/title/373135/"
+    shelf_title: "今日、お姉さんとエッチしない? 百合アンソロジー『甘い香りに誘われて』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373135/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "今日、お姉さんとエッチしない？ 百合アンソロジー『甘い香りに誘われて』【単話】"
+        url: "https://www.cmoa.jp/title/373135/"
+        delivered: "2026-08-28"
+  - shop_id: "373136"
+    url: "https://www.cmoa.jp/title/373136/"
+    shelf_title: "今日、お姉さんとエッチしない? 百合アンソロジー『金小路家の恋愛指南』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373136/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "今日、お姉さんとエッチしない？ 百合アンソロジー『金小路家の恋愛指南』【単話】"
+        url: "https://www.cmoa.jp/title/373136/"
+        delivered: "2026-08-28"
+  - shop_id: "373140"
+    url: "https://www.cmoa.jp/title/373140/"
+    shelf_title: "セフレ沼から抜け出せないっ!百合えっちアンソロジー『オトナ・レッスン』【単話】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/373140/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "セフレ沼から抜け出せないっ！百合えっちアンソロジー『オトナ・レッスン』【単話】"
+        url: "https://www.cmoa.jp/title/373140/"
+        delivered: "2026-08-28"
+  - shop_id: "373217"
+    url: "https://www.cmoa.jp/title/373217/"
+    shelf_title: "吸血鬼の花嫁ーヴァンプドールのはなよめー【総集編】"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "ファンタジー", "萌え", "百合・GL", "お色気"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-08-28"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/373217/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "吸血鬼の花嫁ーヴァンプドールのはなよめー【総集編】"
+        url: "https://www.cmoa.jp/title/373217/"
+        delivered: "2026-08-28"
+  - shop_id: "373416"
+    url: "https://www.cmoa.jp/title/373416/"
+    shelf_title: "愛カラのゆるい本。"
+    publisher: "ライトリーズン"
+    imprint: "ライトリーズン"
+    shop_genres: ["女性マンガ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-04"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ライトリーズン"
+    first_publication_source: "https://www.cmoa.jp/title/373416/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "愛カラのゆるい本。"
+        url: "https://www.cmoa.jp/title/373416/"
+        delivered: "2026-09-04"
+  - shop_id: "373987"
+    url: "https://www.cmoa.jp/title/373987/"
+    shelf_title: "寝てるならナニしてもいいよね!?"
+    publisher: "ライトリーズン"
+    imprint: "リリオ"
+    shop_genres: ["女性マンガ", "百合・GL", "レディコミ"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-14"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ライトリーズン"
+    first_publication_source: "https://www.cmoa.jp/title/373987/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "寝てるならナニしてもいいよね！？"
+        url: "https://www.cmoa.jp/title/373987/"
+        delivered: "2026-09-14"
+  - shop_id: "374598"
+    url: "https://www.cmoa.jp/title/374598/"
+    shelf_title: "私とあの子の距離"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374598/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "私とあの子の距離"
+        url: "https://www.cmoa.jp/title/374598/"
+        delivered: "2026-09-16"
+  - shop_id: "374599"
+    url: "https://www.cmoa.jp/title/374599/"
+    shelf_title: "正しいハートの届け方!"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374599/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "正しいハートの届け方！"
+        url: "https://www.cmoa.jp/title/374599/"
+        delivered: "2026-09-16"
+  - shop_id: "374600"
+    url: "https://www.cmoa.jp/title/374600/"
+    shelf_title: "袖にさくらんぼ"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374600/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "袖にさくらんぼ"
+        url: "https://www.cmoa.jp/title/374600/"
+        delivered: "2026-09-16"
+  - shop_id: "374601"
+    url: "https://www.cmoa.jp/title/374601/"
+    shelf_title: "私だけが知っている"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374601/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "私だけが知っている"
+        url: "https://www.cmoa.jp/title/374601/"
+        delivered: "2026-09-16"
+  - shop_id: "374602"
+    url: "https://www.cmoa.jp/title/374602/"
+    shelf_title: "だって約束したやんか!"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374602/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "だって約束したやんか！"
+        url: "https://www.cmoa.jp/title/374602/"
+        delivered: "2026-09-16"
+  - shop_id: "374603"
+    url: "https://www.cmoa.jp/title/374603/"
+    shelf_title: "朝にとける雨"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374603/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "朝にとける雨"
+        url: "https://www.cmoa.jp/title/374603/"
+        delivered: "2026-09-16"
+  - shop_id: "374604"
+    url: "https://www.cmoa.jp/title/374604/"
+    shelf_title: "織田は視ている。"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374604/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "織田は視ている。"
+        url: "https://www.cmoa.jp/title/374604/"
+        delivered: "2026-09-16"
+  - shop_id: "374605"
+    url: "https://www.cmoa.jp/title/374605/"
+    shelf_title: "私の恋人は追加課金制の契約彼女です! ~契約彼女なのにめちゃめちゃ迫ってくるのでとても辛いです~"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス BCf"
+    shop_genres: ["少女マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374605/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "私の恋人は追加課金制の契約彼女です！ ～契約彼女なのにめちゃめちゃ迫ってくるのでとても辛いです～"
+        url: "https://www.cmoa.jp/title/374605/"
+        delivered: "2026-09-16"
+  - shop_id: "374606"
+    url: "https://www.cmoa.jp/title/374606/"
+    shelf_title: "『精霊の愛し子』は居るだけでいいのです。"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス BCf"
+    shop_genres: ["少女マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374606/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "『精霊の愛し子』は居るだけでいいのです。"
+        url: "https://www.cmoa.jp/title/374606/"
+        delivered: "2026-09-16"
+  - shop_id: "374607"
+    url: "https://www.cmoa.jp/title/374607/"
+    shelf_title: "聖女様が変態です、純愛ルートはどこですか?(メイド談)"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス BCf"
+    shop_genres: ["少女マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374607/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "聖女様が変態です、純愛ルートはどこですか？（メイド談）"
+        url: "https://www.cmoa.jp/title/374607/"
+        delivered: "2026-09-16"
+  - shop_id: "374608"
+    url: "https://www.cmoa.jp/title/374608/"
+    shelf_title: "お嬢とシンシア"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス BCf"
+    shop_genres: ["少女マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374608/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "お嬢とシンシア"
+        url: "https://www.cmoa.jp/title/374608/"
+        delivered: "2026-09-16"
+  - shop_id: "374609"
+    url: "https://www.cmoa.jp/title/374609/"
+    shelf_title: "結婚で隔てられた愛情の末路"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス BCf"
+    shop_genres: ["少女マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374609/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "結婚で隔てられた愛情の末路"
+        url: "https://www.cmoa.jp/title/374609/"
+        delivered: "2026-09-16"
+  - shop_id: "374610"
+    url: "https://www.cmoa.jp/title/374610/"
+    shelf_title: "SixFeetUnder"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "サスペンス", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374610/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "SixFeetUnder"
+        url: "https://www.cmoa.jp/title/374610/"
+        delivered: "2026-09-16"
+  - shop_id: "374611"
+    url: "https://www.cmoa.jp/title/374611/"
+    shelf_title: "崇拝の先に"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "サスペンス", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374611/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "崇拝の先に"
+        url: "https://www.cmoa.jp/title/374611/"
+        delivered: "2026-09-16"
+  - shop_id: "374612"
+    url: "https://www.cmoa.jp/title/374612/"
+    shelf_title: "紫炎"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "サスペンス", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374612/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "紫炎"
+        url: "https://www.cmoa.jp/title/374612/"
+        delivered: "2026-09-16"
+  - shop_id: "374613"
+    url: "https://www.cmoa.jp/title/374613/"
+    shelf_title: "都合の良いクソ女"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "サスペンス", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374613/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "都合の良いクソ女"
+        url: "https://www.cmoa.jp/title/374613/"
+        delivered: "2026-09-16"
+  - shop_id: "374614"
+    url: "https://www.cmoa.jp/title/374614/"
+    shelf_title: "あなたの薬になれたなら"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "サスペンス", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374614/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "あなたの薬になれたなら"
+        url: "https://www.cmoa.jp/title/374614/"
+        delivered: "2026-09-16"
+  - shop_id: "374615"
+    url: "https://www.cmoa.jp/title/374615/"
+    shelf_title: "盗撮"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "サスペンス", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374615/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "盗撮"
+        url: "https://www.cmoa.jp/title/374615/"
+        delivered: "2026-09-16"
+  - shop_id: "374616"
+    url: "https://www.cmoa.jp/title/374616/"
+    shelf_title: "トロッコの天使"
+    publisher: "竹書房"
+    imprint: "バンブーコミックス"
+    shop_genres: ["青年マンガ", "サスペンス", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "竹書房"
+    first_publication_source: "https://www.cmoa.jp/title/374616/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "トロッコの天使"
+        url: "https://www.cmoa.jp/title/374616/"
+        delivered: "2026-09-16"
+  - shop_id: "375068"
+    url: "https://www.cmoa.jp/title/375068/"
+    shelf_title: "圧倒的に未来形"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "ギャグ・コメディー", "萌え", "ラブコメ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-18"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/375068/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "圧倒的に未来形 本編"
+        url: "https://www.cmoa.jp/title/375068/"
+        delivered: "2026-09-18"
+  - shop_id: "375069"
+    url: "https://www.cmoa.jp/title/375069/"
+    shelf_title: "こんがりパンより焦がれる恋"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "ギャグ・コメディー", "ラブコメ", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-18"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/375069/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "こんがりパンより焦がれる恋 本編"
+        url: "https://www.cmoa.jp/title/375069/"
+        delivered: "2026-09-18"
+  - shop_id: "375070"
+    url: "https://www.cmoa.jp/title/375070/"
+    shelf_title: "ひめとやゆよ"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "ラブコメ", "百合・GL", "サービス停止中に発売された10月配信作品"]
+    completed: false
+    volumes_stated: 2
+    volumes_found: 2
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-18"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/375070/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ひめとやゆよ 1"
+        url: "https://www.cmoa.jp/title/375070/"
+        delivered: "2026-09-18"
+      - volume: 2
+        title: "ひめとやゆよ ０ 好きって言って"
+        url: "https://www.cmoa.jp/title/375070/vol/2/"
+  - shop_id: "375189"
+    url: "https://www.cmoa.jp/title/375189/"
+    shelf_title: "とりこのため息"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "恋愛", "ラブコメ", "百合・GL", "サービス停止中に発売された10月配信作品", "シーモア限定特典付き", "電子特典付き"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 1
+    isbns_stated: 1
+    first_publication_date: "2026-10"
+    first_publication_basis: "shop-publication-month"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    volumes:
+      - volume: 1
+        title: "とりこのため息 1 【電子書籍特典付】【シーモア限定特典付き】"
+        url: "https://www.cmoa.jp/title/375189/"
+        isbn: "9784434386633"
+        printed: "2026-10"
+        printed_basis: "shop-publication-month"
+        delivered: "2026-10-23"
+  - shop_id: "375192"
+    url: "https://www.cmoa.jp/title/375192/"
+    shelf_title: "ギャップのある女子2人が百合な話。【単行本版】"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "恋愛", "ラブコメ", "百合・GL", "サービス停止中に発売された10月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 1
+    isbns_stated: 1
+    first_publication_date: "2026-10"
+    first_publication_basis: "shop-publication-month"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    volumes:
+      - volume: 1
+        title: "ギャップのある女子2人が百合な話。【単行本版】 (1)"
+        url: "https://www.cmoa.jp/title/375192/"
+        isbn: "9784434386626"
+        printed: "2026-10"
+        printed_basis: "shop-publication-month"
+        delivered: "2026-10-23"
+  - shop_id: "375546"
+    url: "https://www.cmoa.jp/title/375546/"
+    shelf_title: "君のせいなんだから、責任とってよね。 【連載版】"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "百合・GL", "サービス停止中に発売された10月配信作品", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 11
+    volumes_found: 11
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-10-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "一迅社"
+    first_publication_source: "https://www.cmoa.jp/title/375546/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "君のせいなんだから、責任とってよね。 【連載版】: 1"
+        url: "https://www.cmoa.jp/title/375546/"
+        delivered: "2026-10-16"
+      - volume: 2
+        title: "君のせいなんだから、責任とってよね。 【連載版】: 2"
+        url: "https://www.cmoa.jp/title/375546/vol/2/"
+      - volume: 3
+        title: "君のせいなんだから、責任とってよね。 【連載版】: 3"
+        url: "https://www.cmoa.jp/title/375546/vol/3/"
+      - volume: 4
+        title: "君のせいなんだから、責任とってよね。 【連載版】: 4"
+        url: "https://www.cmoa.jp/title/375546/vol/4/"
+      - volume: 5
+        title: "君のせいなんだから、責任とってよね。 【連載版】: 5"
+        url: "https://www.cmoa.jp/title/375546/vol/5/"
+      - volume: 6
+        title: "君のせいなんだから、責任とってよね。 【連載版】: 6"
+        url: "https://www.cmoa.jp/title/375546/vol/6/"
+      - volume: 7
+        title: "君のせいなんだから、責任とってよね。 【連載版】: 7"
+        url: "https://www.cmoa.jp/title/375546/vol/7/"
+      - volume: 8
+        title: "君のせいなんだから、責任とってよね。 【連載版】: 8"
+        url: "https://www.cmoa.jp/title/375546/vol/8/"
+      - volume: 9
+        title: "君のせいなんだから、責任とってよね。 【連載版】: 9"
+        url: "https://www.cmoa.jp/title/375546/vol/9/"
+      - volume: 10
+        title: "君のせいなんだから、責任とってよね。 【連載版】: 10"
+        url: "https://www.cmoa.jp/title/375546/vol/10/"
+      - volume: 11
+        title: "君のせいなんだから、責任とってよね。 【連載版】: 11"
+        url: "https://www.cmoa.jp/title/375546/vol/11/"
+  - shop_id: "375601"
+    url: "https://www.cmoa.jp/title/375601/"
+    shelf_title: "YURIHASA PROFILE BOOK"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "恋愛", "学園", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-09-25"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/375601/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "YURIHASA PROFILE BOOK 百合にはさまる男は死ねばいい！？単行本完結記念本"
+        url: "https://www.cmoa.jp/title/375601/"
+        delivered: "2026-09-25"
+  - shop_id: "376093"
+    url: "https://www.cmoa.jp/title/376093/"
+    shelf_title: "つきあいきれないきみのこと"
+    publisher: "クロスフォリオ出版"
+    imprint: "BLIC-GL"
+    shop_genres: ["少女マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-10-02"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "クロスフォリオ出版"
+    first_publication_source: "https://www.cmoa.jp/title/376093/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "つきあいきれないきみのこと"
+        url: "https://www.cmoa.jp/title/376093/"
+        delivered: "2026-10-02"
+  - shop_id: "377485"
+    url: "https://www.cmoa.jp/title/377485/"
+    shelf_title: "まみやとあおい"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: true
+    volumes_stated: 2
+    volumes_found: 2
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377485/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "まみやとあおい 1 紡いだ言葉で綾をとり"
+        url: "https://www.cmoa.jp/title/377485/"
+        delivered: "2026-11-13"
+      - volume: 2
+        title: "まみやとあおい 2 ナースコールを押さないで"
+        url: "https://www.cmoa.jp/title/377485/vol/2/"
+  - shop_id: "377486"
+    url: "https://www.cmoa.jp/title/377486/"
+    shelf_title: "あめのちゆき"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "恋愛", "学園", "ラブコメ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377486/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "あめのちゆき 1"
+        url: "https://www.cmoa.jp/title/377486/"
+        delivered: "2026-11-13"
+  - shop_id: "377489"
+    url: "https://www.cmoa.jp/title/377489/"
+    shelf_title: "零時のひまわり"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377489/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "零時のひまわり"
+        url: "https://www.cmoa.jp/title/377489/"
+        delivered: "2026-11-13"
+  - shop_id: "377493"
+    url: "https://www.cmoa.jp/title/377493/"
+    shelf_title: "サブスク彼女-How to Love"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "百合・GL", "SF", "サービス停止中に発売された11月配信作品"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377493/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "サブスク彼女-How to Love"
+        url: "https://www.cmoa.jp/title/377493/"
+        delivered: "2026-11-13"
+  - shop_id: "377494"
+    url: "https://www.cmoa.jp/title/377494/"
+    shelf_title: "どこまでほどいていいですか?"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "恋愛", "学園", "ラブコメ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377494/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "どこまでほどいていいですか？"
+        url: "https://www.cmoa.jp/title/377494/"
+        delivered: "2026-11-13"
+  - shop_id: "377496"
+    url: "https://www.cmoa.jp/title/377496/"
+    shelf_title: "「アルカディア」への道"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377496/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "「アルカディア」への道"
+        url: "https://www.cmoa.jp/title/377496/"
+        delivered: "2026-11-13"
+  - shop_id: "377497"
+    url: "https://www.cmoa.jp/title/377497/"
+    shelf_title: "パープル"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "恋愛", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377497/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "パープル"
+        url: "https://www.cmoa.jp/title/377497/"
+        delivered: "2026-11-13"
+  - shop_id: "377498"
+    url: "https://www.cmoa.jp/title/377498/"
+    shelf_title: "ひみつ暮らし"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "サスペンス", "百合・GL", "レディコミ", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377498/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ひみつ暮らし 1 夏"
+        url: "https://www.cmoa.jp/title/377498/"
+        delivered: "2026-11-13"
+  - shop_id: "377501"
+    url: "https://www.cmoa.jp/title/377501/"
+    shelf_title: "ひとひらのサクラスミレ"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "萌え", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377501/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ひとひらのサクラスミレ 1"
+        url: "https://www.cmoa.jp/title/377501/"
+        delivered: "2026-11-13"
+  - shop_id: "377503"
+    url: "https://www.cmoa.jp/title/377503/"
+    shelf_title: "片方だけ愛が重いと見せかけて、もう片方も大概な百合"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377503/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "片方だけ愛が重いと見せかけて、もう片方も大概な百合"
+        url: "https://www.cmoa.jp/title/377503/"
+        delivered: "2026-11-13"
+  - shop_id: "377504"
+    url: "https://www.cmoa.jp/title/377504/"
+    shelf_title: "煌めきの隣"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "恋愛", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377504/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "煌めきの隣"
+        url: "https://www.cmoa.jp/title/377504/"
+        delivered: "2026-11-13"
+  - shop_id: "377505"
+    url: "https://www.cmoa.jp/title/377505/"
+    shelf_title: "名門校に通う庶民なので、お嬢様と恋はできません!"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少年マンガ", "学園", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377505/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "名門校に通う庶民なので、お嬢様と恋はできません！ 1"
+        url: "https://www.cmoa.jp/title/377505/"
+        delivered: "2026-11-13"
+  - shop_id: "377506"
+    url: "https://www.cmoa.jp/title/377506/"
+    shelf_title: "誕プレなしでもキスはほしい"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "恋愛", "学園", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377506/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "誕プレなしでもキスはほしい 1"
+        url: "https://www.cmoa.jp/title/377506/"
+        delivered: "2026-11-13"
+  - shop_id: "377507"
+    url: "https://www.cmoa.jp/title/377507/"
+    shelf_title: "しちてんはっき!"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "恋愛", "学園", "ラブコメ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377507/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "しちてんはっき！ 1"
+        url: "https://www.cmoa.jp/title/377507/"
+        delivered: "2026-11-13"
+  - shop_id: "377508"
+    url: "https://www.cmoa.jp/title/377508/"
+    shelf_title: "わたしたち、付き合いませんか?"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "恋愛", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377508/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "わたしたち、付き合いませんか？"
+        url: "https://www.cmoa.jp/title/377508/"
+        delivered: "2026-11-13"
+  - shop_id: "377510"
+    url: "https://www.cmoa.jp/title/377510/"
+    shelf_title: "燻日"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "恋愛", "人間ドラマ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377510/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "燻日"
+        url: "https://www.cmoa.jp/title/377510/"
+        delivered: "2026-11-13"
+  - shop_id: "377511"
+    url: "https://www.cmoa.jp/title/377511/"
+    shelf_title: "辛党パティシエール"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["女性マンガ", "恋愛", "ラブコメ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377511/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "辛党パティシエール vol0 web・ファンサイトまとめ本"
+        url: "https://www.cmoa.jp/title/377511/"
+        delivered: "2026-11-13"
+  - shop_id: "377574"
+    url: "https://www.cmoa.jp/title/377574/"
+    shelf_title: "図書室でふたり、誰もいないなら。"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "恋愛", "学園", "百合・GL", "サービス停止中に発売された10月配信作品"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-10-16"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/377574/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "図書室でふたり、誰もいないなら。 1"
+        url: "https://www.cmoa.jp/title/377574/"
+        delivered: "2026-10-16"
+  - shop_id: "378237"
+    url: "https://www.cmoa.jp/title/378237/"
+    shelf_title: "オトゲユリ!~ゲーセンに百合の花は咲きますか?~"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少年マンガ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/378237/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "オトゲユリ！～ゲーセンに百合の花は咲きますか？～ 1"
+        url: "https://www.cmoa.jp/title/378237/"
+        delivered: "2026-11-13"
+  - shop_id: "378320"
+    url: "https://www.cmoa.jp/title/378320/"
+    shelf_title: "JKリフレと女教師"
+    publisher: "ライトリーズン"
+    imprint: "ライトリーズン"
+    shop_genres: ["青年マンガ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-06"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ライトリーズン"
+    first_publication_source: "https://www.cmoa.jp/title/378320/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "JKリフレと女教師"
+        url: "https://www.cmoa.jp/title/378320/"
+        delivered: "2026-11-06"
+  - shop_id: "378321"
+    url: "https://www.cmoa.jp/title/378321/"
+    shelf_title: "箱入り娘とレズAVを見ることになった"
+    publisher: "ライトリーズン"
+    imprint: "ライトリーズン"
+    shop_genres: ["青年マンガ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-06"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ライトリーズン"
+    first_publication_source: "https://www.cmoa.jp/title/378321/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "箱入り娘とレズAVを見ることになった"
+        url: "https://www.cmoa.jp/title/378321/"
+        delivered: "2026-11-06"
+  - shop_id: "378322"
+    url: "https://www.cmoa.jp/title/378322/"
+    shelf_title: "底辺マッサージ師(♀)が女性客を揉みほぐして癒やす話"
+    publisher: "ライトリーズン"
+    imprint: "ライトリーズン"
+    shop_genres: ["青年マンガ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-06"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ライトリーズン"
+    first_publication_source: "https://www.cmoa.jp/title/378322/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "底辺マッサージ師(♀)が女性客を揉みほぐして癒やす話"
+        url: "https://www.cmoa.jp/title/378322/"
+        delivered: "2026-11-06"
+  - shop_id: "378501"
+    url: "https://www.cmoa.jp/title/378501/"
+    shelf_title: "乙女たちの推しゴト"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "学園", "ギャグ・コメディー", "ラブコメ", "百合・GL", "サービス停止中に発売された10月配信作品", "サービス停止中に発売された11月配信作品"]
+    completed: false
+    volumes_stated: 4
+    volumes_found: 4
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-10-30"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/378501/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "乙女たちの推しゴト １"
+        url: "https://www.cmoa.jp/title/378501/"
+        delivered: "2026-10-30"
+      - volume: 2
+        title: "乙女たちの推しゴト 2"
+        url: "https://www.cmoa.jp/title/378501/vol/2/"
+      - volume: 3
+        title: "乙女たちの推しゴト 3"
+        url: "https://www.cmoa.jp/title/378501/vol/3/"
+      - volume: 4
+        title: "乙女たちの推しゴト ４"
+        url: "https://www.cmoa.jp/title/378501/vol/4/"
+  - shop_id: "379702"
+    url: "https://www.cmoa.jp/title/379702/"
+    shelf_title: "ふたりはじめてーRー"
+    publisher: "クロスフォリオ出版"
+    imprint: "BLIC-GL"
+    shop_genres: ["女性マンガ", "百合・GL", "サービス停止中に発売された11月配信作品"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-13"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "クロスフォリオ出版"
+    first_publication_source: "https://www.cmoa.jp/title/379702/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "ふたりはじめてーRー"
+        url: "https://www.cmoa.jp/title/379702/"
+        delivered: "2026-11-13"
+  - shop_id: "380287"
+    url: "https://www.cmoa.jp/title/380287/"
+    shelf_title: "Craniumクレイニアム"
+    publisher: "フロンティアワークス"
+    imprint: "リリアンミューズコミックス"
+    shop_genres: ["女性マンガ", "百合・GL", "ミステリー"]
+    completed: false
+    volumes_stated: 12
+    volumes_found: 12
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-24"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "フロンティアワークス"
+    first_publication_source: "https://www.cmoa.jp/title/380287/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "【分冊版】Craniumクレイニアム1"
+        url: "https://www.cmoa.jp/title/380287/"
+        delivered: "2026-11-24"
+      - volume: 2
+        title: "【分冊版】Craniumクレイニアム2"
+        url: "https://www.cmoa.jp/title/380287/vol/2/"
+      - volume: 3
+        title: "【分冊版】Craniumクレイニアム3"
+        url: "https://www.cmoa.jp/title/380287/vol/3/"
+      - volume: 4
+        title: "【分冊版】Craniumクレイニアム4"
+        url: "https://www.cmoa.jp/title/380287/vol/4/"
+      - volume: 5
+        title: "【分冊版】Craniumクレイニアム5"
+        url: "https://www.cmoa.jp/title/380287/vol/5/"
+      - volume: 6
+        title: "【分冊版】Craniumクレイニアム6"
+        url: "https://www.cmoa.jp/title/380287/vol/6/"
+      - volume: 7
+        title: "【分冊版】Craniumクレイニアム7"
+        url: "https://www.cmoa.jp/title/380287/vol/7/"
+      - volume: 8
+        title: "【分冊版】Craniumクレイニアム8"
+        url: "https://www.cmoa.jp/title/380287/vol/8/"
+      - volume: 9
+        title: "【分冊版】Craniumクレイニアム9"
+        url: "https://www.cmoa.jp/title/380287/vol/9/"
+      - volume: 10
+        title: "【分冊版】Craniumクレイニアム10"
+        url: "https://www.cmoa.jp/title/380287/vol/10/"
+      - volume: 11
+        title: "【分冊版】Craniumクレイニアム11"
+        url: "https://www.cmoa.jp/title/380287/vol/11/"
+      - volume: 12
+        title: "【分冊版】Craniumクレイニアム12"
+        url: "https://www.cmoa.jp/title/380287/vol/12/"
+  - shop_id: "380352"
+    url: "https://www.cmoa.jp/title/380352/"
+    shelf_title: "壊していいよ、すいかちゃん"
+    publisher: "集英社"
+    imprint: "マーガレットコミックスDIGITAL"
+    shop_genres: ["女性マンガ", "百合・GL", "電子特典付き"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 1
+    isbns_stated: 1
+    first_publication_date: "2026-11"
+    first_publication_basis: "shop-publication-month"
+    first_publication_country: null
+    first_publication_venue: "集英社"
+    volumes:
+      - volume: 1
+        title: "壊していいよ、すいかちゃん 1【電子限定特典付き】"
+        url: "https://www.cmoa.jp/title/380352/"
+        isbn: "9784834233636"
+        printed: "2026-11"
+        printed_basis: "shop-publication-month"
+        delivered: "2026-11-25"
+  - shop_id: "380427"
+    url: "https://www.cmoa.jp/title/380427/"
+    shelf_title: "Re:ステージ!プリズムステップ"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少女マンガ", "学園", "ギャグ・コメディー", "萌え", "百合・GL"]
+    completed: false
+    volumes_stated: 3
+    volumes_found: 5
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-20"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/380427/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "Re:ステージ！プリズムステップ 第1話 アイドル部と新入生"
+        url: "https://www.cmoa.jp/title/380427/"
+        delivered: "2026-11-20"
+      - volume: 2
+        title: "Re:ステージ！プリズムステップ 第2話 日向とヒーロー"
+        url: "https://www.cmoa.jp/title/380427/vol/2/"
+      - volume: 3
+        title: "Re:ステージ！プリズムステップ 第3話 りんかと未雨"
+        url: "https://www.cmoa.jp/title/380427/vol/3/"
+      - volume: 4
+        title: "Re:ステージ！プリズムステップ 第4話 憧れが繋ぐ三角形"
+        url: "https://www.cmoa.jp/title/380427/vol/4/"
+      - volume: 5
+        title: "Re:ステージ！プリズムステップ 第5話 ドリームスプリングフェスタ"
+        url: "https://www.cmoa.jp/title/380427/vol/5/"
+  - shop_id: "380432"
+    url: "https://www.cmoa.jp/title/380432/"
+    shelf_title: "夢の続きで待ってて 単行本版"
+    publisher: "集英社"
+    imprint: "マーガレットコミックスDIGITAL"
+    shop_genres: ["女性マンガ", "百合・GL", "広告掲載中", "先行作品"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-11-25"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "集英社"
+    first_publication_source: "https://www.cmoa.jp/title/380432/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "夢の続きで待ってて 単行本版 1"
+        url: "https://www.cmoa.jp/title/380432/"
+        delivered: "2026-11-25"
+  - shop_id: "380874"
+    url: "https://www.cmoa.jp/title/380874/"
+    shelf_title: "東京つけものがたり【分冊版】"
+    publisher: "マッグガーデン"
+    imprint: "EDEN"
+    shop_genres: ["女性マンガ", "人間ドラマ", "グルメ", "百合・GL", "先行作品"]
+    completed: false
+    volumes_stated: 4
+    volumes_found: 5
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-12-12"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "マッグガーデン"
+    first_publication_source: "https://www.cmoa.jp/title/380874/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "東京つけものがたり【分冊版】 1巻"
+        url: "https://www.cmoa.jp/title/380874/"
+        delivered: "2026-12-12"
+      - volume: 2
+        title: "東京つけものがたり【分冊版】 2巻"
+        url: "https://www.cmoa.jp/title/380874/vol/2/"
+      - volume: 3
+        title: "東京つけものがたり【分冊版】 3巻"
+        url: "https://www.cmoa.jp/title/380874/vol/3/"
+      - volume: 4
+        title: "東京つけものがたり【分冊版】 4巻"
+        url: "https://www.cmoa.jp/title/380874/vol/4/"
+      - volume: 5
+        title: "東京つけものがたり【分冊版】 5巻"
+        url: "https://www.cmoa.jp/title/380874/vol/5/"
+  - shop_id: "381148"
+    url: "https://www.cmoa.jp/title/381148/"
+    shelf_title: "残骸少女、きらきらな世界の底"
+    publisher: "一迅社"
+    imprint: "百合姫コミックス"
+    shop_genres: ["女性マンガ", "学園", "百合・GL", "サービス停止中に発売された11月配信作品", "電子特典付き"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 1
+    first_publication_date: null
+    first_publication_basis: "isbn-stated-not-catalogued"
+    first_publication_country: null
+    first_publication_venue: null
+    volumes:
+      - volume: 1
+        title: "残骸少女、きらきらな世界の底: 1【イラスト特典付】"
+        url: "https://www.cmoa.jp/title/381148/"
+        isbn: "9784825101210"
+        delivered: "2026-11-18"
+  - shop_id: "381700"
+    url: "https://www.cmoa.jp/title/381700/"
+    shelf_title: "姫虐が止まらない白桃さん"
+    publisher: "一迅社"
+    imprint: "REXコミックス"
+    shop_genres: ["青年マンガ", "恋愛", "学園", "ラブコメ", "百合・GL", "お色気", "電子特典付き"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 1
+    first_publication_date: null
+    first_publication_basis: "isbn-stated-not-catalogued"
+    first_publication_country: null
+    first_publication_venue: null
+    volumes:
+      - volume: 1
+        title: "姫虐が止まらない白桃さん: 1【イラスト特典付】"
+        url: "https://www.cmoa.jp/title/381700/"
+        isbn: "9784825102187"
+        delivered: "2026-11-27"
+  - shop_id: "382015"
+    url: "https://www.cmoa.jp/title/382015/"
+    shelf_title: "キコ先生のあるむな異世界観光旅行~仕事を休んで成長した生徒に会いに行きます~"
+    publisher: "白泉社"
+    imprint: "花とゆめコミックススペシャル"
+    shop_genres: ["青年マンガ", "ファンタジー", "人間ドラマ", "百合・GL", "動物・ペット", "異世界・転生"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 1
+    isbns_stated: 0
+    first_publication_date: "2026-12"
+    first_publication_basis: "shop-publication-month"
+    first_publication_country: null
+    first_publication_venue: "白泉社"
+    volumes:
+      - volume: 1
+        title: "キコ先生のあるむな異世界観光旅行～仕事を休んで成長した生徒に会いに行きます～ 1巻"
+        url: "https://www.cmoa.jp/title/382015/"
+        printed: "2026-12"
+        printed_basis: "shop-publication-month"
+        delivered: "2026-12-01"
+  - shop_id: "382132"
+    url: "https://www.cmoa.jp/title/382132/"
+    shelf_title: "ハッピーファンシーマジカルクズ[ばら売り][黒蜜]"
+    publisher: "白泉社"
+    imprint: "黒蜜"
+    shop_genres: ["青年マンガ", "バトル・アクション", "ギャグ・コメディー", "百合・GL"]
+    completed: false
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 1
+    isbns_stated: 0
+    first_publication_date: "2026-12"
+    first_publication_basis: "shop-publication-month"
+    first_publication_country: null
+    first_publication_venue: "白泉社"
+    volumes:
+      - volume: 1
+        title: "ハッピーファンシーマジカルクズ［ばら売り］第1話［黒蜜］"
+        url: "https://www.cmoa.jp/title/382132/"
+        printed: "2026-12"
+        printed_basis: "shop-publication-month"
+        delivered: "2026-12-09"
+  - shop_id: "382209"
+    url: "https://www.cmoa.jp/title/382209/"
+    shelf_title: "メジロバナの咲く"
+    publisher: "リイド社"
+    imprint: "蒼天コミックス"
+    shop_genres: ["女性マンガ", "恋愛", "百合・GL"]
+    completed: false
+    volumes_stated: 5
+    volumes_found: 5
+    dates_stated: 1
+    isbns_stated: 1
+    first_publication_date: "2026-11"
+    first_publication_basis: "shop-publication-month"
+    first_publication_country: null
+    first_publication_venue: "リイド社"
+    volumes:
+      - volume: 1
+        title: "メジロバナの咲く （1）"
+        url: "https://www.cmoa.jp/title/382209/"
+        isbn: "9784845872695"
+        printed: "2026-11"
+        printed_basis: "shop-publication-month"
+        delivered: "2026-11-30"
+      - volume: 2
+        title: "メジロバナの咲く （2）"
+        url: "https://www.cmoa.jp/title/382209/vol/2/"
+      - volume: 3
+        title: "メジロバナの咲く （3）"
+        url: "https://www.cmoa.jp/title/382209/vol/3/"
+      - volume: 4
+        title: "メジロバナの咲く （4）"
+        url: "https://www.cmoa.jp/title/382209/vol/4/"
+      - volume: 5
+        title: "メジロバナの咲く （5）"
+        url: "https://www.cmoa.jp/title/382209/vol/5/"
+  - shop_id: "382875"
+    url: "https://www.cmoa.jp/title/382875/"
+    shelf_title: "名前のない天使"
+    publisher: "クロスフォリオ出版"
+    imprint: "ガレット"
+    shop_genres: ["少女マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-12-11"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "クロスフォリオ出版"
+    first_publication_source: "https://www.cmoa.jp/title/382875/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "名前のない天使"
+        url: "https://www.cmoa.jp/title/382875/"
+        delivered: "2026-12-11"
+  - shop_id: "383065"
+    url: "https://www.cmoa.jp/title/383065/"
+    shelf_title: "転性魔王さまは勇者に勝てない!【単話版】"
+    publisher: "マイクロマガジン社"
+    imprint: "コミックライド"
+    shop_genres: ["青年マンガ", "百合・GL", "お色気"]
+    completed: false
+    volumes_stated: 2
+    volumes_found: 2
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-12-10"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "マイクロマガジン社"
+    first_publication_source: "https://www.cmoa.jp/title/383065/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "【無料】転性魔王さまは勇者に勝てない！ 第1話【単話版】"
+        url: "https://www.cmoa.jp/title/383065/"
+        delivered: "2026-12-10"
+      - volume: 2
+        title: "転性魔王さまは勇者に勝てない！ 第2話【単話版】"
+        url: "https://www.cmoa.jp/title/383065/vol/2/"
+  - shop_id: "383434"
+    url: "https://www.cmoa.jp/title/383434/"
+    shelf_title: "超黙示録大戦ダークグノーシス"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["青年マンガ", "バトル・アクション", "ファンタジー", "ギャグ・コメディー", "ホラー", "百合・GL"]
+    completed: false
+    volumes_stated: 2
+    volumes_found: 2
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-12-11"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/383434/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "超黙示録大戦ダークグノーシス １ プロフェシー１９７９"
+        url: "https://www.cmoa.jp/title/383434/"
+        delivered: "2026-12-11"
+      - volume: 2
+        title: "超黙示録大戦ダークグノーシス ２ デッドエンドオーメン"
+        url: "https://www.cmoa.jp/title/383434/vol/2/"
+  - shop_id: "383439"
+    url: "https://www.cmoa.jp/title/383439/"
+    shelf_title: "うつりゆく景色の中で"
+    publisher: "ナンバーナイン"
+    imprint: "百合コレ"
+    shop_genres: ["少年マンガ", "百合・GL"]
+    completed: true
+    volumes_stated: 1
+    volumes_found: 1
+    dates_stated: 0
+    isbns_stated: 0
+    first_publication_date: "2026-12-18"
+    first_publication_basis: "shop-delivery-date"
+    first_publication_country: null
+    first_publication_venue: "ナンバーナイン"
+    first_publication_source: "https://www.cmoa.jp/title/383439/"
+    first_publication_event: "shop-delivery"
+    first_publication_followup: "unclassified"
+    volumes:
+      - volume: 1
+        title: "うつりゆく景色の中で 百合漫画・短編集"
+        url: "https://www.cmoa.jp/title/383439/"
+        delivered: "2026-12-18"

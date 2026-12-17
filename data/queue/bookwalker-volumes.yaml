@@ -56,25 +56,25 @@ role: volume-histories
 record_type: retailer_volume_capture
 from_queue: data/queue/admitted.yaml
 key: shop_id
-retrieved: 2026-12-10
+retrieved: 2026-12-17
 first_captured: 2026-08-05
-admitted_rows: 2693
-works_captured: 2678
+admitted_rows: 2694
+works_captured: 2679
 counts:
-  with_a_date: 963
+  with_a_date: 964
   undated_no_print_edition: 506
   undated_chapter_serial: 318
   undated_no_print_date_stated: 745
   undated_print_edition_unknown: 146
   unread_no_volumes_found: 0
-  with_a_venue: 2678
-  volumes_read: 6606
-  volumes_with_print_date: 2709
+  with_a_venue: 2679
+  volumes_read: 6607
+  volumes_with_print_date: 2710
   volumes_with_isbn: 0
   marked_completed: 873
 fetches:
   last_pass_requests: 400
-  last_pass_volumes: 2
+  last_pass_volumes: 3
   volume_pages_unusable_total: 0
 excluded_last_pass:
   "published on ヤングアンリアルコミックス, an adult imprint": 2
@@ -133105,6 +133105,45 @@ works:
         category: "マンガ"
         delivered: "2023-07-14"
         printed: null
+        isbn: null
+  - shop_id: "bc115f65-ed0d-4802-822a-594935f9ad47"
+    url: "https://bookwalker.jp/debc115f65-ed0d-4802-822a-594935f9ad47/"
+    id_kind: "detail"
+    store: "単行本"
+    series_read: false
+    pages_read: null
+    volumes_stated: null
+    volumes_found: 1
+    chapters: null
+    last_updated: null
+    completed: null
+    dates_stated: 1
+    isbns_stated: 0
+    imprint: "カドコミ"
+    publisher: "KADOKAWA"
+    authors: ["メレ", "遠野めざ", "くわばら たもつ", "大倉ナタ", "FLOWERCHILD", "薬師寺　うつつ", "霧島　たまぽ", "徒歩10分", "瑠夏子"]
+    shop_genre: null
+    listed_on: null
+    first_publication:
+      date: "2026-12-07"
+      date_basis: "print-base-edition"
+      venue: "KADOKAWA"
+      venue_type: "tankobon-imprint"
+      venue_volume: "部活動百合アンソロジー 運動部編"
+      country: "JP"
+      country_basis: "Japanese-language edition from a Japanese publisher on the shop's Japanese store. Not a check against §6's localisation exclusion, which needs the publisher examined."
+      note: "The earliest 底本発行日 across the work's volumes, which is the publication date of the print edition the file was made from. A serialised work appeared in a magazine before its tankōbon and this shop never mentions the magazine, so this is the earliest publication the shop attests rather than the work's first."
+    volumes:
+      - uuid: "bc115f65-ed0d-4802-822a-594935f9ad47"
+        title: "部活動百合アンソロジー 運動部編"
+        series_id: "639076"
+        series_title: "部活動百合アンソロジー（カドコミ）"
+        authors: ["メレ", "遠野めざ", "くわばら たもつ", "大倉ナタ", "FLOWERCHILD", "薬師寺　うつつ", "霧島　たまぽ", "徒歩10分", "瑠夏子"]
+        imprint: "カドコミ"
+        publisher: "KADOKAWA"
+        category: "マンガ"
+        delivered: "2026-12-07"
+        printed: "2026-12-07"
         isbn: null
   - shop_id: "bc1be4dc-f9ed-41a6-91a0-cfb18eece508"
     url: "https://bookwalker.jp/debc1be4dc-f9ed-41a6-91a0-cfb18eece508/"

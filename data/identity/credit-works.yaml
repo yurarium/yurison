@@ -9,7 +9,7 @@
 # 3,076 of its 3,077 rows name nobody's job. The labels come from the release rows, which
 # keep the field as the platform wrote it. See docs/GAPS.md.
 generated: 2026-12-18
-count: 2471
+count: 2473
 credits:
   - id: c00001
     works:
@@ -248,6 +248,7 @@ credits:
       - id: w00007
       - id: w00519
       - id: w02001
+      - id: w03588
   - id: c00055
     works:
       - id: w00008
@@ -286,6 +287,7 @@ credits:
   - id: c00064
     works:
       - id: w00016
+        roles: ["著"]
       - id: w00091
       - id: w00216
       - id: w00397
@@ -475,6 +477,7 @@ credits:
     works:
       - id: w00051
         roles: ["原作"]
+      - id: w03588
   - id: c00114
     works:
       - id: w00051
@@ -513,6 +516,7 @@ credits:
       - id: w01473
       - id: w02212
       - id: w03499
+      - id: w03588
   - id: c00120
     works:
       - id: w02002
@@ -1648,6 +1652,7 @@ credits:
       - id: w01372
         roles: ["著"]
       - id: w01477
+      - id: w03588
   - id: c00358
     works:
       - id: w00246
@@ -3559,6 +3564,7 @@ credits:
   - id: c00798
     works:
       - id: w00691
+      - id: w03588
   - id: c00799
     works:
       - id: w00692
@@ -3922,6 +3928,7 @@ credits:
       - id: w01863
         roles: ["著"]
       - id: w02653
+      - id: w03589
   - id: c00903
     works:
       - id: w00800
@@ -8289,6 +8296,7 @@ credits:
     works:
       - id: w02212
       - id: w02341
+      - id: w03588
   - id: c01914
     works:
       - id: w02213
@@ -10192,3 +10200,9 @@ credits:
   - id: c02508
     works:
       - id: w03586
+  - id: c02509
+    works:
+      - id: w03588
+  - id: c02510
+    works:
+      - id: w03588

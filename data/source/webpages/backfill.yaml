@@ -12,15 +12,134 @@
 source: webpages
 platform: backfill
 platform_name: ""
-retrieved: 2026-12-18
+retrieved: 2026-12-19
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "上杉くんは女の子をやめたい"
+    author: "やぶうち優"
+    url: "https://www.sunday-webry.com/episode/12207421984673858996"
+    platform_name: "サンデーうぇぶり"
+    route: "gigaviewer-feed"
+    chapter_count: 18
+    chapters:
+      - title: "番外編「上杉くんと水族館に行きたい」"
+        updated: 2026-12-19
+        access_modes: ["free"]
+      - title: "第38話"
+        updated: 2026-12-05
+        access_modes: ["free"]
+      - title: "イラスト"
+        updated: 2026-11-21
+        access_modes: ["free"]
+      - title: "イラスト"
+        updated: 2026-10-03
+        access_modes: ["free"]
+      - title: "イラスト"
+        updated: 2026-09-05
+        access_modes: ["free"]
+      - title: "本誌７月号出張番外編"
+        updated: 2026-08-15
+        access_modes: ["free"]
+      - title: "イラスト"
+        updated: 2026-08-01
+        access_modes: ["free"]
+      - title: "イラスト"
+        updated: 2026-07-04
+        access_modes: ["free"]
+      - title: "33話予告"
+        updated: 2026-06-06
+        access_modes: ["free"]
+      - title: "番外編「髪は女の命？」"
+        updated: 2026-02-21
+        access_modes: ["free"]
+      - title: "番外編「飯野さんはメンタルが限界」"
+        updated: 2026-01-17
+        access_modes: ["free"]
+      - title: "番外編"
+        updated: 2026-01-10
+        access_modes: ["free"]
+      - title: "番外編 「八重村くんは夢みたい」"
+        updated: 2025-12-20
+        access_modes: ["free"]
+      - title: "番外編"
+        updated: 2025-10-18
+        access_modes: ["free"]
+      - title: "第22.5話"
+        updated: 2025-09-06
+        access_modes: ["free"]
+      - title: "第3話"
+        updated: 2024-10-19
+        access_modes: ["free"]
+      - title: "第2話"
+        updated: 2024-10-05
+        access_modes: ["free"]
+      - title: "第1話"
+        updated: 2024-10-05
+        access_modes: ["free"]
   - work_title: "獄門撫子此処ニ在リ"
     author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
     url: "https://www.corocoro.jp/title/773"
     platform_name: "コロコロオンライン"
     route: "author-link"
+  - work_title: "瑠夏と杏珠の逃避行"
+    author: "清水幸"
+    url: "https://pocket.shonenmagazine.com/title/03368/episode/446346"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 7
+    chapters:
+      - title: "【第1話】"
+        updated: 2026-11-14
+        access_modes: ["free"]
+        url: "https://pocket.shonenmagazine.com/title/03368/episode/446346"
+      - title: "【第2話】"
+        updated: 2026-11-14
+        access_modes: ["free"]
+        url: "https://pocket.shonenmagazine.com/title/03368/episode/446347"
+      - title: "【第3話】"
+        updated: 2026-11-21
+        access_modes: ["free"]
+        url: "https://pocket.shonenmagazine.com/title/03368/episode/446762"
+      - title: "【第4話】"
+        updated: 2026-11-28
+        access_modes: ["free"]
+        url: "https://pocket.shonenmagazine.com/title/03368/episode/446981"
+      - title: "【第5話】"
+        updated: 2026-12-05
+        access_modes: ["free"]
+        url: "https://pocket.shonenmagazine.com/title/03368/episode/447460"
+      - title: "【第6話】"
+        updated: 2026-12-12
+        access_modes: ["free"]
+        url: "https://pocket.shonenmagazine.com/title/03368/episode/447688"
+      - title: "【第7話】"
+        updated: 2026-12-19
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03368/episode/447980"
+  - work_title: "雨夜の月"
+    author: "くずしろ"
+    url: "https://pocket.shonenmagazine.com/title/02202/episode/446160"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 4
+    chapters:
+      - title: "【第52話(2)】相愛"
+        updated: 2026-10-31
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02202/episode/446160"
+      - title: "【第52話(3)】相愛"
+        updated: 2026-11-14
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/02202/episode/446842"
+      - title: "【第53話(1)】放課後"
+        updated: 2026-12-05
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/02202/episode/447801"
+      - title: "【第53話(2)】放課後"
+        updated: 2026-12-19
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/02202/episode/448583"
   - work_title: "ささやくように恋を唄う"
     author: "竹嶋えく"
     url: "https://comic-days.com/episode/12207421984606919889"
@@ -3905,37 +4024,6 @@ works:
       - title: "第１話　呪い髪の女"
         updated: 2026-12-16
         access_modes: ["free"]
-  - work_title: "瑠夏と杏珠の逃避行"
-    author: "清水幸"
-    url: "https://pocket.shonenmagazine.com/title/03368/episode/446346"
-    platform_name: "マガポケ"
-    route: "magapoke-episode"
-    chapter_count: 6
-    chapters:
-      - title: "【第1話】"
-        updated: 2026-11-14
-        access_modes: ["free"]
-        url: "https://pocket.shonenmagazine.com/title/03368/episode/446346"
-      - title: "【第2話】"
-        updated: 2026-11-14
-        access_modes: ["free"]
-        url: "https://pocket.shonenmagazine.com/title/03368/episode/446347"
-      - title: "【第3話】"
-        updated: 2026-11-21
-        access_modes: ["free"]
-        url: "https://pocket.shonenmagazine.com/title/03368/episode/446762"
-      - title: "【第4話】"
-        updated: 2026-11-28
-        access_modes: ["free"]
-        url: "https://pocket.shonenmagazine.com/title/03368/episode/446981"
-      - title: "【第5話】"
-        updated: 2026-12-05
-        access_modes: ["free"]
-        url: "https://pocket.shonenmagazine.com/title/03368/episode/447460"
-      - title: "【第6話】"
-        updated: 2026-12-12
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/03368/episode/447688"
   - work_title: "ガイド役の天使を殴り倒したら、死霊術師になりました ～激カワゴスロリ魔神様、サイコー!～"
     author: "漫画：でかいるか/原作：エリーゼ/キャラクター原案：がわこ"
     url: "https://comic-earthstar.com/episode/12207421984575615805"
@@ -4627,25 +4715,6 @@ works:
       - title: "第１−１話　奏音と咲希"
         updated: 2021-06-12
         access_modes: ["free"]
-  - work_title: "雨夜の月"
-    author: "くずしろ"
-    url: "https://pocket.shonenmagazine.com/title/02202/episode/446160"
-    platform_name: "マガポケ"
-    route: "magapoke-episode"
-    chapter_count: 3
-    chapters:
-      - title: "【第52話(2)】相愛"
-        updated: 2026-10-31
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/02202/episode/446160"
-      - title: "【第52話(3)】相愛"
-        updated: 2026-11-14
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/02202/episode/446842"
-      - title: "【第53話(1)】放課後"
-        updated: 2026-12-05
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/02202/episode/447801"
   - work_title: "ゆりゆりぱにっく～尊すぎる事案が発生しています!～"
     author: "中村カンコ"
     url: "https://comic-action.com/episode/12207421984476675567"
@@ -7785,64 +7854,6 @@ works:
         access_modes: ["purchase"]
       - title: "第１話　ぐっすん！　ドキドキ！別れは出会いのシグナル"
         updated: 2026-11-09
-        access_modes: ["free"]
-  - work_title: "上杉くんは女の子をやめたい"
-    author: "やぶうち優"
-    url: "https://www.sunday-webry.com/episode/12207421984485539224"
-    platform_name: "サンデーうぇぶり"
-    route: "gigaviewer-feed"
-    chapter_count: 17
-    chapters:
-      - title: "第38話"
-        updated: 2026-12-05
-        access_modes: ["free"]
-      - title: "イラスト"
-        updated: 2026-11-21
-        access_modes: ["free"]
-      - title: "イラスト"
-        updated: 2026-10-03
-        access_modes: ["free"]
-      - title: "イラスト"
-        updated: 2026-09-05
-        access_modes: ["free"]
-      - title: "本誌７月号出張番外編"
-        updated: 2026-08-15
-        access_modes: ["free"]
-      - title: "イラスト"
-        updated: 2026-08-01
-        access_modes: ["free"]
-      - title: "イラスト"
-        updated: 2026-07-04
-        access_modes: ["free"]
-      - title: "33話予告"
-        updated: 2026-06-06
-        access_modes: ["free"]
-      - title: "番外編「髪は女の命？」"
-        updated: 2026-02-21
-        access_modes: ["free"]
-      - title: "番外編「飯野さんはメンタルが限界」"
-        updated: 2026-01-17
-        access_modes: ["free"]
-      - title: "番外編"
-        updated: 2026-01-10
-        access_modes: ["free"]
-      - title: "番外編 「八重村くんは夢みたい」"
-        updated: 2025-12-20
-        access_modes: ["free"]
-      - title: "番外編"
-        updated: 2025-10-18
-        access_modes: ["free"]
-      - title: "第22.5話"
-        updated: 2025-09-06
-        access_modes: ["free"]
-      - title: "第3話"
-        updated: 2024-10-19
-        access_modes: ["free"]
-      - title: "第2話"
-        updated: 2024-10-05
-        access_modes: ["free"]
-      - title: "第1話"
-        updated: 2024-10-05
         access_modes: ["free"]
   - work_title: "APPLE"
     author: "Ayster"

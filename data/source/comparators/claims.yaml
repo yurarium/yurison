@@ -8,17 +8,42 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-18
+retrieved: 2026-12-19
 record_type: update_claims
 window_days: 60
-claims: 415
+claims: 420
 updates:
+  - work: "星屑テレパス 大熊らすこ"
+    platform: "きららベース"
+    date: 2026-12-19
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "対ありでした。 ～お嬢さまは格闘ゲームなんてしない～ 江島絵理"
+    platform: "カドコミ"
+    date: 2026-12-19
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "ダメ犬彼女 くわばらたもつ"
+    platform: "カドコミ"
+    date: 2026-12-19
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "魔法少女にあこがれて 小野中彰大"
     platform: "竹コミ！"
     date: 2026-12-18
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "魔法少女にあこがれて"
+    platform: "ニコニコ漫画"
+    date: 2026-12-18
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga.nicovideo.jp/comic/40675"
+    listing_tags: ["お色気・微エロ", "バトル", "魔法少女", "百合", "アニメ化"]
   - work: "香り屋さんの纏さん"
     platform: "ガンガンONLINE"
     date: 2026-12-18
@@ -26,6 +51,13 @@ updates:
     provenance: claimed
     url: "https://www.ganganonline.com/title/2286"
     listing_tags: ["百合", "読み切り", "サトリ"]
+  - work: "雨夜の月"
+    platform: "ヤンマガWeb"
+    date: 2026-12-18
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://yanmaga.jp/comics/%E9%9B%A8%E5%A4%9C%E3%81%AE%E6%9C%88"
+    listing_tags: ["百合", "女子高生", "障害者", "アニメ化"]
   - work: "球詠"
     platform: "COMIC FUZ"
     date: 2026-12-18
@@ -40,6 +72,20 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021486_S"
     listing_tags: ["百合"]
+  - work: "死に戻り王女は生き延びるために百合ハーレムを作ることにした"
+    platform: "HERO'S Web"
+    date: 2026-12-18
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://heros-web.com/series/ec09a10dc9490"
+    listing_tags: ["最近のコメント数"]
+  - work: "暴走!?サキュバスせんぱい"
+    platform: "Gコミ"
+    date: 2026-12-18
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://g-comi.jp/series/5448ec9f6077b"
+    listing_tags: ["百合", "異世界", "サキュバス", "お色気・微エロ"]
   - work: "春雷卓球"
     platform: "少年ジャンプ+"
     date: 2026-12-18
@@ -73,7 +119,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comicborder.com/episode/12207421983750440973"
-    listing_tags: ["百合"]
+    listing_tags: ["最近のコメント数"]
   - work: "令嬢VTuberはメイドの夜食に蹂躙される～禁断ご飯で食レポ生配信～"
     platform: "カドコミ"
     date: 2026-12-18
@@ -87,6 +133,13 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "今年注目のエースちゃん"
+    platform: "竹コミ‎‏‎"
+    date: 2026-12-18
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://takecomic.jp/series/b53a116d9f0e7"
+    listing_tags: ["百合", "運動系部活", "女子高生", "マイナースポーツ"]
   - work: "人妻教師が教え子の女子高生にドはまりする話 川上しをん / 入間人間"
     platform: "カドコミ"
     date: 2026-12-18
@@ -114,13 +167,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021828_S"
     listing_tags: ["百合"]
-  - work: "スカベンジャーズアナザースカイ"
-    platform: "ヤンチャンWeb"
-    date: 2026-12-18
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://youngchampion.jp/series/81d9b296d7bc7"
-    listing_tags: ["アクション", "ミリタリー", "幽霊", "残酷・グロテスク", "ディストピア", "百合"]
   - work: "イジめてイジられて"
     platform: "ニコニコ漫画"
     date: 2026-12-18
@@ -189,7 +235,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-ogyaaa.com/episode/2550912965818317820"
-    listing_tags: ["百合", "同棲"]
+    listing_tags: ["最近のコメント数"]
   - work: "運命のヤマダダダダダダダダダダ おにぎりパクパク"
     platform: "きららベース"
     date: 2026-12-17
@@ -215,7 +261,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://ichicomi.com/episode/12207421984151786081"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "エロ", "ファンタジー", "聖女", "女騎士・姫騎士"]
   - work: "神は私を撮りたいって言ってます！ 散葉ちんみ"
     platform: "一迅プラス"
     date: 2026-12-17
@@ -288,7 +334,14 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://ichicomi.com/episode/12207421984548802842"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "フィギュア・ドール"]
+  - work: "スカベンジャーズアナザースカイ"
+    platform: "ヤンチャンWeb"
+    date: 2026-12-17
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://youngchampion.jp/series/81d9b296d7bc7"
+    listing_tags: ["アクション", "ミリタリー", "幽霊", "残酷・グロテスク", "ディストピア", "百合"]
   - work: "アフタヌーンティーはいかがですか？ 私と先輩の、不純で一途なふたり暮らし 文尾文/桃田ロウ"
     platform: "カドコミ"
     date: 2026-12-17
@@ -477,7 +530,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-action.com/episode/13933686331613879685"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["アニメ化", "ドラゴン・竜", "社会人", "お色気・微エロ", "メイド", "百合", "現代ファンタジー"]
   - work: "娘が彼女を連れてきた話"
     platform: "マンガよもんが"
     date: 2026-12-15
@@ -1541,13 +1594,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "死に戻り王女は生き延びるために百合ハーレムを作ることにした"
-    platform: "HERO'S Web"
-    date: 2026-12-04
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://heros-web.com/series/ec09a10dc9490"
-    listing_tags: ["ギャグ・コメディ", "やり直し", "百合", "お色気・微エロ", "ハーレム", "タイムリープ"]
   - work: "春雷卓球 平方昌宏"
     platform: "ジャンプ+"
     date: 2026-12-04
@@ -2267,12 +2313,12 @@ updates:
     url: "https://comic-walker.com/detail/KC_007122_S"
     listing_tags: ["百合", "忍者", "ギャグ・コメディ", "女子高生", "完結"]
   - work: "魔法少女にあこがれて"
-    platform: "ニコニコ漫画"
+    platform: "竹コミ‎‏‎"
     date: 2026-11-20
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://manga.nicovideo.jp/comic/40675"
-    listing_tags: ["お色気・微エロ", "バトル", "魔法少女", "百合", "アニメ化"]
+    url: "https://takecomic.jp/series/0d7dee548d547"
+    listing_tags: ["魔法少女", "お色気・微エロ", "百合", "バトル", "ギャグ・コメディ", "変態", "怪人", "エロ", "アニメ化", "フェチ・性癖"]
   - work: "血も涙もある‼︎"
     platform: "となりのヤングジャンプ"
     date: 2026-11-20
@@ -2742,13 +2788,6 @@ updates:
     provenance: claimed
     url: "https://kimicomi.com/series/397963f4f9cfd"
     listing_tags: ["百合", "暗殺者・殺し屋"]
-  - work: "今年注目のエースちゃん"
-    platform: "竹コミ‎‏‎"
-    date: 2026-10-23
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://takecomic.jp/series/b53a116d9f0e7"
-    listing_tags: ["百合", "運動系部活", "女子高生", "マイナースポーツ"]
   - work: "たゆたうふたり"
     platform: "Gコミ"
     date: 2026-10-23
@@ -2812,10 +2851,3 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/63799"
     listing_tags: ["百合", "姉妹", "ヤンデレ", "メイド"]
-  - work: "安達としまむら"
-    platform: "カドコミ"
-    date: 2026-10-19
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_004197_S"
-    listing_tags: ["アニメ化", "百合", "コミカライズ", "女子高生"]

@@ -10,7 +10,7 @@ source: webpages
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-18
+retrieved: 2026-12-19
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -119,102 +119,55 @@ works:
         updated: 2020-02-06
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "ドリーム☆ジャンボ☆ガール"
-    author: "ヒロユキ"
-    url: "https://pocket.shonenmagazine.com/title/02758"
+  - work_title: "オカルトタイムズ"
+    author: "いどんち"
+    url: "https://pocket.shonenmagazine.com/title/03282"
     stated_schedule:
-      cadence: "毎週水曜"
+      cadence: "毎週土曜"
+      next_update: "2027-01-02"
     chapter_count: 10
     chapters:
-      - title: "【第67話】初めての☆先輩☆ガール"
-        updated: 2026-12-09
-        access_modes: ["purchase"]
-        access_note: "point price 70"
-        date_basis: rendered
-      - title: "【第66話】助けて☆後輩☆ガール"
-        updated: 2026-12-02
-        access_modes: ["purchase"]
-        access_note: "point price 70"
-        date_basis: rendered
-      - title: "【第65話】絶望☆ヒモ☆ガール"
-        updated: 2026-11-18
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第64話】命を賭した☆推し活☆ガール"
-        updated: 2026-11-11
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【単行本宣伝話】"
-        updated: 2026-11-11
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第5話】芸能事務所☆突撃☆ガール"
-        updated: 2025-06-25
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第4話】全力☆推し活☆ガール"
-        updated: 2025-06-18
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第3話】かわいい☆メイド☆ガール"
-        updated: 2025-06-11
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話】やりたいこと☆無限大☆ガール"
-        updated: 2025-06-04
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話】7億円☆当たる☆ガール"
-        updated: 2025-05-28
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "怨霊日和"
-    author: "イマイ悠"
-    url: "https://pocket.shonenmagazine.com/title/03338"
-    stated_schedule:
-      cadence: "毎週水曜"
-    chapter_count: 10
-    chapters:
-      - title: "【第13話】ギャルと化け猫"
+      - title: "【第28話】かるた死合い"
         updated: 2026-12-09
         access_modes: ["purchase"]
         access_note: "point price 90"
         date_basis: rendered
-      - title: "【第12話】オナカスイタ"
-        updated: 2026-11-25
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第11話】呪いの着信"
-        updated: 2026-11-18
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第10話】蛇女"
+      - title: "【第27話】百人一首がおにあいどす"
         updated: 2026-11-11
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第26.5話】キョンシー・アンド・トリート"
+        updated: 2026-10-14
         access_modes: ["free"]
         date_basis: rendered
-      - title: "【第9話】ギャルとバイト"
-        updated: 2026-11-04
+      - title: "【第26話】化けの皮切り"
+        updated: 2026-09-30
         access_modes: ["purchase"]
         access_note: "point price 65"
         date_basis: rendered
-      - title: "【第5話】火達磨"
-        updated: 2026-09-30
+      - title: "【第25話】厄立たずの新聞 後編"
+        updated: 2026-09-02
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第5話】UMAい話にご用心"
+        updated: 2026-06-30
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第4話】山に潜む獣"
+        updated: 2026-06-30
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第3話】空からの侵略者"
+        updated: 2026-06-30
         access_modes: ["free"]
         date_basis: rendered
-      - title: "【第4話】怨天様"
-        updated: 2026-09-24
+      - title: "【第2話】暗闇に響く声"
+        updated: 2026-06-30
         access_modes: ["free"]
         date_basis: rendered
-      - title: "【第3話】目無し男"
-        updated: 2026-09-16
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話】化け猫"
-        updated: 2026-09-09
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話】呪い髪の女"
-        updated: 2026-09-09
+      - title: "【第1話】ハザマ学園怪奇新聞部"
+        updated: 2026-06-30
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "将来的に死んでくれ"
@@ -1406,6 +1359,55 @@ works:
         updated: 2024-12-09
         access_modes: ["free"]
         date_basis: rendered
+  - work_title: "ドリーム☆ジャンボ☆ガール"
+    author: "ヒロユキ"
+    url: "https://pocket.shonenmagazine.com/title/02758"
+    stated_schedule:
+      cadence: "毎週水曜"
+    chapter_count: 10
+    chapters:
+      - title: "【第67話】初めての☆先輩☆ガール"
+        updated: 2026-12-09
+        access_modes: ["purchase"]
+        access_note: "point price 70"
+        date_basis: rendered
+      - title: "【第66話】助けて☆後輩☆ガール"
+        updated: 2026-12-02
+        access_modes: ["purchase"]
+        access_note: "point price 70"
+        date_basis: rendered
+      - title: "【第65話】絶望☆ヒモ☆ガール"
+        updated: 2026-11-18
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第64話】命を賭した☆推し活☆ガール"
+        updated: 2026-11-11
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【単行本宣伝話】"
+        updated: 2026-11-11
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第5話】芸能事務所☆突撃☆ガール"
+        updated: 2025-06-25
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第4話】全力☆推し活☆ガール"
+        updated: 2025-06-18
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第3話】かわいい☆メイド☆ガール"
+        updated: 2025-06-11
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第2話】やりたいこと☆無限大☆ガール"
+        updated: 2025-06-04
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話】7億円☆当たる☆ガール"
+        updated: 2025-05-28
+        access_modes: ["free"]
+        date_basis: rendered
   - work_title: "第十二号蘇生魔術"
     author: "加速"
     url: "https://pocket.shonenmagazine.com/title/02875"
@@ -1693,57 +1695,6 @@ works:
         updated: 2026-06-09
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "オカルトタイムズ"
-    author: "いどんち"
-    url: "https://pocket.shonenmagazine.com/title/03282"
-    stated_schedule:
-      cadence: "毎週土曜"
-      next_update: "2026-12-19"
-    chapter_count: 10
-    chapters:
-      - title: "【第28話】かるた死合い"
-        updated: 2026-12-09
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第27話】百人一首がおにあいどす"
-        updated: 2026-11-11
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第26.5話】キョンシー・アンド・トリート"
-        updated: 2026-10-14
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第26話】化けの皮切り"
-        updated: 2026-09-30
-        access_modes: ["purchase"]
-        access_note: "point price 65"
-        date_basis: rendered
-      - title: "【第25話】厄立たずの新聞 後編"
-        updated: 2026-09-02
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第5話】UMAい話にご用心"
-        updated: 2026-06-30
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第4話】山に潜む獣"
-        updated: 2026-06-30
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第3話】空からの侵略者"
-        updated: 2026-06-30
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話】暗闇に響く声"
-        updated: 2026-06-30
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話】ハザマ学園怪奇新聞部"
-        updated: 2026-06-30
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "ぎるてぃらいぶらり"
     author: "閉伊川広輔"
     url: "https://pocket.shonenmagazine.com/title/03349"
@@ -1843,5 +1794,54 @@ works:
     chapters:
       - title: "【特別読み切り】"
         updated: 2026-08-19
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "怨霊日和"
+    author: "イマイ悠"
+    url: "https://pocket.shonenmagazine.com/title/03338"
+    stated_schedule:
+      cadence: "毎週水曜"
+    chapter_count: 10
+    chapters:
+      - title: "【第13話】ギャルと化け猫"
+        updated: 2026-12-09
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第12話】オナカスイタ"
+        updated: 2026-11-25
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第11話】呪いの着信"
+        updated: 2026-11-18
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第10話】蛇女"
+        updated: 2026-11-11
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第9話】ギャルとバイト"
+        updated: 2026-11-04
+        access_modes: ["purchase"]
+        access_note: "point price 65"
+        date_basis: rendered
+      - title: "【第5話】火達磨"
+        updated: 2026-09-30
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第4話】怨天様"
+        updated: 2026-09-24
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第3話】目無し男"
+        updated: 2026-09-16
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第2話】化け猫"
+        updated: 2026-09-09
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話】呪い髪の女"
+        updated: 2026-09-09
         access_modes: ["free"]
         date_basis: rendered

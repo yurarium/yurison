@@ -16,59 +16,6 @@ identification_mode: discovery-candidate
 date_basis: rendered
 date_confidence: reported
 works:
-  - work_title: "ささやくように恋を唄う"
-    author: "竹嶋えく"
-    url: "https://pocket.shonenmagazine.com/title/01045"
-    stated_schedule:
-      cadence: "隔週火曜"
-      next_update: "2027-01-05"
-    chapter_count: 10
-    chapters:
-      - title: "【第67話】躊躇と、不安と、相談と。(2)"
-        updated: 2026-12-18
-        access_modes: ["purchase"]
-        access_note: "point price 100"
-        date_basis: rendered
-      - title: "【第67話】躊躇と、不安と、相談と。(1)"
-        updated: 2026-12-18
-        access_modes: ["purchase"]
-        access_note: "point price 100"
-        date_basis: rendered
-      - title: "【第66話】お風呂と、本音と、その先と。(4)"
-        updated: 2026-11-18
-        access_modes: ["purchase"]
-        access_note: "point price 100"
-        date_basis: rendered
-      - title: "【第66話】お風呂と、本音と、その先と。(3)"
-        updated: 2026-11-18
-        access_modes: ["purchase"]
-        access_note: "point price 100"
-        date_basis: rendered
-      - title: "【第66話】お風呂と、本音と、その先と。(2)"
-        updated: 2026-11-18
-        access_modes: ["purchase"]
-        access_note: "point price 100"
-        date_basis: rendered
-      - title: "【第5話】好き、デート、そして…(1)"
-        updated: 2020-02-21
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第4話】雨の日、教室で。"
-        updated: 2020-02-21
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第3話】放課後、2人の時間。"
-        updated: 2020-02-21
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第2話】初恋と、桜と、後輩と。"
-        updated: 2020-02-21
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話】屋上と、ギターと、先輩と。"
-        updated: 2020-02-21
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "きみが死ぬまで恋をしたい"
     author: "あおのなち"
     url: "https://pocket.shonenmagazine.com/title/01049"
@@ -170,59 +117,6 @@ works:
         date_basis: rendered
       - title: "【シフト.01】ようこそリーベ女学園へ！"
         updated: 2020-02-06
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "平良深姉妹はどっちもヤんでる"
-    author: "金子ある"
-    url: "https://pocket.shonenmagazine.com/title/02257"
-    stated_schedule:
-      cadence: "毎月第3金曜"
-      next_update: "2027-01-15"
-    chapter_count: 10
-    chapters:
-      - title: "【#28（４）】"
-        updated: 2026-03-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【#28（３）】"
-        updated: 2026-03-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【#28（２）】"
-        updated: 2026-03-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【#28（１）】"
-        updated: 2026-03-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【#27（２）】"
-        updated: 2026-01-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【#３（１）】"
-        updated: 2023-08-04
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【#２（２）】"
-        updated: 2023-08-04
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【#２（１）】"
-        updated: 2023-08-04
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【#１（２）】"
-        updated: 2023-08-04
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【#１（１）】"
-        updated: 2023-08-04
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "ドリーム☆ジャンボ☆ガール"
@@ -373,6 +267,59 @@ works:
         date_basis: rendered
       - title: "【第1話】「あなたのためなら、いくらでも」"
         updated: 2016-12-30
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "ささやくように恋を唄う"
+    author: "竹嶋えく"
+    url: "https://pocket.shonenmagazine.com/title/01045"
+    stated_schedule:
+      cadence: "隔週火曜"
+      next_update: "2027-01-05"
+    chapter_count: 10
+    chapters:
+      - title: "【第67話】躊躇と、不安と、相談と。(2)"
+        updated: 2026-12-18
+        access_modes: ["purchase"]
+        access_note: "point price 100"
+        date_basis: rendered
+      - title: "【第67話】躊躇と、不安と、相談と。(1)"
+        updated: 2026-12-18
+        access_modes: ["purchase"]
+        access_note: "point price 100"
+        date_basis: rendered
+      - title: "【第66話】お風呂と、本音と、その先と。(4)"
+        updated: 2026-11-18
+        access_modes: ["purchase"]
+        access_note: "point price 100"
+        date_basis: rendered
+      - title: "【第66話】お風呂と、本音と、その先と。(3)"
+        updated: 2026-11-18
+        access_modes: ["purchase"]
+        access_note: "point price 100"
+        date_basis: rendered
+      - title: "【第66話】お風呂と、本音と、その先と。(2)"
+        updated: 2026-11-18
+        access_modes: ["purchase"]
+        access_note: "point price 100"
+        date_basis: rendered
+      - title: "【第5話】好き、デート、そして…(1)"
+        updated: 2020-02-21
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第4話】雨の日、教室で。"
+        updated: 2020-02-21
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第3話】放課後、2人の時間。"
+        updated: 2020-02-21
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第2話】初恋と、桜と、後輩と。"
+        updated: 2020-02-21
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話】屋上と、ギターと、先輩と。"
+        updated: 2020-02-21
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "私に天使が舞い降りた!"
@@ -1051,6 +998,59 @@ works:
     chapters:
       - title: "【特別読み切り】"
         updated: 2023-07-16
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "平良深姉妹はどっちもヤんでる"
+    author: "金子ある"
+    url: "https://pocket.shonenmagazine.com/title/02257"
+    stated_schedule:
+      cadence: "毎月第3金曜"
+      next_update: "2027-01-15"
+    chapter_count: 10
+    chapters:
+      - title: "【#28（４）】"
+        updated: 2026-03-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【#28（３）】"
+        updated: 2026-03-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【#28（２）】"
+        updated: 2026-03-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【#28（１）】"
+        updated: 2026-03-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【#27（２）】"
+        updated: 2026-01-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【#３（１）】"
+        updated: 2023-08-04
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【#２（２）】"
+        updated: 2023-08-04
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【#２（１）】"
+        updated: 2023-08-04
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【#１（２）】"
+        updated: 2023-08-04
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【#１（１）】"
+        updated: 2023-08-04
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "この世で一番素敵な終わり方"

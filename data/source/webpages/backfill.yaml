@@ -16,6 +16,11 @@ retrieved: 2026-12-18
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "獄門撫子此処ニ在リ"
+    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
+    url: "https://www.corocoro.jp/title/773"
+    platform_name: "コロコロオンライン"
+    route: "author-link"
   - work_title: "ささやくように恋を唄う"
     author: "竹嶋えく"
     url: "https://comic-days.com/episode/12207421984606919889"
@@ -1275,11 +1280,6 @@ works:
       - title: "[第1打]春雷卓球"
         updated: 2025-12-26
         access_modes: ["free"]
-  - work_title: "獄門撫子此処ニ在リ"
-    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
-    url: "https://www.corocoro.jp/title/773"
-    platform_name: "コロコロオンライン"
-    route: "author-link"
   - work_title: "いじめてくれる君がすき"
     author: "まにお"
     url: "https://ichicomi.com/episode/12207421984643181528"
@@ -1438,7 +1438,7 @@ works:
         access_modes: ["purchase"]
       - title: "第3話"
         updated: 2026-03-26
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第2話"
         updated: 2026-03-12
         access_modes: ["free"]
@@ -5579,8 +5579,11 @@ works:
     url: "https://comic-ogyaaa.com/episode/12207421984571693526"
     platform_name: "COMIC OGYAAA!!"
     route: "gigaviewer-feed"
-    chapter_count: 10
+    chapter_count: 11
     chapters:
+      - title: "番外編1 SUIKA-CHAN BIG DREAM"
+        updated: 2026-12-18
+        access_modes: ["free"]
       - title: "EPISODE 10「ゆあ」"
         updated: 2026-11-27
         access_modes: ["free"]
@@ -6030,8 +6033,11 @@ works:
     url: "https://comic-ogyaaa.com/episode/12207421984535542087"
     platform_name: "COMIC OGYAAA!!"
     route: "gigaviewer-feed"
-    chapter_count: 17
+    chapter_count: 18
     chapters:
+      - title: "第15話"
+        updated: 2026-12-18
+        access_modes: ["free"]
       - title: "第14話"
         updated: 2026-11-20
         access_modes: ["free"]

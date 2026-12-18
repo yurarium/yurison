@@ -6,11 +6,28 @@ source: gigaviewer
 platform: comicborder
 platform_name: "コミックボーダー"
 publisher: ""
-retrieved: 2026-12-17
+retrieved: 2026-12-18
 record_type: web_releases
 identification_mode: known-works
 yuri_series_count: 0
 releases:
+  - release_id: "border:episode:12207421984669763509"
+    work_title: "侵略のプリマステラ！"
+    web_status: "serialised"
+    identified_via: "discovery-candidate"
+    episode_title: "第4侵略　ゆでコロル…"
+    release_type: "unclassified"
+    date: "2026-12-18"
+    date_basis: "observed"
+    first_seen: "2026-12-18"
+    first_reported: "2026-12-18T03:00:00Z"
+    platform_updated: "2026-12-18T03:00:00Z"
+    date_confidence: "reported"
+    url: "https://comicborder.com/episode/12207421984669763509"
+    author: "藤崎ろと"
+    free_term_start: "2026-12-18T03:00:00Z"
+    raw_title: "第4侵略　ゆでコロル…"
+    advances_narrative: false
   - release_id: "border:episode:12207421983978154180"
     in_current_window: false
     work_title: "侵略のプリマステラ！"

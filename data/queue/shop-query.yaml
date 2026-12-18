@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 275
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 1009
+  works_asked: 1016
   works_with_a_hit: 296
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -2818,6 +2818,16 @@ works:
         agreement: "creator"
         volumes_stated: 2
         completed_marker: false
+  - work_url: "https://comic-ogyaaa.com/episode/12207421984660803821"
+    id: "w00108"
+    work: "壊していいよ、すいかちゃん"
+    author: "虫歯"
+    platform: "COMIC OGYAAA!!"
+    retrieved: "2026-12-18"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://comic-ogyaaa.com/episode/2550689798875510910"
     id: "w00681"
     work: "サバーキ"
@@ -4794,6 +4804,16 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
+  - work_url: "https://comicborder.com/episode/12207421984669763509"
+    id: "w00162"
+    work: "侵略のプリマステラ!"
+    author: "藤崎ろと"
+    platform: "コミックボーダー"
+    retrieved: "2026-12-18"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://comicborder.com/episode/316112896941774091"
     id: "w00888"
     work: "ハナちゃん匂いかがせて"
@@ -5827,6 +5847,56 @@ works:
     id: "w03587"
     work: "ドール喫茶のメイドたち"
     author: "こるせ"
+    platform: "一迅プラス"
+    retrieved: "2026-12-18"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://ichicomi.com/episode/12207421984643181528"
+    id: "w03276"
+    work: "いじめてくれる君がすき"
+    author: "まにお"
+    platform: "一迅プラス"
+    retrieved: "2026-12-18"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://ichicomi.com/episode/12207421984643181532"
+    id: "w03440"
+    work: "だって恋は月夜に灯るから"
+    author: "meji"
+    platform: "一迅プラス"
+    retrieved: "2026-12-18"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://ichicomi.com/episode/12207421984643181538"
+    id: "w03275"
+    work: "聖なる姫のかくしごと"
+    author: "葵季むつみ"
+    platform: "一迅プラス"
+    retrieved: "2026-12-18"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://ichicomi.com/episode/12207421984643181542"
+    id: "w03252"
+    work: "バリキャリJKモネ先輩"
+    author: "椋木ななつ"
+    platform: "一迅プラス"
+    retrieved: "2026-12-18"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://ichicomi.com/episode/12207421984643181546"
+    id: "w00171"
+    work: "残骸少女、きらきらな世界の底"
+    author: "うさみみき"
     platform: "一迅プラス"
     retrieved: "2026-12-18"
     hits: []

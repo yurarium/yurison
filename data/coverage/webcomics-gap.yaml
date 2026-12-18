@@ -25,11 +25,11 @@ platforms_missing:
     works: 2
   - platform: "comicブースト"
     works: 2
+  - platform: "なみコミ"
+    works: 1
   - platform: "ゴラクエッグ"
     works: 1
   - platform: "きら星ポータル"
-    works: 1
-  - platform: "なみコミ"
     works: 1
   - platform: "pixivコミックマガジン"
     works: 1
@@ -278,6 +278,31 @@ works_missing:
     url: "https://namicomic.jp/series/548c0ea1765bd"
     antenna_id: "219672"
     tags: ["百合"]
+  - title: "トロワ・フルールは嘘をつく"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_021828_S"
+    antenna_id: "219871"
+    tags: ["百合"]
+  - title: "あめのひもがも～八百屋お七炎上図 葛飾応為筆～"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_020142_S"
+    antenna_id: "217061"
+    tags: ["百合"]
+  - title: "さざめとりお"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_019937_S"
+    antenna_id: "213832"
+    tags: ["百合"]
+  - title: "令嬢VTuberはメイドの夜食に蹂躙される～禁断ご飯で食レポ生配信～"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_008429_S"
+    antenna_id: "206316"
+    tags: ["VTuber", "百合", "お色気・微エロ", "料理・グルメ", "女子高生", "メイド"]
+  - title: "人妻教師が教え子の女子高生にドはまりする話"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_006978_S"
+    antenna_id: "194591"
+    tags: ["百合", "教師", "女子高生", "人妻", "コミカライズ"]
   - title: "アフタヌーンティーはいかがですか? 私と先輩の、不純で一途なふたり暮らし"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_007220_S"
@@ -317,11 +342,6 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_009488_S"
     antenna_id: "208982"
-    tags: ["百合"]
-  - title: "さざめとりお"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_019937_S"
-    antenna_id: "213832"
     tags: ["百合"]
   - title: "超かぐや姫!"
     platform: "カドコミ"
@@ -373,16 +393,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_002468_S"
     antenna_id: "121563"
     tags: ["異種族・人外", "お色気・微エロ", "百合", "幽霊", "完結"]
-  - title: "あめのひもがも～八百屋お七炎上図 葛飾応為筆～"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_020142_S"
-    antenna_id: "217061"
-    tags: ["百合"]
-  - title: "令嬢VTuberはメイドの夜食に蹂躙される～禁断ご飯で食レポ生配信～"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_008429_S"
-    antenna_id: "206316"
-    tags: ["VTuber", "百合", "お色気・微エロ", "料理・グルメ", "女子高生", "メイド"]
   - title: "盗賊少女に転生したけど、周回ボーナスで楽勝です! 100%盗む&逃げるでラクラク冒険者生活"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_020389_S"
@@ -393,11 +403,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_021632_S"
     antenna_id: "219038"
     tags: ["百合", "ガンダム", "ゲーム・eスポーツ"]
-  - title: "人妻教師が教え子の女子高生にドはまりする話"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_006978_S"
-    antenna_id: "194591"
-    tags: ["百合", "教師", "女子高生", "人妻", "コミカライズ"]
   - title: "作りたい女と食べたい女"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_002798_S"
@@ -698,6 +703,11 @@ works_missing:
     url: "https://championcross.jp/series/ae4257e66bab5"
     antenna_id: "87443"
     tags: ["百合", "大学生", "アニメ化"]
+  - title: "人妻教師が教え子の女子高生にドはまりする話"
+    platform: "ニコニコ漫画"
+    url: "https://manga.nicovideo.jp/comic/74091"
+    antenna_id: "194580"
+    tags: ["百合", "教師", "女子高生", "人妻", "コミカライズ"]
   - title: "運命のヤマダダダダダダダダダダ"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/72312"
@@ -778,11 +788,6 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/77287"
     antenna_id: "204961"
     tags: ["百合"]
-  - title: "人妻教師が教え子の女子高生にドはまりする話"
-    platform: "ニコニコ漫画"
-    url: "https://manga.nicovideo.jp/comic/74091"
-    antenna_id: "194580"
-    tags: ["百合", "教師", "女子高生", "人妻", "コミカライズ"]
   - title: "ニニンがシノブ伝ぷらす"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/49574"
@@ -907,7 +912,7 @@ works_missing:
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/03349"
     antenna_id: "216326"
-    tags: ["最近のコメント数"]
+    tags: ["お色気・微エロ", "百合", "カップル", "ギャグ・コメディ"]
   - title: "踊り場にスカートが鳴る"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/01646"
@@ -1023,11 +1028,6 @@ works_missing:
     url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
     antenna_id: "219254"
     tags: ["エロ", "ギャグ・コメディ", "女子高生", "魔女", "百合"]
-  - title: "先生ェェェェ服着て下さい!!"
-    platform: "ヤンマガWeb"
-    url: "https://yanmaga.jp/comics/%E5%85%88%E7%94%9F%E3%82%A7%E3%82%A7%E3%82%A7%E3%82%A7%E6%9C%8D%E7%9D%80%E3%81%A6%E4%B8%8B%E3%81%95%E3%81%84"
-    antenna_id: "214428"
-    tags: ["百合", "読み切り", "作家", "編集"]
   - title: "転性魔王さまは勇者に勝てない!"
     platform: "ライコミ"
     url: "https://comicride.jp/series/0ff97eb531021"
@@ -1152,7 +1152,7 @@ works_missing:
     platform: "花とゆめ+"
     url: "https://hanayume.com/series/991142318f415"
     antenna_id: "219666"
-    tags: ["魔法少女", "百合"]
+    tags: ["最近のコメント数"]
   - title: "りのちゃんの好きなこと"
     platform: "花とゆめ+"
     url: "https://hanayume.com/series/e8423800e9e02"

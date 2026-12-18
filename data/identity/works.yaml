@@ -23548,6 +23548,10 @@ works:
       - anchor: "web:https://ichicomi.com/atom/series/12207421984548802140"
         basis: "the chapter page at https://ichicomi.com/episode/12207421984548802842 links its own series feed at https://ichicomi.com/atom/series/12207421984548802140, so the platform places this chapter in series 12207421984548802140"
         retrieved: 2026-12-17
+  - id: w03588
+    title: null
+    anchors:
+      - "madb:bw-bc115f65-ed0d-4802-822a-594935f9ad47"
 
 # Related works. A relation and not a merge: whether a one-shot beside a
 # serialisation is a distinct work, an instalment the run absorbed, or a story a
@@ -23560,6 +23564,10 @@ works:
 # 一迅プラス imported its catalogue, while the serialisation's real start of
 # 2025-03-08 comes from pixivコミック. Ordering those by first date would put the
 # one-shot after the run it came before.
+  - id: w03589
+    title: "トロワ・フルールは嘘をつく"
+    anchors:
+      - "web:https://comic-walker.com/detail/KC_021828_S"
 related:
   - a: w00156
     b: w00486

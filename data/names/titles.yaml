@@ -97483,7 +97483,12 @@ names:
     reading_source_kind: analyser
     verified: false
   隣の花は固い:
-    basis: romaji
+    basis: translated
+    en: The Neighbor's Flower Is Hard
+    en_at: '2026-12-19'
+    en_reviewed: '2026-12-19'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - 隣
       - となり
@@ -97497,6 +97502,10 @@ names:
       - かた
     - - い
       - null
+    note: The title turns the proverb 隣の花は赤い (the neighbor's flowers are red, i.e. the grass is greener
+      on the other side) by swapping 赤い for 固い, hard or stiff. The ビッコミ page, a one-shot from ビッグコミックオリジナル
+      2027 issue 1, gives no English title or synopsis. The English keeps the neighbor and flower and
+      the swapped adjective, so the proverb still shows through.
     reading: トナリ ノ ハナ ワ カタイ
     reading_at: '2026-12-19'
     reading_basis: analyser

@@ -677,11 +677,11 @@ sources:
     last_ok: '2026-12-19'
   stale:stage-print:cmoa-volumes:
     stage: freshness
-    consecutive: 137
+    consecutive: 138
     last_failed: '2026-12-19'
     failing_since: '2026-10-16'
     error: 1 file(s) past their age, e.g. data/queue/cmoa-volumes.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/50331105787
+    last_run: https://github.com/yurarium/yurison/actions/runs/50448518982
   stale:stage-print:madb-*:
     stage: freshness
     last_ok: '2026-12-19'
@@ -704,11 +704,11 @@ sources:
     consecutive: 0
   stale:stage-print:shop-volume-names:
     stage: freshness
-    consecutive: 85
+    consecutive: 86
     last_failed: '2026-12-19'
     failing_since: '2026-11-09'
     error: 1 file(s) past their age, e.g. data/source/comparators/shop-volume-names.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/50331105787
+    last_run: https://github.com/yurarium/yurison/actions/runs/50448518982
   webcomics-coverage:
     stage: stage-0
     last_ok: '2026-12-19'

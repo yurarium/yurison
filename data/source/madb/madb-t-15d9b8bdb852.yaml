@@ -1,8 +1,8 @@
 # Source-layer record. Stored as fetched; never hand-edited (REQUIREMENTS §5).
 # Curation and content classification belong in the overlay layer.
 source: madb
-source_version: "1.2.22"
-retrieved: 2026-11-21
+source_version: "1.2.23"
+retrieved: 2026-12-19
 work_id: madb-t-15d9b8bdb852
 route: isbn-from-platform
 grouping: title-only
@@ -16,19 +16,23 @@ title:
 creator: "夜の羊雲 / 東崎惟子"
 publisher: "KADOKAWA"
 imprint: "MFコミックス. フラッパーシリーズ"
-volume_count: 1
+volume_count: 2
 first_published: 2025-05-30
-last_published: 2025-05-30
+last_published: 2026-10-23
 volumes:
   - madb_id: M1063626
     number: "1"
     isbn: "9784046847423"
     published: 2025-05-30
+  - madb_id: M1126103
+    number: "3"
+    isbn: "9784046605580"
+    published: 2026-10-23
 identified_by:
   route: isbn-from-platform
   platform: "カドコミ"
   url: "https://comic-walker.com/detail/KC_006183_S"
-  retrieved: 2026-11-21
+  retrieved: 2026-12-19
   note: >-
     The work's own platform page links the shops selling its collected volumes, and
     the ISBN was read off that page's links. A shop is discovery only (REQUIREMENTS
@@ -37,7 +41,7 @@ marketing_label: none
 marketing_label_basis:
   source: madb
   url: 
-  retrieved: 2026-11-21
+  retrieved: 2026-12-19
   note: >-
     Identified from the work's own platform page, which links the shops selling
     its collected volumes. A link to a shop is not publisher-side labelling

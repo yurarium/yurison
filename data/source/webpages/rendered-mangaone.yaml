@@ -10,7 +10,7 @@ source: webpages
 platform: mangaone
 platform_name: "マンガワン"
 publisher: "小学館"
-retrieved: 2026-12-19
+retrieved: 2026-12-20
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -101,14 +101,18 @@ works:
     url: "https://manga-one.com/manga/28129/chapter/355684"
     chapter_count: 10
     chapters:
-      - title: "Memory9(前編)"
-        updated: 2026-12-12
+      - title: "Memory9(後編)"
+        updated: 2026-12-26
         access_modes: ["purchase"]
         access_note: "released early to paying readers (先読)"
         date_basis: rendered
+      - title: "Memory9(前編)"
+        updated: 2026-12-12
+        access_modes: ["free"]
+        date_basis: rendered
       - title: "Memory8(後編)"
         updated: 2026-11-28
-        access_modes: ["free"]
+        access_modes: ["purchase"]
         date_basis: rendered
       - title: "Memory8(前編)"
         updated: 2026-11-14
@@ -136,10 +140,6 @@ works:
         date_basis: rendered
       - title: "Memory5(後編)"
         updated: 2026-08-29
-        access_modes: ["purchase"]
-        date_basis: rendered
-      - title: "Memory5(前編)"
-        updated: 2026-08-15
         access_modes: ["purchase"]
         date_basis: rendered
   - work_title: "妖怪殲滅のサイコリリー"
@@ -206,14 +206,18 @@ works:
     url: "https://manga-one.com/viewer/290902"
     chapter_count: 10
     chapters:
-      - title: "第25話"
-        updated: 2026-12-18
+      - title: "第26話"
+        updated: 2027-01-15
         access_modes: ["purchase"]
         access_note: "released early to paying readers (先読)"
         date_basis: rendered
+      - title: "第25話"
+        updated: 2026-12-18
+        access_modes: ["free"]
+        date_basis: rendered
       - title: "第24話"
         updated: 2026-12-04
-        access_modes: ["free"]
+        access_modes: ["purchase"]
         date_basis: rendered
       - title: "第23話"
         updated: 2026-11-20
@@ -242,10 +246,6 @@ works:
       - title: "おまけ"
         updated: 2026-03-13
         access_modes: ["free"]
-        date_basis: rendered
-      - title: "第19話"
-        updated: 2026-03-27
-        access_modes: ["purchase"]
         date_basis: rendered
   - work_title: "付き合ってあげてもいいかな"
     url: "https://manga-one.com/viewer/70173"

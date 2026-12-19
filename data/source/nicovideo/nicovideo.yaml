@@ -9,13 +9,73 @@
 source: webpages
 platform: nicovideo
 platform_name: ニコニコ漫画
-retrieved: 2026-12-19
+retrieved: 2026-12-20
 record_type: work_update_dates
 identification_mode: discovery-candidate
 granularity: work
 works_resolved: 501
 works_carried: 2
 works:
+  - work_title: "対ありでした。 ～お嬢さまは格闘ゲームなんてしない～"
+    author: "江島絵理(著者)"
+    url: "https://manga.nicovideo.jp/comic/47294"
+    comic_id: "47294"
+    updated: "2026-12-19"
+    started: "2020-04-19"
+    episode_count: 2
+    free_episodes: 2
+    channel: "ほぼほぼ週刊フラッパー"
+    channel_slug: "flapper"
+    latest_episode: "第68話：〝怖さ〟"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1184376"
+  - work_title: "星屑テレパス"
+    author: "大熊らすこ"
+    url: "https://manga.nicovideo.jp/comic/48976"
+    comic_id: "48976"
+    updated: "2026-12-19"
+    started: "2020-07-20"
+    episode_count: 11
+    free_episodes: 11
+    channel: "きららベース"
+    channel_slug: "kirara"
+    latest_episode: "第70話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181999"
+  - work_title: "十字トンボは空を飛ばない"
+    author: "織日ちひろ 虫原"
+    url: "https://manga.nicovideo.jp/comic/71834"
+    comic_id: "71834"
+    updated: "2026-12-19"
+    started: "2025-03-17"
+    episode_count: 4
+    free_episodes: 4
+    channel: "きららベース"
+    channel_slug: "kirara"
+    latest_episode: "第22話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181973"
+  - work_title: "男子高校生だけどギャルにTSしました"
+    author: "太陽まりい(著者)"
+    url: "https://manga.nicovideo.jp/comic/67976"
+    comic_id: "67976"
+    updated: "2026-12-19"
+    started: "2024-03-23"
+    episode_count: 13
+    free_episodes: 13
+    channel: "ドラドラしゃーぷ#"
+    channel_slug: "dradrasharp"
+    latest_episode: "第32話前編"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1187405"
+  - work_title: "アクアリウムは踊らない"
+    author: "冬眠結(漫画) 橙々(原作)"
+    url: "https://manga.nicovideo.jp/comic/71182"
+    comic_id: "71182"
+    updated: "2026-12-19"
+    started: "2024-12-28"
+    episode_count: 9
+    free_episodes: 9
+    channel: "電撃マオウ"
+    channel_slug: "maoh"
+    latest_episode: "第１８話③"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182254"
   - work_title: "イジめてイジられて"
     author: "千田大輔(著者)"
     url: "https://manga.nicovideo.jp/comic/83472"
@@ -299,18 +359,6 @@ works:
     channel_slug: "comiccune"
     latest_episode: "第29話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182812"
-  - work_title: "アクアリウムは踊らない"
-    author: "冬眠結(漫画) 橙々(原作)"
-    url: "https://manga.nicovideo.jp/comic/71182"
-    comic_id: "71182"
-    updated: "2026-12-12"
-    started: "2024-12-28"
-    episode_count: 8
-    free_episodes: 8
-    channel: "電撃マオウ"
-    channel_slug: "maoh"
-    latest_episode: "第１８話②"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182256"
   - work_title: "はるか咲きそふ、刻どきの"
     author: "ぴらそん"
     url: "https://manga.nicovideo.jp/comic/68749"
@@ -525,18 +573,6 @@ works:
     channel_slug: "flapper"
     latest_episode: "#50"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1175287"
-  - work_title: "男子高校生だけどギャルにTSしました"
-    author: "太陽まりい(著者)"
-    url: "https://manga.nicovideo.jp/comic/67976"
-    comic_id: "67976"
-    updated: "2026-12-05"
-    started: "2024-03-23"
-    episode_count: 14
-    free_episodes: 14
-    channel: "ドラドラしゃーぷ#"
-    channel_slug: "dradrasharp"
-    latest_episode: "第31話後編"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181923"
   - work_title: "夢でフラれてはじまる百合"
     author: "ヒジキ"
     url: "https://manga.nicovideo.jp/comic/58368"
@@ -946,18 +982,6 @@ works:
     channel_slug: "bushiroad"
     latest_episode: "第10話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1169995"
-  - work_title: "対ありでした。 ～お嬢さまは格闘ゲームなんてしない～"
-    author: "江島絵理(著者)"
-    url: "https://manga.nicovideo.jp/comic/47294"
-    comic_id: "47294"
-    updated: "2026-11-19"
-    started: "2020-04-19"
-    episode_count: 2
-    free_episodes: 2
-    channel: "ほぼほぼ週刊フラッパー"
-    channel_slug: "flapper"
-    latest_episode: "第67話：捨てる"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1175248"
   - work_title: "魔法少女201"
     author: "むちゃ"
     url: "https://manga.nicovideo.jp/comic/65870"
@@ -1190,30 +1214,6 @@ works:
     channel_slug: "daioh"
     latest_episode: "番外編「日野と永藤」②"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1159871"
-  - work_title: "星屑テレパス"
-    author: "大熊らすこ"
-    url: "https://manga.nicovideo.jp/comic/48976"
-    comic_id: "48976"
-    updated: "2026-10-17"
-    started: "2020-07-20"
-    episode_count: 11
-    free_episodes: 11
-    channel: "きららベース"
-    channel_slug: "kirara"
-    latest_episode: "第69話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1160119"
-  - work_title: "十字トンボは空を飛ばない"
-    author: "織日ちひろ 虫原"
-    url: "https://manga.nicovideo.jp/comic/71834"
-    comic_id: "71834"
-    updated: "2026-10-17"
-    started: "2025-03-17"
-    episode_count: 4
-    free_episodes: 4
-    channel: "きららベース"
-    channel_slug: "kirara"
-    latest_episode: "第21話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1160074"
   - work_title: "ウイニングアンサー！"
     author: "八代涼"
     url: "https://manga.nicovideo.jp/comic/74043"

@@ -5,12 +5,12 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-19
+retrieved: 2026-12-20
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
 distinct_works: 313
-works_on_watched_platform: 287
+works_on_watched_platform: 288
 platforms_total: 51
 platforms_watched: 39
 # ranked by works reachable on NO watched platform
@@ -35,9 +35,17 @@ platforms_missing:
     works: 1
   - platform: "COMIC ポルタ"
     works: 1
-  - platform: "裏サンデー"
-    works: 1
 works_missing:
+  - title: "江口さんちの純情サキュバス"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3776"
+    antenna_id: "209939"
+    tags: ["百合", "サキュバス", "お色気・微エロ", "ギャグ・コメディ"]
+  - title: "6億年の博物旅"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3818"
+    antenna_id: "194415"
+    tags: ["自然科学・科学技術", "学問・研究", "大学生", "百合", "タイムスリップ"]
   - title: "うさぎはかく語りき"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3572"
@@ -58,11 +66,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/4133"
     antenna_id: "212772"
     tags: ["百合"]
-  - title: "江口さんちの純情サキュバス"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3776"
-    antenna_id: "209939"
-    tags: ["百合", "サキュバス", "お色気・微エロ", "ギャグ・コメディ"]
   - title: "百合SMでふたりの気持ちはつながりますか?"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/2391"
@@ -78,11 +81,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/3108"
     antenna_id: "166358"
     tags: ["百合", "学園", "料理・グルメ", "女子高生"]
-  - title: "6億年の博物旅"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3818"
-    antenna_id: "194415"
-    tags: ["自然科学・科学技術", "学問・研究", "大学生", "百合", "タイムスリップ"]
   - title: "このままモブじゃ終われない!"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3700"
@@ -883,6 +881,11 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/74964"
     antenna_id: "197798"
     tags: ["作家", "百合"]
+  - title: "隣の花は固い"
+    platform: "ビッコミ"
+    url: "https://bigcomics.jp/series/23dd7174ec764"
+    antenna_id: "219885"
+    tags: ["最近のコメント数"]
   - title: "酒と鬼は二合まで"
     platform: "ビッコミ"
     url: "https://bigcomics.jp/series/dd9141c4d469c"
@@ -943,16 +946,16 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/01147"
     antenna_id: "105649"
     tags: ["お色気・微エロ", "百合", "異種族・人外", "ギャグ・コメディ", "吸血鬼・ヴァンパイア", "完結"]
-  - title: "私のブルーガーネット"
-    platform: "マンガPark"
-    url: "https://manga-park.com/title/98459"
-    antenna_id: "197977"
-    tags: ["百合", "エロ"]
   - title: "ロックは淑女の嗜みでして"
     platform: "マンガPark"
     url: "https://manga-park.com/title/67724"
     antenna_id: "148272"
     tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
+  - title: "私のブルーガーネット"
+    platform: "マンガPark"
+    url: "https://manga-park.com/title/98459"
+    antenna_id: "197977"
+    tags: ["百合", "エロ"]
   - title: "女にはそれぞれ裏がある"
     platform: "マンガよもんが"
     url: "https://www.yomonga.com/titles/2571/"
@@ -1168,8 +1171,3 @@ works_missing:
     url: "https://urasunday.com/title/603"
     antenna_id: "80449"
     tags: ["百合", "現代", "大学生", "完結", "実写化"]
-  - title: "妖怪殲滅のサイコリリー"
-    platform: "裏サンデー"
-    url: "https://urasunday.com/title/2565"
-    antenna_id: "159015"
-    tags: ["百合", "ホラー", "オカルト", "女子高生"]

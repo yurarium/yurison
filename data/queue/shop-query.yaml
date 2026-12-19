@@ -37,13 +37,13 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-19
+retrieved: 2026-12-20
 key: work_url
 counts:
   hits_agreeing_on_a_creator: 275
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 1018
+  works_asked: 1019
   works_with_a_hit: 296
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -12665,6 +12665,16 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query answered nothing"
+  - work_url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK/a5a3888743726fa20fc8f7cf3662bf57"
+    id: "w03580"
+    work: "魔女とJK"
+    author: "Noise"
+    platform: "ヤンマガWeb"
+    retrieved: "2026-12-20"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK/d85e9fb57a715e2e00957ddc059fca1a"
     id: "w03580"
     work: "魔女とJK"

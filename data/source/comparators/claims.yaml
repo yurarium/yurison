@@ -8,11 +8,17 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-19
+retrieved: 2026-12-20
 record_type: update_claims
 window_days: 60
-claims: 420
+claims: 422
 updates:
+  - work: "お姉さまと巨人 ～お嬢さまが異世界転生～ Be-con"
+    platform: "カドコミ"
+    date: 2026-12-20
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "魔法少女にあこがれて"
     platform: "竹コミ‎‏‎"
     date: 2026-12-19
@@ -41,20 +47,13 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/03368"
     listing_tags: ["百合", "女子中学生", "障害者"]
-  - work: "死に戻り王女は生き延びるために百合ハーレムを作ることにした"
-    platform: "HERO'S Web"
+  - work: "江口さんちの純情サキュバス"
+    platform: "COMIC FUZ"
     date: 2026-12-19
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://heros-web.com/series/ec09a10dc9490"
-    listing_tags: ["最近のコメント数"]
-  - work: "暴走!?サキュバスせんぱい"
-    platform: "Gコミ"
-    date: 2026-12-19
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://g-comi.jp/series/5448ec9f6077b"
-    listing_tags: ["百合", "異世界", "サキュバス", "お色気・微エロ"]
+    url: "https://comic-fuz.com/manga/3776"
+    listing_tags: ["百合", "サキュバス", "お色気・微エロ", "ギャグ・コメディ"]
   - work: "星屑テレパス 大熊らすこ"
     platform: "きららベース"
     date: 2026-12-19
@@ -81,13 +80,13 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_002994_S"
     listing_tags: ["最近のコメント数"]
-  - work: "今年注目のエースちゃん"
-    platform: "竹コミ‎‏‎"
+  - work: "ロックは淑女の嗜みでして"
+    platform: "マンガPark"
     date: 2026-12-19
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://takecomic.jp/series/b53a116d9f0e7"
-    listing_tags: ["百合", "運動系部活", "女子高生", "マイナースポーツ"]
+    url: "https://manga-park.com/title/67724"
+    listing_tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
   - work: "ダメ犬彼女 くわばらたもつ"
     platform: "カドコミ"
     date: 2026-12-19
@@ -122,12 +121,26 @@ updates:
     provenance: claimed
     url: "https://takecomic.jp/series/0e7fd362c2c11"
     listing_tags: ["VTuber", "百合"]
+  - work: "6億年の博物旅"
+    platform: "COMIC FUZ"
+    date: 2026-12-19
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/3818"
+    listing_tags: ["自然科学・科学技術", "学問・研究", "大学生", "百合", "タイムスリップ"]
   - work: "魔法少女にあこがれて 小野中彰大"
     platform: "竹コミ！"
     date: 2026-12-18
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "魔法少女にあこがれて"
+    platform: "ニコニコ漫画"
+    date: 2026-12-18
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga.nicovideo.jp/comic/40675"
+    listing_tags: ["お色気・微エロ", "バトル", "魔法少女", "百合", "アニメ化"]
   - work: "香り屋さんの纏さん"
     platform: "ガンガンONLINE"
     date: 2026-12-18
@@ -135,6 +148,13 @@ updates:
     provenance: claimed
     url: "https://www.ganganonline.com/title/2286"
     listing_tags: ["百合", "読み切り", "サトリ"]
+  - work: "隣の花は固い"
+    platform: "ビッコミ"
+    date: 2026-12-18
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://bigcomics.jp/series/23dd7174ec764"
+    listing_tags: ["最近のコメント数"]
   - work: "球詠"
     platform: "COMIC FUZ"
     date: 2026-12-18
@@ -149,6 +169,20 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021486_S"
     listing_tags: ["百合"]
+  - work: "死に戻り王女は生き延びるために百合ハーレムを作ることにした"
+    platform: "HERO'S Web"
+    date: 2026-12-18
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://heros-web.com/series/ec09a10dc9490"
+    listing_tags: ["最近のコメント数"]
+  - work: "暴走!?サキュバスせんぱい"
+    platform: "Gコミ"
+    date: 2026-12-18
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://g-comi.jp/series/5448ec9f6077b"
+    listing_tags: ["百合", "異世界", "サキュバス", "お色気・微エロ"]
   - work: "春雷卓球"
     platform: "少年ジャンプ+"
     date: 2026-12-18
@@ -196,6 +230,13 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "今年注目のエースちゃん"
+    platform: "竹コミ‎‏‎"
+    date: 2026-12-18
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://takecomic.jp/series/b53a116d9f0e7"
+    listing_tags: ["百合", "運動系部活", "女子高生", "マイナースポーツ"]
   - work: "人妻教師が教え子の女子高生にドはまりする話 川上しをん / 入間人間"
     platform: "カドコミ"
     date: 2026-12-18
@@ -291,7 +332,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-ogyaaa.com/episode/2550912965818317820"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "同棲"]
   - work: "運命のヤマダダダダダダダダダダ おにぎりパクパク"
     platform: "きららベース"
     date: 2026-12-17
@@ -762,13 +803,6 @@ updates:
     provenance: claimed
     url: "https://comic-fuz.com/manga/2391"
     listing_tags: ["百合", "フェチ・性癖"]
-  - work: "江口さんちの純情サキュバス"
-    platform: "COMIC FUZ"
-    date: 2026-12-13
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3776"
-    listing_tags: ["百合", "サキュバス", "お色気・微エロ", "ギャグ・コメディ"]
   - work: "君が一等星に光るまで"
     platform: "COMIC FUZ"
     date: 2026-12-13
@@ -783,13 +817,6 @@ updates:
     provenance: claimed
     url: "https://kimicomi.com/series/f42014b3e7df6"
     listing_tags: ["百合", "擬人化"]
-  - work: "ロックは淑女の嗜みでして"
-    platform: "マンガPark"
-    date: 2026-12-13
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga-park.com/title/67724"
-    listing_tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
   - work: "ファタールゲーム"
     platform: "マガポケ"
     date: 2026-12-13
@@ -1520,13 +1547,6 @@ updates:
     provenance: claimed
     url: "https://championcross.jp/series/21fe5b3d50300"
     listing_tags: ["百合", "アイドル"]
-  - work: "6億年の博物旅"
-    platform: "COMIC FUZ"
-    date: 2026-12-06
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3818"
-    listing_tags: ["自然科学・科学技術", "学問・研究", "大学生", "百合", "タイムスリップ"]
   - work: "雨夜の月 くずしろ"
     platform: "コミックDAYS"
     date: 2026-12-05
@@ -2844,10 +2864,3 @@ updates:
     provenance: claimed
     url: "https://comic-earthstar.com/episode/12207421984388736593"
     listing_tags: ["百合", "読み切り"]
-  - work: "平良深姉妹はどっちもヤんでる"
-    platform: "ニコニコ漫画"
-    date: 2026-10-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga.nicovideo.jp/comic/63799"
-    listing_tags: ["百合", "姉妹", "ヤンデレ", "メイド"]

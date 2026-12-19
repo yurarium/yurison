@@ -10,7 +10,7 @@ source: gigaviewer
 platform: sundaywebry
 platform_name: "サンデーうぇぶり"
 publisher: "小学館"
-retrieved: 2026-12-19
+retrieved: 2026-12-20
 record_type: web_work_chapters
 identification_mode: platform-genre
 series_resolved: 72
@@ -1739,8 +1739,14 @@ works:
   - work_title: "上杉くんは女の子をやめたい"
     series_id: "2550912964699074885"
     url: "https://www.sunday-webry.com/atom/series/2550912964699074885"
-    chapter_count: 17
+    chapter_count: 18
     chapters:
+      - title: "番外編「上杉くんと水族館に行きたい」"
+        updated: 2026-12-19
+        author: "やぶうち優"
+        url: "https://www.sunday-webry.com/episode/12207421984673858996"
+        free_from: 2026-12-18
+        access_modes: ["free"]
       - title: "第38話"
         updated: 2026-12-05
         author: "やぶうち優"

@@ -1,0 +1,43 @@
+# Source-layer record. Stored as fetched; never hand-edited (REQUIREMENTS §5).
+# Curation and content classification belong in the overlay layer.
+source: madb
+source_version: "1.2.23"
+retrieved: 2026-12-19
+work_id: madb-t-f9335f816899
+route: isbn-from-capture
+grouping: title-only
+# No cm104 series record; volumes grouped by normalised title. Verify before
+# treating as one work — see docs/MADB.md.
+madb_id: null
+record_type: manga_book_series
+title:
+  ja: "私の怪談師はポンコツ可愛い : 怪談収集はデートに含まれますか"
+  yomi: "ワタシ ノ カイダンシ ワ ポンコツ カワイイ : カイダン シュウシュウ ワ デート ニ フクマレマスカ ?"
+creator: "怜悧 / 石川扇"
+publisher: "スクウェア・エニックス"
+imprint: "ガンガンコミックスup!"
+volume_count: 1
+first_published: 2026-08-07
+last_published: 2026-08-07
+volumes:
+  - madb_id: M1120274
+    number: "1"
+    isbn: "9784301006985"
+    published: 2026-08-07
+admitted_by:
+  - comparator: "cmoa.jp"
+    shelf: "genre 37 (百合・GL)"
+    retrieved: 2026-12-19
+    shop_url: "https://www.cmoa.jp/title/370320/"
+    note: >-
+      A licensed retailer's yuri shelf is a comparator (DEFINITIONS §2). Presumptive and
+      rebuttable, and never a marketing_label (§4).
+marketing_label: none
+marketing_label_basis:
+  source: madb
+  url: 
+  retrieved: 2026-12-19
+  note: >-
+    Admitted under DEFINITIONS §2 on a licensed retailer's yuri shelf and identified
+    by ISBN. A shop's genre shelf is never publisher-side labelling (§4), so this
+    axis stays `none`, which says nothing about content.

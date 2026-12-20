@@ -625,6 +625,7 @@ HIATUS_FRESH_DAYS = 180
 #: How a person's review that a work is still running opens its sentence. One spelling, because
 #: `held_at_last_look` keeps the verdict when it replaces the rest of a sentence.
 REVIEWED_RUNNING = "reviewed and found still running: "
+REVIEWED_RUNNING_JA = "確認済み、連載継続中："
 
 
 def reviewed_running(rev):
@@ -634,7 +635,42 @@ def reviewed_running(rev):
     reaching the English page as the English sentence. Where the review wrote no English, the
     Japanese stands in the English field as before and no Japanese sentence is set."""
     en = f"{REVIEWED_RUNNING}{rev.get('basis_en') or rev['basis']}"
-    return en, (f"確認済み、連載継続中：{rev['basis']}" if rev.get("basis_en") else None)
+    return en, (f"{REVIEWED_RUNNING_JA}{rev['basis']}" if rev.get("basis_en") else None)
+
+
+def hiatus_basis(skips, newest):
+    """`(en, ja)` for a run of skipped slots since the last chapter."""
+    return (f"{skips} consecutive skipped slots since the last chapter, newest {newest}",
+            f"最新話以降{skips}回続けて休載があり、直近の休載は{newest}")
+
+
+def behind_basis(listed, held):
+    """`(en, ja)` for a platform listing chapters past the newest we hold."""
+    return (f"{listed} chapters are listed on the platform and we hold {held}, none of them the "
+            f"newest, so nothing here says when this last updated",
+            f"プラットフォームには{listed}話が掲載され、こちらで把握しているのは最新話を含まない"
+            f"{held}話のため、最終更新日はわからない")
+
+
+#: `(en, ja)` for a work whose every chapter is dated by a platform's import.
+IMPORTED_BASIS = ("every chapter we hold arrived on the day a platform imported the series, so "
+                  "nothing here says when it last published",
+                  "把握しているどの話も、プラットフォームが作品を取り込んだ日の日付のため、最後に"
+                  "公開された日はわからない")
+
+
+def quiet_basis(age, latest):
+    """`(en, ja)` for a work's age recomputed across every platform watched.
+
+    A GAP OF ZERO DAYS IS NOT A GAP, as the row's own sentence already says: "no chapter for 0
+    days" read as a fault where the newest chapter had arrived that day.
+    """
+    if age == 0:
+        return ("a chapter arrived today on a platform we watch",
+                "見ているプラットフォームに本日新しい話があった")
+    return (f"no chapter for {age} day{'' if age == 1 else 's'} on any platform we watch; the "
+            f"newest we hold is {latest}",
+            f"見ているどのプラットフォームでも{age}日間新しい話がなく、最新話は{latest}")
 
 
 def held_at_last_look(state, basis, basis_ja, merged_latest, best_latest, skips, looks, today):
@@ -679,13 +715,17 @@ def held_at_last_look(state, basis, basis_ja, merged_latest, best_latest, skips,
     # A PERSON'S VERDICT IS KEPT where the rest of the sentence is replaced: it is published nowhere
     # else. A platform's running claim needs no keeping here; it travels as a `state_claims` row.
     verdict = f"; {basis}" if basis and basis.startswith(REVIEWED_RUNNING) else ""
+    # AND IN JAPANESE, where it was dropped: the English page kept the review and the Japanese one
+    # said only that nothing had been read, for the same work on the same build.
+    verdict_ja = (f"。{basis_ja.rstrip('。')}" if verdict and basis_ja
+                  and basis_ja.startswith(REVIEWED_RUNNING_JA) else "")
     if held == _ser.HIATUS:
-        return (held, f"{len(after)} consecutive skipped slots since the last chapter, newest "
-                      f"{after[-1]}; not checked since {look}{verdict}",
-                f"最新話以降{len(after)}回の休載告知があり、最新は{after[-1]}。{look}以降は未確認")
+        en, ja = hiatus_basis(len(after), after[-1])
+        return (held, f"{en}; not checked since {look}{verdict}",
+                f"{ja}。{look}以降は未確認{verdict_ja}")
     return (held, f"the newest chapter we hold is from {merged_latest}, and no platform has been "
                   f"read since {look}{verdict}",
-            f"最新話は{merged_latest}で、{look}以降はどのプラットフォームも未確認")
+            f"最新話は{merged_latest}で、{look}以降はどのプラットフォームも未確認{verdict_ja}")
 
 
 def read_on(work, doc):
@@ -7209,9 +7249,7 @@ def main():
             # while BOOK☆WALKER tagged all four volumes 完結. Reaching the review only through the
             # `else` made a short capture able to suppress the better evidence.
             row["state"] = _ser.UNKNOWN
-            row["state_basis"] = (
-                f"{_sl['n']} chapters are listed on the platform and we hold {row['chapters']}, "
-                f"none of them the newest, so nothing here says when this last updated")
+            row["state_basis"], row["state_basis_ja"] = behind_basis(_sl["n"], row["chapters"])
         elif not row["latest"]:
             row["state"] = _ser.UNKNOWN
         elif row["oneshot"]:
@@ -7263,8 +7301,7 @@ def main():
             row["age_days"] = age
             if len(_after) >= 2 and age <= HIATUS_FRESH_DAYS:
                 row["state"] = _ser.HIATUS
-                row["state_basis"] = (f"{len(_after)} consecutive skipped slots since the last "
-                                      f"chapter, newest {_after[-1]}")
+                row["state_basis"], row["state_basis_ja"] = hiatus_basis(len(_after), _after[-1])
             else:
                 row["state"] = (_ser.ACTIVE if age <= 45 else
                                 (_ser.SLOW if age <= 365 else _ser.DORMANT))
@@ -7645,6 +7682,10 @@ def main():
         # reviewer decided rest on evidence rather than on arithmetic, and are left alone.
         _merged_latest = max((r["latest"] for r in _dr if r["latest"]), default=None)
         _state, _state_basis = best["state"], best.get("state_basis")
+        # THE JAPANESE BESIDE IT, set wherever the English is replaced below. It was set nowhere,
+        # so every work whose state the work-level rules decided had an English sentence and none
+        # in Japanese: 61 on 2026-12-20.
+        _state_basis_ja = best.get("state_basis_ja")
         # EVERY DATE THIS WORK HAS IS A STAMP. Not a work that went quiet: a work whose whole run
         # arrived on the day a platform imported it, so its dates say when we were told about it
         # and nothing about when it published. あなたの夜が明けたら is a 作品集 posted in one day and
@@ -7654,8 +7695,7 @@ def main():
         if (_state in ("active", "slow", "dormant")
                 and all(r.get("dates_imported") for r in rows)):
             _state = _ser.UNKNOWN
-            _state_basis = ("every chapter we hold arrived on the day a platform imported the "
-                            "series, so nothing here says when it last published")
+            _state_basis, _state_basis_ja = IMPORTED_BASIS
         # AN ENDING ANY PLATFORM STATES OUTRANKS ANOTHER PLATFORM'S AGE. The state is read off the
         # fullest row, and a syndicated copy is often that row and always behind: MAGCOMI's own list
         # ends 姉になりたい義姉VS百合になりたい義妹 with 最終話 on 2025-04-25, ニコニコ漫画 carried its
@@ -7668,8 +7708,11 @@ def main():
                         completed_basis=_ended_row["completed_basis"],
                         completed_basis_ja=_ended_row.get("completed_basis_ja"),
                         state_basis=_ended_row.get("state_basis") or _ended_row["completed_basis"],
-                        state_basis_ja=_ended_row.get("state_basis_ja"))
+                        # THE JAPANESE FALLS BACK AS THE ENGLISH DOES, to the ending itself.
+                        state_basis_ja=(_ended_row.get("state_basis_ja")
+                                        or _ended_row.get("completed_basis_ja")))
             _state, _state_basis = best["state"], best["state_basis"]
+            _state_basis_ja = best["state_basis_ja"]
         # A WORK NO PLATFORM HAS SHOWN US FOR TWO WEEKS is held as it stood at the last look
         # (PERSISTENCE-PLAN §5b): `held_at_last_look` decides its state and its sentences, once.
         # THE NEWEST LOOK OVER THE SOURCES THIS WORK PUBLISHES, the set the site and the gate read
@@ -7688,8 +7731,7 @@ def main():
             _recomputed = "active" if _age <= 45 else ("slow" if _age <= 365 else "dormant")
             if _recomputed != _state:
                 _state = _recomputed
-                _state_basis = (f"no chapter for {_age} day{'' if _age == 1 else 's'} on any "
-                                f"platform we watch; the newest we hold is {_merged_latest}")
+                _state_basis, _state_basis_ja = quiet_basis(_age, _merged_latest)
         works_out.append({
             "work": best["work"],
             "author": next((r["author"] for r in rows if r["author"]), ""),
@@ -7732,7 +7774,7 @@ def main():
             "state_basis": (_state_basis if _state != best["state"] or _held_work
                             else _basis_of(best, rows, "state_basis")),
             "state_basis_ja": (_held_ja if _held_work
-                               else None if _state != best["state"]
+                               else _state_basis_ja if _state != best["state"]
                                else _basis_of(best, rows, "state_basis_ja")),
             "skipped": sorted(
                 {(x.get("date"), x.get("title")) for r in rows for x in (r.get("skipped") or [])},

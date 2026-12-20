@@ -1032,6 +1032,22 @@ def inv_state_agrees_with_its_own_date(ctx):
 
 
 
+def inv_a_state_sentence_speaks_both_languages(ctx):
+    """Every work that says why it is in its state says it in Japanese as well as English.
+
+    THE SITE IS BILINGUAL AND THIS SENTENCE IS WHERE IT EXPLAINS ITSELF. Each place in build.py
+    that replaced a work's state sentence wrote the English and left the Japanese out, and 61 works
+    reached the site on 2026-12-20 explaining their state only in English, among them all 48 whose
+    state is unknown. Measured on the shipped row, so it sees every place that writes one.
+
+    fallback: none. A missing sentence is a place in the build that forgot one, and the place is
+    found by the state the finding names.
+    """
+    return [f"{r.get('work')}: {r.get('state')} says why in English only"
+            for r in ctx.get("series") or []
+            if r.get("state_basis") and not r.get("state_basis_ja")]
+
+
 def inv_undated_works_say_where_and_why(ctx):
     """A work with no publication date still states where it was published, and why it is undated.
 
@@ -2239,6 +2255,7 @@ INVARIANTS = [
     ("scope rulings are accounted for", inv_scope_rulings_are_accounted_for),
     ("state agrees with its own date", inv_state_agrees_with_its_own_date),
     ("undated works say where and why", inv_undated_works_say_where_and_why),
+    ("a state sentence speaks both languages", inv_a_state_sentence_speaks_both_languages),
     ("a delivery date never stands beside a printing",
      inv_a_delivery_date_never_stands_beside_a_printing),
     ("per-book dates cite their page", inv_per_book_dates_cite_their_page),
@@ -5881,6 +5898,9 @@ def self_test():
         # field looks like from here.
         ("every Japanese field the data carries has a ruling", inv_every_japanese_field_has_a_ruling,
          lambda c: c["series"].append({"work": "CANARY", "a_field_nobody_ruled": "日本語"})),
+        ("a state sentence speaks both languages", inv_a_state_sentence_speaks_both_languages,
+         lambda c: c["series"].append({"work": "CANARY", "state": "unknown",
+                                       "state_basis": "English only"})),
         ("undated works say where and why", inv_undated_works_say_where_and_why,
          lambda c: c["works"].append({"work_id": "CANARY", "first_publication": {"date": None}})),
         # A row holding both dates, which is what the fold in build.py can produce.

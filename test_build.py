@@ -1392,6 +1392,31 @@ def a_work_out_of_sight_is_held(s):
     s.check(held("dormant", b.reviewed_running(rev)[0], None, "2025-11-01", "2025-11-01", [],
                  "2026-10-01", today)[1].endswith(b.reviewed_running(rev)[0]),
             "the verdict is written with the spelling the hold looks for")
+    en, ja = b.reviewed_running(rev)
+    s.eq(held("dormant", en, ja, "2025-11-01", "2025-11-01", [], "2026-10-01", today)[2],
+         "最新話は2025-11-01で、2026-10-01以降はどのプラットフォームも未確認。確認済み、連載継続中：連載は続いている",
+         "and the Japanese keeps it too, one stop between the two sentences")
+    s.eq(held("dormant", en, ja, "2025-12-01", "2025-12-01", ["2026-01-10", "2026-02-10"],
+              "2026-03-01", today)[2],
+         "最新話以降2回続けて休載があり、直近の休載は2026-02-10。2026-03-01以降は未確認。確認済み、連載継続中：連載は続いている",
+         "where a hiatus replaces the sentence as well")
+    s.eq(held("dormant", "no chapter for 400 days", "x日間", "2025-11-01", "2025-11-01", [],
+              "2026-10-01", today)[2], "最新話は2025-11-01で、2026-10-01以降はどのプラットフォームも未確認",
+         "while a sentence that was no review carries nothing over")
+    # EVERY STATE SENTENCE IS WRITTEN IN BOTH LANGUAGES AT ONCE. 61 works had English and no
+    # Japanese on 2026-12-20, each from a place that replaced the English and left the Japanese out.
+    for name, (en, ja) in (("hiatus", b.hiatus_basis(2, "2026-12-01")),
+                           ("behind", b.behind_basis(47, 9)),
+                           ("imported", b.IMPORTED_BASIS),
+                           ("quiet", b.quiet_basis(12, "2026-12-08")),
+                           ("today", b.quiet_basis(0, "2026-12-20"))):
+        s.check(bool(en) and bool(ja), f"the {name} sentence has both languages")
+    s.check("12日間" in b.quiet_basis(12, "2026-12-08")[1] and "2026-12-08" in b.quiet_basis(12, "2026-12-08")[1],
+            "and the Japanese states the same count and date as the English")
+    s.check("47話" in b.behind_basis(47, 9)[1] and "9話" in b.behind_basis(47, 9)[1],
+            "the count behind is stated in both")
+    s.check("0 day" not in b.quiet_basis(0, "2026-12-20")[0],
+            "a chapter that arrived today is not 'no chapter for 0 days'")
     s.eq(held("slow", "no chapter for 123 days", "123日間", "2026-08-01", "2026-08-01", [],
               "2026-09-01", today),
          ("active", "the newest chapter we hold is from 2026-08-01, and no platform has been read "

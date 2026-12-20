@@ -63,6 +63,32 @@ def plan(full=False):
     return {"gate": gate, "tests": tests}
 
 
+#: WHAT THE CACHE HOLDS THAT IS AN INPUT AND NOT AN ANSWER. `persistence.py --fetch` puts the last
+#: published store here, and `no work leaves without a ruling` compares against it; set aside with
+#: the rest, it made every cache-free run fail that check saying no comparison was made, which the
+#: weekly equivalence run did from 2026-12-07.
+INPUTS = ("published-store.sqlite",)
+
+
+def set_aside(cache):
+    """Move `cache` aside for a cache-free run and return where it went, keeping its inputs.
+
+    The worked-out answers go to `cache.set-aside` so a disagreement has both on disk. The files
+    named in `INPUTS` are copied back, because they are what a check compares against and not
+    something a check worked out."""
+    if not cache.is_dir():
+        return None
+    stashed = cache.with_name("cache.set-aside")
+    if stashed.is_dir():
+        shutil.rmtree(stashed)
+    cache.rename(stashed)
+    for name in INPUTS:
+        if (stashed / name).is_file():
+            cache.mkdir(exist_ok=True)
+            shutil.copy2(stashed / name, cache / name)
+    return stashed
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -78,11 +104,7 @@ def main():
         # aside rather than deleted so a disagreement between this run and the incremental one has
         # both answers still on disk to compare.
         env["YURA_NO_TOKEN"] = "1"
-        if CACHE.is_dir():
-            stashed = CACHE.with_name("cache.set-aside")
-            if stashed.is_dir():
-                shutil.rmtree(stashed)
-            CACHE.rename(stashed)
+        stashed = set_aside(CACHE)
 
     out = {}
     threads = [threading.Thread(target=_run, args=(n, c, out, env)) for n, c in cmds.items()]

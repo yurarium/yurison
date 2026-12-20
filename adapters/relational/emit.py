@@ -1511,6 +1511,10 @@ def feed_files(db):
     window = int(report.get("window_days") or 14)
     archive_from = report.get("archive_from") or "9999-99"
     rows = feed(db)
+    # THE MINUTE A ROW WAS FIRST SEEN orders a day, latest first, as the project owner asked on
+    # 2026-12-20: a reader who has read the day once finds what a later run added at its top. A row
+    # with no minute sorts below every row with one on its day and keeps its place among the rest.
+    seen_at = dict(db.execute("SELECT id, first_seen_at FROM release WHERE first_seen_at IS NOT NULL"))
     dated = [(str(r.get("feed_date") or r.get("pub") or "")[:10], r) for r in rows]
     # NEWEST FIRST, STATED HERE AND NOT INHERITED. `feed` returns rows in the order they were loaded,
     # which is whatever order the loader's source handed over: a full compile hands it the build's
@@ -1519,7 +1523,7 @@ def feed_files(db):
     # so the order IS the page, and on 2026-10-03 a reader met 27 Sep between 3 Oct and 2 Oct. This
     # is the file a reader is served, so this is where its order is a property instead of an
     # accident. Stable, so the rows of one day keep the order the build gave them.
-    dated.sort(key=lambda dr: dr[0], reverse=True)
+    dated.sort(key=lambda dr: (dr[0], seen_at.get(dr[1].get("id")) or ""), reverse=True)
 
     out = {}
     if generated:

@@ -40,6 +40,23 @@ def main(s):
     s.eq(out["y"][0], 0, "and a passing one with zero")
     s.check(out["y"][1].strip() == "fine", "its output is kept rather than thrown away")
 
+    # A CACHE-FREE RUN STILL HAS ITS INPUTS. The published store is what the persistence check
+    # compares with; set aside with the answers, the weekly run failed saying no comparison was made.
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        cache = pathlib.Path(d, "cache")
+        cache.mkdir()
+        (cache / "checks.json").write_text("{}")
+        (cache / "published-store.sqlite").write_bytes(b"store")
+        moved = cycle.set_aside(cache)
+        s.eq(moved, pathlib.Path(d, "cache.set-aside"), "the cache goes aside beside itself")
+        s.check(not (cache / "checks.json").exists() and (moved / "checks.json").exists(),
+                "a worked-out answer is set aside and not used")
+        s.eq((cache / "published-store.sqlite").read_bytes(), b"store",
+             "the published store stays where the check reads it")
+        s.check((moved / "published-store.sqlite").exists(), "and a copy stays with the rest")
+        s.eq(cycle.set_aside(pathlib.Path(d, "absent")), None, "no cache, nothing to set aside")
+
 
 if __name__ == "__main__":
     sys.exit(testkit.run(main, "cycle"))

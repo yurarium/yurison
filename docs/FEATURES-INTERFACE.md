@@ -25,7 +25,7 @@ The one deliberate exception is §5.
 
 | tab | holds | source |
 |---|---|---|
-| 更新 / Updates | releases, newest first, grouped by day | `feed/current.json` + archives |
+| 更新 / Updates | releases, newest first, grouped by day; within a day the latest additions first | `feed/current.json` + archives |
 | 作品 / Works | one row per web work, its platforms listed as sources | `series.json` |
 | 単行本 / Volumes | print works and their volumes | `index.json` |
 

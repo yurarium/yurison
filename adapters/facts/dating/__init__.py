@@ -168,6 +168,14 @@ def today():
     return datetime.datetime.now(JST).date()
 
 
+def now_minute():
+    """The time it is in Japan, to the minute, as `YYYY-MM-DDTHH:MM`: when a run saw something.
+
+    A day says which day's list a row is filed under; several runs fall on each Japanese day, so
+    the minute is what tells a later run's rows from an earlier one's within it."""
+    return datetime.datetime.now(JST).strftime("%Y-%m-%dT%H:%M")
+
+
 def jst_date(stamp):
     """The date a Japanese platform considers a timestamp to fall on, as `YYYY-MM-DD`.
 

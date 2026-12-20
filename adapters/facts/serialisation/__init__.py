@@ -41,8 +41,16 @@ SAYS = (RUNNING, COMPLETED)
 #: WHAT KIND OF EVENT A RELEASE ROW RECORDS. `chapter` is an instalment, `oneshot` a work complete
 #: in one, `extra` something beside the run, `access-change` a chapter that became free or stopped
 #: being, and `unclassified` a row nothing has decided about.
+#:
+#: AND THE FOUR A PLATFORM FILES AMONG ITS CHAPTERS THAT ARE NOT STORY: a sample, a notice, an
+#: apology drawing and a reprint. The GigaViewer adapter has typed them by title since 2026-08-01
+#: and the site has labelled and dimmed them since, and this list did not hold them, so the store
+#: refused まるせっせんす's 休載イラスト① on コミックおぎゃあ in every run from 2026-12-11 and the
+#: gate failed `the store refused no row`.
 CHAPTER, EXTRA, ACCESS_CHANGE, UNCLASSIFIED = "chapter", "extra", "access-change", "unclassified"
-RELEASE_KINDS = (CHAPTER, ONESHOT, EXTRA, ACCESS_CHANGE, UNCLASSIFIED)
+TRIAL, NOTICE, APOLOGY_ART, REPUBLICATION = "trial", "notice", "apology-art", "republication"
+NON_STORY_KINDS = (TRIAL, NOTICE, APOLOGY_ART, REPUBLICATION)
+RELEASE_KINDS = (CHAPTER, ONESHOT, EXTRA, ACCESS_CHANGE, UNCLASSIFIED) + NON_STORY_KINDS
 
 
 #: WHAT A PLATFORM CALLS A WORK COMPLETE IN ONE SITTING. `読み切り` is the word and `読切` is the

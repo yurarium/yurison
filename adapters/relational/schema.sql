@@ -1818,7 +1818,16 @@ CREATE TABLE release (
   -- WHO REPORTED IT, where the platform's own record is closed to us and a listing site's report
   -- is the only account of the update (`provenance` = 'claimed'). `webcomics.jp`, `yurinavi`, or
   -- both joined by `+`. NULL on every row a platform attests.
-  claim_source TEXT
+  claim_source TEXT,
+  -- THE MINUTE THE PIPELINE FIRST SAW IT, Japan time, from the first-seen ledger's
+  -- `first_seen_at`, which began on 2026-12-20. Several runs fall on a day, and the feed puts a
+  -- day's latest sightings at its top so a reader who has read the day once finds what was added
+  -- since. The store keeps a row where it was first written, so the order has to be a column to
+  -- be sorted on. NULL on a sighting older than the map, and on one carried to an earlier day.
+  -- NO CHECK, so a store already holding rows takes the column in place: `_migrate` adds a column
+  -- by its type alone and refuses a table whose CHECKs then differ, which costs a rebuild. Its one
+  -- writer is `facts/dating.now_minute`, and `build.sighting_minute` passes nothing else through.
+  first_seen_at TEXT
 );
 
 -- HOW A READER GETS AT IT, which is a LIST because a chapter can be free now and purchasable later.

@@ -364,7 +364,31 @@ def _unit(s):
             "while the title it points at is not marked as anyone's alias")
 
 
+def newest_sighting_first(s):
+    """A day of the served feed puts its latest sightings at the top, in the store's own order."""
+    import sqlite3
+    db = sqlite3.connect(":memory:")
+    db.executescript((pathlib.Path(relational.__file__).parent / "schema.sql").read_text())
+    db.execute("INSERT INTO platform (name) VALUES ('P')")
+    # Written in the order a store keeps: rows first seen earlier hold earlier rowids, and the
+    # incremental write never moves them, so the order on disk says nothing about the minute.
+    for rid, day, at in [("a", "2026-12-19", None), ("b", "2026-12-19", "2026-12-19T12:07"),
+                         ("c", "2026-12-20", None), ("d", "2026-12-19", "2026-12-20T00:37"),
+                         ("e", "2026-12-19", None)]:
+        db.execute("INSERT INTO release (id, platform, published, feed_date, work_raw,"
+                   " first_seen_at) VALUES (?,?,?,?,?,?)", (rid, "P", day, day, "w" + rid, at))
+    db.executemany("INSERT INTO run_report (key, value) VALUES (?,?)",
+                   [("generated", "2026-12-20"), ("window_days", "14")])
+    doc = emit.feed_files(db)["feed/current.json"]
+    doc = json.loads(doc) if isinstance(doc, str) else doc
+    s.eq([r["id"] for r in doc["releases"]], ["c", "d", "b", "a", "e"],
+         "days newest first; in a day the latest minute first, and rows with none as stored")
+    s.check(all("first_seen_at" not in r for r in doc["releases"]),
+            "the minute orders the file and is not another field a reader is served")
+
+
 def main(s):
+    newest_sighting_first(s)
     # ── THE UNIT ASSERTIONS RUN ALWAYS AND THE PARITY COMPARISON RUNS WHERE THERE IS A BUILD ──
     #
     # §13 STOPPED `build.py` WRITING THESE FILES, which closes the window §6 opened deliberately:

@@ -412,6 +412,24 @@ def at_first_sighting(chapter, first_seen):
     return chapter
 
 
+def sighting_minute(day, minute):
+    """The minute a release was first seen, Japan time, where the ledger holds one for its day.
+
+    The minute stands only beside the day it was written with: a sighting carried to an earlier
+    day keeps that day and has no minute, and a sighting older than the minute map has none."""
+    day = str(day or "")[:10]
+    minute = str(minute or "")
+    return minute if day and minute[:10] == day else None
+
+
+def feed_order(row):
+    """The key the feed is sorted on, newest first: the day a row is filed under, then the minute
+    it was first seen. One key for both sorts, so re-filing a row cannot undo the order within
+    its day. The store keeps its own order and `emit.feed_files` sorts on the same two fields;
+    this order is what a store compiled from nothing starts with."""
+    return (row["feed_date"], row.get("seen_at") or "")
+
+
 def name_volumes(vols, title, printed, shop):
     """`vols` with each book the record leaves unnamed called what its ISBN is published as.
 
@@ -5750,7 +5768,7 @@ def main():
     # So: a numbered first chapter is evidence of a new series; a later-numbered chapter of an
     # ongoing one; notices and trials are neither. A comparator claim carries no episode
     # information at all, so it stays `unknown` rather than being guessed into a category.
-    OTHER_TYPES = {"notice", "apology-art", "trial", "republication"}
+    OTHER_TYPES = set(_ser.NON_STORY_KINDS)
 
     # An earlier release for the same work PROVES this is not the start of it. That is a stronger
     # and safer signal than reading the title, and it rescues works whose chapters are named rather
@@ -6190,6 +6208,11 @@ def main():
         # did, silently, because the failure was hidden behind a grep and a pipe's exit code.
         _ledger_doc = yaml.safe_load(ledger_path.read_text()) or {}
         ledger = {k: str(v) for k, v in (_ledger_doc.get("first_seen") or {}).items()}
+        # THE MINUTE OF A SIGHTING, from 2026-12-20, beside the day. Several runs fall on each
+        # Japanese day, and a reader who has read the day's list once looks for what a later run
+        # added; the project owner asked on 2026-12-20 that it come first within its day. A sighting
+        # older than this map has its day and no minute.
+        ledger_at = {k: str(v) for k, v in (_ledger_doc.get("first_seen_at") or {}).items()}
         # A LEDGER CUT SHORT STILL PARSES, at a line boundary, so it is checked against the count
         # it states. Read short, every release it lost would be sighted again today and shown as
         # news, and the archive rows it held would move months. This ledger is never revised, so
@@ -6198,7 +6221,10 @@ def main():
         if isinstance(_stated, int) and _stated != len(ledger):
             sys.exit(f"LEDGER: {ledger_path} states {_stated} sightings and holds {len(ledger)}. "
                      "It was cut short; restore it from git before building.")
+    if not ledger_path.exists():
+        ledger_at = {}
     today_iso = str(_dating.today())
+    now_at = _dating.now_minute()
     new_sightings = 0
     # ── WHAT A SIGHTING IS KEYED ON, AND WHY IT IS NO LONGER THE PLATFORM'S NAME ──────────────
     #
@@ -6242,6 +6268,7 @@ def main():
                 carried += 1
             else:
                 ledger[key] = today_iso
+                ledger_at[key] = now_at
                 new_sightings += 1
         # A CHAPTER RENAMED AT ITS OWN ADDRESS KEEPS THE DAY IT WAS FIRST SEEN, earlier names
         # included; `sighting.renamed` says why. This also mends a sighting already written under
@@ -6269,6 +6296,9 @@ def main():
         # does not make an old release new.
         if r.get("late_discovered"):
             r["discovered_on"] = ledger[key]
+        # THE MINUTE STANDS ONLY FOR THE DAY IT WAS WRITTEN WITH. A carry above can move a sighting
+        # to an earlier day, and a minute of a later day would then sort the row as newer than it is.
+        r["seen_at"] = sighting_minute(ledger.get(key), ledger_at.get(key))
     if carried:
         print(f"first-seen ledger: {carried} row(s) keyed on their own address, carrying the date "
               f"the old key held")
@@ -6303,7 +6333,11 @@ def main():
         "source: derived\nrole: first-seen-ledger\n"
         f"updated: {today_iso}\ncount: {len(ledger)}\nfirst_seen:\n"
         + "".join(f"  {json.dumps(k, ensure_ascii=False)}: {v}\n"
-                 for k, v in sorted(ledger.items())))
+                 for k, v in sorted(ledger.items()))
+        # The minute of each sighting written since 2026-12-20, for its order within its day.
+        + "first_seen_at:\n"
+        + "".join(f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v)}\n"
+                 for k, v in sorted(ledger_at.items()) if k in ledger))
     os.replace(_ledger_tmp, ledger_path)
 
     # ── A GUESSED DATE IS LOCKED AT FIRST SIGHTING, §5 ────────────────────────────────────────
@@ -6433,7 +6467,11 @@ def main():
     for r in releases:
         r["feed_date"] = (r["pub"] if not r.get("late_discovered")
                           else (r.get("discovered_on") or r["pub"]))
-    releases.sort(key=lambda r: r["feed_date"], reverse=True)
+    # NEWEST SIGHTING FIRST WITHIN A DAY, asked for by the project owner on 2026-12-20: a reader
+    # who has read a day's list once finds what a later run added at the top of that day rather
+    # than somewhere down it. `feed_order` says how, and `emit.feed_files` sorts the served feed
+    # on the same two fields, `first_seen_at` being the minute's column in the store.
+    releases.sort(key=feed_order, reverse=True)
 
     lapsed = [c for c in carriage(
         [{"work": r["work"], "episode": r["ep"], "platform": r["plat_name"] or r["plat"]}
@@ -7464,8 +7502,9 @@ def main():
         # date and places each day where its first row falls, so one such row lifted its whole day
         # out of order: on 2026-10-03 リユナイテッド・ルナ, a one-shot found late, sat third in the
         # list dated 27 Sep, and a reader met 27 Sep between 3 Oct and 2 Oct with all seventeen of
-        # that day's other rows beside it. Stable, so rows sharing a date keep the order they had.
-        releases.sort(key=lambda r: r["feed_date"], reverse=True)
+        # that day's other rows beside it. The same key as the first sort, so a day keeps its
+        # newest sightings at the top.
+        releases.sort(key=feed_order, reverse=True)
         print(f"finished series : {_unsurfaced} late-found row(s) filed under their publication "
               f"date, the work having ended")
 

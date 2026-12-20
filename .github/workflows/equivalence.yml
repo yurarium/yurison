@@ -35,7 +35,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # ENOUGH HISTORY FOR `persistence.py --fetch` to find the store this tree descends from, as
+      # in gate.yml.
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 200
 
       - uses: actions/setup-python@v6
         with:
@@ -76,6 +80,16 @@ jobs:
 
       - name: A rebuild agrees with the store
         run: python3 adapters/relational/__init__.py --equivalent
+
+      # FETCHED AFTER THE BUILD, as in gate.yml: a build that finds it carries missing works forward
+      # and the comparison then passes. Without it `no work leaves without a ruling` fails saying no
+      # comparison was made, which every weekly run did from 2026-12-07.
+      - name: Fetch the last published store
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 adapters/relational/persistence.py --fetch
 
       - name: The cache-free cycle
         # Every half proves itself: no token, no remembered pass, no per-file cache.

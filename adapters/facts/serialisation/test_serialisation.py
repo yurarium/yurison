@@ -61,6 +61,19 @@ def main(s):
              "and every kind of event a release records")
     s.check(rows or feed, "the build was present for at least one of those to be asked of")
 
+    # ASKED OF THE PRODUCER, because the feed above is what the store let through: a row the store
+    # refused for its kind is in no feed, so the census over the feed could never see the fault.
+    # コミックおぎゃあ's 休載イラスト① was refused for nine days while that census passed.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "giga_releases", pathlib.Path(__file__).resolve().parents[2] / "gigaviewer" / "releases.py")
+    giga = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(pathlib.Path(spec.origin).parent))
+    spec.loader.exec_module(giga)
+    typed = {t for t, _ in giga.RELEASE_TYPES}
+    s.eq(sorted(typed - set(serialisation.release_kinds())), [],
+         "every kind the GigaViewer adapter types a release as is one the store holds")
+
 
 if __name__ == "__main__":
     sys.exit(testkit.run(main, __file__))

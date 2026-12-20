@@ -960,6 +960,7 @@ def series_addresses(s):
     import_dated(s)
     oneshot_sentences(s)
     one_story(s)
+    newest_sighting_first(s)
     s.eq([r["n"] for r in b.one_source_per_address([
         {"platform": "P", "url": "u", "chapters": 1, "n": "a"},
         {"platform": "P", "url": "u", "chapters": 3, "n": "b"},
@@ -1213,6 +1214,32 @@ def import_dated(s):
          "dropped on its own platform under any spelling of it; another platform and an access "
          "change stay")
 
+
+
+def newest_sighting_first(s):
+    """Within a day, the rows a later run added come first, and a row with no minute last."""
+    s.eq(b.sighting_minute("2026-12-20", "2026-12-20T12:07"), "2026-12-20T12:07",
+         "a sighting held to the minute sorts by its minute")
+    s.eq(b.sighting_minute("2026-12-19", "2026-12-20T00:37"), None,
+         "a minute of another day is dropped, the sighting having been carried to an earlier one")
+    s.eq(b.sighting_minute("2026-12-18", None), None, "a sighting older than the minute map has none")
+    s.eq(b.sighting_minute(None, "2026-12-20T12:07"), None, "no sighting, no minute")
+    rows = [{"id": "noon", "feed_date": "2026-12-19", "seen_at": "2026-12-19T12:07"},
+            {"id": "today", "feed_date": "2026-12-20", "seen_at": "2026-12-20T12:07"},
+            {"id": "old", "feed_date": "2026-12-19", "seen_at": None},
+            {"id": "night", "feed_date": "2026-12-19", "seen_at": "2026-12-20T00:37"},
+            {"id": "none", "feed_date": "2026-12-19"}]
+    s.eq([r["id"] for r in sorted(rows, key=b.feed_order, reverse=True)],
+         ["today", "night", "noon", "old", "none"],
+         "days newest first, inside a day the latest sighting at the top, and the rest as they were")
+    # BOTH SORTS USE THE KEY. main() is not run here, so the wiring is read from the source.
+    src = pathlib.Path(__file__).resolve().parent.joinpath("build.py").read_text(encoding="utf-8")
+    s.check(src.count("releases.sort(key=feed_order, reverse=True)") == 2
+            and 'releases.sort(key=lambda r: r["feed_date"]' not in src,
+            "every sort of the feed orders within a day by sighting")
+    s.check('r["seen_at"] = sighting_minute(ledger.get(key), ledger_at.get(key))' in src
+            and "ledger_at[key] = now_at" in src,
+            "a new sighting writes its minute and every row carries one")
 
 
 def one_story(s):

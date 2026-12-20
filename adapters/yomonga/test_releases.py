@@ -45,6 +45,29 @@ def main(s):
     s.eq(ym.episodes('<div class="episode-list"><span class="episode-name">x</span></div>', today),
          [], "an episode with no date is skipped")
 
+    # THE CHAPTERS THE PAGE SAYS HAVE ENDED. The notice sits in an episode-list block of its own
+    # whose class is not the bare `episode-list`, so it is never read as an episode.
+    notice = ('<div class="episode-list episode-list-button">\n        <span>Chapter.7　第４話-１〜'
+              'Chapter.24　第12話-２の公開は終了しました。</span>\n        <a>単行本で読む</a>\n    </div>')
+    s.eq(ym.withdrawn(notice), ("Chapter.7　第４話-１〜Chapter.24　第12話-２", "Chapter.24　第12話-２"),
+         "a range of ended chapters is kept in its words, and its last chapter is the furthest run")
+    s.eq(ym.withdrawn("<span>第3話の公開は終了しました。</span>"), ("第3話", "第3話"),
+         "and a single ended chapter is its own last")
+    s.eq(ym.withdrawn("<p>nothing</p>"), (None, None), "a page with no notice says nothing")
+    s.eq(ym.episodes(notice + ep("第1話", 2026, 7, 1), today)[0]["title"], "第1話",
+         "and the notice is not an episode")
+
+    # AND THE CAPTURE CARRIES IT, with each chapter's closing day, which together say what was put
+    # back. Read back as the build reads it.
+    import yaml
+    w = {"work_title": "鬼売れ", "url": "https://www.yomonga.com/titles/2514/",
+         "withdrawn": "Chapter.7〜Chapter.24", "withdrawn_through": "Chapter.24",
+         "episodes": [{"title": "Chapter.4", "updated": "2026-12-21", "access_modes": ["free"],
+                       "free_until": "2027-01-18"}]}
+    got = yaml.safe_load("works:\n" + "\n".join(ym.work_lines(w)))["works"][0]
+    s.eq([got.get("withdrawn_through"), str(got["chapters"][0].get("free_until"))],
+         ["Chapter.24", "2027-01-18"], "the capture keeps the last ended chapter and each window")
+
     # The author block sits among promotional furniture, and a banner is not a person.
     s.eq(ym.author('<p>漫画：山田太郎</p>'), "山田太郎", "an author is read from the credit")
     s.check(ym.author('<p>漫画：バナー</p>') is None, "a banner is refused as an author")

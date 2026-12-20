@@ -90,6 +90,55 @@ def main(s):
     s.eq(b.access_change_kind({"became_free": True, "access_modes": []})[0], "became-free",
          "as did one a platform says flipped")
 
+    # A CHAPTER PUT BACK IS NOT NEW. マンガよもんが's page for 鬼売れアイドルが今日も私を推してくる
+    # says Chapter.7 to Chapter.24 have ended, and Chapter.4 to 6 came back on 2026-12-21 for four
+    # weeks; the opening chapters have been up since 2025-07-01 with no closing day.
+    def W(through, *chs):
+        return {"withdrawn_through": through,
+                "chapters": [dict({"title": t, "updated": d}, **({"free_until": e} if e else {}))
+                             for t, d, e in chs]}
+    oni = W("Chapter.24　第12話-２", ("Chapter.6　第３話-２", "2026-12-21", "2027-01-18"),
+            ("Chapter.4　第２話-２", "2026-12-21", "2027-01-18"),
+            ("Chapter.3　第２話-１", "2025-07-01", None),
+            ("Chapter.1　第1巻　第１話-１", "2025-07-01", None))
+    s.eq(b.relisted_chapters(oni), {"Chapter.6　第３話-２", "Chapter.4　第２話-２"},
+         "chapters before one that has ended, up for a time, were put back; the opening chapters "
+         "the platform keeps up are not")
+    s.eq(b.relisted_chapters(W("Chapter.24　第12話-２",
+                               ("Chapter.4　第２話-２", "2026-12-21", "2027-01-18"),
+                               ("Chapter.1　第1巻　第１話-１", "2026-12-21", None))),
+         {"Chapter.4　第２話-２"}, "and that holds where the platform re-dates its opening too")
+    s.eq(b.relisted_chapters(W(None, ("Chapter.4　第２話-２", "2026-12-21", "2027-01-18"))),
+         set(), "a page that says nothing has ended puts nothing back")
+    s.eq(b.relisted_chapters(W("Chapter.12　第6話-２",
+                               ("Chapter.13　第2巻　第７話-１", "2026-12-21", "2027-02-01"))),
+         set(), "a running work's newest chapter is new, though its first 第N is a volume")
+    s.eq(b.relisted_chapters(W("Chapter.24　第12話-２",
+                               ("Chapter.23　第12話-1", "2026-12-21", "2027-01-18"))),
+         {"Chapter.23　第12話-1"}, "a part before the last ended one is put back, by its index")
+    s.eq(b.relisted_chapters(W("第12話-1", ("第12話-2", "2026-12-21", "2027-01-18"))),
+         set(), "without an index, a part of the last ended chapter is not before it")
+    s.eq(b.relisted_chapters(W("第12話", ("番外編", "2026-12-21", "2027-01-18"))),
+         set(), "a chapter with no number cannot be shown to come before the ended one")
+    s.eq([b.chapter_order("第2巻 第3話", "第5話"), b.chapter_order("Chapter.9", "第2話"),
+          b.chapter_order("第2巻 第７話", "第6話")], [-1, None, 1],
+         "a volume mark is not the chapter, and an index is compared only with an index")
+    s.eq([b.web_chapter_terms({"title": "x"}, {"x"}, False),
+          b.web_chapter_terms({"title": "y"}, {"x"}, False),
+          b.web_chapter_terms({"title": "y"}, {"x"}, True)],
+         [("access-change", False), ("chapter", True), ("oneshot", True)],
+         "a chapter put back is an access change that does not advance the story")
+    s.eq([b.as_held({"title": "x", "updated": "2026-12-21", "access_modes": ["free"]}, {"x"}),
+          b.as_held({"title": "y", "updated": "2025-07-01"}, {"x"})],
+         [{"title": "x", "access_modes": ["free"]}, {"title": "y", "updated": "2025-07-01"}],
+         "and the work holds it undated, keeping its access")
+    # BOTH PASSES ASK. The feed's rows and the work's chapters are read in separate loops of
+    # `main`, each of which must take the chapters put back out.
+    src = pathlib.Path(b.__file__).read_text(encoding="utf-8")
+    s.eq([src.count(" = relisted_chapters(w)"), src.count("web_chapter_terms(c, _put_back"),
+          src.count("as_held(c, _returned)")], [2, 1, 1],
+         "the Updates rows and the work's chapters both ask which chapters were put back")
+
     # A §2 REBUTTAL KEEPS THE WORK AND TAKES IT OUT OF THE LISTING. `out` is a source disagreeing
     # with a source; `marginal` is the operator declining to decide. Neither is deletion, and the
     # two are kept apart because they mean different things.

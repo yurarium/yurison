@@ -41,6 +41,10 @@ EPISODE = re.compile(
 UPDATED = re.compile(r'class="update-date">\s*(\d{4})/(\d{1,2})/(\d{1,2})')
 NAME = re.compile(r'class="episode-name">\s*([^<]+?)\s*<')
 ENDS = re.compile(r'class="publish-end-date">\s*(\d{4})/(\d{1,2})/(\d{1,2})')
+# THE CHAPTERS THE PAGE SAYS HAVE ENDED, in its own words above the list:
+#     <span>Chapter.7　第４話-１〜Chapter.24　第12話-２の公開は終了しました。</span>
+# A range or a single chapter. The last one named is the furthest the work had run on this platform.
+WITHDRAWN = re.compile(r'<span>\s*([^<]*?)\s*の公開は終了しました')
 # 漫画：<name>, allowing markup between the label and the name. The name must be plain text with no
 # quote or dot in it: the same pattern matches 漫画家募集_520x80-1.png in a banner's filename, and a
 # file name is not an author.
@@ -69,6 +73,22 @@ def author(html):
     return None
 
 
+def withdrawn(html):
+    """`(notice, through)`: the page's statement of which chapters have ended, and the last chapter
+    it names, or `(None, None)`.
+
+    鬼売れアイドルが今日も私を推してくる lists Chapter.1 to Chapter.6 and says Chapter.7 to
+    Chapter.24 have ended, so its run went to Chapter.24 whatever the list shows. On 2026-12-21 the
+    platform put Chapter.4 to 6 back for four weeks, dated that day; the notice is what says they
+    are old.
+    """
+    m = WITHDRAWN.search(html or "")
+    if not m:
+        return None, None
+    notice = _html.unescape(m.group(1)).strip()
+    return notice, re.split(r"\s*[〜～~]\s*", notice)[-1].strip() or None
+
+
 def episodes(html, today):
     out = []
     for block in EPISODE.findall(html):
@@ -92,6 +112,29 @@ def js(v):
     return json.dumps(v, ensure_ascii=False)
 
 
+def work_lines(w):
+    """The capture's lines for one work, carrying the page's notice of ended chapters, which
+    `build.relisted_chapters` reads."""
+    L = [f"  - work_title: {js(w['work_title'])}"]
+    if w.get("author"):
+        L.append(f"    author: {js(w['author'])}")
+    L.append(f"    url: {js(w['url'])}")
+    if w.get("read"):
+        L.append(f"    read: {js(w['read'])}")
+    if w.get("withdrawn"):
+        L.append(f"    withdrawn: {js(w['withdrawn'])}")
+        L.append(f"    withdrawn_through: {js(w['withdrawn_through'])}")
+    L.append(f"    chapter_count: {len(w['episodes'])}")
+    L.append("    chapters:")
+    for e in w["episodes"]:
+        L.append(f"      - title: {js(e['title'])}")
+        L.append(f"        updated: {e['updated']}")
+        L.append(f"        access_modes: {js(e['access_modes'])}")
+        if e.get("free_until"):
+            L.append(f"        free_until: {e['free_until']}")
+    return L
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--works", required=True)
@@ -111,8 +154,10 @@ def main():
         if not eps:
             failed.append((w.get("work_title"), "no episode-list blocks on the page"))
             continue
+        notice, through = withdrawn(html)
         works.append({"work_title": w.get("work_title"), "author": author(html),
-                      "url": w.get("url"), "episodes": eps})
+                      "url": w.get("url"), "episodes": eps,
+                      "withdrawn": notice, "withdrawn_through": through})
 
     if len(works) < MIN_WORKS:
         sys.exit(f"only {len(works)} works resolved (minimum {MIN_WORKS}); not writing")
@@ -138,20 +183,7 @@ def main():
          "record_type: web_work_chapters", "identification_mode: discovery-candidate",
          "date_basis: platform-stated", "date_confidence: reported", "works:"]
     for w in works:
-        L.append(f"  - work_title: {js(w['work_title'])}")
-        if w.get("author"):
-            L.append(f"    author: {js(w['author'])}")
-        L.append(f"    url: {js(w['url'])}")
-        if w.get("read"):
-            L.append(f"    read: {js(w['read'])}")
-        L.append(f"    chapter_count: {len(w['episodes'])}")
-        L.append("    chapters:")
-        for e in w["episodes"]:
-            L.append(f"      - title: {js(e['title'])}")
-            L.append(f"        updated: {e['updated']}")
-            L.append(f"        access_modes: {js(e['access_modes'])}")
-            if e.get("free_until"):
-                L.append(f"        free_until: {e['free_until']}")
+        L += work_lines(w)
     L.append("")
     pathlib.Path(a.out).mkdir(parents=True, exist_ok=True)
     (pathlib.Path(a.out) / f"{PLATFORM}.yaml").write_text("\n".join(L))

@@ -1945,6 +1945,73 @@ def later_chapter_seen_before(r, siblings, index):
                for u in urls if u for ep, d in (index or {}).get(u, []))
 
 
+#: A platform's own running index, `Chapter.24`, counted across every part and volume.
+CHAPTER_INDEX = re.compile(r"(?i)\bchapter\s*\.?\s*(\d+)")
+#: 第2巻 is a volume, and `ep_number` reads the first 第N it meets.
+VOLUME_MARK = re.compile(r"第\s*[0-9０-９]+\s*巻")
+
+
+def chapter_order(a, b):
+    """-1, 0 or 1 as chapter `a` comes before, with or after chapter `b`, or None where the titles
+    give no common count.
+
+    THE PLATFORM'S RUNNING INDEX FIRST, where both titles carry one: Chapter.23 第12話-1 comes
+    before Chapter.24 第12話-２, which share a 第N. Otherwise the story's own number, with a volume
+    mark taken out, since in Chapter.13　第2巻　第７話-１ the first 第N is the volume.
+    """
+    import unicodedata
+    def index(t):
+        m = CHAPTER_INDEX.search(unicodedata.normalize("NFKC", str(t or "")))
+        return int(m.group(1)) if m else None
+    x, y = index(a), index(b)
+    if x is None or y is None:
+        x, y = (ep_number(VOLUME_MARK.sub("", str(t or ""))) for t in (a, b))
+    if x is None or y is None:
+        return None
+    return (x > y) - (x < y)
+
+
+def relisted_chapters(w):
+    """The titles of a work's chapters that its platform put back, from a page that says later ones
+    have ended.
+
+    A CHAPTER THAT COMES BEFORE ONE THAT HAS ALREADY ENDED IS NOT NEW. マンガよもんが lists
+    鬼売れアイドルが今日も私を推してくる as Chapter.1 to 3, dated 2025-07-01, and says Chapter.7 to
+    Chapter.24 have ended (`withdrawn_through`, in the page's words). On 2026-12-21 Chapter.4 to 6
+    came back for four weeks dated that day, and were listed as three new chapters of a series that
+    finished years before. We began watching after Chapter.24 had gone, so the ledger never saw
+    a later chapter, and the page's own notice is the evidence.
+
+    PUT BACK FOR A TIME, which is what the platform says of them: each carries the day its window
+    closes (`free_until`). The opening chapters a platform keeps up throughout carry none, and keep
+    their dates, which are the remnant's own.
+    """
+    through = w.get("withdrawn_through")
+    if not through:
+        return set()
+    return {c.get("title") for c in w.get("chapters") or []
+            if c.get("free_until") and chapter_order(c.get("title"), through) == -1}
+
+
+def web_chapter_terms(c, put_back, oneshot):
+    """`(type, adv)` for a chapter read from a platform's chapter list.
+
+    AN EARLIER CHAPTER PUT BACK changes how it can be read and adds nothing to the story, so it is
+    an access change; see `relisted_chapters`.
+    """
+    if c.get("title") in put_back:
+        return _ser.ACCESS_CHANGE, False
+    return (_ser.ONESHOT if oneshot else _ser.CHAPTER), True
+
+
+def as_held(c, put_back):
+    """A chapter as the work holds it. One put back keeps its place in the length and its access,
+    undated: the day it returned is no publication date and must not be the work's latest."""
+    if c.get("title") in put_back:
+        return {k: v for k, v in c.items() if k != "updated"}
+    return c
+
+
 def access_change_kind(r):
     """`(kind, basis)` for a release that changed how an earlier chapter can be read.
 
@@ -4818,6 +4885,7 @@ def main():
             if not (w.get("chapters") or []) and (w.get("author") or w.get("access_modes")):
                 field_facts[(norm_work(w.get("work_title") or ""), pname_w, "")] = {
                     "author": w.get("author"), "access_modes": w.get("access_modes")}
+            _put_back = relisted_chapters(w)
             for c in w.get("chapters") or []:
                 u = str(c.get("updated") or "")
                 if not u or u > wtoday:
@@ -4878,7 +4946,8 @@ def main():
                     # 1 かくして二人は出会った. The field was populated, so nothing flagged it.
                     "ep": (c.get("title") or "")
                           + (f" {c['subtitle']}" if c.get("subtitle") else ""),
-                    "type": _ser.ONESHOT if w.get("is_oneshot") else _ser.CHAPTER, "adv": True,
+                    **dict(zip(("type", "adv"),
+                               web_chapter_terms(c, _put_back, w.get("is_oneshot")))),
                     "web": "serialised", "pub": u, "seen": str(d.get("retrieved", "")),
                     # A heuristically-parsed date is not the same kind of fact as one a platform
                     # states, and saying so is the whole price of the generic extractor. Carried
@@ -6837,6 +6906,10 @@ def main():
             _now = str(_dating.today())
             future = [c for c in chs if c.get("updated") and str(c["updated"])[:10] > _now]
             chs = [c for c in chs if not (c.get("updated") and str(c["updated"])[:10] > _now)]
+            # A CHAPTER PUT BACK keeps its place in the length and its access, undated; see
+            # `relisted_chapters` and `as_held`.
+            _returned = relisted_chapters(w)
+            chs = [as_held(c, _returned) for c in chs]
             dated = sorted((c for c in chs if c.get("updated")),
                            key=lambda c: str(c["updated"]))
             # Whether the chapter count is the SERIES length or only what we can see. Some routes

@@ -239,6 +239,16 @@ def tiles(page):
             continue
         sid = SERIES_ID.search(block) if SERIES_TILE.search(block) else None
         did = DETAIL_HREF.search(block)
+        # A TILE WHOSE IDENTITY CANNOT BE READ IS A TEMPLATE THAT MOVED, though the page still
+        # yields rows. A series tile also links its first volume, so a series id that stopped
+        # matching would not leave the row empty: it would file the series under that volume's
+        # uuid, and every count downstream would look sound.
+        if SERIES_TILE.search(block) and not sid:
+            raise TemplateMoved("a series tile carries no series id this reader knows; "
+                                "the tile template has moved")
+        if not sid and not did:
+            raise TemplateMoved("a tile carries neither a series id nor a volume link; "
+                                "the tile template has moved")
         label, author = LABEL.search(block), AUTHOR.search(block)
         vols, kind = VOLUMES.search(block), KIND_TAG.search(block)
         out.append({

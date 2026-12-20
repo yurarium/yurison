@@ -107,6 +107,31 @@ def main(s):
             s.check(False, f"{name} raises on a renamed title link")
         except bs.TemplateMoved:
             s.check(True, f"{name} raises on a renamed title link")
+    # A TILE THAT KEEPS ITS TITLE AND LOSES ITS IDENTITY. A series tile links its first volume as
+    # well, so a renamed `data-series-id` would not empty the row: it would file the series under
+    # that volume's uuid, and the shelf would hold a volume where a series was.
+    s.check("--series" in SHELF and 'data-series-id="' in SHELF, "the shelf fixture holds series tiles")
+    for name, page in (("a renamed series id", SHELF.replace('data-series-id="', 'data-series-key="')),
+                       ("a series tile with no link at all",
+                        SHELF.replace('data-series-id="', 'data-series-key="')
+                             .replace('href="https://bookwalker.jp/de', 'href="https://bookwalker.jp/xx'))):
+        try:
+            bs.tiles(page)
+            s.check(False, f"{name} raises rather than filing the row under something else")
+        except bs.TemplateMoved:
+            s.check(True, f"{name} raises rather than filing the row under something else")
+    # AND A VOLUME TILE THAT LOSES ITS LINK, which has no series id to lose first.
+    unlinked = SERIES_LIST.replace('href="https://bookwalker.jp/de', 'href="https://bookwalker.jp/xx')
+    s.check(unlinked != SERIES_LIST and "--series" not in SERIES_LIST,
+            "the series list holds volume tiles only, each linking its volume")
+    try:
+        bs.tiles(unlinked)
+        s.check(False, "a volume tile with no link raises rather than becoming a row with no id")
+    except bs.TemplateMoved:
+        s.check(True, "a volume tile with no link raises rather than becoming a row with no id")
+    vols_only = bs.tiles(SERIES_LIST)
+    s.check(vols_only and all(t["uuid"] and not t["series_id"] for t in vols_only),
+            "a volume tile, which has no series id to lose, still reads")
     # A COUNT PAST A THOUSAND keeps its separator, as the shop prints large numbers.
     thousand = SEARCH.replace("シリーズ8冊", "シリーズ1,024冊", 1)
     s.check(thousand != SEARCH, "the search fixture prints a series volume count")

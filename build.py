@@ -412,6 +412,60 @@ def at_first_sighting(chapter, first_seen):
     return chapter
 
 
+def sight(releases, ledger, ledger_at, now_at, by_ep, by_addr, work_of, by_wk, copies):
+    """Each release's first sighting, from the ledger or as of `now_at`, as `(new, carried)`.
+
+    Writes `ledger` and `ledger_at` in place and sets each row's `seen_at` and, for a late find,
+    its `discovered_on`. ONE READING OF THE CLOCK, passed in: a new sighting's day is the minute's
+    own day, so a run crossing midnight in Japan cannot date a row one day and its minute the next,
+    which `sighting_minute` would then drop.
+    """
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "adapters"))
+    import sighting as _sighting                                          # noqa: PLC0415
+    new_sightings = carried = 0
+    for r in releases:
+        key = _sighting.key(r)
+        if key not in ledger:
+            was = _sighting.carried(ledger, r, by_ep)
+            if was:
+                ledger[key] = was
+                carried += 1
+            else:
+                ledger[key] = now_at[:10]
+                ledger_at[key] = now_at
+                new_sightings += 1
+        # A CHAPTER RENAMED AT ITS OWN ADDRESS KEEPS THE DAY IT WAS FIRST SEEN, earlier names
+        # included; `sighting.renamed` says why. This also mends a sighting already written under
+        # the new name, which is a correction toward the truth the ledger records and not a
+        # revision of it: the chapter was seen on the earlier day.
+        was = _sighting.renamed(ledger, r, by_addr)
+        if was and was < ledger[key]:
+            ledger[key] = was
+            carried += 1
+        # AND A CHAPTER SEEN ON ANOTHER PLATFORM OF THE SAME WORK WAS SEEN ON THAT DAY, which mends a
+        # sighting already written for this address on the same terms as the rename above.
+        was = _sighting.elsewhere(r, work_of(r.get("url")), by_wk)
+        if was and was < ledger[key]:
+            ledger[key] = was
+            carried += 1
+        # AND TWO MORE, ONLY WHILE THE SIGHTING'S MONTH IS OPEN: a chapter whose number the
+        # platform now writes another way, and the same chapter the merge put with its copies on
+        # other platforms or routes. `sighting.open_month_carry` says why the month matters.
+        was = _sighting.open_month_carry(ledger, r, now_at[:10],
+                                         copies(r), by_addr)
+        if was and was < ledger[key]:
+            ledger[key] = was
+            carried += 1
+        # The ledger wins over the source file's retrieved date, always. A source rewritten today
+        # does not make an old release new.
+        if r.get("late_discovered"):
+            r["discovered_on"] = ledger[key]
+        # THE MINUTE STANDS ONLY FOR THE DAY IT WAS WRITTEN WITH. A carry above can move a sighting
+        # to an earlier day, and a minute of a later day would then sort the row as newer than it is.
+        r["seen_at"] = sighting_minute(ledger.get(key), ledger_at.get(key))
+    return new_sightings, carried
+
+
 def sighting_minute(day, minute):
     """The minute a release was first seen, Japan time, where the ledger holds one for its day.
 
@@ -6228,7 +6282,6 @@ def main():
     # drop every one of those minutes.
     now_at = _dating.now_minute()
     today_iso = now_at[:10]
-    new_sightings = 0
     # ── WHAT A SIGHTING IS KEYED ON, AND WHY IT IS NO LONGER THE PLATFORM'S NAME ──────────────
     #
     # The key was `work|episode|platform`, on the reasoning that a release whose key changes is a
@@ -6253,7 +6306,6 @@ def main():
     _legacy_key, _sighting_key = _sighting.legacy_key, _sighting.key
     _by_ep = _sighting.by_episode(ledger)
 
-    carried = 0
     _by_addr = _sighting.by_address(ledger)
     # WHICH WORK AN ADDRESS IS, from the registry, so a chapter's copy on another platform answers
     # for it. `sighting.elsewhere` says why.
@@ -6262,46 +6314,9 @@ def main():
     def _work_of(u):
         return _reg.get(identity.web_anchor(u)) if u else None
     _by_wk = _sighting.by_work(ledger, _work_of)
-    for r in releases:
-        key = _sighting_key(r)
-        if key not in ledger:
-            was = _sighting.carried(ledger, r, _by_ep)
-            if was:
-                ledger[key] = was
-                carried += 1
-            else:
-                ledger[key] = today_iso
-                ledger_at[key] = now_at
-                new_sightings += 1
-        # A CHAPTER RENAMED AT ITS OWN ADDRESS KEEPS THE DAY IT WAS FIRST SEEN, earlier names
-        # included; `sighting.renamed` says why. This also mends a sighting already written under
-        # the new name, which is a correction toward the truth the ledger records and not a
-        # revision of it: the chapter was seen on the earlier day.
-        was = _sighting.renamed(ledger, r, _by_addr)
-        if was and was < ledger[key]:
-            ledger[key] = was
-            carried += 1
-        # AND A CHAPTER SEEN ON ANOTHER PLATFORM OF THE SAME WORK WAS SEEN ON THAT DAY, which mends a
-        # sighting already written for this address on the same terms as the rename above.
-        was = _sighting.elsewhere(r, _work_of(r.get("url")), _by_wk)
-        if was and was < ledger[key]:
-            ledger[key] = was
-            carried += 1
-        # AND TWO MORE, ONLY WHILE THE SIGHTING'S MONTH IS OPEN: a chapter whose number the
-        # platform now writes another way, and the same chapter the merge put with its copies on
-        # other platforms or routes. `sighting.open_month_carry` says why the month matters.
-        was = _sighting.open_month_carry(ledger, r, today_iso,
-                                         _sighting.copies_in(r, by_row.get(id(r))), _by_addr)
-        if was and was < ledger[key]:
-            ledger[key] = was
-            carried += 1
-        # The ledger wins over the source file's retrieved date, always. A source rewritten today
-        # does not make an old release new.
-        if r.get("late_discovered"):
-            r["discovered_on"] = ledger[key]
-        # THE MINUTE STANDS ONLY FOR THE DAY IT WAS WRITTEN WITH. A carry above can move a sighting
-        # to an earlier day, and a minute of a later day would then sort the row as newer than it is.
-        r["seen_at"] = sighting_minute(ledger.get(key), ledger_at.get(key))
+    new_sightings, carried = sight(
+        releases, ledger, ledger_at, now_at, _by_ep, _by_addr, _work_of, _by_wk,
+        lambda r: _sighting.copies_in(r, by_row.get(id(r))))
     if carried:
         print(f"first-seen ledger: {carried} row(s) keyed on their own address, carrying the date "
               f"the old key held")

@@ -209,9 +209,51 @@ def search(get, work):
         raise
 
 
+def ask(get, w, today):
+    """The completion row for one work, or None where the shop marks nothing finished.
+
+    Only the first search result is read. A shop's search ranks by relevance, and walking further
+    down it to find a 完結 anywhere is how you end up citing a different series. The volume list
+    carries both of the series' own markers, the 【完結】 a title may hold and the 完結 tag the
+    volumes carry; its first product is the newest volume.
+
+    Raises what the fetch raises, and TemplateMoved where a page plainly holds results and none
+    could be read, so a caller marks a work asked only when this returns.
+    """
+    ids = series_ids(search(get, w["work"]))
+    if not ids:
+        return None
+    html = get(f"https://bookwalker.jp/series/{ids[0]}/list/")
+    marker, volume = None, None
+    if status(html, w["work"]) == "completed":
+        marker = "title"
+    elif status_from_list(html, w["work"]) == "completed":
+        marker = "volume-tag"
+    else:
+        volume = latest_volume(html)
+        if volume and blurb_completed(get(volume), w["work"]) == "completed":
+            marker = "latest-volume"
+    if not marker:
+        return None
+    return {"work": w["work"], "series": ids[0], "title": page_title(html), "marker": marker,
+            "volume": volume if marker == "latest-volume" else None,
+            "latest_chapter": w.get("latest"), "found": today}
+
+
+def healthy(asked, failed):
+    """Whether a run's asks went through often enough for its answers to be written.
+
+    THE SWEEP HAD NO FLOOR. Each failed ask was printed and skipped, so a run in which the shop
+    refused everything rewrote the file unchanged and the step said ok. Half is the line: a few
+    works the search cannot reach are ordinary, and most of a batch failing is the host.
+    """
+    return not asked or failed * 2 <= asked
+
+
 def main(argv=None):
     """Ask the shop about works whose state rests on silence, a batch a run."""
-    import argparse, datetime, json, pathlib, time, urllib.parse, urllib.request
+    import argparse, json, pathlib, time, urllib.parse, urllib.request
+    from facts import dating                                             # noqa: PLC0415
     import yaml
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -225,10 +267,8 @@ def main(argv=None):
     ap.add_argument("--pause", type=float, default=2.5)
     a = ap.parse_args(argv)
 
-    ua = "yurarium/0.1 (bibliographic database; +https://yurarium.github.io/)"
-
     def get(url):
-        req = urllib.request.Request(url, headers={"User-Agent": ua})
+        req = urllib.request.Request(url, headers={"User-Agent": _shelf.UA})
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
                 return r.read().decode("utf-8", "replace")
@@ -239,7 +279,8 @@ def main(argv=None):
     prior = (yaml.safe_load(out.read_text()) or {}) if out.exists() else {}
     rows = {r["work"]: r for r in prior.get("works") or [] if r.get("work")}
     checked = dict(prior.get("checked") or {})
-    today = datetime.date.today().isoformat()
+    # JAPAN'S DAY, as every date this repository writes. The runner's clock is UTC.
+    today = str(dating.today())
 
     works, seen = [], set()
     for st in a.states:
@@ -253,34 +294,35 @@ def main(argv=None):
         held = {}
     todo = plan(works, checked, today, a.limit, held)
     print(f"{len(works)} works rest on silence; asking {len(todo)} this run")
-    found = 0
+    # ROBOTS IS ASKED BEFORE THE FIRST REQUEST, as every other reader of this shop asks it.
+    from recon import probe                                              # noqa: PLC0415
+    rules = probe.robots_rules("bookwalker.jp")
+    for path in ("/search/?word=x&qcat=2", "/series/1/list/",
+                 "/de00000000-0000-0000-0000-000000000000/"):
+        if rules["present"] and not probe.allowed(path, rules["disallow"]):
+            print(f"Refusing to fetch: robots.txt disallows {path} for User-agent: *.")
+            return 1
+
+    found, failed = 0, 0
     for w in todo:
         try:
-            ids = series_ids(search(get, w["work"]))
-            checked[w["work"]] = {"on": today, "volumes": held.get(w["work"])}
-            if not ids:
-                continue
-            # Only the first result is read. A shop's search ranks by relevance, and walking further
-            # down it to find a 完結 anywhere is how you end up citing a different series.
-            # The volume list carries both of the series' own markers, the 【完結】 a title may
-            # hold and the 完結 tag the volumes carry; its first product is the newest volume.
-            html = get(f"https://bookwalker.jp/series/{ids[0]}/list/")
-            marker, volume = None, None
-            if status(html, w["work"]) == "completed":
-                marker = "title"
-            elif status_from_list(html, w["work"]) == "completed":
-                marker = "volume-tag"
-            else:
-                volume = latest_volume(html)
-                if volume and blurb_completed(get(volume), w["work"]) == "completed":
-                    marker = "latest-volume"
-            if marker:
-                found += 1
-                rows[w["work"]] = {"work": w["work"], "series": ids[0], "title": page_title(html),
-                                   "marker": marker, "volume": volume if marker == "latest-volume"
-                                   else None, "latest_chapter": w.get("latest"), "found": today}
+            row = ask(get, w, today)
+        except TemplateMoved as e:
+            # A MOVED TEMPLATE IS THE SITE, not this work: every later ask would fail the same way,
+            # so the run stops and writes nothing rather than spending its batch on errors.
+            print(f"HEALTH: {e}. Not writing.")
+            return 1
         except Exception as e:                                              # noqa: BLE001
+            failed += 1
             print(f"  skip {w['work'][:22]}: {type(e).__name__}")
+            continue
+        checked[w["work"]] = {"on": today, "volumes": held.get(w["work"])}
+        if row:
+            found += 1
+            rows[w["work"]] = row
+    if not healthy(len(todo), failed):
+        print(f"HEALTH: {failed} of {len(todo)} asks failed, more than half. Not writing.")
+        return 1
 
     js = lambda v: json.dumps(v, ensure_ascii=False)                        # noqa: E731
     L = ["# Works BOOK☆WALKER marks finished, for works whose state here rests on silence.",

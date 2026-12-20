@@ -152,6 +152,7 @@ ERROR_SHELL = '''
 
 
 def main(s):
+    pass_over_lists(s)
     # THE TWO DATES ARE DIFFERENT FACTS AND THE MODULE MUST NOT MERGE THEM.
     v = bv.volume(PRINT_VOLUME, "283e72a6-6281-4d78-898e-04faab9a4ade")
     # The VOLUME's own title, which is the one the shelf never showed. The shelf carried the series
@@ -615,6 +616,74 @@ def main(s):
          "never-listed first, then the oldest; finished, recent, serial and unread rows left out")
     s.eq(bv.series_to_revisit(works, "2026-11-20"), [("12", "77"), ("10", "10"), ("13", "13")],
          "a row listed lately comes due once four weeks have passed")
+
+
+def pass_over_lists(s):
+    """The pass as a whole, over series lists BOOK☆WALKER served and one that moved under it."""
+    import io
+    import urllib.request
+    import yaml
+    import fixtures
+    from recon import probe
+    listing = fixtures.load("bookwalker/series-list-last-row")
+    moved = listing.replace("t-o-heading-book-title__link", "t-o-heading-book-title__anchor")
+    s.check(moved != listing, "the list fixture links its titles the way the reader expects")
+    s.check(bv.lists_healthy(4, 2) and bv.lists_healthy(2, 2) and not bv.lists_healthy(5, 3),
+            "half the lists moving is tolerated, and so are two in all; three of five is not")
+
+    class Page(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    lists_fetched = []
+
+    def run(list_page, n=4):
+        lists_fetched.clear()
+
+        def urlopen(req, timeout=None):
+            url = req.full_url
+            if "/series/" in url:
+                lists_fetched.append(url)
+            return Page((list_page if "/series/" in url else PRINT_VOLUME).encode("utf-8"))
+        saved = urllib.request.urlopen, probe.robots_rules
+        urllib.request.urlopen = urlopen
+        probe.robots_rules = lambda host: {"present": True, "disallow": ["/member/"]}
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                q, out = pathlib.Path(d) / "admitted.yaml", pathlib.Path(d) / "vols.yaml"
+                q.write_text(yaml.safe_dump({"works": [
+                    {"shop": "bookwalker.jp", "shop_id": str(700000 + i), "title": f"作品{i}",
+                     "url": f"https://bookwalker.jp/series/{700000 + i}/"} for i in range(n)]},
+                    allow_unicode=True))
+                code = bv.main(["--queue", str(q), "--out", str(out), "--pause", "0"])
+                held = yaml.safe_load(out.read_text()) if out.exists() else {}
+                works = (held or {}).get("works") or {}
+                return code, sorted(str(r.get("shop_id", r)) if isinstance(r, dict) else str(r) for r in works)
+        finally:
+            urllib.request.urlopen, probe.robots_rules = saved
+
+    code, works = run(listing)
+    s.eq(code, 0, "lists that read let the pass finish")
+    s.eq(len(works), 4, "with every series captured")
+    code, works = run(moved, n=10)
+    s.eq(code, 1, "every list moving fails the pass, which the volume floor alone let through")
+    s.eq(works, [], "and captures nothing")
+    s.eq(len(lists_fetched), bv.MIN_MOVED_LISTS,
+         "and it stops as soon as the lists have plainly moved, not after asking for all ten")
+    code, _ = run(moved, n=2)
+    s.eq(code, 0, "two odd lists in all are two series left for the next pass, not a failure")
+    # A 話・連載 PAGE STATES A COUNT AND HOLDS NO VOLUME TILE, which is what a moved template looks
+    # like as well. `series_listing` hands it to `warensai` rather than raising, so the serial is
+    # captured and not counted against the list floor.
+    serial = SERIAL_PAGE + '<p class="t-c-list-main-total">1 ～ 1件目/全1件</p>'
+    from recon import bookwalker_shelf as shelf
+    s.check(shelf.total(serial) == 1, "the serial page states a count, as the shop's does")
+    code, works = run(serial)
+    s.eq(code, 0, "series that are 話・連載 pages do not fail the pass")
+    s.eq(len(works), 4, "and each is captured as a serial")
 
 
 if __name__ == "__main__":

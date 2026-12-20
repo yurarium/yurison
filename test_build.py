@@ -1237,11 +1237,33 @@ def newest_sighting_first(s):
     s.check(src.count("releases.sort(key=feed_order, reverse=True)") == 2
             and 'releases.sort(key=lambda r: r["feed_date"]' not in src,
             "every sort of the feed orders within a day by sighting")
-    s.check('r["seen_at"] = sighting_minute(ledger.get(key), ledger_at.get(key))' in src
-            and "ledger_at[key] = now_at" in src,
-            "a new sighting writes its minute and every row carries one")
-    s.check("today_iso = now_at[:10]" in src and "today_iso = str(_dating.today())" not in src,
-            "a sighting's day and minute come from one reading of the clock")
+    s.check("    now_at = _dating.now_minute()\n" in src and src.count("now_minute()") == 1,
+            "main reads the clock once, and hands that reading to `sight`")
+    sights(s)
+
+
+def sights(s):
+    """`sight`: what a release's first sighting is dated, and when it carries a minute."""
+    import sighting
+    ledger = {"url|https://x/e/old|1": "2026-12-01",
+              "url|https://x/e/kept|2": "2026-12-19",
+              "遠い作品|第3話|旧": "2026-11-02"}
+    ledger_at = {"url|https://x/e/kept|2": "2026-12-19T08:40"}
+    rows = [{"url": "https://x/e/new", "ep": "1", "work": "新作"},
+            {"url": "https://x/e/old", "ep": "1", "work": "前作"},
+            {"url": "https://x/e/kept", "ep": "2", "work": "前作"},
+            {"url": "https://x/e/moved", "ep": "第3話", "work": "遠い作品"}]
+    # A RUN AT 00:03 IN JAPAN, just past midnight: the day is the minute's own day.
+    new, carried = b.sight(rows, ledger, ledger_at, "2026-12-21T00:03",
+                           sighting.by_episode(ledger), sighting.by_address(ledger),
+                           lambda u: None, {}, lambda r: [])
+    s.eq((new, carried), (1, 1), "one release is new and one carries the day its old key held")
+    s.eq(ledger["url|https://x/e/new|1"], "2026-12-21", "a new sighting is dated the minute's day")
+    s.eq(rows[0]["seen_at"], "2026-12-21T00:03", "and keeps that minute, so it tops its day")
+    s.eq(rows[1]["seen_at"], None, "a sighting older than the minute map has no minute")
+    s.eq(rows[2]["seen_at"], "2026-12-19T08:40", "one already held keeps the minute it was given")
+    s.eq((ledger["url|https://x/e/moved|第3話"], rows[3]["seen_at"]), ("2026-11-02", None),
+         "a release carried from its old key keeps that day, and no minute of today's")
 
 
 def one_story(s):

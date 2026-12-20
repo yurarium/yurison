@@ -369,6 +369,20 @@ def healthy(asked, usable):
     return (asked == 0 or usable * 2 >= asked), usable, asked
 
 
+def lists_healthy(read, moved):
+    """Whether the series lists a pass opened were read, as a share of the first pages fetched.
+
+    THE VOLUME FLOOR CANNOT SEE A DEAD LIST READER. A series whose first list page moved is left
+    for the next pass, and the floor counts only volume pages, so from 2026-12-03 a template that
+    moved under every series list would have shown as series left unread while the pass said ok.
+    Three moved lists is the least that says anything: one page in an odd shape is a series, and
+    most of a pass's lists is the template.
+    """
+    return moved < MIN_MOVED_LISTS or moved * 2 <= read
+
+
+MIN_MOVED_LISTS = 3
+
 # Below this many volume pages the share means nothing: two failures out of three is a floor
 # breach on a sample that a single timeout produces. The floor is checked as the pass runs rather
 # than only at the end, because a pass that writes for an hour and refuses afterwards has already
@@ -841,12 +855,11 @@ def _write(path, state):
 
 def _read(path, admitted):
     """Whatever a previous run left, as the state this one continues from."""
-    import datetime
     import pathlib
 
     import yaml
 
-    blank = {"retrieved": datetime.date.today().isoformat(), "admitted": admitted,
+    blank = {"retrieved": str(_dating.today()), "admitted": admitted,
              "works": {}, "excluded": {}, "fetches": {}}
     p = pathlib.Path(path)
     if not p.exists():
@@ -964,6 +977,7 @@ def main(argv=None):
     # Counted for this pass only. The floor is a statement about the pass that just ran, so a
     # healthy history must not be able to carry a broken pass over the line.
     fetched = parsed = unparsed = 0
+    lists_read = lists_moved = 0
     st["fetches"].setdefault("volume_pages_unusable_total", 0)
 
     def volume_page(uuid):
@@ -983,7 +997,8 @@ def main(argv=None):
     def thin():
         """Whether the pass has gone bad, checked as it runs rather than after it."""
         n = parsed + unparsed
-        return n >= MIN_SAMPLE and not healthy(n, parsed)[0]
+        return ((n >= MIN_SAMPLE and not healthy(n, parsed)[0])
+                or not lists_healthy(lists_read, lists_moved))
 
     def series_listing(series_id):
         """A series' whole volume list, as `(uuids, pages, first_page_html, stated)`.
@@ -996,7 +1011,7 @@ def main(argv=None):
         already treat as a series to leave for the next pass. `listing_short` says why the count
         is asked at all.
         """
-        nonlocal fetched
+        nonlocal fetched, lists_read, lists_moved
         uuids, pages, first = [], 0, None
         while True:
             page_html = get(series_list_url(series_id, pages + 1))
@@ -1005,6 +1020,7 @@ def main(argv=None):
             time.sleep(a.pause)
             if first is None:
                 first = page_html
+                lists_read += 1
             try:
                 listed_rows = shelf.parse_listing(page_html)
             except shelf.TemplateMoved:
@@ -1013,12 +1029,12 @@ def main(argv=None):
                 # once page one was read, which may repeat the count: the listing simply stops,
                 # and `listing_short` below still compares what was read with the stated count.
                 # A first page that moved is raised, and the pass leaves that series for the next
-                # one as it does any failed series. It does not fail the pass: the HEALTH floor
-                # counts volume pages, so a template that moved under every series list shows
-                # only as series left unread.
+                # one as it does any failed series, and `lists_healthy` fails the pass when that
+                # is most of the lists it opened.
                 if pages == 1 and warensai(page_html, series_id):
                     return [], pages, first, shelf.total(first)
                 if pages == 1:
+                    lists_moved += 1
                     raise
                 listed_rows = []
             rows = [r["id"] for r in listed_rows if r["id_kind"] == "detail" and r["id"]]
@@ -1097,7 +1113,7 @@ def main(argv=None):
         st["works"][sid] = work_row(row, vols, completed, series_read, serial,
                                     pages_read, stated)
         if series_read:
-            st["works"][sid]["listed_on"] = time.strftime("%Y-%m-%d")
+            st["works"][sid]["listed_on"] = str(_dating.today())
         # Checkpointed per work rather than at the end, so an interrupted pass loses one work.
         _write(a.out, st)
 
@@ -1106,7 +1122,7 @@ def main(argv=None):
     # capped pass finishes discovering the shelf before it goes back to deepen it, and it shares
     # this pass's budget and floor so the two cannot together outrun either.
     followed = deepened = 0
-    today = time.strftime("%Y-%m-%d")
+    today = str(_dating.today())
     if not stopped and (a.follow_series or a.revisit):
         # THE FINITE LIST FIRST, AND THAT IS THE WHOLE OF THE REASON. Both lists are damage already
         # in the file rather than work not yet done, so "damage before discovery" does not choose
@@ -1181,6 +1197,12 @@ def main(argv=None):
             deepened += 1 if len(vols) > before else 0
             _write(a.out, st)
 
+    print(f"HEALTH: {lists_read - lists_moved} of {lists_read} series list(s) read")
+    if not lists_healthy(lists_read, lists_moved):
+        print(f"Refusing to finish: {lists_moved} of {lists_read} series lists had no row this "
+              "reader knows. That is the list template moving, not the series. Rows already "
+              "written are left as they are.")
+        return 1
     ok, got, asked = healthy(parsed + unparsed, parsed)
     print(f"HEALTH: {got} of {asked} volume page(s) stated a title")
     if not ok:

@@ -9,7 +9,7 @@ import bookwalker as bw  # noqa: E402
 import fixtures  # noqa: E402
 import testkit  # noqa: E402
 
-COVERS = ["adapters/bookwalker.py", "adapters/recon/bookwalker_shelf.py"]
+COVERS = ["adapters/bookwalker.py", "adapters/recon/bookwalker_shelf.py", "adapters/population.py"]
 
 TAIL = " - マンガ（漫画）│電子書籍無料試し読み・まとめ買いならBOOK☆WALKER"
 
@@ -46,6 +46,8 @@ def no_results(s):
 
 def main(s):
     no_results(s)
+    asks_through_pages(s)
+    run_refuses_to_write(s)
     s.eq(bw.status(DONE, "コンカフェ嬢は恋を着る"), "completed",
          "the shop marks a finished series in front of its name")
 
@@ -150,6 +152,120 @@ def main(s):
     import yaml
     s.eq(bw._asked(yaml.safe_load('{"on": "2026-10-01", "volumes": 6}')), ("2026-10-01", 6),
          "the date survives YAML, which reads a bare `on` as true")
+
+
+def pages(by_path):
+    """A `get` answering each URL from the first entry whose key it contains, and refusing others."""
+    def get(url):
+        for key, page in by_path.items():
+            if key in url:
+                return page
+        raise AssertionError(f"unexpected fetch {url}")
+    return get
+
+
+def asks_through_pages(s):
+    """`ask` over pages BOOK☆WALKER served on 2026-12-20: search, then the first series' list."""
+    found = fixtures.load("bookwalker/search-results-and-related")
+    ended = fixtures.load("bookwalker/series-list-completed")
+    runs = fixtures.load("bookwalker/series-list-running")
+    row = bw.ask(pages({"/search/": found, "/series/54921/list/": ended}),
+                 {"work": "やがて君になる", "latest": "2019-09-27"}, "2026-12-20")
+    s.eq((row or {}).get("series"), "54921", "the first result is the series asked about")
+    s.eq((row or {}).get("marker"), "volume-tag", "and its list carries the 完結 tag")
+    s.eq((row or {}).get("found"), "2026-12-20", "dated the day it was asked")
+    # THE COUNTER-CASE: a list with no 完結 tag, whose newest volume says nothing of an ending.
+    work = "やがて君になる 公式コミックアンソロジー"
+    s.check("完結" not in bw.page_title(runs) and bw.latest_volume(runs),
+            "the running list has no 完結 title and does link its newest volume")
+    asked = []
+    get = pages({"/search/": found,
+                 "/series/": runs, "bookwalker.jp/de": "<title>x</title>"})
+    def logged(url):
+        asked.append(url)
+        return get(url)
+    s.eq(bw.ask(logged, {"work": work}, "2026-12-20"), None, "an unmarked series is no answer")
+    s.check(any("/de" in u for u in asked), "and only after its newest volume was read as well")
+    s.eq(bw.ask(pages({"/search/": ""}), {"work": "x"}, "2026-12-20"), None,
+         "a search with no results is no answer, and nothing more is fetched")
+    # A RESULTS PAGE WHOSE TILES CANNOT BE READ RAISES rather than reading as "not stocked".
+    moved = found.replace("t-o-heading-book-title__link", "t-o-heading-book-title__anchor")
+    try:
+        bw.ask(pages({"/search/": moved}), {"work": "x"}, "2026-12-20")
+        s.check(False, "a moved results template raises")
+    except bw.TemplateMoved:
+        s.check(True, "a moved results template raises")
+    s.check(bw.healthy(0, 0) and bw.healthy(10, 5), "no asks, or half failing, still writes")
+    s.check(not bw.healthy(10, 6), "more than half failing does not")
+
+
+def run_refuses_to_write(s):
+    """The run as a whole: what it writes, and when it writes nothing."""
+    import tempfile
+    import yaml
+    from recon import probe
+    saved = (bw.ask, bw.population.works_in_state, bw.population.volumes_held,
+             probe.robots_rules)
+    bw.population.works_in_state = lambda st, path=None: (
+        [{"work": f"w{i}"} for i in range(4)] if st == "dormant" else [])
+    bw.population.volumes_held = lambda: {}
+    probe.robots_rules = lambda host: {"present": True, "disallow": ["/member/"]}
+    try:
+        def run(ask):
+            bw.ask = ask
+            with tempfile.TemporaryDirectory() as d:
+                out = pathlib.Path(d) / "c.yaml"
+                out.write_text("works: []\nchecked: {}\n")
+                code = bw.main(["--out", str(out), "--pause", "0"])
+                return code, yaml.safe_load(out.read_text())
+
+        def answers(get, w, today):
+            return {"work": w["work"], "series": "1", "marker": "title"} if w["work"] == "w1" else None
+        from facts import dating
+        real_today = dating.today
+        dating.today = lambda: __import__("datetime").date(2031, 1, 2)
+        try:
+            code, doc = run(answers)
+        finally:
+            dating.today = real_today
+        s.eq(code, 0, "a run whose asks go through succeeds")
+        s.eq({v["on"] for v in doc["checked"].values()}, {"2031-01-02"},
+             "dated by Japan's day, which is the corpus's, not the runner's")
+        s.eq(sorted(doc["checked"]), ["w0", "w1", "w2", "w3"], "and files every work as asked")
+        s.eq([r["work"] for r in doc["works"]], ["w1"], "and the one marked finished as found")
+
+        asked = []
+
+        def moved(get, w, today):
+            asked.append(w["work"])
+            if w["work"] == "w1":
+                raise bw.TemplateMoved("moved")
+        code, doc = run(moved)
+        s.eq((code, doc["checked"]), (1, {}),
+             "one moved template stops the run and writes nothing, though three asks went through")
+        s.eq(asked, ["w0", "w1"], "and no work after it is asked")
+
+        def mostly_refused(get, w, today):
+            if w["work"] != "w0":
+                raise OSError("503")
+        code, doc = run(mostly_refused)
+        s.eq((code, doc["checked"]), (1, {}),
+             "three of four asks refused writes nothing, so none is filed as asked")
+
+        def one_refused(get, w, today):
+            if w["work"] == "w0":
+                raise OSError("503")
+        code, doc = run(one_refused)
+        s.eq(code, 0, "one refusal in four still writes")
+        s.check("w0" not in doc["checked"], "and the refused work is not filed as asked")
+
+        probe.robots_rules = lambda host: {"present": True, "disallow": ["/search/"]}
+        code, doc = run(answers)
+        s.eq((code, doc["checked"]), (1, {}), "robots refusing the search fetches nothing")
+    finally:
+        (bw.ask, bw.population.works_in_state, bw.population.volumes_held,
+         probe.robots_rules) = saved
+
 
 if __name__ == "__main__":
     raise SystemExit(testkit.run(main, pathlib.Path(__file__).name))

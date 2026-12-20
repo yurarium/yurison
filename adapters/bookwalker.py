@@ -32,8 +32,9 @@ import unicodedata
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import population  # noqa: E402
 import htmlbits as _htmlbits                                            # noqa: E402
+from recon import bookwalker_shelf as _shelf                            # noqa: E402
+from recon.bookwalker_shelf import TemplateMoved                        # noqa: E402,F401
 
-SERIES_URL = re.compile(r"https://bookwalker\.jp/series/(\d+)")
 TITLE = _htmlbits.TITLE
 FINISHED = "【完結】"
 
@@ -43,12 +44,18 @@ def _fold(s):
 
 
 def series_ids(html):
-    """Every series the search page links to, in the order it lists them."""
-    out, seen = [], set()
-    for m in SERIES_URL.finditer(html or ""):
-        if m.group(1) not in seen:
-            seen.add(m.group(1))
-            out.append(m.group(1))
+    """Every series the search results list, in the order the shop lists them.
+
+    READ THROUGH THE SHELF'S TILE READER. From December 2026 a result tile names its series only
+    in `data-series-id`, with no /series/ link, and this read none: from 2026-11-26 to 2026-12-19
+    the sweep filed 36 works as asked having read nothing, and a work filed as asked is not asked
+    again for a season. The tile reader raises on a page that states results and yields no tile,
+    so a move of that kind fails the ask instead.
+    """
+    out = []
+    for t in _shelf.tiles(html or ""):
+        if t["series_id"] and t["series_id"] not in out:
+            out.append(t["series_id"])
     return out
 
 
@@ -188,10 +195,14 @@ def search(get, work):
     next run: the same twelve works the shop does not carry were asked every run and reported as
     twelve errors, while the step said ok. An empty page is what no results means here; any other
     refusal is still an error.
+
+    MANGA ONLY (`qcat=2`), as the shop query asks. Unfiltered, the shop ranks a light novel ahead of
+    the manga it spun off from: the search for やがて君になる opens on 佐伯沙弥香について (電撃文庫),
+    whose title contains the work's, so its completion could have been cited for the manga.
     """
     import urllib.error, urllib.parse                                     # noqa: PLC0415
     try:
-        return get("https://bookwalker.jp/search/?word=" + urllib.parse.quote(work))
+        return get("https://bookwalker.jp/search/?word=" + urllib.parse.quote(work) + "&qcat=2")
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return ""

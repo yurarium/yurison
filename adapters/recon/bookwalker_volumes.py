@@ -1012,6 +1012,10 @@ def main(argv=None):
                 # volume tile, and the caller reads it with `warensai`. Nor is a page past the end
                 # once page one was read, which may repeat the count: the listing simply stops,
                 # and `listing_short` below still compares what was read with the stated count.
+                # A first page that moved is raised, and the pass leaves that series for the next
+                # one as it does any failed series. It does not fail the pass: the HEALTH floor
+                # counts volume pages, so a template that moved under every series list shows
+                # only as series left unread.
                 if pages == 1 and warensai(page_html, series_id):
                     return [], pages, first, shelf.total(first)
                 if pages == 1:

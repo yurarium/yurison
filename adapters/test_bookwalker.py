@@ -6,9 +6,10 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import bookwalker as bw  # noqa: E402
+import fixtures  # noqa: E402
 import testkit  # noqa: E402
 
-COVERS = ["adapters/bookwalker.py"]
+COVERS = ["adapters/bookwalker.py", "adapters/recon/bookwalker_shelf.py"]
 
 TAIL = " - マンガ（漫画）│電子書籍無料試し読み・まとめ買いならBOOK☆WALKER"
 
@@ -30,6 +31,10 @@ def no_results(s):
          "a title the shop does not stock is an empty search, so the work is marked asked")
     s.eq(bw.series_ids(bw.search(refuse(404), "岐阜の善き魔女")), [],
          "and it names no series")
+    asked = []
+    bw.search(lambda url: asked.append(url) or "", "やがて君になる")
+    s.check(asked and asked[0].endswith("&qcat=2"),
+            "the search asks for manga only, where a spin-off novel cannot rank first")
     raised = None
     try:
         bw.search(refuse(503), "岐阜の善き魔女")
@@ -63,11 +68,18 @@ def main(s):
     s.eq(bw.status("", "any"), None, "no page, no answer")
     s.eq(bw.status("<html>no title here</html>", "any"), None, "and no title, no answer")
 
-    s.eq(bw.series_ids('a href="https://bookwalker.jp/series/490418/" '
-                       'b href="https://bookwalker.jp/series/490418/" '
-                       'c href="https://bookwalker.jp/series/190256/"'),
-         ["490418", "190256"], "each series once, in the order the search lists them")
+    # THE SERVED SEARCH PAGE, data/fixtures/bookwalker/search-results-and-related.fixture: two
+    # results naming their series only in data-series-id, and a related carousel under them that
+    # is the shop's suggestion and not an answer.
+    s.eq(bw.series_ids(fixtures.load("bookwalker/search-results-and-related")), ["54921", "186141"],
+         "each result's series, in the order the search lists them, and no suggestion")
     s.eq(bw.series_ids("nothing"), [], "and none where the search found none")
+    try:
+        bw.series_ids('<p class="t-c-list-main-total">1～2件目/全2件</p>')
+        s.check(False, "a page stating results and yielding none raises, so the work is not marked asked")
+    except Exception as e:                                                  # noqa: BLE001
+        s.check(type(e).__name__ == "TemplateMoved",
+                "a page stating results and yielding none raises, so the work is not marked asked")
 
     # THE OTHER WAY THE SHOP SAYS IT, and the one this module used to miss. 惑星クローゼット ended
     # in 2020 and carries no 【完結】 in any page title, so `status` answered None about it while

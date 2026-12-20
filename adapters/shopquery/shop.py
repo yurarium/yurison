@@ -56,8 +56,8 @@ SEARCH = BASE + "/search/?word={word}&qcat=2"
 # series list, and this module kept its own reading of it, so when the shop redrew the card in
 # December 2026 both readers went blind together and each had to be found separately.
 # `recon/bookwalker_shelf.tiles` is the one reading now.
-from recon import bookwalker_shelf as _shelf
-from recon.bookwalker_shelf import TemplateMoved  # noqa: F401  (raised by tiles)                              # noqa: E402
+from recon import bookwalker_shelf as _shelf                            # noqa: E402
+from recon.bookwalker_shelf import TemplateMoved                        # noqa: E402,F401
 
 # The 作品情報 table on a volume's own page. Each row is a label and a value.
 #

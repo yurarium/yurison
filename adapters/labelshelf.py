@@ -141,6 +141,21 @@ def queries(title):
     return out
 
 
+def look_up(get, work):
+    """`(found, None)`, or `(None, why)` where the shop said nothing about the work.
+
+    A REFUSAL AND A MOVED TEMPLATE ARE BOTH SILENCE. Neither may mark the work checked, which would
+    keep it out for a season, and neither may end the run: a search page that states results and
+    yields no tile once stopped every work after it, and the same work came first the next night.
+    Both count toward the floor in `main`.
+    """
+    import net
+    try:
+        return find(get, work), None
+    except (net.Refused, bookwalker.TemplateMoved) as e:
+        return None, f"{type(e).__name__}: {e}"
+
+
 def find(get, work):
     """`(shop id, page address, listing title)` for this work on BOOK☆WALKER, or None.
 
@@ -223,11 +238,10 @@ def main(argv=None):
 
     hits, refused = 0, 0
     for w in works:
-        try:
-            got = find(get, w)
-        except net.Refused as e:
+        got, failed = look_up(get, w)
+        if failed:
             refused += 1
-            print(f"  refused {w['work_title'][:24]}: {e}")
+            print(f"  refused {w['work_title'][:24]}: {failed}")
             continue
         if got:
             hits += 1

@@ -10,113 +10,63 @@ source: webpages
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-20
+retrieved: 2026-12-21
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
 date_confidence: reported
 works:
-  - work_title: "きみが死ぬまで恋をしたい"
-    author: "あおのなち"
-    url: "https://pocket.shonenmagazine.com/title/01049"
+  - work_title: "今日はカノジョがいないから"
+    author: "岩見樹代子"
+    url: "https://pocket.shonenmagazine.com/title/01839"
     stated_schedule:
-      cadence: "隔週月曜"
+      cadence: "毎月第3月曜"
+      next_update: "2027-03-15"
     chapter_count: 10
     chapters:
-      - title: "【第42話】わたしの恋(3)"
-        updated: 2026-09-18
-        access_modes: ["purchase"]
-        access_note: "point price 120"
-        date_basis: rendered
-      - title: "【第42話】わたしの恋(2)"
-        updated: 2026-09-18
-        access_modes: ["purchase"]
-        access_note: "point price 120"
-        date_basis: rendered
-      - title: "【第42話】わたしの恋(1)"
-        updated: 2026-09-18
-        access_modes: ["purchase"]
-        access_note: "point price 120"
-        date_basis: rendered
-      - title: "【第41話】うそつき(3)"
-        updated: 2026-08-18
-        access_modes: ["purchase"]
-        access_note: "point price 120"
-        date_basis: rendered
-      - title: "【第41話】うそつき(2)"
-        updated: 2026-08-18
-        access_modes: ["purchase"]
-        access_note: "point price 120"
-        date_basis: rendered
-      - title: "【第4話】ちゃんと痛いよ(1)"
-        updated: 2020-03-04
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第3話】わたしはわたし"
-        updated: 2020-03-04
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話】キス(2)"
-        updated: 2020-03-04
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話】キス(1)"
-        updated: 2020-03-04
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話】はじめまして"
-        updated: 2020-03-04
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "私の百合はお仕事です!"
-    url: "https://pocket.shonenmagazine.com/title/01050"
-    stated_schedule:
-      cadence: "毎月18日前後"
-    chapter_count: 10
-    chapters:
-      - title: "【シフト.77】目指せ、完璧な姉妹(3)"
+      - title: "【第41話】「仲戯」(2)"
         updated: 2026-11-18
         access_modes: ["purchase"]
-        access_note: "point price 100"
+        access_note: "point price 90"
         date_basis: rendered
-      - title: "【シフト.77】目指せ、完璧な姉妹(2)"
+      - title: "【第41話】「仲戯」(1)"
         updated: 2026-11-18
         access_modes: ["purchase"]
-        access_note: "point price 100"
+        access_note: "point price 90"
         date_basis: rendered
-      - title: "【シフト.77】目指せ、完璧な姉妹(1)"
-        updated: 2026-11-18
+      - title: "【第40話】「柔難」(3)"
+        updated: 2026-10-18
         access_modes: ["purchase"]
-        access_note: "point price 100"
+        access_note: "point price 90"
         date_basis: rendered
-      - title: "【シフト.76】お姉さまの家庭事情(2)"
-        updated: 2026-08-18
+      - title: "【第40話】「柔難」(2)"
+        updated: 2026-10-18
         access_modes: ["purchase"]
-        access_note: "point price 100"
+        access_note: "point price 90"
         date_basis: rendered
-      - title: "【シフト.76】お姉さまの家庭事情(1)"
-        updated: 2026-08-18
+      - title: "【第40話】「柔難」(1)"
+        updated: 2026-10-18
         access_modes: ["purchase"]
-        access_note: "point price 100"
+        access_note: "point price 90"
         date_basis: rendered
-      - title: "【シフト.05】嘘なんてありませんわ"
-        updated: 2020-02-06
+      - title: "【第2話(1)】「懐柔」"
+        updated: 2022-07-22
         access_modes: ["free-timed"]
         date_basis: rendered
-      - title: "【シフト.04】みなさんでお給仕を始めましょう？"
-        updated: 2020-02-06
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【シフト.03】お連れの方はご友人ですの？"
-        updated: 2020-02-06
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【シフト.02】ごきげんよう、お姉さま"
-        updated: 2020-02-06
+      - title: "【第1話(4)】「接触」"
+        updated: 2022-07-22
         access_modes: ["free"]
         date_basis: rendered
-      - title: "【シフト.01】ようこそリーベ女学園へ！"
-        updated: 2020-02-06
+      - title: "【第1話(3)】「接触」"
+        updated: 2022-07-22
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(2)】「接触」"
+        updated: 2022-07-22
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(1)】「接触」"
+        updated: 2022-07-22
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "オカルトタイムズ"
@@ -275,6 +225,109 @@ works:
         updated: 2020-02-21
         access_modes: ["free"]
         date_basis: rendered
+  - work_title: "きみが死ぬまで恋をしたい"
+    author: "あおのなち"
+    url: "https://pocket.shonenmagazine.com/title/01049"
+    stated_schedule:
+      cadence: "隔週月曜"
+    chapter_count: 10
+    chapters:
+      - title: "【第42話】わたしの恋(3)"
+        updated: 2026-09-18
+        access_modes: ["purchase"]
+        access_note: "point price 120"
+        date_basis: rendered
+      - title: "【第42話】わたしの恋(2)"
+        updated: 2026-09-18
+        access_modes: ["purchase"]
+        access_note: "point price 120"
+        date_basis: rendered
+      - title: "【第42話】わたしの恋(1)"
+        updated: 2026-09-18
+        access_modes: ["purchase"]
+        access_note: "point price 120"
+        date_basis: rendered
+      - title: "【第41話】うそつき(3)"
+        updated: 2026-08-18
+        access_modes: ["purchase"]
+        access_note: "point price 120"
+        date_basis: rendered
+      - title: "【第41話】うそつき(2)"
+        updated: 2026-08-18
+        access_modes: ["purchase"]
+        access_note: "point price 120"
+        date_basis: rendered
+      - title: "【第4話】ちゃんと痛いよ(1)"
+        updated: 2020-03-04
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第3話】わたしはわたし"
+        updated: 2020-03-04
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第2話】キス(2)"
+        updated: 2020-03-04
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第2話】キス(1)"
+        updated: 2020-03-04
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話】はじめまして"
+        updated: 2020-03-04
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "私の百合はお仕事です!"
+    url: "https://pocket.shonenmagazine.com/title/01050"
+    stated_schedule:
+      cadence: "毎月18日前後"
+    chapter_count: 10
+    chapters:
+      - title: "【シフト.77】目指せ、完璧な姉妹(3)"
+        updated: 2026-11-18
+        access_modes: ["purchase"]
+        access_note: "point price 100"
+        date_basis: rendered
+      - title: "【シフト.77】目指せ、完璧な姉妹(2)"
+        updated: 2026-11-18
+        access_modes: ["purchase"]
+        access_note: "point price 100"
+        date_basis: rendered
+      - title: "【シフト.77】目指せ、完璧な姉妹(1)"
+        updated: 2026-11-18
+        access_modes: ["purchase"]
+        access_note: "point price 100"
+        date_basis: rendered
+      - title: "【シフト.76】お姉さまの家庭事情(2)"
+        updated: 2026-08-18
+        access_modes: ["purchase"]
+        access_note: "point price 100"
+        date_basis: rendered
+      - title: "【シフト.76】お姉さまの家庭事情(1)"
+        updated: 2026-08-18
+        access_modes: ["purchase"]
+        access_note: "point price 100"
+        date_basis: rendered
+      - title: "【シフト.05】嘘なんてありませんわ"
+        updated: 2020-02-06
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【シフト.04】みなさんでお給仕を始めましょう？"
+        updated: 2020-02-06
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【シフト.03】お連れの方はご友人ですの？"
+        updated: 2020-02-06
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【シフト.02】ごきげんよう、お姉さま"
+        updated: 2020-02-06
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【シフト.01】ようこそリーベ女学園へ！"
+        updated: 2020-02-06
+        access_modes: ["free"]
+        date_basis: rendered
   - work_title: "私に天使が舞い降りた!"
     url: "https://pocket.shonenmagazine.com/title/01052"
     stated_schedule:
@@ -379,7 +432,7 @@ works:
     author: "田口囁一"
     url: "https://pocket.shonenmagazine.com/title/01357"
     stated_schedule:
-      cadence: "毎週月曜"
+      cadence: "毎週水曜"
     chapter_count: 10
     chapters:
       - title: "【その32】ふたりエスケープ(2)"
@@ -431,7 +484,7 @@ works:
     author: "樫風"
     url: "https://pocket.shonenmagazine.com/title/01376"
     stated_schedule:
-      cadence: "毎週月曜"
+      cadence: "毎週水曜"
     chapter_count: 10
     chapters:
       - title: "【第32話(3)】"
@@ -483,7 +536,7 @@ works:
     author: "戌井だいじ"
     url: "https://pocket.shonenmagazine.com/title/01418"
     stated_schedule:
-      cadence: "毎週月曜"
+      cadence: "毎週水曜"
     chapter_count: 10
     chapters:
       - title: "【最終話】「彼女は彼女が好き」"
@@ -533,7 +586,7 @@ works:
     author: "サスケ"
     url: "https://pocket.shonenmagazine.com/title/01509"
     stated_schedule:
-      cadence: "毎週月曜"
+      cadence: "毎週水曜"
     chapter_count: 10
     chapters:
       - title: "【最終話(3)】"
@@ -789,59 +842,6 @@ works:
         updated: 2022-08-02
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "今日はカノジョがいないから"
-    author: "岩見樹代子"
-    url: "https://pocket.shonenmagazine.com/title/01839"
-    stated_schedule:
-      cadence: "毎月第3月曜"
-      next_update: "2026-12-21"
-    chapter_count: 10
-    chapters:
-      - title: "【第41話】「仲戯」(2)"
-        updated: 2026-11-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第41話】「仲戯」(1)"
-        updated: 2026-11-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第40話】「柔難」(3)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第40話】「柔難」(2)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第40話】「柔難」(1)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第2話(1)】「懐柔」"
-        updated: 2022-07-22
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第1話(4)】「接触」"
-        updated: 2022-07-22
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(3)】「接触」"
-        updated: 2022-07-22
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(2)】「接触」"
-        updated: 2022-07-22
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(1)】「接触」"
-        updated: 2022-07-22
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "甘えさせて雛森さん!"
     url: "https://pocket.shonenmagazine.com/title/02043"
     stated_schedule:
@@ -1062,7 +1062,7 @@ works:
     url: "https://pocket.shonenmagazine.com/title/02328"
     stated_schedule:
       cadence: "毎週金曜"
-      next_update: "2027-02-26"
+      next_update: "2027-03-05"
     chapter_count: 10
     chapters:
       - title: "【単行本宣伝話】"

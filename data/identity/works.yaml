@@ -519,6 +519,7 @@ works:
       - "web:https://www.sunday-webry.com/episode/12207421984022269059"
       - "web:https://www.sunday-webry.com/atom/series/2550912965813599150"
       - "web:https://www.sunday-webry.com/series/2550912965813599150/first_episode"
+      - "madb:madb-t-d03876d3171f"
     attached:
       - anchor: "web:https://www.sunday-webry.com/atom/series/2550912965813599150"
         basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984022269059 links its own series feed at https://www.sunday-webry.com/atom/series/2550912965813599150, so the platform places this chapter in series 2550912965813599150, and the og:title there names the work: #22 #デジャブってる / #ギャルとギャルの百合 - イノウエ | サンデーうぇぶり"
@@ -526,6 +527,9 @@ works:
       - anchor: "web:https://www.sunday-webry.com/series/2550912965813599150/first_episode"
         basis: "the chapter page at https://www.sunday-webry.com/episode/12207421984022269059 links its own series feed at https://www.sunday-webry.com/atom/series/2550912965813599150, so the platform places this chapter in series 2550912965813599150, and the og:title there names the work: #22 #デジャブってる / #ギャルとギャルの百合 - イノウエ | サンデーうぇぶり. https://www.sunday-webry.com/series/2550912965813599150/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
         retrieved: 2026-08-07
+      - anchor: "madb:madb-t-d03876d3171f"
+        basis: "the serialisation's own page at https://www.sunday-webry.com/episode/12207421984435787565 links the shop selling its volumes, the shop states their ISBN, and the national bibliography's record holding that ISBN is this one"
+        retrieved: 2026-12-19
   - id: w00061
     title: "ホームセンターごと呼び出された私の大迷宮リノベーション！"
     anchors:
@@ -1099,6 +1103,7 @@ works:
       - "web:https://www.sunday-webry.com/episode/12207421983978194749"
       - "web:https://www.sunday-webry.com/atom/series/12207421983745469823"
       - "web:https://www.sunday-webry.com/series/12207421983745469823/first_episode"
+      - "madb:madb-t-57993cf0d136"
     attached:
       - anchor: "web:https://www.sunday-webry.com/atom/series/12207421983745469823"
         basis: "the chapter page at https://www.sunday-webry.com/episode/12207421983978194749 links its own series feed at https://www.sunday-webry.com/atom/series/12207421983745469823, so the platform places this chapter in series 12207421983745469823, and the og:title there names the work: 第5話 約束 / なとりとしずは - 鮎川あお | サンデーうぇぶり"
@@ -1106,6 +1111,9 @@ works:
       - anchor: "web:https://www.sunday-webry.com/series/12207421983745469823/first_episode"
         basis: "the chapter page at https://www.sunday-webry.com/episode/12207421983978194749 links its own series feed at https://www.sunday-webry.com/atom/series/12207421983745469823, so the platform places this chapter in series 12207421983745469823, and the og:title there names the work: 第5話 約束 / なとりとしずは - 鮎川あお | サンデーうぇぶり. https://www.sunday-webry.com/series/12207421983745469823/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
         retrieved: 2026-08-07
+      - anchor: "madb:madb-t-57993cf0d136"
+        basis: "the serialisation's own page at https://www.sunday-webry.com/episode/12207421984434311066 links the shop selling its volumes, the shop states their ISBN, and the national bibliography's record holding that ISBN is this one"
+        retrieved: 2026-12-19
   - id: w00132
     title: "ふたりべや"
     anchors:
@@ -22643,6 +22651,7 @@ works:
       - "web:https://comic-earthstar.com/episode/14079602755509017037"
       - "web:https://comic-earthstar.com/atom/series/14079602755508978505"
       - "web:https://comic-earthstar.com/series/14079602755508978505/first_episode"
+      - "madb:madb-t-f170ee3b7484"
     attached:
       - anchor: "web:https://comic-earthstar.com/atom/series/14079602755508978505"
         basis: "the chapter page at https://comic-earthstar.com/episode/14079602755509017037 links its own series feed at https://comic-earthstar.com/atom/series/14079602755508978505, so the platform places this chapter in series 14079602755508978505, and the og:title there names the work: 第1話① / 灼熱の魔女様の楽しい温泉領地経営　～魔力ゼロで辺境に追放されましたが、災厄級のあたためスキルで温泉帝国つくっちゃいます～ - 漫画：むぎちゃぽよこ/原作：海野アロイ・切符 | コミック アース・スター"
@@ -22650,6 +22659,9 @@ works:
       - anchor: "web:https://comic-earthstar.com/series/14079602755508978505/first_episode"
         basis: "the chapter page at https://comic-earthstar.com/episode/2551460909469511389 links its own series feed at https://comic-earthstar.com/atom/series/14079602755508978505, so the platform places this chapter in series 14079602755508978505, and the og:title there names the work: 最終話② / 灼熱の魔女様の楽しい温泉領地経営　～魔力ゼロで辺境に追放されましたが、災厄級のあたためスキルで温泉帝国つくっちゃいます～ - 漫画：むぎちゃぽよこ/原作：海野アロイ・切符 | コミック アース・スター. https://comic-earthstar.com/series/14079602755508978505/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
         retrieved: 2026-10-22
+      - anchor: "madb:madb-t-f170ee3b7484"
+        basis: "the serialisation's own page at https://comic-earthstar.com/episode/2551460909469511389 links the shop selling its volumes, the shop states their ISBN, and the national bibliography's record holding that ISBN is this one"
+        retrieved: 2026-12-19
   - id: w03436
     title: "ケモノ/2022年8月期JUMP新世界漫画賞"
     anchors:

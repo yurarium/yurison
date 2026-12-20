@@ -13,7 +13,7 @@ source: webpages
 platform: yomonga
 platform_name: "マンガよもんが"
 publisher: "ぶんか社"
-retrieved: 2026-12-20
+retrieved: 2026-12-21
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: platform-stated
@@ -88,8 +88,20 @@ works:
   - work_title: "鬼売れアイドルが今日も私を推してくる"
     author: "狼"
     url: "https://www.yomonga.com/titles/2514/"
-    chapter_count: 3
+    chapter_count: 6
     chapters:
+      - title: "Chapter.6　第３話-２"
+        updated: 2026-12-21
+        access_modes: ["free"]
+        free_until: 2027-01-18
+      - title: "Chapter.5　第３話-１"
+        updated: 2026-12-21
+        access_modes: ["free"]
+        free_until: 2027-01-18
+      - title: "Chapter.4　第２話-２"
+        updated: 2026-12-21
+        access_modes: ["free"]
+        free_until: 2027-01-18
       - title: "Chapter.3　第２話-１"
         updated: 2025-07-01
         access_modes: ["free"]

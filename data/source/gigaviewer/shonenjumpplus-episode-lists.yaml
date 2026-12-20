@@ -4,7 +4,7 @@
 source: gigaviewer
 platform: shonenjumpplus
 platform_name: "少年ジャンプ+"
-retrieved: "2026-12-20"
+retrieved: "2026-12-21"
 record_type: web_work_chapters
 identification_mode: known-works
 date_basis: stated
@@ -3138,6 +3138,15 @@ works:
       - title: "不倫男殺す同盟"
         updated: "2026-11-27"
         url: "https://shonenjumpplus.com/episode/9253191257982514778"
+        access_modes: ["free"]
+  - work_title: "時を止めるギャル"
+    series_id: "9253191258425758065"
+    url: "https://shonenjumpplus.com/atom/series/9253191258425758065"
+    chapter_count: 1
+    chapters:
+      - title: "時を止めるギャル"
+        updated: "2026-12-20"
+        url: "https://shonenjumpplus.com/episode/9253191258425837529"
         access_modes: ["free"]
   - work_title: "チャンマスと勇者ちゃん/少年ジャンプ+漫画賞2023年秋期"
     series_id: "9324074615354185196"

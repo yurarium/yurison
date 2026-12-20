@@ -9,13 +9,22 @@
 source: webpages
 platform: nicovideo
 platform_name: ニコニコ漫画
-retrieved: 2026-12-20
+retrieved: 2026-12-21
 record_type: work_update_dates
 identification_mode: discovery-candidate
 granularity: work
 works_resolved: 501
 works_carried: 2
 works:
+  - work_title: "柚子森さん"
+    author: "江島絵理"
+    url: "https://manga.nicovideo.jp/comic/22191"
+    comic_id: "22191"
+    updated: "2026-12-20"
+    started: "2016-06-30"
+    no_public_episodes: true
+    channel: "もっとやわらかスピリッツ"
+    channel_slug: "yawaspi"
   - work_title: "対ありでした。 ～お嬢さまは格闘ゲームなんてしない～"
     author: "江島絵理(著者)"
     url: "https://manga.nicovideo.jp/comic/47294"
@@ -681,15 +690,6 @@ works:
     channel_slug: "asuka"
     latest_episode: "第11話 -2"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1168908"
-  - work_title: "柚子森さん"
-    author: "江島絵理"
-    url: "https://manga.nicovideo.jp/comic/22191"
-    comic_id: "22191"
-    updated: "2026-12-01"
-    started: "2016-06-30"
-    no_public_episodes: true
-    channel: "もっとやわらかスピリッツ"
-    channel_slug: "yawaspi"
   - work_title: "ガールズ・スキャット・オーケストラ！"
     author: "ゐぬゐ"
     url: "https://manga.nicovideo.jp/comic/74195"

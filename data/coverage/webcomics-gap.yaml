@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-20
+retrieved: 2026-12-21
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -650,7 +650,7 @@ works_missing:
     platform: "キミコミ"
     url: "https://kimicomi.com/series/01e004cee82d9"
     antenna_id: "111314"
-    tags: ["百合", "エロ", "年の差", "恋愛", "人妻", "女子高生"]
+    tags: ["最近のコメント数"]
   - title: "暗殺組合の山田さん"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/397963f4f9cfd"
@@ -885,7 +885,7 @@ works_missing:
     platform: "ビッコミ"
     url: "https://bigcomics.jp/series/23dd7174ec764"
     antenna_id: "219885"
-    tags: ["百合", "読み切り"]
+    tags: ["最近のコメント数"]
   - title: "酒と鬼は二合まで"
     platform: "ビッコミ"
     url: "https://bigcomics.jp/series/dd9141c4d469c"
@@ -946,16 +946,16 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/01147"
     antenna_id: "105649"
     tags: ["お色気・微エロ", "百合", "異種族・人外", "ギャグ・コメディ", "吸血鬼・ヴァンパイア", "完結"]
-  - title: "ロックは淑女の嗜みでして"
-    platform: "マンガPark"
-    url: "https://manga-park.com/title/67724"
-    antenna_id: "148272"
-    tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
   - title: "私のブルーガーネット"
     platform: "マンガPark"
     url: "https://manga-park.com/title/98459"
     antenna_id: "197977"
     tags: ["百合", "エロ"]
+  - title: "ロックは淑女の嗜みでして"
+    platform: "マンガPark"
+    url: "https://manga-park.com/title/67724"
+    antenna_id: "148272"
+    tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
   - title: "女にはそれぞれ裏がある"
     platform: "マンガよもんが"
     url: "https://www.yomonga.com/titles/2571/"
@@ -1030,7 +1030,7 @@ works_missing:
     platform: "ヤンマガWeb"
     url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
     antenna_id: "219254"
-    tags: ["最近のコメント数"]
+    tags: ["エロ", "ギャグ・コメディ", "女子高生", "魔女", "百合"]
   - title: "転性魔王さまは勇者に勝てない!"
     platform: "ライコミ"
     url: "https://comicride.jp/series/0ff97eb531021"
@@ -1051,11 +1051,6 @@ works_missing:
     url: "https://ichicomi.com/episode/12207421983584564641"
     antenna_id: "200994"
     tags: ["百合", "女子高生"]
-  - title: "時を止めるギャル"
-    platform: "少年ジャンプ+"
-    url: "https://shonenjumpplus.com/episode/9253191258425837529"
-    antenna_id: "219946"
-    tags: ["百合", "読み切り"]
   - title: "バトル・ウィッチーズ"
     platform: "新都社"
     url: "http://neetsha.jp/inside/comic.php?id=24919"

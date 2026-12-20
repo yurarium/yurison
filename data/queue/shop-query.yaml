@@ -37,13 +37,13 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-20
+retrieved: 2026-12-21
 key: work_url
 counts:
   hits_agreeing_on_a_creator: 275
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 1020
+  works_asked: 1022
   works_with_a_hit: 296
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -4421,6 +4421,16 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
+  - work_url: "https://comic-walker.com/detail/KC_021669_S"
+    id: "w03593"
+    work: "私の彼女はボディビルダー"
+    author: "sono.N"
+    platform: "カドコミ"
+    retrieved: "2026-12-21"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query answered nothing"
   - work_url: "https://comic-walker.com/detail/KC_021699_S"
     id: "w03560"
     work: "けもみみ巫女の異世界神社再興記 神様がくれた奇跡の力のせいで祀られすぎて困ってます。"
@@ -9407,6 +9417,16 @@ works:
     author: "はまち乃藍"
     platform: "少年ジャンプ+"
     retrieved: "2026-11-27"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://shonenjumpplus.com/episode/9253191258425837529"
+    id: "w03592"
+    work: "時を止めるギャル"
+    author: "髙野陽介"
+    platform: "少年ジャンプ+"
+    retrieved: "2026-12-21"
     hits: []
     notes:
       - "author query returned no title this database recognises"

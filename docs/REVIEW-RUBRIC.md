@@ -442,6 +442,14 @@ cleared when that load fails or returns early, so that reopening the tab does no
 visit found nothing to do; the failure stayed on screen for the visit.
 *Check:* make each list's load fail, then leave its tab and open it again.
 
+## Project rules
+
+**R17. The standing rules hold.** Honest User-Agent and robots.txt in every fetcher; never NDL's
+`/api`; no `/home/<user>/` path or token in a commit, and no address or real name either; generated ledgers and
+budgets reverted before commit; a schema change is a two-repository change; an owner's ruling in
+data is not changed without saying so; comments and docs follow §11.
+*Check:* the diff itself, and STANDING-INSTRUCTIONS.
+
 **R56. A sentence shown in two languages is written in both, and joins cleanly in each.** Where a
 change writes or replaces an English sentence a reader is shown, does it write the Japanese beside
 it in the same place, and where it joins two Japanese sentences, does exactly one 。 stand between
@@ -450,14 +458,6 @@ them, with none doubled and none lost?
 English sentence and set the Japanese to nothing; and a reviewer's verdict joined to the held
 sentence would have read 。。 where the verdict already ended in one.
 *Check:* run each replacing branch and read both fields; join a sentence ending in 。 and one not.
-
-## Project rules
-
-**R17. The standing rules hold.** Honest User-Agent and robots.txt in every fetcher; never NDL's
-`/api`; no `/home/<user>/` path or token in a commit, and no address or real name either; generated ledgers and
-budgets reverted before commit; a schema change is a two-repository change; an owner's ruling in
-data is not changed without saying so; comments and docs follow §11.
-*Check:* the diff itself, and STANDING-INSTRUCTIONS.
 
 ## What the reviewer returns
 

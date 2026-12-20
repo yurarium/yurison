@@ -442,6 +442,42 @@ def main(s):
     s.eq(mixed["first_publication_date"], "2020-01-01", "and the print date is still the answer")
     s.eq(mixed["first_publication_venue"], "一迅社",
          "credited to the publisher of the volume that stated it, not to the first row")
+    # EVERY CONTRIBUTOR ACROSS THE VOLUMES, ruled by the owner on 2026-12-20: an anthology's first
+    # issue is not its line-up.
+    def authors(*lists):
+        return bv.work_row({"shop_id": "a", "url": "https://bookwalker.jp/series/a/"},
+                           [{"printed": f"202{i}-01-01", "title": f"巻{i}", "authors": names}
+                            for i, names in enumerate(lists)])["authors"]
+    s.eq(authors(["甲", "乙(著)"], ["乙", "丙"], ["丁"]), ["甲", "乙", "丙", "丁"],
+         "a work credits every volume's contributors, the first volume's first, each once, less "
+         "the role the shop marked")
+    s.eq(authors(["陳　巧蓉（巧ミャオ）"], ["陳　巧蓉"]), ["陳　巧蓉（巧ミャオ）"],
+         "an entry is shown as written, so a pen name in brackets stays")
+    s.eq(authors(["南瓜かぷちー"], ["南瓜かぷちー(表紙/漫画)"], ["Ａ Ｂ"], ["A B"], ["AB"]),
+         ["南瓜かぷちー", "Ａ Ｂ"], "a compound role, a width or a space does not make two people")
+    # `volume` has already taken the shop's mark off the end of the entry, so this is the shape.
+    s.eq(authors(["甲(原作)＆乙"], ["乙"]), ["甲(原作)＆乙"],
+         "an entry naming two stands as written, with the role it carries, and credits both")
+    s.eq(authors(["乙"], ["甲(原作)＆乙"]), ["乙", "甲"],
+         "and where one of them is credited already, the other is added as divided")
+    s.eq(authors(["水谷悠珠＆かえで透"], ["かえで透"]), ["水谷悠珠＆かえで透"],
+         "an entry naming two credits each, once")
+    s.eq(authors(["若（わか）"]), ["若（わか）"], "an entry with no role is kept as written")
+    s.eq(authors(["甲", "ほか"], ["乙"]), ["甲", "乙", "ほか"],
+         "the shop's ほか is kept, once and last, where any volume says its list is incomplete")
+    s.eq(authors(["甲", "他"]), ["甲", "ほか"], "and 他 says the same")
+    s.eq(authors(["甲 ほか"]), ["甲", "ほか"], "as does a ほか written in the same entry")
+    s.eq(authors(["若（わか）、ほか"]), ["若（わか）", "ほか"], "which comes off the entry shown")
+    s.eq(authors(["甲 他"], ["乙／ほか"]), ["甲", "乙", "ほか"], "as 他 does, whatever joins it")
+    s.eq(authors(["甲(著) ほか"]), ["甲", "ほか"], "and before the role, so the role comes off too")
+    s.eq(authors(["甲ほか"], ["利他"]), ["甲ほか", "利他"],
+         "but a name that only ends in ほか or 他 is a name, and nothing comes off it")
+    s.eq(authors(["利他 ほか"]), ["利他", "ほか"], "even where a closing ほか follows it")
+    s.eq(authors(["甲(原作)＆乙(作画) ほか"]), ["甲(原作)＆乙(作画)", "ほか"],
+         "and with the ほか off, a role closing an entry naming two stays with its name")
+    s.eq(authors(["甲", "ほか"], [" アンソロジー "]), ["甲", "ほか"],
+         "and an entry naming nobody later does not take it back")
+    s.eq(authors(["甲"], ["乙"]), ["甲", "乙"], "and nothing is added where none does")
     s.eq(r["volumes_found"], 2, "both volumes are kept, dated or not")
     s.eq(r["dates_stated"], 1, "and the row says how many of them the shop dated")
     s.eq(r["isbns_stated"], 0, "which for ISBNs is always none")

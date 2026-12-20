@@ -164,6 +164,53 @@ def strip_role(name):
     return ROLE_SUFFIX.sub("", (name or "").strip()).strip()
 
 
+def credited(vols):
+    """Every contributor across a work's volumes, in the order `vols` gives, earliest first.
+
+    THE FIRST VOLUME'S NAMES WERE THE WORK'S, which for an anthology is one issue's line-up and
+    leaves out everyone who joined it later. Ruled by the project owner on 2026-12-20: a work
+    credits every contributor across its volumes. The first volume's names stay at the head, where
+    the work's credit already put them.
+
+    ONE PERSON ONCE, by the name `facts.credit` divides out of each entry and keyed by
+    `facts.namekey.fold`, so a role written beside it, `南瓜かぷちー(表紙/漫画)` beside `南瓜かぷちー`,
+    does not make two people. Each is shown as its first entry was written, less a role the shop
+    marked (`strip_role`) and a closing ほか, so a pen name or a circle in brackets stays:
+    `陳　巧蓉（巧ミャオ）`, and so does an entry naming two, `甲(原作)＆乙`, with the roles it
+    carries. Where some of an entry's names are credited already, the rest are added as divided.
+    A name that only ends in ほか or 他, `利他`, is a name, and nothing comes off it.
+
+    AND THE SHOP'S ほか IS KEPT, once and last: a volume saying its list is incomplete says the
+    union is too, and `names.creditline` turns it into "and others" for the reader. Read by
+    creditline's own rule, so `甲 ほか` says it as a bare ほか does.
+    """
+    from facts import credit as _credit                                    # noqa: PLC0415
+    from facts import namekey as _namekey                                  # noqa: PLC0415
+    from names import creditline as _creditline                            # noqa: PLC0415
+    # A ほか CLOSING AN ENTRY, by creditline's own word list, with what joins it to the name.
+    closing = re.compile(r"[\s　、,，/／]*(?:" + _creditline.OTHERS.pattern + r")\s*$")
+    names, seen, others = [], set(), False
+    for vol in vols:
+        for raw in vol.get("authors") or []:
+            raw = (raw or "").strip()
+            parts = _credit.split_detail(raw, interpunct=False)
+            says = _creditline._says_others(raw, [{"n": n} for n, _r, _o in parts])
+            others = others or says
+            keys = [_namekey.fold(n) for n, _r, _o in parts]
+            if not keys:
+                continue
+            if not any(k in seen for k in keys):
+                # NOBODY IN IT CREDITED YET, so the entry stands as written.
+                # The shop's role mark comes off a one-name entry, as `volume` takes it off; in an
+                # entry naming several it closes the last name only, and stays with the others'.
+                entry = closing.sub("", raw) if says else raw
+                names.append(strip_role(entry) if len(keys) == 1 else entry)
+            else:
+                names += [n for (n, _r, _o), k in zip(parts, keys) if k not in seen]
+            seen.update(keys)
+    return names + (["ほか"] if others else [])
+
+
 def label(value):
     """The imprint, or None where the shop rendered an absent one as ――.
 
@@ -481,7 +528,7 @@ def work_row(row, volumes, completed=None, series_read=False, serial=None, pages
         "imprint": (serial or {}).get("imprint") or (vols[0].get("imprint") if vols else None),
         "publisher": (serial or {}).get("publisher") or (vols[0].get("publisher") if vols
                                                          else None),
-        "authors": (serial or {}).get("authors") or (vols[0].get("authors") if vols else []),
+        "authors": (serial or {}).get("authors") or credited(vols),
         "shop_genre": (serial or {}).get("genre"),
         "volumes": vols,
     }

@@ -63,6 +63,9 @@ NAMES = {
                             "plain": "Amayo no Tsuki"}},
     },
     "authors": {
+        # A pen name that is a phrase, translated rather than romanised. Invented for the test.
+        "白い鴉": {"en": "White Crow", "basis": "translated",
+                 "en_forms": {"translated": "White Crow"}},
         # A credit with an identifier, which is what makes it a link. Keyed folded, as the build
         # keys it, and carrying the id the registry minted rather than a shape invented here.
         "仲谷鳰": {"reading": "ナカタニ ニオ", "basis": "romaji", "id": "c00173",
@@ -236,6 +239,14 @@ def main(s):
     ])
     s.eq(got[0], "The Uncanny Club",
          "a title the store holds under its own spelling renders in English")
+    # OUR TRANSLATION OF A NAME SAYS SO, in the owner's wording of 2026-12-20. Only a person's name
+    # reaches the note: a work title renders through `workLabel`, which carries none, as the owner
+    # ruled on 2026-12-20.
+    marked = iface.values([("authorLabel", {"author": "白い鴉"}),
+                           ("authorLabel", {"author": "仲谷鳰"})])
+    s.check('title="Our translation."' in marked[0],
+            "a name we translated says so in its note")
+    s.check("title=" not in marked[1], "and a romanised name carries no note")
     s.eq(got[1], "Kaiibu : M Ken Y Shi no Kaigenshou ni Tsuite[?]",
          "THE CATALOGUED SPELLING DOES NOT REACH THE CURATED TITLE. app.js does not strip a "
          "subtitle to find the base title, and check.py's transcription claimed it did, which is "
@@ -313,12 +324,13 @@ def main(s):
     # holds volumes 1, 2, 3 and 5 and 捏造トラップ : NTR holds 4 and 6. The volume list is built by
     # matching works.json on the ids a block carries, so an interface that asked a merged block for
     # `work_id` alone dropped volumes 4 and 6 off the page while the heading above them said six.
-    # Asked of the served file, because this is exactly the pair that has to agree.
+    # Asked of the served file, because this is exactly the pair that has to agree. The harness
+    # answers with the list itself, as it has since it stopped coercing every answer to a string.
     s.eq(iface.values([("printIds", {"work_id": "C360665",
                                      "work_ids": ["C360665", "madb-t-de1410efb48e"]})])[0],
-         "C360665,madb-t-de1410efb48e",
+         ["C360665", "madb-t-de1410efb48e"],
          "the interface reads every record a merged print block was built from")
-    s.eq(iface.values([("printIds", {"work_id": "C338361"})])[0], "C338361",
+    s.eq(iface.values([("printIds", {"work_id": "C338361"})])[0], ["C338361"],
          "and a block from a single record still answers with the one it has")
 
     # ── WHAT A VOLUME ROW CALLS ITSELF, THROUGH THE FUNCTION THAT DRAWS IT ──────────────────
@@ -383,7 +395,7 @@ def main(s):
     s.eq(iface.labels([("authorLabel", {"author": "太陽まりい"})])[0], "Taiyōmarii",
          "the run-on romanisation is what is shown, because a division nobody states is a guess")
     s.check("Where this name divides is unconfirmed" in undiv[0],
-            "and it carries a note saying why it runs together")
+            "and it carries a note that the division is unconfirmed")
     s.check("title=" not in undiv[1],
             "a name whose reading divides carries no note, so the note stays worth reading")
     s.check("title=" not in iface.with_prefs(LANG="ja").values(

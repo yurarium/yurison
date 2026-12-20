@@ -34,6 +34,7 @@ import population  # noqa: E402
 import htmlbits as _htmlbits                                            # noqa: E402
 from recon import bookwalker_shelf as _shelf                            # noqa: E402
 from recon.bookwalker_shelf import TemplateMoved                        # noqa: E402,F401
+from recon import bookwalker_volumes as _volumes                        # noqa: E402
 
 TITLE = _htmlbits.TITLE
 FINISHED = "【完結】"
@@ -209,6 +210,16 @@ def search(get, work):
         raise
 
 
+class OddPage(Exception):
+    """One series' list or volume page this reader could not read.
+
+    NOT TemplateMoved, which stops the run: these pages differ per work, and one odd page is that
+    series, as `recon/bookwalker_volumes.py` counts a moved list per series. Counted as a failed
+    ask, so the run's floor in `healthy` is what notices the page moving for every series. A 話・連載
+    list is not odd: it links no volume and is read as an answer, as that pass reads it.
+    """
+
+
 def ask(get, w, today):
     """The completion row for one work, or None where the shop marks nothing finished.
 
@@ -217,13 +228,22 @@ def ask(get, w, today):
     carries both of the series' own markers, the 【完結】 a title may hold and the 完結 tag the
     volumes carry; its first product is the newest volume.
 
-    Raises what the fetch raises, and TemplateMoved where a page plainly holds results and none
-    could be read, so a caller marks a work asked only when this returns.
+    Raises what the fetch raises, TemplateMoved where the search page plainly holds results and
+    none could be read, and OddPage where the series' list or its newest volume's page cannot be
+    read (a 話・連載 list, which links no volume, is read). A caller marks a work asked only when this returns.
     """
     ids = series_ids(search(get, w["work"]))
     if not ids:
         return None
     html = get(f"https://bookwalker.jp/series/{ids[0]}/list/")
+    # THE LIST AND PRODUCT PAGES ARE CHECKED, not only the search. A list or product page in a new
+    # template would answer None through these regexes, the answer a running series gives, and the
+    # work would be filed as asked having been read by nothing. A series list has a title and links
+    # at least one volume unless it is a 話・連載 list, and a product page has a title. WHAT THIS
+    # CANNOT SEE: a redesign that keeps those and moves the completion marks themselves (the tag
+    # link, 【最新刊】, the description), which still reads as a running series.
+    if not page_title(html):
+        raise OddPage(f"series {ids[0]}'s list has no title")
     marker, volume = None, None
     if status(html, w["work"]) == "completed":
         marker = "title"
@@ -231,7 +251,16 @@ def ask(get, w, today):
         marker = "volume-tag"
     else:
         volume = latest_volume(html)
-        if volume and blurb_completed(get(volume), w["work"]) == "completed":
+        if not volume:
+            # A 話・連載 SERIES LISTS CHAPTERS, NOT VOLUMES, so there is no product page to read and
+            # nothing on its list marked it finished: the answer a running series gives.
+            if _volumes.warensai(html, ids[0]):
+                return None
+            raise OddPage(f"series {ids[0]}'s list links no volume")
+        product = get(volume)
+        if not page_title(product):
+            raise OddPage(f"the product page {volume} has no title")
+        if blurb_completed(product, w["work"]) == "completed":
             marker = "latest-volume"
     if not marker:
         return None
@@ -314,7 +343,7 @@ def main(argv=None):
             return 1
         except Exception as e:                                              # noqa: BLE001
             failed += 1
-            print(f"  skip {w['work'][:22]}: {type(e).__name__}")
+            print(f"  skip {w['work'][:22]}: {type(e).__name__}: {e}")
             continue
         checked[w["work"]] = {"on": today, "volumes": held.get(w["work"])}
         if row:

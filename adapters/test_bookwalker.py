@@ -158,7 +158,7 @@ def pages(by_path):
     """A `get` answering each URL from the first entry whose key it contains, and refusing others."""
     def get(url):
         for key, page in by_path.items():
-            if key in url:
+            if key in str(url):
                 return page
         raise AssertionError(f"unexpected fetch {url}")
     return get
@@ -195,6 +195,33 @@ def asks_through_pages(s):
         s.check(False, "a moved results template raises")
     except bw.TemplateMoved:
         s.check(True, "a moved results template raises")
+    # AND SO DO THE TWO PAGES READ AFTER IT, each of which would answer None, a running series'
+    # answer, when it could not be read. Each as that one work, not the site.
+    work = {"work": "やがて君になる 公式コミックアンソロジー"}
+    for name, said, by_path in (
+            ("a list page with no title", "list has no title", {"/search/": found, "/series/":
+                                           runs.replace("<title>", "<x>").replace("</title>", "</x>"),
+                                           "bookwalker.jp/de": "<title>x</title>"}),
+            ("a list page linking no volume", "links no volume", {"/search/": found, "/series/":
+                                               runs.replace('href="https://bookwalker.jp/de', 'href="/x'),
+                                           "bookwalker.jp/de": "<title>x</title>"}),
+            ("a product page with no title", "product page", {"/search/": found, "/series/": runs,
+                                              "bookwalker.jp/de": "<html>moved</html>"})):
+        try:
+            bw.ask(pages(by_path), work, "2026-12-20")
+            s.check(False, f"{name} raises rather than reading as an unmarked series")
+        except Exception as e:                                              # noqa: BLE001
+            s.check(isinstance(e, bw.OddPage) and said in str(e),
+                    f"{name} raises rather than reading as an unmarked series")
+    serial = ("<title>【話・連載】0距離sentiment（ナンバーナイン） - 話・連載（マンガ） - BOOK☆WALKER</title>"
+              '<p class="o-ttsk-card__update-date">2022/11/4(金) <span class="nowrap">更新</span></p>'
+              '<h1 class="o-ttsk-card__title">0距離sentiment（ナンバーナイン）</h1>')
+    s.check(bw._volumes.warensai(serial, "1"), "(the 話・連載 page below is one the volumes pass reads)")
+    try:
+        said = bw.ask(pages({"/search/": found, "/series/": serial}), work, "2026-12-20")
+    except Exception as e:                                                  # noqa: BLE001
+        said = e
+    s.eq(said, None, "a 話・連載 list links no volume and is an answer, not an odd page")
     s.check(bw.healthy(0, 0) and bw.healthy(10, 5), "no asks, or half failing, still writes")
     s.check(not bw.healthy(10, 6), "more than half failing does not")
 
@@ -244,6 +271,18 @@ def run_refuses_to_write(s):
         s.eq((code, doc["checked"]), (1, {}),
              "one moved template stops the run and writes nothing, though three asks went through")
         s.eq(asked, ["w0", "w1"], "and no work after it is asked")
+
+        def odd(get, w, today):
+            if w["work"] == "w1":
+                raise bw.OddPage("series 1's list has no title")
+        code, doc = run(odd)
+        s.eq(code, 0, "one odd series page is that series, and the run still writes")
+        s.eq(sorted(doc["checked"]), ["w0", "w2", "w3"], "without filing that series as asked")
+
+        def all_odd(get, w, today):
+            raise bw.OddPage("no title")
+        code, doc = run(all_odd)
+        s.eq((code, doc["checked"]), (1, {}), "and every series page odd is the floor refusing")
 
         def mostly_refused(get, w, today):
             if w["work"] != "w0":

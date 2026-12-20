@@ -382,7 +382,7 @@ def main(s):
                           ("authorLabel", {"author": "仲谷鳰"})])
     s.eq(iface.labels([("authorLabel", {"author": "太陽まりい"})])[0], "Taiyōmarii",
          "the run-on romanisation is what is shown, because a division nobody states is a guess")
-    s.check("No source states where this name divides" in undiv[0],
+    s.check("Where this name divides is unconfirmed" in undiv[0],
             "and it carries a note saying why it runs together")
     s.check("title=" not in undiv[1],
             "a name whose reading divides carries no note, so the note stays worth reading")

@@ -106,6 +106,7 @@ import delivery                                                                #
 import paths                                                                   # noqa: E402
 import shelfingest                                                             # noqa: E402
 import yaml                                                                    # noqa: E402
+from facts import dating                                                       # noqa: E402
 from facts import origin                                                       # noqa: E402
 from madb import isbn_dates                                                    # noqa: E402
 from names import openbd_reading                                               # noqa: E402
@@ -988,7 +989,26 @@ def main(argv=None):
         print(f"Refusing to treat this run as a capture: {u} of {n} pages came back usable, under "
               f"the {FLOOR:.0%} floor. Nothing already in {a.out} was removed.")
         return 1
+    was = doc.get("retrieved")
+    doc["retrieved"] = retrieved_after(was, str(dating.today()), a.offline, asked)
+    if doc["retrieved"] != was:
+        pathlib.Path(a.out).write_text(yaml_document(doc))
     return report(doc, shelf)
+
+
+def retrieved_after(prior, today, offline, asked):
+    """The file's `retrieved` once a pass is done: today where the pass fetched pages, else as was.
+
+    THE FILE KEPT ITS FIRST DATE FOR FOUR MONTHS. `retrieved` was set only where the file had none,
+    so every pass from August on wrote under `2026-08-05`, and the freshness check called the capture
+    stale in every run from 2026-10-16, through the 2026-12-17 pass that read 150 pages.
+
+    ONLY A PASS THAT ASKED THE SHOP MOVES IT. One with nothing outstanding sends no request, and
+    dating the file then would report it fresh through an outage like October's. An offline pass
+    reads the cache, and one under its floor returns before this. `today` is the Japanese date the
+    corpus keeps (`facts.dating.today`), not the runner's.
+    """
+    return today if asked and not offline else prior
 
 
 def report(doc, shelf):

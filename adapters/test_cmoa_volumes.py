@@ -37,7 +37,44 @@ def parsed(**over):
     return d
 
 
+def dated_by_main(s):
+    """What `main` writes as the file's date, with the fetch stubbed: the date must reach the file."""
+    import yaml
+    from facts import dating
+    today = str(dating.today())
+    real = cv.run_pages
+    try:
+        for name, kept, held, want in (
+                ("a pass that fetched pages", 2, [], today),
+                ("a pass with nothing outstanding", 0, ["1", "2"], "2026-08-05"),
+                ("a pass under its floor", 0, [], "2026-08-05")):
+            with tempfile.TemporaryDirectory() as d:
+                d = pathlib.Path(d)
+                admitted, out = d / "admitted.yaml", d / "out.yaml"
+                admitted.write_text(yaml.safe_dump({"works": [
+                    {"shop": "cmoa.jp", "shop_id": i, "title": "作品" + i} for i in ("1", "2")]},
+                    allow_unicode=True))
+                doc = {"works": {}, "retrieved": "2026-08-05", "asked": 2}
+                for i in held:
+                    doc, _ = cv.fold_in(doc, [cv.record(parsed(cmoa_title_id=i), None)[0]])
+                out.write_text(cv.yaml_document(doc))
+                cv.run_pages = (lambda doc, shelf, todo, cache, o, offline=False, k=kept:
+                                (doc, len(todo), min(k, len(todo)), 0))
+                cv.main(["--admitted", str(admitted), "--out", str(out), "--cache", str(d)])
+                got = str(yaml.safe_load(out.read_text()).get("retrieved"))
+                s.eq(got, want, f"{name} leaves the file dated {want}")
+    finally:
+        cv.run_pages = real
+
+
 def main(s):
+    s.eq(cv.retrieved_after("2026-08-05", "2026-12-17", False, 150), "2026-12-17",
+         "a pass that fetched pages dates the file today, not on the day it was first written")
+    s.eq(cv.retrieved_after("2026-08-05", "2026-12-17", False, 0), "2026-08-05",
+         "a pass with nothing outstanding sent no request, and leaves the date where it was")
+    s.eq(cv.retrieved_after("2026-08-05", "2026-12-17", True, 150), "2026-08-05",
+         "and so does an offline pass, which read the cache")
+    dated_by_main(s)
     # ── A DATE IS A DATE, AND 配信開始日 IS NOT ONE ───────────────────────────────────────────
     # This is the check the whole capture exists to get right. 双葉社 states 2007年12月 for a file
     # cmoa began selling on 2012-10-05, so a rule that fell back on the distribution date would put

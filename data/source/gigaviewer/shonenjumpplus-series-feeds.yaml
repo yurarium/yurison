@@ -13,8 +13,8 @@ publisher: "集英社"
 retrieved: 2026-12-20
 record_type: web_work_chapters
 identification_mode: platform-genre
-series_resolved: 53
-series_held: 53
+series_resolved: 54
+series_held: 54
 works:
   - work_title: "0088／22年10月期JUMP新世界漫画賞／週刊少年ジャンプ"
     series_id: "316190247029489771"
@@ -3638,6 +3638,18 @@ works:
         author: "平方昌宏"
         url: "https://shonenjumpplus.com/episode/17107094912913096422"
         free_from: 2025-12-25
+        access_modes: ["free"]
+  - work_title: "時を止めるギャル"
+    series_id: "9253191258425758065"
+    url: "https://shonenjumpplus.com/atom/series/9253191258425758065"
+    chapter_count: 1
+    chapters:
+      - title: "時を止めるギャル"
+        updated: 2026-12-20
+        content_id: "ec1000100966"
+        author: "髙野陽介"
+        url: "https://shonenjumpplus.com/episode/9253191258425837529"
+        free_from: 2026-12-19
         access_modes: ["free"]
   - work_title: "死の天使は涙を流す/ジャンプTOON新創刊記念出張掲載"
     series_id: "17106371867622096810"

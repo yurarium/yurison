@@ -150,7 +150,7 @@ works_missing:
     platform: "HERO'S Web"
     url: "https://heros-web.com/series/ec09a10dc9490"
     antenna_id: "174744"
-    tags: ["最近のコメント数"]
+    tags: ["ギャグ・コメディ", "やり直し", "百合", "お色気・微エロ", "ハーレム", "タイムリープ"]
   - title: "魔女とくゅらす"
     platform: "HERO'S Web"
     url: "https://heros-web.com/series/2b64bc0622a2a"
@@ -166,16 +166,16 @@ works_missing:
     url: "https://comic-boost.com/content/01780001"
     antenna_id: "216014"
     tags: ["百合", "読み切り"]
-  - title: "ふたりべや"
-    platform: "pixivコミック"
-    url: "https://comic.pixiv.net/works/5364"
-    antenna_id: "89009"
-    tags: ["日常", "百合", "4コマ"]
   - title: "百合のはじまりは奴隷から"
     platform: "pixivコミック"
     url: "https://comic.pixiv.net/works/13537"
     antenna_id: "213216"
     tags: ["百合"]
+  - title: "ふたりべや"
+    platform: "pixivコミック"
+    url: "https://comic.pixiv.net/works/5364"
+    antenna_id: "89009"
+    tags: ["日常", "百合", "4コマ"]
   - title: "ロリースイートロリー"
     platform: "pixivコミック"
     url: "https://comic.pixiv.net/works/13522"
@@ -276,6 +276,21 @@ works_missing:
     url: "https://namicomic.jp/series/548c0ea1765bd"
     antenna_id: "219672"
     tags: ["百合"]
+  - title: "盗賊少女に転生したけど、周回ボーナスで楽勝です! 100%盗む&逃げるでラクラク冒険者生活"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_020389_S"
+    antenna_id: "215767"
+    tags: ["最近のコメント数"]
+  - title: "ぐがぐもぐるてん"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_008419_S"
+    antenna_id: "202592"
+    tags: ["現代ファンタジー", "タイムループ", "ギャグ・コメディ", "百合"]
+  - title: "お姉さまと巨人 ～お嬢さまが異世界転生～"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_003240_S"
+    antenna_id: "128693"
+    tags: ["最近のコメント数"]
   - title: "ダメ犬彼女"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006666_S"
@@ -401,11 +416,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_002468_S"
     antenna_id: "121563"
     tags: ["異種族・人外", "お色気・微エロ", "百合", "幽霊", "完結"]
-  - title: "盗賊少女に転生したけど、周回ボーナスで楽勝です! 100%盗む&逃げるでラクラク冒険者生活"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_020389_S"
-    antenna_id: "215767"
-    tags: ["ゲーム世界", "転生", "ファンタジー", "百合", "チート"]
   - title: "機動戦士ガンダム EXVS. ガールズonエクストリーム"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021632_S"
@@ -466,21 +476,11 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_007122_S"
     antenna_id: "196622"
     tags: ["百合", "忍者", "ギャグ・コメディ", "女子高生", "完結"]
-  - title: "ぐがぐもぐるてん"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_008419_S"
-    antenna_id: "202592"
-    tags: ["現代ファンタジー", "タイムループ", "ギャグ・コメディ", "百合"]
   - title: "君となら、明日を歌えるの"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_007138_S"
     antenna_id: "196884"
     tags: ["百合"]
-  - title: "お姉さまと巨人 ～お嬢さまが異世界転生～"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_003240_S"
-    antenna_id: "128693"
-    tags: ["転生", "異種族・人外", "百合", "アウトロー", "障害者", "反社・ヤクザ", "残酷・グロテスク", "チートなし", "ファンタジー", "タイムスリップ"]
   - title: "ケイヤクシマイ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_001277_S"
@@ -621,16 +621,16 @@ works_missing:
     url: "https://www.ganganonline.com/title/29"
     antenna_id: "745"
     tags: ["アニメ化", "女子高生", "日常", "学園", "百合", "ギャグ・コメディ", "現代", "ボーイミーツガール", "同性愛・LGBTQ+"]
-  - title: "ステラ・ステップ"
-    platform: "キミコミ"
-    url: "https://kimicomi.com/series/8acb58b98ca8f"
-    antenna_id: "193724"
-    tags: ["百合"]
   - title: "ワインガールズ"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/f42014b3e7df6"
     antenna_id: "205919"
     tags: ["百合", "擬人化"]
+  - title: "ステラ・ステップ"
+    platform: "キミコミ"
+    url: "https://kimicomi.com/series/8acb58b98ca8f"
+    antenna_id: "193724"
+    tags: ["百合"]
   - title: "見えてますよ! 愛沢さん"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/330f3ad1270c8"
@@ -681,16 +681,16 @@ works_missing:
     url: "https://gorakuweb.com/episode/4632579990158199795"
     antenna_id: "189767"
     tags: ["アニメ化", "百合", "格闘技"]
-  - title: "ガールズ×ヴァンパイア"
-    platform: "チャンピオンクロス"
-    url: "https://championcross.jp/series/f30e2f58bbbdf"
-    antenna_id: "200285"
-    tags: ["百合", "吸血鬼・ヴァンパイア"]
   - title: "Killer♡Twinkle～アンチはステージに上がれません♡～"
     platform: "チャンピオンクロス"
     url: "https://championcross.jp/series/21fe5b3d50300"
     antenna_id: "199771"
     tags: ["百合", "アイドル"]
+  - title: "ガールズ×ヴァンパイア"
+    platform: "チャンピオンクロス"
+    url: "https://championcross.jp/series/f30e2f58bbbdf"
+    antenna_id: "200285"
+    tags: ["百合", "吸血鬼・ヴァンパイア"]
   - title: "声がだせない少女は『彼女が優しすぎる』と思っている"
     platform: "チャンピオンクロス"
     url: "https://championcross.jp/series/e1aa05ff39ede/"
@@ -885,7 +885,7 @@ works_missing:
     platform: "ビッコミ"
     url: "https://bigcomics.jp/series/23dd7174ec764"
     antenna_id: "219885"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "読み切り"]
   - title: "酒と鬼は二合まで"
     platform: "ビッコミ"
     url: "https://bigcomics.jp/series/dd9141c4d469c"
@@ -1051,6 +1051,11 @@ works_missing:
     url: "https://ichicomi.com/episode/12207421983584564641"
     antenna_id: "200994"
     tags: ["百合", "女子高生"]
+  - title: "時を止めるギャル"
+    platform: "少年ジャンプ+"
+    url: "https://shonenjumpplus.com/episode/9253191258425837529"
+    antenna_id: "219946"
+    tags: ["百合", "読み切り"]
   - title: "バトル・ウィッチーズ"
     platform: "新都社"
     url: "http://neetsha.jp/inside/comic.php?id=24919"

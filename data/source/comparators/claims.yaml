@@ -11,14 +11,91 @@ role: provisional-claims
 retrieved: 2026-12-20
 record_type: update_claims
 window_days: 60
-claims: 422
+claims: 423
 updates:
+  - work: "盗賊少女に転生したけど、周回ボーナスで楽勝です! 100%盗む&逃げるでラクラク冒険者生活"
+    platform: "カドコミ"
+    date: 2026-12-20
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_020389_S"
+    listing_tags: ["最近のコメント数"]
+  - work: "百合のはじまりは奴隷から"
+    platform: "pixivコミック"
+    date: 2026-12-20
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic.pixiv.net/works/13537"
+    listing_tags: ["百合"]
+  - work: "江口さんちの純情サキュバス"
+    platform: "COMIC FUZ"
+    date: 2026-12-20
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/3776"
+    listing_tags: ["百合", "サキュバス", "お色気・微エロ", "ギャグ・コメディ"]
+  - work: "時を止めるギャル"
+    platform: "少年ジャンプ+"
+    date: 2026-12-20
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://shonenjumpplus.com/episode/9253191258425837529"
+    listing_tags: ["百合", "読み切り"]
+  - work: "ワインガールズ"
+    platform: "キミコミ"
+    date: 2026-12-20
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://kimicomi.com/series/f42014b3e7df6"
+    listing_tags: ["百合", "擬人化"]
+  - work: "ロックは淑女の嗜みでして"
+    platform: "マンガPark"
+    date: 2026-12-20
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga-park.com/title/67724"
+    listing_tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
+  - work: "ゆりゆりぱにっく～尊すぎる事案が発生しています!～"
+    platform: "がうがうモンスター"
+    date: 2026-12-20
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://gaugau.futabanet.jp/list/work/u4FdNLFgU91kEXBufRsVlnzEw"
+    listing_tags: ["女子高生", "百合"]
+  - work: "ぐがぐもぐるてん"
+    platform: "カドコミ"
+    date: 2026-12-20
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_008419_S"
+    listing_tags: ["現代ファンタジー", "タイムループ", "ギャグ・コメディ", "百合"]
+  - work: "お姉さまと巨人 ～お嬢さまが異世界転生～"
+    platform: "カドコミ"
+    date: 2026-12-20
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_003240_S"
+    listing_tags: ["最近のコメント数"]
   - work: "お姉さまと巨人 ～お嬢さまが異世界転生～ Be-con"
     platform: "カドコミ"
     date: 2026-12-20
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "Killer♡Twinkle～アンチはステージに上がれません♡～"
+    platform: "チャンピオンクロス"
+    date: 2026-12-20
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://championcross.jp/series/21fe5b3d50300"
+    listing_tags: ["百合", "アイドル"]
+  - work: "6億年の博物旅"
+    platform: "COMIC FUZ"
+    date: 2026-12-20
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/3818"
+    listing_tags: ["自然科学・科学技術", "学問・研究", "大学生", "百合", "タイムスリップ"]
   - work: "魔法少女にあこがれて"
     platform: "竹コミ‎‏‎"
     date: 2026-12-19
@@ -47,13 +124,6 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/03368"
     listing_tags: ["百合", "女子中学生", "障害者"]
-  - work: "江口さんちの純情サキュバス"
-    platform: "COMIC FUZ"
-    date: 2026-12-19
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3776"
-    listing_tags: ["百合", "サキュバス", "お色気・微エロ", "ギャグ・コメディ"]
   - work: "星屑テレパス 大熊らすこ"
     platform: "きららベース"
     date: 2026-12-19
@@ -80,13 +150,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_002994_S"
     listing_tags: ["最近のコメント数"]
-  - work: "ロックは淑女の嗜みでして"
-    platform: "マンガPark"
-    date: 2026-12-19
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga-park.com/title/67724"
-    listing_tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
   - work: "ダメ犬彼女 くわばらたもつ"
     platform: "カドコミ"
     date: 2026-12-19
@@ -121,13 +184,6 @@ updates:
     provenance: claimed
     url: "https://takecomic.jp/series/0e7fd362c2c11"
     listing_tags: ["VTuber", "百合"]
-  - work: "6億年の博物旅"
-    platform: "COMIC FUZ"
-    date: 2026-12-19
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3818"
-    listing_tags: ["自然科学・科学技術", "学問・研究", "大学生", "百合", "タイムスリップ"]
   - work: "魔法少女にあこがれて 小野中彰大"
     platform: "竹コミ！"
     date: 2026-12-18
@@ -154,7 +210,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://bigcomics.jp/series/23dd7174ec764"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "読み切り"]
   - work: "球詠"
     platform: "COMIC FUZ"
     date: 2026-12-18
@@ -175,7 +231,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://heros-web.com/series/ec09a10dc9490"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["ギャグ・コメディ", "やり直し", "百合", "お色気・微エロ", "ハーレム", "タイムリープ"]
   - work: "暴走!?サキュバスせんぱい"
     platform: "Gコミ"
     date: 2026-12-18
@@ -789,13 +845,6 @@ updates:
     provenance: claimed
     url: "https://www.ganganonline.com/title/38"
     listing_tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
-  - work: "百合のはじまりは奴隷から"
-    platform: "pixivコミック"
-    date: 2026-12-13
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic.pixiv.net/works/13537"
-    listing_tags: ["百合"]
   - work: "百合SMでふたりの気持ちはつながりますか?"
     platform: "COMIC FUZ"
     date: 2026-12-13
@@ -810,13 +859,6 @@ updates:
     provenance: claimed
     url: "https://comic-fuz.com/manga/4133"
     listing_tags: ["百合"]
-  - work: "ワインガールズ"
-    platform: "キミコミ"
-    date: 2026-12-13
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://kimicomi.com/series/f42014b3e7df6"
-    listing_tags: ["百合", "擬人化"]
   - work: "ファタールゲーム"
     platform: "マガポケ"
     date: 2026-12-13
@@ -1533,20 +1575,6 @@ updates:
     provenance: claimed
     url: "https://manga-one.com/manga/27253/chapter/307792"
     listing_tags: ["SF", "フルカラー", "宇宙人", "漫画家・絵描き", "ギャグ・コメディ", "百合", "姉妹", "シュール", "同居人・居候"]
-  - work: "ゆりゆりぱにっく～尊すぎる事案が発生しています!～"
-    platform: "がうがうモンスター"
-    date: 2026-12-06
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://gaugau.futabanet.jp/list/work/u4FdNLFgU91kEXBufRsVlnzEw"
-    listing_tags: ["女子高生", "百合"]
-  - work: "Killer♡Twinkle～アンチはステージに上がれません♡～"
-    platform: "チャンピオンクロス"
-    date: 2026-12-06
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://championcross.jp/series/21fe5b3d50300"
-    listing_tags: ["百合", "アイドル"]
   - work: "雨夜の月 くずしろ"
     platform: "コミックDAYS"
     date: 2026-12-05
@@ -1843,13 +1871,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021576_S"
     listing_tags: ["百合", "年の差", "OL", "女子高生"]
-  - work: "盗賊少女に転生したけど、周回ボーナスで楽勝です! 100%盗む&逃げるでラクラク冒険者生活"
-    platform: "カドコミ"
-    date: 2026-12-02
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_020389_S"
-    listing_tags: ["ゲーム世界", "転生", "ファンタジー", "百合", "チート"]
   - work: "是騒騒 羅川真里茂"
     platform: "コミックDAYS"
     date: 2026-12-02
@@ -2388,20 +2409,6 @@ updates:
     provenance: claimed
     url: "https://urasunday.com/title/603"
     listing_tags: ["百合", "現代", "大学生", "完結", "実写化"]
-  - work: "ぐがぐもぐるてん"
-    platform: "カドコミ"
-    date: 2026-11-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_008419_S"
-    listing_tags: ["現代ファンタジー", "タイムループ", "ギャグ・コメディ", "百合"]
-  - work: "お姉さまと巨人 ～お嬢さまが異世界転生～"
-    platform: "カドコミ"
-    date: 2026-11-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_003240_S"
-    listing_tags: ["転生", "異種族・人外", "百合", "アウトロー", "障害者", "反社・ヤクザ", "残酷・グロテスク", "チートなし", "ファンタジー", "タイムスリップ"]
   - work: "青春には遅すぎる"
     platform: "サンデーうぇぶり"
     date: 2026-11-19

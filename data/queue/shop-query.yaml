@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 275
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 224
-  works_asked: 1019
+  works_asked: 1020
   works_with_a_hit: 296
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -167,6 +167,16 @@ works:
     hits: []
     notes:
       - "author query answered nothing"
+      - "title query returned no title this database recognises"
+  - work_url: "https://bigcomics.jp/series/23dd7174ec764"
+    id: "w03590"
+    work: "隣の花は固い"
+    author: "小形朱嶺"
+    platform: "ビッコミ"
+    retrieved: "2026-12-20"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
   - work_url: "https://bigcomics.jp/series/31b64c99f600f"
     id: "w00536"

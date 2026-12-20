@@ -23552,6 +23552,10 @@ works:
     title: null
     anchors:
       - "madb:bw-bc115f65-ed0d-4802-822a-594935f9ad47"
+  - id: w03591
+    title: null
+    anchors:
+      - "madb:madb-t-f9335f816899"
 
 # Related works. A relation and not a merge: whether a one-shot beside a
 # serialisation is a distinct work, an instalment the run absorbed, or a story a
@@ -23572,6 +23576,15 @@ works:
     title: "隣の花は固い"
     anchors:
       - "web:https://bigcomics.jp/series/23dd7174ec764"
+  - id: w03592
+    title: "時を止めるギャル"
+    anchors:
+      - "web:https://shonenjumpplus.com/episode/9253191258425837529"
+      - "web:https://shonenjumpplus.com/atom/series/9253191258425758065"
+    attached:
+      - anchor: "web:https://shonenjumpplus.com/atom/series/9253191258425758065"
+        basis: "the chapter page at https://shonenjumpplus.com/episode/9253191258425837529 links its own series feed at https://shonenjumpplus.com/atom/series/9253191258425758065, so the platform places this chapter in series 9253191258425758065"
+        retrieved: 2026-12-20
 related:
   - a: w00156
     b: w00486

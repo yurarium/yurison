@@ -186,7 +186,64 @@ NON_STORY_RE = re.compile(r"告知|お知らせ|カバー|PV|特報|予告|特�
 #: THE PARTS OF ONE STORY, which a short 読切 is often published in: 殺し屋メイドは茨姫の夢を見る is a
 #: 前編 and a 後編.
 PART_RE = re.compile(r"前編|中編|後編|上巻|下巻|^[上中下]$|[（(][上中下前後][)）]")
-CHAPTER_NO = re.compile(r"第\s*[0-9０-９]+\s*話")
+
+
+#: A 第 and a number that no 話 or 回 follows: 第一印象, 第六感, 第2部. A word, or a part of the
+#: work, and no chapter.
+BARE_DAI = re.compile(r"第\s*[0-9０-９〇一二三四五六七八九十百千]+(?!\s*[0-9０-９〇一二三四五六七八九十百千話回])")
+
+
+def numbered_chapter(title):
+    """Whether a title states a chapter's number: 第3話, 第三回, #3, Chapter 3.
+
+    `facts.serialisation.chapter_number` reads the number, and reads a 第 with no 話 after it as
+    one too, which the passes dating a chapter rely on. Here that would make 第一印象 前編 half of
+    chapter 1 rather than a part of one story, so a bare 第 is taken out before asking.
+    """
+    return _ser.chapter_number(BARE_DAI.sub("", str(title or ""))) is not None
+
+
+def calls_itself_a_series(title):
+    """Whether a work's own title says it is a シリーズ, which no 読切 marker beside it undoes.
+
+    横槍メンゴ新作読切シリーズ, two 読切 under a title that calls itself a series, ruled a series by the
+    project owner on 2026-12-13. One answer for both paths that read a title's 読切.
+    """
+    return "シリーズ" in str(title or "")
+
+
+def catalogue_oneshot_why(w, title, plat, partial, id_conventions):
+    """Why a work read from a platform's catalogue is a one-shot, or None where nothing says so.
+
+    The routes in the order they are trusted; see `ONESHOT_WHY` for the sentence each publishes.
+    """
+    from gigaviewer import id_conventions as _id_conventions               # noqa: PLC0415
+    chs = w.get("chapters") or []
+    if w.get("is_oneshot"):
+        return "platform-confirmed"
+    elif chs and all(ONESHOT_RE.search(c.get("title") or "") for c in chs):
+        return "every-chapter-marked"
+    elif len(chs) == 1 and chs[0].get("citation") and not partial:
+        return "prize-citation"
+    elif (len(chs) == 1 and not partial and not chs[0].get("ongoing")
+          and YOMIKIRI_ID.search(str(chs[0].get("content_id") or ""))):
+        return "id-marked"
+    elif (len(chs) == 1 and not partial and not chs[0].get("ongoing")
+          and chs[0].get("content_id") and plat in id_conventions
+          and not _id_conventions.numbered(chs[0]["content_id"])):
+        return "id-convention"
+    elif ONESHOT_RE.search(title or "") and not calls_itself_a_series(title):
+        # THE MARKER IN THE WORK TITLE, which the feed path has always read and this one
+        # never did (§3). チャンピオンクロス and ヤンチャンWeb write it there: the work is
+        # `ガラスノキック/読み切り` and its only instalment is `ガラスノキック`, so the
+        # chapter test above cannot see it and seven works were filed as serialisations we
+        # hold one chapter of. AT ANY LENGTH, ruled by the project owner on 2026-12-20 so
+        # that this path and `oneshot_speaks_for_work` agree. This stopped at a second
+        # chapter, because a pilot that is serialised can keep the title it was published
+        # under; the work's own title saying 読切 is the platform's statement and decides.
+        # A title that calls itself a シリーズ is a series, as on the feed path.
+        return "work-title-marked"
+    return None
 
 
 def oneshot_speaks_for_work(row, typed=()):
@@ -212,14 +269,14 @@ def oneshot_speaks_for_work(row, typed=()):
         stories = [None] * (row.get("chapters") or 0)
     if len(stories) <= 1:
         return True
-    if "シリーズ" in title:
+    if calls_itself_a_series(title):
         return False
     if ONESHOT_RE.search(title):
         return True
     # A PART OF A NUMBERED CHAPTER IS A SPLIT CHAPTER, NOT A PART OF ONE STORY: 第5話 前編 is
     # half of an instalment of a serial. And an untitled row is marked nothing.
     return all(t and (t in typed or ONESHOT_RE.search(t)
-                      or (PART_RE.search(t) and not CHAPTER_NO.search(t)))
+                      or (PART_RE.search(t) and not numbered_chapter(t)))
                for t in stories)
 
 
@@ -5138,7 +5195,7 @@ def main():
     reviewed = {norm_work(w): e for w, e in _comp.verdicts().items()}
 
     # WHICH GIGAVIEWER PLATFORMS NUMBER EVERY SERIAL'S EPISODE IDS, from the monthly sample.
-    from gigaviewer.id_conventions import keeps as _id_keeps, numbered as _id_numbered
+    from gigaviewer.id_conventions import keeps as _id_keeps
     _idc = pathlib.Path("data/coverage/gigaviewer-id-conventions.yaml")
     id_conventions = {_platform.canonical(n) for n, m in
                       ((yaml.safe_load(_idc.read_text()) or {}).get("platforms") or {}).items()
@@ -6830,31 +6887,10 @@ def main():
             #   86 chapters, one 読切 special    → a serial that published a one-shot once
             #
             # Bootstrapping from a 読切 to a serialisation is a real path, so the test has to be one
-            # that reclassifies on its own as the work grows.
-            _chs = w.get("chapters") or []
-            oneshot_why = None
-            if w.get("is_oneshot"):
-                oneshot_why = "platform-confirmed"
-            elif _chs and all(ONESHOT_RE.search(c.get("title") or "") for c in _chs):
-                oneshot_why = "every-chapter-marked"
-            elif len(_chs) == 1 and _chs[0].get("citation") and not partial:
-                oneshot_why = "prize-citation"
-            elif (len(_chs) == 1 and not partial and not _chs[0].get("ongoing")
-                  and YOMIKIRI_ID.search(str(_chs[0].get("content_id") or ""))):
-                oneshot_why = "id-marked"
-            elif (len(_chs) == 1 and not partial and not _chs[0].get("ongoing")
-                  and _chs[0].get("content_id") and plat in id_conventions
-                  and not _id_numbered(_chs[0]["content_id"])):
-                oneshot_why = "id-convention"
-            elif ONESHOT_RE.search(title or "") and len(_chs) == 1 and not partial:
-                # THE MARKER IN THE WORK TITLE, which the feed path has always read and this one
-                # never did (§3). チャンピオンクロス and ヤンチャンWeb write it there: the work is
-                # `ガラスノキック/読み切り` and its only instalment is `ガラスノキック`, so the
-                # chapter test above cannot see it and seven works were filed as serialisations we
-                # hold one chapter of. Gated on holding exactly one full instalment, because a
-                # pilot that gets serialised keeps the title it was published under, and the
-                # marker must stop deciding the moment a second chapter lands.
-                oneshot_why = "work-title-marked"
+            # that reclassifies on its own as the work grows. ALL OF THIS IS ABOUT MARKERS ON THE
+            # CHAPTERS. A marker in the work's own title decides at any length, ruled by the owner
+            # on 2026-12-20; see `catalogue_oneshot_why`.
+            oneshot_why = catalogue_oneshot_why(w, title, plat, partial, id_conventions)
             oneshot_src = bool(oneshot_why)
             bucket_key = (norm_work(title), plat)
             _waddr = work_address(w.get("url"))

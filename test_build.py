@@ -1281,6 +1281,13 @@ def one_story(s):
     s.check(speaks(L("前編", "後編")), "a story in parts is one story")
     s.check(not speaks(L("第5話 前編", "第5話 後編")),
             "but a numbered chapter split in two is half an instalment of a serial")
+    for a, z in (("#3 前編", "#3 後編"), ("第三話 前編", "第三話 後編"), ("Chapter 3 前編", "Chapter 3 後編"),
+                 ("＃２（前編）", "＃２（後編）")):
+        s.check(not speaks(L(a, z)), f"and so is {a}, however the number is written")
+    for a, z in (("前編（全2話）", "後編（全2話）"), ("1話完結 前編", "1話完結 後編"),
+                 ("第一印象 前編", "第一印象 後編"), ("第2部 前編", "第2部 後編")):
+        s.check(speaks(L(a, z)), f"but a count, a word or a part is no chapter number: {a}")
+    s.check(not speaks(L("第三回 前編", "第三回 後編")), "while 第三回 is one")
     s.check(not speaks(L("", "", ""), {""}), "and an untitled row is marked nothing")
     s.check(speaks(L("出会い", "別れ", "再会"), {"出会い", "別れ", "再会"}),
             "a short run the platform marks 読切 throughout is the platform's one-shot")
@@ -1288,6 +1295,26 @@ def one_story(s):
             "and so is one whose own title says 読切")
     s.check(speaks({"chapters": 1}) and not speaks({"chapters": 39}),
             "a row with no list answers from its count")
+
+    # THE CATALOGUE PATH AGREES. A work whose own title says 読切 is one at any length, ruled by
+    # the owner on 2026-12-20; it stopped at a second chapter.
+    why = b.catalogue_oneshot_why
+    two = {"chapters": [{"title": "ガラスノキック"}, {"title": "ガラスノキック 後編"}]}
+    s.eq(why(two, "ガラスノキック/読み切り", "p", False, set()), "work-title-marked",
+         "a title saying 読切 decides at two chapters")
+    s.eq(why({"chapters": [{"title": f"第{i}話"} for i in range(1, 6)]}, "作品/読み切り", "p", True,
+             set()), "work-title-marked", "and at five, partly held")
+    s.eq(why({"chapters": [{"title": "Vol.1"}, {"title": "Vol.2"}]}, "新作読切シリーズ", "p", False,
+             set()), None, "but a title calling itself a シリーズ is a series, as on the feed path")
+    s.eq(why({"chapters": [{"title": "第1話"}, {"title": "第2話"}]}, "作品", "p", False, set()),
+         None, "and an unmarked title with numbered chapters is nothing")
+    s.eq(why({"is_oneshot": True, "chapters": [{"title": "読切"}]}, "作品/読み切り", "p", False, set()),
+         "platform-confirmed", "a platform's own word comes first, before every other route")
+    s.eq(why({"chapters": [{"title": "読切 前編"}, {"title": "読切 後編"}]}, "作品", "p", False,
+             set()), "every-chapter-marked", "then every chapter marked")
+    one = {"chapters": [{"title": "作品", "content_id": "yomikiri-01"}]}
+    s.eq(why(one, "作品", "p", False, set()), "id-marked", "then an id marked yomikiri")
+    s.eq(why(one, "作品", "p", True, set()), None, "but not where we hold part of the work")
 
 
 def oneshot_sentences(s):

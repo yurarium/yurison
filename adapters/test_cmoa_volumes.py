@@ -38,16 +38,46 @@ def parsed(**over):
 
 
 def dated_by_main(s):
-    """What `main` writes as the file's date, with the fetch stubbed: the date must reach the file."""
+    """What `main` writes as the file's date, with the page reader stubbed at the network's edge.
+
+    The date moves only on pages the shop served over the network, so the stub says which of its
+    answers came from the network by counting them in `cv.ANSWERED`, as `fetch` does.
+    """
     import yaml
     from facts import dating
     today = str(dating.today())
-    real = cv.run_pages
+    real = cv.capture_one, cv.run_pages
+
+    def reader(network=True, parses=True, missing=()):
+        """A `capture_one` answering from the network or the cache, or not at all."""
+        def capture(tid, cache, offline=False, max_age_days=cv.AGE):
+            reads.append((tid, max_age_days))
+            caches.append(str(cache))
+            if not network or tid in missing:
+                return None
+            if network == "cache" and max_age_days:
+                return parsed(cmoa_title_id=tid)
+            cv.ANSWERED["pages"] += 1
+            return parsed(cmoa_title_id=tid) if parses else parsed(cmoa_title_id=tid, volumes=[])
+        return capture
+
+    stopped = (lambda doc, shelf, todo, cache, o, offline=False:
+               cv.ANSWERED.__setitem__("pages", cv.ANSWERED["pages"] + 2) or (doc, 2, 2, False))
     try:
-        for name, kept, held, want in (
-                ("a pass that fetched pages", 2, [], today),
-                ("a pass with nothing outstanding", 0, ["1", "2"], "2026-08-05"),
-                ("a pass under its floor", 0, [], "2026-08-05")):
+        for name, capture, held, run_pages, want_code, want in (
+                ("a pass the shop answered", reader(), [], None, 0, today),
+                ("a pass read wholly from the cache", reader("cache"), [], None, 0, "2026-08-05"),
+                ("a quiet week the shop answers", reader("cache"), ["1", "2"], None, 0, today),
+                ("a quiet week with one work delisted", reader(missing=("1",)), ["1", "2"], None,
+                 0, today),
+                ("a quiet week the shop does not answer", reader(False), ["1", "2"], None, 1,
+                 "2026-08-05"),
+                ("a quiet week whose pages no longer parse", reader(parses=False), ["1", "2"],
+                 None, 1, "2026-08-05"),
+                ("a pass under its floor", reader(parses=False), [], None, 1, "2026-08-05"),
+                ("a pass that stopped when its pages went bad", reader(), [], stopped, 1,
+                 "2026-08-05")):
+            reads, caches = [], []
             with tempfile.TemporaryDirectory() as d:
                 d = pathlib.Path(d)
                 admitted, out = d / "admitted.yaml", d / "out.yaml"
@@ -57,14 +87,107 @@ def dated_by_main(s):
                 doc = {"works": {}, "retrieved": "2026-08-05", "asked": 2}
                 for i in held:
                     doc, _ = cv.fold_in(doc, [cv.record(parsed(cmoa_title_id=i), None)[0]])
+                    # WHAT ANOTHER PASS ADDED, which a page read again must not take away.
+                    doc["works"][i]["first_publication_basis"] = "madb-tankobon"
+                    doc["works"][i]["printed_source"] = "madb"
                 out.write_text(cv.yaml_document(doc))
-                cv.run_pages = (lambda doc, shelf, todo, cache, o, offline=False, k=kept:
-                                (doc, len(todo), min(k, len(todo)), 0))
-                cv.main(["--admitted", str(admitted), "--out", str(out), "--cache", str(d)])
-                got = str(yaml.safe_load(out.read_text()).get("retrieved"))
-                s.eq(got, want, f"{name} leaves the file dated {want}")
+                before = yaml.safe_load(out.read_text())["works"]
+                cv.capture_one = capture
+                cv.run_pages = run_pages or real[1]
+                # AS THE WEEKLY STAGE RUNS IT (adapters/stage-print.yaml), with its batch cap.
+                code = cv.main(["--admitted", str(admitted), "--out", str(out), "--cache", str(d),
+                                "--limit", "200"])
+                after = yaml.safe_load(out.read_text())
+                s.eq((code or 0, str(after.get("retrieved"))), (want_code, want),
+                     f"{name} leaves the file dated {want}")
+                if held:
+                    s.eq(after["works"], before,
+                         f"{name}: the works read again are checked, not written back")
+                    s.check(reads and all(age == 0 for _, age in reads),
+                            f"{name}: read past the cache")
+                    s.eq(len(reads), 2, f"{name}: every captured work is read, up to the cap, so "
+                                        "one delisted work cannot decide it")
+                    s.check(all(c != str(d) for c in caches),
+                            f"{name}: into a cache of its own, never the capture's")
+        # OFFLINE, A QUIET WEEK SENDS NOTHING.
+        import datetime
+        real_today = dating.today
+        dating.today = lambda: datetime.date(2031, 1, 2)
+        reads, caches = [], []
+        cv.capture_one, cv.run_pages = reader(), real[1]
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            admitted, out = d / "admitted.yaml", d / "out.yaml"
+            admitted.write_text(yaml.safe_dump({"works": [
+                {"shop": "cmoa.jp", "shop_id": "1", "title": "作品1"}]}, allow_unicode=True))
+            doc, _ = cv.fold_in({"works": {}}, [cv.record(parsed(cmoa_title_id="1"), None)[0]])
+            out.write_text(cv.yaml_document(doc))
+            try:
+                code = cv.main(["--admitted", str(admitted), "--out", str(out), "--cache", str(d),
+                                "--offline"])
+            finally:
+                dating.today = real_today
+            s.eq(reads, [], "an offline pass reads nothing again, so asks nothing of the network")
     finally:
-        cv.run_pages = real
+        cv.capture_one, cv.run_pages = real
+    s.eq(cv.revisit({"works": {}}, dating.today()), [], "nothing captured, nothing to read again")
+    works = {"works": {str(i): {} for i in range(1, 15)}}
+    weeks = [cv.revisit(works, datetime.date(2026, 12, 20) + datetime.timedelta(days=7 * k))[0]
+             for k in range(14)]
+    s.eq(len(set(weeks)), 14, "a weekly pass starts at a new work each week until the shelf is walked")
+    s.check(len(cv.revisit(works, datetime.date(2026, 12, 20))) > 1,
+            "and reads more than one, so one delisted work is not taken for the shop refusing")
+
+
+def answers_and_writes(s):
+    """`fetch` counts what the network served, and `write` never leaves half a file."""
+    import io
+    import urllib.request
+
+    class Page(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    real_open, real_pause = urllib.request.urlopen, cv.PAUSE
+    urllib.request.urlopen = lambda req, timeout=None: Page("<html>page</html>".encode())
+    cv.PAUSE = 0
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            was = cv.ANSWERED["pages"]
+            cv.fetch("https://www.cmoa.jp/title/1/", d)
+            s.eq(cv.ANSWERED["pages"] - was, 1, "a page the network served is counted")
+            cv.fetch("https://www.cmoa.jp/title/1/", d)
+            s.eq(cv.ANSWERED["pages"] - was, 1, "and the same page read back from the cache is not")
+            cv.fetch("https://www.cmoa.jp/title/1/", d, max_age_days=0)
+            s.eq(cv.ANSWERED["pages"] - was, 2, "a read past the cache is the network again")
+    finally:
+        urllib.request.urlopen, cv.PAUSE = real_open, real_pause
+
+    with tempfile.TemporaryDirectory() as d:
+        out = pathlib.Path(d) / "out.yaml"
+        cv.write(out, {"works": {}, "retrieved": "2026-08-05"})
+        whole = out.read_text()
+        import os
+        real_replace = os.replace
+
+        def killed(src, dst):
+            # A RUN KILLED BETWEEN WRITING AND RENAMING. Written in place, the file would already
+            # hold the new text, or half of it.
+            raise OSError("killed")
+        os.replace = killed
+        try:
+            cv.write(out, {"works": {}, "retrieved": "2026-12-20"})
+            s.check(False, "a write cut off before it lands raises")
+        except OSError:
+            s.check(True, "a write cut off before it lands raises")
+        finally:
+            os.replace = real_replace
+        s.eq(out.read_text(), whole, "and the file it was replacing is left whole")
+        s.eq(sorted(x.name for x in pathlib.Path(d).iterdir()), ["out.yaml"],
+             "with nothing beside it for the update run to commit")
 
 
 def main(s):
@@ -75,6 +198,7 @@ def main(s):
     s.eq(cv.retrieved_after("2026-08-05", "2026-12-17", True, 150), "2026-08-05",
          "and so does an offline pass, which read the cache")
     dated_by_main(s)
+    answers_and_writes(s)
     # ── A DATE IS A DATE, AND 配信開始日 IS NOT ONE ───────────────────────────────────────────
     # This is the check the whole capture exists to get right. 双葉社 states 2007年12月 for a file
     # cmoa began selling on 2012-10-05, so a rule that fell back on the distribution date would put

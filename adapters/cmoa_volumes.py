@@ -89,7 +89,6 @@ volume history without changing any work's first publication. Running the first 
 of what §6 needs.
 """
 import argparse
-import datetime
 import json
 import pathlib
 import re
@@ -329,6 +328,11 @@ def settle(w):
 #: number this project already chose for a listing, written here because this module does not go
 #: through `net`.
 AGE = 14
+# Captured works read again on a pass with nothing outstanding; see `revisit`.
+REVISIT = 3
+# PAGES THE SHOP ANSWERED THIS RUN, over the network. A cache hit is not an answer from the shop,
+# and the file's `retrieved` says when the shop last answered.
+ANSWERED = {"pages": 0}
 
 
 def fetch(url, cache, offline=False, max_age_days=AGE):
@@ -355,12 +359,13 @@ def fetch(url, cache, offline=False, max_age_days=AGE):
         print(f"    {url}: {type(e).__name__}: {e}", flush=True)
         return None
     f.write_text(body)
+    ANSWERED["pages"] += 1
     return body
 
 
-def capture_one(title_id, cache, offline=False):
+def capture_one(title_id, cache, offline=False, max_age_days=AGE):
     """A work page, following the volume list onto further pages where the shop says there are."""
-    body = fetch(cmoa.work_url(title_id), cache, offline)
+    body = fetch(cmoa.work_url(title_id), cache, offline, max_age_days)
     if body is None:
         return None
     parsed = cmoa.work(body, title_id)
@@ -702,6 +707,28 @@ def wanted_ids(admitted):
     return {str(w["shop_id"]): w for w in (d.get("works") or []) if w.get("shop") == "cmoa.jp"}
 
 
+def write(out, doc):
+    """The file whole or not at all: a temporary file renamed over the old one.
+
+    The pass checkpoints after every work, so a run killed during a write would otherwise leave
+    half a file, and the next pass would read what parsed of it as the whole capture.
+    """
+    import os                                                              # noqa: PLC0415
+    import tempfile                                                        # noqa: PLC0415
+    out = pathlib.Path(out)
+    fd, tmp = tempfile.mkstemp(dir=str(out.parent), prefix=".tmp-", suffix=".yaml")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(yaml_document(doc))
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, out)
+    except BaseException:
+        # NOTHING LEFT BEHIND. The update run commits data/queue whole, so a stray temporary
+        # file would be published beside the capture.
+        pathlib.Path(tmp).unlink(missing_ok=True)
+        raise
+
+
 def run_pages(doc, shelf, todo, cache, out, offline=False):
     """Fetch and checkpoint, one work at a time, stopping if the run goes bad rather than at the end."""
     window, asked, kept = [], 0, 0
@@ -721,7 +748,7 @@ def run_pages(doc, shelf, todo, cache, out, offline=False):
                 doc, _ = fold_in(doc, [rec])
                 kept += 1
         doc["excluded"], doc["excluded_ids"] = excluded, sorted(excluded_ids)
-        pathlib.Path(out).write_text(yaml_document(doc))
+        write(out, doc)
         if n % 25 == 0:
             print(f"  {n}/{len(todo)} asked, {kept} kept, {len(doc['works'])} in file", flush=True)
         if len(window) >= WINDOW:
@@ -791,7 +818,7 @@ def run_volumes(doc, todo, cache, out, offline=False):
                     v.update({k: x for k, x in got.items() if x is not None})
             settle(doc["works"][tid])
             kept += 1
-        pathlib.Path(out).write_text(yaml_document(doc))
+        write(out, doc)
         if n % 50 == 0:
             print(f"  {n}/{len(todo)} volume pages, {kept} read", flush=True)
         if len(window) >= WINDOW and not healthy(sum(window[-WINDOW:]), WINDOW)[0]:
@@ -913,7 +940,7 @@ def main(argv=None):
 
     shelf = wanted_ids(a.admitted)
     doc = load(a.out)
-    doc["retrieved"] = doc.get("retrieved") or datetime.date.today().isoformat()
+    doc["retrieved"] = doc.get("retrieved") or str(dating.today())
     doc["asked"] = len(shelf)
 
     if a.report:
@@ -922,7 +949,7 @@ def main(argv=None):
     if a.delivery:
         before = counts(doc).get("with_first_publication_date", 0)
         doc, tally = read_editions(doc, a.cache)
-        pathlib.Path(a.out).write_text(yaml_document(doc))
+        write(a.out, doc)
         after = counts(doc).get("with_first_publication_date", 0)
         print(f"HEALTH: {tally['pages_read']} of {len(doc['works'])} work page(s) held in the "
               f"cache, {tally['no_cached_page']} not")
@@ -941,7 +968,7 @@ def main(argv=None):
         got = sum(1 for v in answers.values() if v)
         print(f"HEALTH: MADB holds a date for {got} of {len(held)} ISBN(s) captured")
         doc, filled, dis = apply_dates(doc, answers, "madb-tankobon")
-        pathlib.Path(a.out).write_text(yaml_document(doc))
+        write(a.out, doc)
         print(f"{filled} volume(s) dated from the national bibliography, {dis} disagreeing with a "
               f"date already held -> {a.out}")
         return report(doc, shelf)
@@ -958,7 +985,7 @@ def main(argv=None):
                   "books, and the two look identical from here.")
             return 1
         doc, filled, dis = apply_dates(doc, openbd_dates(payload), "openbd-registration")
-        pathlib.Path(a.out).write_text(yaml_document(doc))
+        write(a.out, doc)
         print(f"{filled} volume(s) gained a registered publication date, {dis} disagreeing with a "
               f"date already held -> {a.out}")
         return report(doc, shelf)
@@ -982,33 +1009,85 @@ def main(argv=None):
         todo = todo[:a.limit]
     print(f"{len(shelf)} cmoa rows admitted, {len(doc['works'])} already captured, "
           f"{len(todo)} to fetch now")
+    answered = ANSWERED["pages"]
+    if not todo and not a.offline:
+        heard = hears(revisit(doc, dating.today()), a.cache)
+        print(f"nothing outstanding; {heard} of the captured work pages read again past the "
+              f"cache parsed, as a check that the shop answers")
+        if not heard:
+            # A QUIET WEEK THAT HEARS NOTHING IS A FAILED SOURCE, as an outage is on any other week:
+            # the stage records a shop that is down by this exit, and a 0 filed it as working.
+            print("HEALTH: " + ("the shop served pages and none parsed into a volume list, which is "
+                                "the markup moving" if ANSWERED["pages"] > answered else
+                                "the shop served none of the pages read again")
+                  + ". The file's date stands.")
+            return 1
     doc, asked, kept, completed = run_pages(doc, shelf, todo, a.cache, a.out, a.offline)
+    answered = ANSWERED["pages"] - answered
     good, u, n = healthy(kept, asked)
     print(f"HEALTH: {u} of {n} work page(s) asked about parsed into a volume list")
     if asked and not good:
         print(f"Refusing to treat this run as a capture: {u} of {n} pages came back usable, under "
               f"the {FLOOR:.0%} floor. Nothing already in {a.out} was removed.")
         return 1
+    if not completed:
+        # THE FLOOR OVER THE WHOLE RUN CAN CLEAR WHERE ITS LAST STRETCH DID NOT. `run_pages` stops
+        # when the recent pages go bad, and a good first half still carries the share above.
+        print(f"Refusing to treat this run as a capture: it stopped when its recent pages went bad. "
+              f"Nothing already in {a.out} was removed, and its date stands.")
+        return 1
     was = doc.get("retrieved")
-    doc["retrieved"] = retrieved_after(was, str(dating.today()), a.offline, asked)
+    doc["retrieved"] = retrieved_after(was, str(dating.today()), a.offline, answered)
     if doc["retrieved"] != was:
-        pathlib.Path(a.out).write_text(yaml_document(doc))
+        write(a.out, doc)
     return report(doc, shelf)
 
 
-def retrieved_after(prior, today, offline, asked):
+def revisit(doc, today, n=REVISIT):
+    """Up to `n` captured works to read again when nothing is outstanding, as shop ids.
+
+    A QUIET WEEK AND AN OUTAGE LOOKED THE SAME. With nothing outstanding the pass sent no request,
+    the file kept its date, and the freshness check fired while the shop answered every page. A
+    page read again past the cache tells the two apart. More than one, because a single work the
+    shop has since delisted would read as the shop refusing. They start where the week falls
+    (`toordinal // 7`, as the stage runs weekly), so successive weeks start at successive works.
+    """
+    ids = sorted(doc.get("works") or {}, key=lambda k: int(k) if str(k).isdigit() else 0)
+    if not ids:
+        return []
+    start = (today.toordinal() // 7) % len(ids)
+    return [ids[(start + i) % len(ids)] for i in range(min(n, len(ids)))]
+
+
+def hears(ids, cache):
+    """How many of these work pages, read past the cache, parsed into a volume list.
+
+    A CHECK, NOT A CAPTURE. What it reads is not written back: a held row carries dates and ISBNs
+    the --madb, --openbd and --delivery passes added, and a bare page record folded over it would
+    replace its volume list and lose them. The page's answer is the evidence the shop is reachable
+    and its markup still reads, which is all the file's date claims.
+    """
+    # INTO A CACHE OF ITS OWN, thrown away after. Read through the capture's cache, a page that
+    # did not parse would replace a held work's good copy, which a later --delivery pass reads.
+    import tempfile                                                        # noqa: PLC0415
+    with tempfile.TemporaryDirectory() as scratch:
+        return sum(1 for tid in ids if usable(capture_one(tid, scratch, max_age_days=0)))
+
+
+def retrieved_after(prior, today, offline, answered):
     """The file's `retrieved` once a pass is done: today where the pass fetched pages, else as was.
 
     THE FILE KEPT ITS FIRST DATE FOR FOUR MONTHS. `retrieved` was set only where the file had none,
     so every pass from August on wrote under `2026-08-05`, and the freshness check called the capture
     stale in every run from 2026-10-16, through the 2026-12-17 pass that read 150 pages.
 
-    ONLY A PASS THAT ASKED THE SHOP MOVES IT. One with nothing outstanding sends no request, and
-    dating the file then would report it fresh through an outage like October's. An offline pass
-    reads the cache, and one under its floor returns before this. `today` is the Japanese date the
-    corpus keeps (`facts.dating.today`), not the runner's.
+    ONLY A PASS THE SHOP ANSWERED MOVES IT, counted in pages it served over the network: a page
+    read from the cache is not the shop answering, and dating the file on one would report it
+    fresh through an outage like October's. An offline pass reads only the cache, and one under its
+    floor returns before this. `today` is the Japanese date the corpus keeps
+    (`facts.dating.today`), not the runner's.
     """
-    return today if asked and not offline else prior
+    return today if answered and not offline else prior
 
 
 def report(doc, shelf):

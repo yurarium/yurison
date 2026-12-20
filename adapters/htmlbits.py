@@ -7,7 +7,7 @@ about a particular platform; they are facts about HTML and about the two feed fo
 spelling of one is a place a fix lands once.
 
 WHAT DOES NOT BELONG HERE. A selector naming one shop's markup: `data-e2e="eli"` is comici's,
-`m-book-item__label` is BOOK☆WALKER's, `/atom/series/` is gigaviewer's. Those are facts about that
+`t-c-tile-card__info --label` is BOOK☆WALKER's, `/atom/series/` is gigaviewer's. Those are facts about that
 source and belong to its adapter, one home each. Folding them together would put four shops'
 markup in a file none of them owns, which is the false consolidation this project warns about.
 """

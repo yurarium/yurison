@@ -56,7 +56,7 @@ role: volume-histories
 record_type: retailer_volume_capture
 from_queue: data/queue/admitted.yaml
 key: shop_id
-retrieved: 2026-12-17
+retrieved: 2026-12-20
 first_captured: 2026-08-05
 admitted_rows: 2694
 works_captured: 2679
@@ -68,17 +68,18 @@ counts:
   undated_print_edition_unknown: 146
   unread_no_volumes_found: 0
   with_a_venue: 2679
-  volumes_read: 6607
-  volumes_with_print_date: 2710
+  volumes_read: 6608
+  volumes_with_print_date: 2711
   volumes_with_isbn: 0
   marked_completed: 873
 fetches:
-  last_pass_requests: 400
-  last_pass_volumes: 3
+  last_pass_requests: 23
+  last_pass_volumes: 10
   volume_pages_unusable_total: 0
 excluded_last_pass:
   "published on ヤングアンリアルコミックス, an adult imprint": 2
-  "published on 秋水社ORIGINAL, an adult imprint": 9
+  "published on 秋水社ORIGINAL, an adult imprint": 11
+  "the volume title carries a 全年齢版 censorship marker": 1
 works:
   - shop_id: "001dd5ae-135e-4742-ba0b-610d1c46b755"
     url: "https://bookwalker.jp/de001dd5ae-135e-4742-ba0b-610d1c46b755/"
@@ -133110,30 +133111,41 @@ works:
     url: "https://bookwalker.jp/debc115f65-ed0d-4802-822a-594935f9ad47/"
     id_kind: "detail"
     store: "単行本"
-    series_read: false
-    pages_read: null
-    volumes_stated: null
-    volumes_found: 1
+    series_read: true
+    pages_read: 1
+    volumes_stated: 2
+    volumes_found: 2
     chapters: null
     last_updated: null
     completed: null
-    dates_stated: 1
+    dates_stated: 2
     isbns_stated: 0
     imprint: "カドコミ"
     publisher: "KADOKAWA"
-    authors: ["メレ", "遠野めざ", "くわばら たもつ", "大倉ナタ", "FLOWERCHILD", "薬師寺　うつつ", "霧島　たまぽ", "徒歩10分", "瑠夏子"]
+    authors: ["NARUE", "類家海", "閉伊川広輔", "あとみ", "出水　ウニ", "金子ある", "みもと", "葵山　わさび", "tMnR"]
     shop_genre: null
-    listed_on: null
+    listed_on: "2026-12-20"
     first_publication:
       date: "2026-12-07"
       date_basis: "print-base-edition"
       venue: "KADOKAWA"
       venue_type: "tankobon-imprint"
-      venue_volume: "部活動百合アンソロジー 運動部編"
+      venue_volume: "【最新刊】部活動百合アンソロジー 文化部編"
       country: "JP"
       country_basis: "Japanese-language edition from a Japanese publisher on the shop's Japanese store. Not a check against §6's localisation exclusion, which needs the publisher examined."
       note: "The earliest 底本発行日 across the work's volumes, which is the publication date of the print edition the file was made from. A serialised work appeared in a magazine before its tankōbon and this shop never mentions the magazine, so this is the earliest publication the shop attests rather than the work's first."
     volumes:
+      - uuid: "1752279b-aa25-498c-94fa-8d36e9e7c772"
+        title: "【最新刊】部活動百合アンソロジー 文化部編"
+        series_id: "639076"
+        series_title: "部活動百合アンソロジー（カドコミ）"
+        authors: ["NARUE", "類家海", "閉伊川広輔", "あとみ", "出水　ウニ", "金子ある", "みもと", "葵山　わさび", "tMnR"]
+        imprint: "カドコミ"
+        publisher: "KADOKAWA"
+        category: "マンガ"
+        delivered: "2026-12-07"
+        printed: "2026-12-07"
+        isbn: null
       - uuid: "bc115f65-ed0d-4802-822a-594935f9ad47"
         title: "部活動百合アンソロジー 運動部編"
         series_id: "639076"

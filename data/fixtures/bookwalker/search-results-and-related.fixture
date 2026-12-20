@@ -1,0 +1,282 @@
+agrees_with: adapters/recon/bookwalker_shelf.py:parse_listing
+body_sha256: 2676b4983bbe727004f6656ee4c8f6436c3a5fa1ee4ce1f4ea3169cce8eb8852
+cached_as: fixture-capture/bookwalker/search-yagakimi.html
+captured: '2026-12-20'
+format: html
+keep:
+- <p class="t-c-list-main-total">
+- <div class="t-c-grid-shelf__item
+- <div class="t-c-grid-shelf__item
+- <div class="t-c-page-scroll-shelf__item
+redact: []
+redact_over: 0
+retrieved: '2026-12-20'
+sample: []
+source_bytes: 375409
+source_sha256: 94bd311b399a5a94143d2c7c450d975f1164e676538bfcd3d4136c34d01242f1
+trim: []
+url: https://bookwalker.jp/search/?word=%E3%82%84%E3%81%8C%E3%81%A6%E5%90%9B%E3%81%AB%E3%81%AA%E3%82%8B&qcat=2
+why: 'A search for やがて君になる in the マンガ store: two series tiles, the first tagged 完結
+  and the second not, then the first tile of the carousel of related titles the shop
+  draws under the results. The carousel is the counter-case. Its tiles are series
+  tiles of the same card, each with its own data-series-id, so a reader not bound
+  to the results grid, or a last result run on past its own close, answers with a
+  series nobody searched for.'
+---
+<p class="t-c-list-main-total">1 ～ 2件目/全2件</p>
+<div class="t-c-grid-shelf__item js-series-popup-basis js-list-item" data-list-index="1">
+                            
+
+<article class="t-c-tile-card --series">
+    <div class="t-c-tile-card__main">
+                        <button
+                    type="button"
+                    class="t-c-tile-card__series-button js-series-popup-trigger"
+                    aria-label="シリーズの詳細を開く"
+                    aria-expanded="false"
+                    aria-controls="series-popup-54921"
+                    data-enable-track="1"
+                    data-ga-category="list_main"
+                    data-action-label="series_open"
+                    data-series-id="54921"
+                ></button>
+            
+                                    <div class="t-c-book-cover-general">
+    <ul class="t-c-book-cover-general__labels"></ul>
+    
+            <div class="t-c-book-cover-general__thumbnail" data-thumbnail>            
+
+<figure class="t-o-thumbnail">            <img
+            class="t-o-thumbnail__img js-lazy-load"
+            src="https://yc.bookwalker.jp/bws/assets/img_loading_dummy-CAcfCgoO-6Gl.png"
+            alt="やがて君になる(1)"
+            title="やがて君になる(1)"
+            data-lazy-src="https://rimg.bookwalker.jp/2e7683db34f38e86c7418351184d292/iaXKeRkK99ebC83k~4GhXA__.jpg"
+             width=112
+             height=158
+        />
+    </figure>
+        </div>
+    
+    </div>
+                    
+                    <ul class="t-c-tile-card__labels">
+                                    <li class="t-o-genre-label --manga">マンガ</li>
+
+                                                    <li
+        class="t-o-book-label --complete"
+        
+    >完結</li>
+            </ul>
+        
+        
+    
+    <h3 class="t-o-heading-book-title --heading3">
+        <a
+            href="https://bookwalker.jp/de9eef5254-35d4-4d29-9ee1-a8ab024d66d3/"
+            target="_top"
+            class="t-o-heading-book-title__link --12"
+            title="やがて君になる（電撃コミックスNEXT）"
+            data-ga-category="list_main"
+            data-action-label="title"
+            data-uuid="9eef5254-35d4-4d29-9ee1-a8ab024d66d3"             tabindex="-1"
+        >やがて君になる（電撃コミックスNEXT）</a>
+    </h3>
+        
+                                                    <p class="t-c-tile-card__info --author">著：仲谷 鳰</p>
+                                                    <p class="t-c-tile-card__info --label">電撃コミックスNEXT</p>    </div>
+
+    <div class="t-c-card-series-action">
+                <div class="t-c-card-series-action__main --tile">
+                                <div class="t-c-card-series-action__price"><div class="t-c-card-series-action__labels"></div>                    <div class="t-c-card-action-parts-price --series --tile">
+                                    <p class="t-c-card-action-parts-price__text --price"><span>770</span><small class="--before">円 (税込)</small><small class="--between">～</small><span>803</span><small class="--after">円 (税込)</small></p>
+                            </div>
+        </div><div class="t-c-card-action-parts-count"><p class="t-c-card-action-parts-count__text"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.554 4.135 2.555 5.537l1.077.225 1.94-.92 9.315 1.878v13.872l.864-.332V6.2L5.554 4.135Zm2.798-1.133L5.554 4.135l1.07.219 1.803-.683 9.19 1.878v13.978l.87-.532V4.998L8.351 3.002ZM10.687 2 8.352 3.002l.807.187 1.69-.67 9.39 2.016v13.86l.538-.332V4.066L10.687 2Zm1.997 20L2.555 19.928V5.537l10.129 2.066V22Z" style="fill:var(--svg-color)"/></svg>
+シリーズ8冊</p></div></div>
+        </div>
+</article>
+
+                    
+
+<div id="series-popup-54921" class="t-c-series-popup js-series-popup">
+    <div class="t-c-series-popup__arrow _arrow" aria-hidden="true"></div>
+    <div class="t-c-series-popup__close">
+        <button
+    type="button"
+    class="c-o-small-button js-series-popup-close --size-20"
+            data-enable-track="1"
+                data-ga-category="series_shelf"
+        data-action-label="series_shelf_close"
+        aria-label="シリーズ表示を閉じる"    aria-controls="series-popup-54921"        ><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.8 21 3 19.2l7.2-7.2L3 4.8 4.8 3l7.2 7.2L19.2 3 21 4.8 13.8 12l7.2 7.2-1.8 1.8-7.2-7.2L4.8 21Z" style="fill:var(--svg-color)"/></svg>
+</button>
+    </div>
+    <div class="t-c-series-popup__content _content">
+        <div class="t-h-loading _loading" aria-hidden="true"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28.999 13.263a6.632 6.632 0 1 0 0-13.263 6.632 6.632 0 0 0 0 13.263Z" style="fill:var(--svg-color, #1D3850)"/><path d="M13.373 19.37a6.263 6.263 0 1 0 0-12.527 6.263 6.263 0 0 0 0 12.526Z" style="fill:var(--svg-color, #1D3850);opacity:.9"/><path d="M6.895 34.631a5.895 5.895 0 1 0 0-11.79 5.895 5.895 0 0 0 0 11.79Z" style="fill:var(--svg-color, #1D3850);opacity:.8"/><path d="M13.37 49.894a5.526 5.526 0 1 0 0-11.052 5.526 5.526 0 0 0 0 11.052Z" style="fill:var(--svg-color, #1D3850);opacity:.7"/><path d="M29.002 56a5.158 5.158 0 1 0 0-10.315 5.158 5.158 0 0 0 0 10.315Z" style="fill:var(--svg-color, #1D3850);opacity:.6"/><path d="M44.633 49.158a4.79 4.79 0 1 0 0-9.579 4.79 4.79 0 0 0 0 9.579Z" style="fill:var(--svg-color, #1D3850);opacity:.5"/><path d="M51.109 33.157a4.421 4.421 0 1 0 0-8.842 4.421 4.421 0 0 0 0 8.842Z" style="fill:var(--svg-color, #1D3850);opacity:.4"/><path d="M44.63 17.158a4.053 4.053 0 1 0 0-8.105 4.053 4.053 0 0 0 0 8.105Z" style="fill:var(--svg-color, #1D3850);opacity:.3"/></svg>
+</div>
+    </div>
+</div>
+                                    </div>
+<div class="t-c-grid-shelf__item js-series-popup-basis js-list-item" data-list-index="2">
+                            
+
+<article class="t-c-tile-card --series">
+    <div class="t-c-tile-card__main">
+                        <button
+                    type="button"
+                    class="t-c-tile-card__series-button js-series-popup-trigger"
+                    aria-label="シリーズの詳細を開く"
+                    aria-expanded="false"
+                    aria-controls="series-popup-186141"
+                    data-enable-track="1"
+                    data-ga-category="list_main"
+                    data-action-label="series_open"
+                    data-series-id="186141"
+                ></button>
+            
+                                    <div class="t-c-book-cover-general">
+    <ul class="t-c-book-cover-general__labels"></ul>
+    
+            <div class="t-c-book-cover-general__thumbnail" data-thumbnail>            
+
+<figure class="t-o-thumbnail">            <img
+            class="t-o-thumbnail__img js-lazy-load"
+            src="https://yc.bookwalker.jp/bws/assets/img_loading_dummy-CAcfCgoO-6Gl.png"
+            alt="やがて君になる　公式コミックアンソロジー"
+            title="やがて君になる　公式コミックアンソロジー"
+            data-lazy-src="https://rimg.bookwalker.jp/7680123/iaXKeRkK99ebC83k~4GhXA__.jpg"
+             width=112
+             height=158
+        />
+    </figure>
+        </div>
+    
+    </div>
+                    
+                    <ul class="t-c-tile-card__labels">
+                                    <li class="t-o-genre-label --manga">マンガ</li>
+
+                                                            </ul>
+        
+        
+    
+    <h3 class="t-o-heading-book-title --heading3">
+        <a
+            href="https://bookwalker.jp/ded2a67f47-912f-4961-9901-b37380bbc531/"
+            target="_top"
+            class="t-o-heading-book-title__link --12"
+            title="やがて君になる　公式コミックアンソロジー（電撃コミックスNEXT）"
+            data-ga-category="list_main"
+            data-action-label="title"
+            data-uuid="d2a67f47-912f-4961-9901-b37380bbc531"             tabindex="-1"
+        >やがて君になる　公式コミックアンソロジー（電撃コミックスNEXT）</a>
+    </h3>
+        
+                                                    <p class="t-c-tile-card__info --author">著：仲谷 鳰 他</p>
+                                                    <p class="t-c-tile-card__info --label">電撃コミックスNEXT</p>    </div>
+
+    <div class="t-c-card-series-action">
+                <div class="t-c-card-series-action__main --tile">
+                                <div class="t-c-card-series-action__price"><div class="t-c-card-series-action__labels"></div>                    <div class="t-c-card-action-parts-price --series --tile">
+                                    <p class="t-c-card-action-parts-price__text --price"><span>715</span><small class="--before">円 (税込)</small><small class="--between">～</small><span>748</span><small class="--after">円 (税込)</small></p>
+                            </div>
+        </div><div class="t-c-card-action-parts-count"><p class="t-c-card-action-parts-count__text"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.554 4.135 2.555 5.537l1.077.225 1.94-.92 9.315 1.878v13.872l.864-.332V6.2L5.554 4.135Zm2.798-1.133L5.554 4.135l1.07.219 1.803-.683 9.19 1.878v13.978l.87-.532V4.998L8.351 3.002ZM10.687 2 8.352 3.002l.807.187 1.69-.67 9.39 2.016v13.86l.538-.332V4.066L10.687 2Zm1.997 20L2.555 19.928V5.537l10.129 2.066V22Z" style="fill:var(--svg-color)"/></svg>
+シリーズ2冊</p></div></div>
+        </div>
+</article>
+
+                    
+
+<div id="series-popup-186141" class="t-c-series-popup js-series-popup">
+    <div class="t-c-series-popup__arrow _arrow" aria-hidden="true"></div>
+    <div class="t-c-series-popup__close">
+        <button
+    type="button"
+    class="c-o-small-button js-series-popup-close --size-20"
+            data-enable-track="1"
+                data-ga-category="series_shelf"
+        data-action-label="series_shelf_close"
+        aria-label="シリーズ表示を閉じる"    aria-controls="series-popup-186141"        ><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.8 21 3 19.2l7.2-7.2L3 4.8 4.8 3l7.2 7.2L19.2 3 21 4.8 13.8 12l7.2 7.2-1.8 1.8-7.2-7.2L4.8 21Z" style="fill:var(--svg-color)"/></svg>
+</button>
+    </div>
+    <div class="t-c-series-popup__content _content">
+        <div class="t-h-loading _loading" aria-hidden="true"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28.999 13.263a6.632 6.632 0 1 0 0-13.263 6.632 6.632 0 0 0 0 13.263Z" style="fill:var(--svg-color, #1D3850)"/><path d="M13.373 19.37a6.263 6.263 0 1 0 0-12.527 6.263 6.263 0 0 0 0 12.526Z" style="fill:var(--svg-color, #1D3850);opacity:.9"/><path d="M6.895 34.631a5.895 5.895 0 1 0 0-11.79 5.895 5.895 0 0 0 0 11.79Z" style="fill:var(--svg-color, #1D3850);opacity:.8"/><path d="M13.37 49.894a5.526 5.526 0 1 0 0-11.052 5.526 5.526 0 0 0 0 11.052Z" style="fill:var(--svg-color, #1D3850);opacity:.7"/><path d="M29.002 56a5.158 5.158 0 1 0 0-10.315 5.158 5.158 0 0 0 0 10.315Z" style="fill:var(--svg-color, #1D3850);opacity:.6"/><path d="M44.633 49.158a4.79 4.79 0 1 0 0-9.579 4.79 4.79 0 0 0 0 9.579Z" style="fill:var(--svg-color, #1D3850);opacity:.5"/><path d="M51.109 33.157a4.421 4.421 0 1 0 0-8.842 4.421 4.421 0 0 0 0 8.842Z" style="fill:var(--svg-color, #1D3850);opacity:.4"/><path d="M44.63 17.158a4.053 4.053 0 1 0 0-8.105 4.053 4.053 0 0 0 0 8.105Z" style="fill:var(--svg-color, #1D3850);opacity:.3"/></svg>
+</div>
+    </div>
+</div>
+                                    </div>
+<div class="t-c-page-scroll-shelf__item" data-list-index="1">
+                                                                        
+
+<article class="t-c-tile-card --series">
+    <div class="t-c-tile-card__main">
+                        <button
+                    type="button"
+                    class="t-c-tile-card__series-button js-series-popup-trigger"
+                    aria-label="シリーズの詳細を開く"
+                    aria-expanded="false"
+                    aria-controls="series-popup-related-shelf"
+                    data-enable-track="1"
+                    data-ga-category="word_related_list"
+                    data-action-label="series_open"
+                    data-series-id="43088"
+                ></button>
+            
+                                    <div class="t-c-book-cover-general">
+    <ul class="t-c-book-cover-general__labels">                <li class="t-c-book-cover-general__label --price"><img src="https://yc.bookwalker.jp/bws/assets/icon_sale-CNI3TFkg22w6.svg" alt="SALE" width="32" height="32"></li></ul>
+    
+            <div class="t-c-book-cover-general__thumbnail" data-thumbnail>            
+
+<figure class="t-o-thumbnail">            <img
+            class="t-o-thumbnail__img js-lazy-load"
+            src="https://yc.bookwalker.jp/bws/assets/img_loading_dummy-CAcfCgoO-6Gl.png"
+            alt="もののがたり 1"
+            title="もののがたり 1"
+            data-lazy-src="https://rimg.bookwalker.jp/31207c9ff60897ac1d44f8a52d941f1/iaXKeRkK99ebC83k~4GhXA__.jpg"
+             width=112
+             height=158
+        />
+    </figure>
+        </div>
+    
+    </div>
+                    
+                    <ul class="t-c-tile-card__labels">
+                                    <li class="t-o-genre-label --manga">マンガ</li>
+
+                                                    <li
+        class="t-o-book-label --complete"
+        
+    >完結</li>
+            </ul>
+        
+        
+    
+    <h3 class="t-o-heading-book-title --heading3">
+        <a
+            href="https://bookwalker.jp/de6f804dd5-4eca-441b-9e1c-836c45d9298a/"
+            target="_top"
+            class="t-o-heading-book-title__link --12"
+            title="もののがたり（ヤングジャンプコミックスDIGITAL）"
+            data-ga-category="word_related_list"
+            data-action-label="title"
+            data-uuid="6f804dd5-4eca-441b-9e1c-836c45d9298a"             tabindex="-1"
+        >もののがたり（ヤングジャンプコミックスDIGITAL）</a>
+    </h3>
+        
+                                                    <p class="t-c-tile-card__info --author">著：オニグンソウ</p>
+                                                    <p class="t-c-tile-card__info --label">ヤングジャンプコミックスDIGITAL</p>    </div>
+
+    <div class="t-c-card-series-action">
+                <div class="t-c-card-series-action__main --tile">
+                                <div class="t-c-card-series-action__price"><div class="t-c-card-series-action__labels">    <span
+        class="t-o-book-label --sale"
+        
+    >SALE</span>
+</div>                    <div class="t-c-card-action-parts-price --series --tile">
+                                    <p class="t-c-card-action-parts-price__text --min-max"><small>各</small>100<small>円 (税込)</small></p>
+                            </div>
+        </div><div class="t-c-card-action-parts-count"><p class="t-c-card-action-parts-count__text"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.554 4.135 2.555 5.537l1.077.225 1.94-.92 9.315 1.878v13.872l.864-.332V6.2L5.554 4.135Zm2.798-1.133L5.554 4.135l1.07.219 1.803-.683 9.19 1.878v13.978l.87-.532V4.998L8.351 3.002ZM10.687 2 8.352 3.002l.807.187 1.69-.67 9.39 2.016v13.86l.538-.332V4.066L10.687 2Zm1.997 20L2.555 19.928V5.537l10.129 2.066V22Z" style="fill:var(--svg-color)"/></svg>
+シリーズ16冊</p></div></div>
+        </div>
+</article>
+                                                            </div>

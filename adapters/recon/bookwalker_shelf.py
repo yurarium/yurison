@@ -11,16 +11,15 @@ DEFINITIONS §4 makes evidence toward `content_tier` and never toward `marketing
 here classifies anything. The output goes to data/queue/, which the build does not read.
 
 THE IMPRINT AND THE TAG ARE DIFFERENT EVIDENCE. The listing prints the publisher's own label in
-`m-book-item__label`, and repeats it in parentheses after the series title. That is publisher-side.
+the tile's `--label` line, and repeats it in parentheses after the series title. That is publisher-side.
 The 百合 tag is the shop's. They are kept in separate fields because collapsing them would launder
 one into the other.
 
-WHAT THE LISTING DOES NOT GIVE YOU. Authors, for series rows. A standalone volume carries
-`m-book-item__author`; a series tile carries none, and neither does /series/<id>/ nor
-/series/<id>/list/. The author lives on a volume detail page, in its <title>, so filling the field
-for every row costs one request per row. `author` is therefore None for most rows and
-`author_source` says which it is. An empty author here means the listing did not say, never that
-the work has no author: absence is a state (STANDING-INSTRUCTIONS §5).
+AUTHORS, WHERE THE TILE STATES ONE. Until December 2026 a series tile carried no author and only
+a standalone volume did, so `author` was None for most rows. The shop's tile since then prints an
+`--author` line on series tiles too, and the row takes it with `author_source: listing`. An empty
+author here means the listing did not say, never that the work has no author: absence is a state
+(STANDING-INSTRUCTIONS §5).
 
 MEMBERSHIP IS READ FROM FACETS, NOT GUESSED. Whether a row is doujin, direct-published, marked
 完結 or filed 男性向け is decided by whether the row appears in that facet's own listing, fetched
@@ -43,23 +42,33 @@ import html
 import re
 import unicodedata
 
-#: BOOK☆WALKER's shelf label, matched in two files.
-SHELF_LABEL = re.compile(r'<p class="m-book-item__label">(.*?)</p>')
-
-# Where one listing row in the volume store starts. The trailing space in the class attribute is
-# the shop's. Where it ENDS is `item_blocks`, and the two were one regex until 2026-08-06.
-ITEM_START = re.compile(r'<div class="m-book-item\s*">')
-# The row wrapper. The shop nests a cart <ul><li> inside a row, so the close that ends the row is
-# the one at depth zero and not the first one seen.
-LI = re.compile(r"<(/?)li[\s>]")
-SERIES_HREF = re.compile(r'href="https://bookwalker\.jp/series/(\d+)/')
+# ── ONE LISTING TILE, AS THE SHOP HAS DRAWN IT SINCE DECEMBER 2026 ─────────────────────────────
+#
+# The shelf, a facet, a series' own volume list and a search all draw the same tile, so these are
+# read in one place and `shopquery/shop.py` asks `tiles` rather than keeping its own copy. The
+# earlier template (`m-book-item`, `a-tag-comp`) went between the passes of 2026-11-26 and
+# 2026-12-03, every reader returned no rows, and each pass reported success because a listing
+# that parses to nothing ends the walk the same way the last page does. `parse_listing` raising
+# on a page that holds rows and yields none is what makes that visible next time.
+#
+# WHERE ONE ROW STARTS. Its end is `item_blocks`'s, at the row's own closing `</div>`.
+ITEM_START = re.compile(r'<div class="t-c-grid-shelf__item\b[^"]*"[^>]*>')
+# The tags the depth count follows. A tile nests a dozen divs, and its series popup sits inside
+# the row after the card, so the close that ends the row is the one at depth zero.
+DIV = re.compile(r"<(/?)div[\s>]")
+#: A tile standing for a whole series, and the series it stands for. The id is on the button that
+#: opens the series popup, which a volume tile does not have.
+SERIES_TILE = re.compile(r'<article class="t-c-tile-card --series"')
+SERIES_ID = re.compile(r'data-series-id="(\d+)"')
 DETAIL_HREF = re.compile(r'href="https://bookwalker\.jp/de([0-9a-f-]{36})/')
-TITLE_A = re.compile(r'<a[^>]*class="m-book-item__title".*?>\s*(.*?)\s*</a>', re.S)
+TITLE_A = re.compile(r'<a\b[^>]*class="t-o-heading-book-title__link[^"]*"[^>]*>(.*?)</a>', re.S)
+#: BOOK☆WALKER's shelf label.
+SHELF_LABEL = re.compile(r'<p class="t-c-tile-card__info --label">(.*?)</p>', re.S)
 LABEL = SHELF_LABEL
-AUTHOR = re.compile(r'<p class="m-book-item__author">(.*?)</p>', re.S)
-COMP_TAG = re.compile(r'<span class="a-tag-comp">\s*完結\s*</span>')
-KIND_TAG = re.compile(r'<span class="a-tag-(comic|novel|magazine|[a-z]+)">(.*?)</span>')
-VOLUMES = re.compile(r'シリーズ(\d+)冊')
+AUTHOR = re.compile(r'<p class="t-c-tile-card__info --author">(.*?)</p>', re.S)
+COMP_TAG = re.compile(r'class="t-o-book-label --complete"\s*>\s*完結\s*<')
+KIND_TAG = re.compile(r'<li class="t-o-genre-label --([a-z_-]+)">(.*?)</li>', re.S)
+VOLUMES = re.compile(r'シリーズ([\d,]+)冊')
 TOTAL = re.compile(r"全([0-9,]+)件")
 
 # The タテスク／話・連載 store renders a different template, and this one does carry the author.
@@ -69,6 +78,7 @@ WA_TITLE = re.compile(r'<h2 class="o-tile-ttl">\s*<a href="([^"]+)">(.*?)</a>', 
 WA_AUTHOR = re.compile(r'<p class="o-tile-book-author">(.*?)</p>', re.S)
 WA_COUNT = re.compile(r'<p class="o-tile-count">(.*?)</p>', re.S)
 WA_TTSK = re.compile(r'a-ttsk-label-logo')
+WA_SERIES = re.compile(r'href="https://bookwalker\.jp/series/(\d+)/')
 
 # A trailing （レーベル名） on a series title. Full-width brackets only: half-width parentheses
 # appear inside real titles (「ヒロイン(仮)」) and stripping those would rename the work.
@@ -116,7 +126,7 @@ def _label(s):
 
 
 def author_names(field):
-    """The people named in one `m-book-item__author` string, roles and 他 removed.
+    """The people named in one tile `--author` line, roles and 他 removed.
 
     The shop writes `漫画: 千種みのり 他`, and where several people worked on a book it writes each
     role in turn. Splitting on the role prefixes rather than on whitespace is what keeps a name
@@ -173,7 +183,7 @@ def split_imprint(title):
     """`(work title, imprint)` where a series title ends in （レーベル）, else `(title, None)`.
 
     The shop appends its own label field to a series title and prints the same string in
-    `m-book-item__label`. Splitting it back off is what lets the two be compared, and where they
+    the tile's `--label` line. Splitting it back off is what lets the two be compared, and where they
     disagree the label field is the one that came from a field rather than from a rendering.
     """
     m = PAREN_IMPRINT.search(title or "")
@@ -183,80 +193,108 @@ def split_imprint(title):
 
 
 def item_blocks(page):
-    """The markup of each listing row, ending where the row's own `</li>` ends it.
+    """The markup of each listing row, ending where the row's own closing `</div>` ends it.
 
     THE BUG THIS EXISTS TO PREVENT, found on 2026-08-06. This was one regex whose row ran to the
     next row or, for the last row on the page, to the end of the document. So the last row
-    swallowed everything printed after the listing, and a `/series/<id>/list/` link down there
-    became the row's identity. `bookwalker_volumes.py` keeps only rows identified by a volume
-    uuid, so the last row of the listing was dropped.
+    swallowed everything printed after the listing, and a series link down there became the row's
+    identity. `bookwalker_volumes.py` keeps only rows identified by a volume uuid, so the last row
+    of the listing was dropped.
 
     What it cost: a listing is sorted 最新刊から, newest first, so the row this dropped is the
     OLDEST volume. `first_publication` is the earliest 底本発行日 across the volumes read, which
     means the work's first volume was the one silently missing from the set the date was chosen
-    from. 安達としまむら reads as three volumes starting at volume 2, and it has four starting at
+    from. 安達としまむら read as three volumes starting at volume 2, and it has four starting at
     volume 1. A shorter count is visible; a date belonging to volume 2 is not.
 
-    What made it invisible: the trailing markup only carries a `/series/` link where the shop has
-    related series to advertise, so most listings parsed correctly and the ones that did not
-    looked like series with one fewer volume. All 16 series that returned nothing at all were
-    one-volume series, where the only row was the last row.
-
-    The end is the row's own `</li>` and not the next row's start, because the last row has no
-    next row and that is the whole of the fault. A row nests a cart `<ul><li>` of its own, so the
-    close that ends the row is the one at depth zero.
+    The end is the row's own close and not the next row's start, because the last row has no next
+    row and that is the whole of the fault. The template changed in December 2026 and the rule did
+    not: the row is now a `div` holding the card and its series popup, so divs are what is counted.
     """
     page = page or ""
-    starts = [m.end() for m in ITEM_START.finditer(page)]
-    for i, start in enumerate(starts):
-        limit = starts[i + 1] if i + 1 < len(starts) else len(page)
-        end, depth = limit, 0
-        for m in LI.finditer(page, start, limit):
-            if not m.group(1):
+    for m in ITEM_START.finditer(page):
+        start, depth, end = m.end(), 0, len(page)
+        for t in DIV.finditer(page, start):
+            if not t.group(1):
                 depth += 1
             elif depth:
                 depth -= 1
             else:
-                end = m.start()
+                end = t.start()
                 break
         yield page[start:end]
+
+
+def tiles(page):
+    """Every tile on one listing, search or series page, as the fields the shop prints on it.
+
+    `series_id` is set on a tile standing for a series and `uuid` is the volume its title links
+    to; a series tile links to its first volume as well, which is why `series_id` decides what a
+    row is and the uuid does not.
+    """
+    out = []
+    for block in item_blocks(page):
+        t = TITLE_A.search(block)
+        if not t or not _text(t.group(1)):
+            continue
+        sid = SERIES_ID.search(block) if SERIES_TILE.search(block) else None
+        did = DETAIL_HREF.search(block)
+        label, author = LABEL.search(block), AUTHOR.search(block)
+        vols, kind = VOLUMES.search(block), KIND_TAG.search(block)
+        out.append({
+            "series_id": sid.group(1) if sid else None,
+            "uuid": did.group(1) if did else None,
+            "title": _text(t.group(1)),
+            "label": label.group(1) if label else None,
+            "author": _text(author.group(1)) if author else None,
+            "volumes": int(vols.group(1).replace(",", "")) if vols else None,
+            "kind_tag": _text(kind.group(2)) if kind else None,
+            "completed": bool(COMP_TAG.search(block)),
+        })
+    # A PAGE THAT STATES A COUNT AND YIELDS NO TILE IS A TEMPLATE THAT MOVED, on every route that
+    # reads tiles. Checked here rather than in one caller: the shop query read the same tiles and
+    # would have gone blind on its own, recording the shop as answering nothing. Checked on what
+    # was read, not on whether some class name is still on the page, because a renamed title link
+    # or grid wrapper leaves the rest of the template in place.
+    if not out and (total(page) or 0) > 0:
+        raise TemplateMoved("the page states a count and holds no tile this reader knows; "
+                            "the listing template has moved")
+    return out
+
+
+class TemplateMoved(RuntimeError):
+    """A listing page that plainly holds rows and from which no row could be read."""
 
 
 def parse_listing(page):
     """Every row on one volume-store listing page, in the order the shop lists them.
 
     Rows carry either a series id or a detail uuid, never both as their identity: a series tile
-    links to /series/<id>/list/ and also to the uuid of its first volume, and taking that uuid as
-    the row's identity would file a series under one of its volumes.
+    also links to the uuid of its first volume, and taking that uuid as the row's identity would
+    file a series under one of its volumes.
+
+    A PAGE STATING ROWS AND YIELDING NONE RAISES. The walk ends a listing at the first page with
+    no rows, so a parser that stopped matching ended every listing at page one, and from 2026-12-03
+    the shelf, its four facets and every series list returned nothing while each pass reported
+    success. A page past the end states no count and holds no tile, and is still an empty answer.
     """
     rows = []
-    for block in item_blocks(page):
-        t = TITLE_A.search(block)
-        if not t:
-            continue
-        listed = _text(t.group(1))
-        if not listed:
-            continue
-        sid = SERIES_HREF.search(block)
-        did = DETAIL_HREF.search(block)
-        work, from_title = split_imprint(listed) if sid else (listed, None)
-        label = LABEL.search(block)
-        author = AUTHOR.search(block)
-        vols = VOLUMES.search(block)
-        kind = KIND_TAG.search(block)
+    for t in tiles(page):
+        sid = t["series_id"]
+        work, from_title = split_imprint(t["title"]) if sid else (t["title"], None)
         rows.append({
-            "id": sid.group(1) if sid else (did.group(1) if did else None),
-            "id_kind": "series" if sid else ("detail" if did else None),
-            "url": (f"https://bookwalker.jp/series/{sid.group(1)}/" if sid
-                    else f"https://bookwalker.jp/de{did.group(1)}/" if did else None),
-            "title_listed": listed,
+            "id": sid or t["uuid"],
+            "id_kind": "series" if sid else ("detail" if t["uuid"] else None),
+            "url": (f"https://bookwalker.jp/series/{sid}/" if sid
+                    else f"https://bookwalker.jp/de{t['uuid']}/" if t["uuid"] else None),
+            "title_listed": t["title"],
             "title": work,
-            "imprint": _label(label.group(1)) if label else from_title,
+            "imprint": _label(t["label"]) if t["label"] is not None else from_title,
             "imprint_in_title": from_title,
-            "author": _text(author.group(1)) if author else None,
-            "kind_tag": _text(kind.group(2)) if kind else None,
-            "volumes": int(vols.group(1)) if vols else None,
-            "completed_marker": bool(COMP_TAG.search(block)),
+            "author": t["author"],
+            "kind_tag": t["kind_tag"],
+            "volumes": t["volumes"],
+            "completed_marker": t["completed"],
         })
     return rows
 
@@ -272,7 +310,7 @@ def parse_warensai(page):
         url, listed = t.group(1), _text(t.group(2))
         if not listed:
             continue
-        sid = SERIES_HREF.search(f'href="{url}')
+        sid = WA_SERIES.search(f'href="{url}')
         work, from_title = split_imprint(listed)
         author = WA_AUTHOR.search(block)
         count = WA_COUNT.search(block)
@@ -287,25 +325,10 @@ def parse_warensai(page):
             "imprint_in_title": from_title,
             "author": _text(author.group(1)) if author else None,
             "kind_tag": "タテスク" if WA_TTSK.search(block) else "話・連載",
-            "volumes": int(vols.group(1)) if vols else None,
+            "volumes": int(vols.group(1).replace(",", "")) if vols else None,
             "completed_marker": False,
         })
     return rows
-
-
-def facet_counts(page):
-    """`{label: (count, url)}` for every facet the shop offers on this listing.
-
-    Reading the facet block rather than hardcoding tag numbers, because the numbers are the shop's
-    and a facet that has moved should be visibly absent rather than silently empty.
-    """
-    out = {}
-    pat = re.compile(r'<li><a href="([^"]*)"[^>]*data-action-label="([^"]*)"[^>]*>'
-                     r'(.*?)<span class="search-bookNum">\(([0-9,]+)\)</span>', re.S)
-    for m in pat.finditer(page or ""):
-        out[html.unescape(m.group(2))] = (int(m.group(4).replace(",", "")),
-                                          html.unescape(m.group(1)))
-    return out
 
 
 # ---------------------------------------------------------------------------------------------
@@ -358,9 +381,10 @@ HEADER = """\
 #   shop_tag           百合, which is the shop's classification and nobody else's
 #   facets             membership read from the shop's own facet listings, not inferred
 #
-# ABSENCE IS A STATE. `author: null` means the listing did not print one. A series tile carries
-# no author at all, and neither does /series/<id>/ nor /series/<id>/list/; the author is on each
-# volume's detail page, one request per row. `author_source` says where a name came from.
+# ABSENCE IS A STATE. `author: null` means the listing did not print one. Since December 2026 a
+# series tile prints an author line as volume tiles do, and the row takes it with
+# `author_source: listing`; where a tile prints none, the author is on each volume's detail page,
+# one request per row. `author_source` says where a name came from.
 #
 # EXCLUSIONS. Works marketed or intended as pornography are out of this database and are never
 # uploaded. The shop keeps R18 stock on a separate adult store, so this shelf is already
@@ -456,10 +480,15 @@ def _write(path, state):
     for key in sorted(state["items"], key=lambda k: (k[0], state["items"][k]["title"] or "")):
         r = state["items"][key]
         L.append(f"  - listing: {js(r['listing'])}")
+        # `authors` IS THE CREDIT LINE SPLIT INTO PEOPLE, for shelfingest, which prefers it to
+        # `author`. The shop writes `原作：桃田　ロウ 作画：甘城なつき` and `著：仲谷 鳰 他`, and the
+        # ingest strips one leading role, so the line alone became one name holding the other
+        # role and the 他. Derived here so every row in the file carries it, whatever listing.
+        row = dict(r, authors=author_names(r.get("author")) or None)
         for k in ("id", "id_kind", "url", "title", "title_listed", "imprint", "imprint_in_title",
-                  "author", "author_source", "kind_tag", "volumes", "completed_marker",
+                  "author", "authors", "author_source", "kind_tag", "volumes", "completed_marker",
                   "doujin", "direct", "completed_facet", "male_directed", "page", "seen"):
-            L.append(f"    {k}: {js(r.get(k))}")
+            L.append(f"    {k}: {js(row.get(k))}")
     L.append("")
     pathlib.Path(path).write_text("\n".join(L))
 

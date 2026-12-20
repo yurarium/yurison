@@ -32,7 +32,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import feedgap                                                          # noqa: E402
 from facts import identity                                              # noqa: E402
-from mint import ID                                                     # noqa: E402
+from mint import ID, end_of_works                                       # noqa: E402
 
 EPISODE = re.compile(r"^(https://[^/]+)/episode/\d+")
 SERIES_FEED = re.compile(r'href="(https://[^"]+/atom/series/(\d+))"')
@@ -159,8 +159,7 @@ def induct(text, rows, held, pages, today):
         made.append((wid, r["work"]))
     if not block:
         return text, [], doubts
-    at = text.find("\nrelated:\n")
-    at = len(text) if at < 0 else at + 1
+    at = end_of_works(text)
     return text[:at] + "".join(block) + text[at:], made, doubts
 
 

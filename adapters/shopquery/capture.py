@@ -151,7 +151,14 @@ def ask(work, cache):
             notes.append(f"{kind} query {NOTHING}"
                          if net.is_permanent(r) else f"{kind} query failed: {r.error}")
             continue
-        found = shop.pick(shop.tiles(r.text), work.get("work"))
+        try:
+            got = shop.tiles(r.text)
+        except shop.TemplateMoved as e:
+            # A FAILURE, NOT AN ANSWER. Filed as "no title this database recognises", a moved
+            # template would have overwritten every work's earlier hits with nothing.
+            notes.append(f"{kind} query failed: {e}")
+            continue
+        found = shop.pick(got, work.get("work"))
         if found:
             return found, kind, notes
         notes.append(f"{kind} query returned no title this database recognises")
@@ -161,9 +168,10 @@ def ask(work, cache):
 def confirm(row, cache):
     """The shop's own credit for a hit, from the first volume's page.
 
-    A tile carries no author, which is the absence `bookwalker-yuri.yaml` records about the shelf
-    listing too, so the credit costs one request and there is no cheaper route to it. Without it
-    every hit would rest on the title alone, which is the join this route refuses to make.
+    The volume page's credit is what this comparison was built and tested on, so it is read there
+    at one request a hit. Since December 2026 a tile prints an author line as well; taking that
+    instead would save the request and is a change of its own. Without a credit every hit would
+    rest on the title alone, which is the join this route refuses to make.
     """
     if not row.get("volume_urls"):
         return {}, "the tile links no volume, so no credit could be read"

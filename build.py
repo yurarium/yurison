@@ -6223,8 +6223,11 @@ def main():
                      "It was cut short; restore it from git before building.")
     if not ledger_path.exists():
         ledger_at = {}
-    today_iso = str(_dating.today())
+    # ONE READING OF THE CLOCK FOR BOTH. Read twice, a run crossing midnight in Japan between the
+    # two would date its new rows one day and their minutes the next, and `sighting_minute` would
+    # drop every one of those minutes.
     now_at = _dating.now_minute()
+    today_iso = now_at[:10]
     new_sightings = 0
     # ── WHAT A SIGHTING IS KEYED ON, AND WHY IT IS NO LONGER THE PLATFORM'S NAME ──────────────
     #

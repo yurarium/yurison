@@ -10,68 +10,20 @@ import bookwalker_shelf as bs  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import testkit  # noqa: E402
 
-COVERS = ["adapters/recon/bookwalker_shelf.py"]
+COVERS = ["adapters/recon/bookwalker_shelf.py", "adapters/shelfingest.py"]
 
-# Quoted from https://bookwalker.jp/tag/14/?qcat=2 on 2026-08-04, trimmed to the fields read.
-# A series tile: no author anywhere in it, which is the whole reason the author field is thin.
-SERIES_ROW = '''
-<div class="m-book-item ">
-<div class="m-book-item__thumb-block"><div class="m-thumb">
-  <a href="https://bookwalker.jp/series/409505/list/" class="m-thumb__image" data-series-id="409505">
-  <img class="lazy" alt="ＩＤＯＬ×ＩＤＯＬ　ＳＴＯＲＹ！（ＦＵＺコミックス）"/></a>
-</div></div>
-<div class="m-book-item__info-block"><div class="m-book-item__secondary">
-  <div class="m-book-item__tag-box"><span class="a-tag-comic">マンガ</span></div>
-  <p class="m-book-item__title">
-    <a href="https://bookwalker.jp/series/409505/list/" class="m-book-item__title"
-       title="ＩＤＯＬ×ＩＤＯＬ　ＳＴＯＲＹ！（ＦＵＺコミックス）">
-      ＩＤＯＬ×ＩＤＯＬ　ＳＴＯＲＹ！（ＦＵＺコミックス）
-    </a>
-  </p>
-  <p class="m-book-item__label">ＦＵＺコミックス</p>
-</div>
-<div class="m-book-item__series"><span class="ico-txt">シリーズ13冊</span></div>
-<ul class="m-book-item__btn-box">
-  <li><a href="https://bookwalker.jp/de3a1fc17e-d0b2-466f-8a40-05ae2e7649eb/">1巻</a></li>
-</ul>
-</div></div>
-'''
+import fixtures  # noqa: E402
 
-# A finished series, from the same page. The shop states it with a tag on the row, so the shelf
-# answers the completion question in one pass instead of one request per work.
-DONE_ROW = '''
-<div class="m-book-item ">
-  <div class="m-book-item__tag-box"><span class="a-tag-comic">マンガ</span>
-    <span class="a-tag-comp">完結</span></div>
-  <p class="m-book-item__title">
-    <a href="https://bookwalker.jp/series/381470/list/" class="m-book-item__title">
-      どうしたら幼馴染の彼女になれますか！？（バンブーコミックス）
-    </a>
-  </p>
-  <p class="m-book-item__label">バンブーコミックス</p>
-  <div class="m-book-item__series"><span class="ico-txt">シリーズ5冊</span></div>
-</div>
-'''
-
-# A standalone volume, from the same page. This one HAS an author, and its title carries no
-# imprint in parentheses, so the two shapes disagree about every field that matters.
-SINGLE_ROW = '''
-<div class="m-book-item ">
-  <div class="m-book-item__tag-box"><span class="a-tag-comic">マンガ</span></div>
-  <p class="m-book-item__title">
-    <a href="https://bookwalker.jp/de2e1cfdd3-cd86-4dd1-b330-c694f7c3c64c/"
-       class="m-book-item__title">
-      ガールズ×ヴァンパイア【描き下ろし付き電子特別版】　1
-    </a>
-  </p>
-  <p class="m-book-item__author">
-    漫画:
-    千種みのり
-    他
-  </p>
-  <p class="m-book-item__label">少年チャンピオン・コミックス</p>
-</div>
-'''
+# REAL PAGES, CUT. The volume store's tile has been the shop's since December 2026; the invented
+# rows these tests held were of the template before it, and a parser can only be shown to read a
+# page against the page. Each fixture says where it came from and why it was cut where it was:
+# data/fixtures/bookwalker/shelf-first-five.fixture,
+# data/fixtures/bookwalker/series-list-last-row.fixture and
+# data/fixtures/bookwalker/search-results-and-related.fixture, named in full so test.py keys this
+# suite on them.
+SHELF = fixtures.load("bookwalker/shelf-first-five")
+SERIES_LIST = fixtures.load("bookwalker/series-list-last-row")
+SEARCH = fixtures.load("bookwalker/search-results-and-related")
 
 # Quoted from https://bookwalker.jp/tag/14/?wa=1 on 2026-08-04. A different template for a
 # different store, and this one prints the author.
@@ -89,71 +41,94 @@ WA_ROW = '''
 </div></div>
 '''
 
-COUNT = '<div class="o-contents-section__search_count">1～60件目/全2153件</div>'
-
-# Quoted from https://bookwalker.jp/series/269861/list/ on 2026-08-06, trimmed. A listing row as
-# the shop really wraps it, followed by what the shop prints AFTER the listing. The wrapper and
-# the cart list inside it are the point: the row ends at its own `</li>`, and the `</li>` of the
-# cart is not it.
-WRAPPED_ROW = '''
-<ul class="m-tile-list"><li class="m-tile">
-<div class="m-book-item ">
-  <div class="m-book-item__tag-box"><span class="a-tag-comic">マンガ</span></div>
-  <p class="m-book-item__title">
-    <a href="https://bookwalker.jp/de084ab05a-417f-4264-8f92-cc5cf12eb6cd/"
-       class="m-book-item__title">安達としまむら 公式コミックアンソロジー</a>
-  </p>
-  <p class="m-book-item__label">電撃コミックスNEXT</p>
-  <ul class="m-book-item__btn-box"><li><a href="/cart/">カートを見る</a></li></ul>
-</div>
-</li></ul>
-'''
-
-# The 関連するシリーズ block, printed after the listing on a series page that has one. It carries
-# `href="https://bookwalker.jp/series/..."`, which is what the last row used to swallow.
-TRAILING = '''
-<div class="relatedseries-advise">
-  <a href="https://bookwalker.jp/series/17875/list/">安達としまむら（電撃文庫）</a>
-  <span class="a-tag-comp">完結</span><span class="ico-txt">シリーズ12冊</span>
-</div>
-'''
-
-FACETS = ('<li><a href="/tag/14/?order=rank&amp;qtag=42" rel="nofollow" data-ga-category="絞り込み"'
-          ' data-action-label="ジャンル-完結">完結<span class="search-bookNum">(486)</span></a></li>'
-          '<li><a href="/tag/14/?order=rank&amp;qtag=1083" rel="nofollow"'
-          ' data-action-label="ジャンル-同人誌・個人出版">同人誌・個人出版'
-          '<span class="search-bookNum">(378)</span></a></li>')
-
-
 def main(s):
-    rows = bs.parse_listing(SERIES_ROW + DONE_ROW + SINGLE_ROW)
-    s.eq(len(rows), 3, "three rows on the page, three rows out")
+    rows = bs.parse_listing(SHELF)
+    s.eq(len(rows), 5, "five tiles on the cut page, five rows out")
 
-    a, b, c = rows
-    s.eq(a["id"], "409505", "a series tile is identified by its series id")
+    a, _b, c, d, e = rows
+    s.eq(a["id"], "203612", "a series tile is identified by its series id")
     s.eq(a["id_kind"], "series", "and says so")
-    # THE TRAP THIS AVOIDS. The same tile links to de3a1fc17e-... , the uuid of volume 1. Taking
-    # that as the row's identity files a 13-volume series under one of its volumes.
-    s.eq(a["url"], "https://bookwalker.jp/series/409505/",
-         "the series URL, not the first volume's, even though both are on the tile")
-    s.eq(a["title"], "ＩＤＯＬ×ＩＤＯＬ　ＳＴＯＲＹ！", "the imprint comes off the title")
-    s.eq(a["imprint"], "ＦＵＺコミックス", "and is kept, because it is the publisher's own label")
-    s.eq(a["volumes"], 13, "the shop counts the volumes for us")
-    s.eq(a["author"], None, "a series tile names no author, and inventing one is not on offer")
-    s.eq(a["completed_marker"], False, "no marker on a running series")
-
-    s.eq(b["completed_marker"], True, "and one on a finished series")
-    s.eq(b["imprint"], "バンブーコミックス", "read off the label field")
+    # THE TRAP THIS AVOIDS. The same tile's title links to the uuid of a volume. Taking that as the
+    # row's identity files a series under one of its volumes.
+    s.eq(a["url"], "https://bookwalker.jp/series/203612/",
+         "the series URL, not the volume's, even though the tile links to both")
+    s.eq(a["volumes"], 3, "the shop counts the volumes for us")
+    s.eq(a["author"], "著：桜庭友紀", "and the tile now names an author, which the row takes")
+    s.eq(a["completed_marker"], False, "no marker on a series the shop does not call finished")
+    s.eq(d["title"], "相方システム", "the imprint comes off a series title")
+    s.eq((d["imprint"], d["imprint_in_title"]), ("ガレットワークス", "ガレットワークス"),
+         "and is kept, from the label line, with what the title said beside it")
 
     s.eq(c["id_kind"], "detail", "a standalone volume is identified by its uuid")
-    s.eq(c["id"], "2e1cfdd3-cd86-4dd1-b330-c694f7c3c64c", "which is the one in its own URL")
-    s.eq(c["author"], "漫画: 千種みのり 他", "and this shape does carry an author")
-    # A standalone title has no （レーベル） appended, so the imprint has to come from the label
-    # field. Splitting on brackets here would have eaten 【描き下ろし付き電子特別版】.
-    s.eq(c["title"], "ガールズ×ヴァンパイア【描き下ろし付き電子特別版】　1",
-         "and its title is left alone")
-    s.eq(c["imprint"], "少年チャンピオン・コミックス", "with the imprint from the label field")
-    s.eq(c["imprint_in_title"], None, "and nothing claimed to have come from the title")
+    s.eq(c["id"], "42c3e217-cdd1-43bf-99c0-7759fbb651e1", "which is the one its title links to")
+    s.eq(c["imprint"], "BLIC-GL", "with the imprint from the label line")
+    s.eq(c["imprint_in_title"], None, "and nothing claimed to have come from its title")
+
+    # THE SHOP RENDERS AN ABSENT IMPRINT AS ――, and 143 rows on this shelf had one when this was
+    # first measured. Stored as written it is a publisher called "――" on a seventh of the shelf,
+    # which is the plausible wrong value STANDING-INSTRUCTIONS §4 is about. Absence is a state.
+    s.check("――" in SHELF, "the fixture holds the shop's rendering of no imprint")
+    s.eq(e["imprint"], None, "no imprint is no imprint, not a publisher named ――")
+
+    found = bs.parse_listing(SEARCH)
+    s.eq([r["id"] for r in found], ["54921", "186141"], "a search reads its own results")
+    s.eq([r["completed_marker"] for r in found], [True, False],
+         "and the 完結 label on the tile that carries it, on that tile alone")
+    # THE COUNTER-CASE FOR THE ROW'S END. The shop draws a carousel of related series under the
+    # results with the same card, each tile with a series id of its own. A row that runs past its
+    # own closing div, as the last row did until 2026-08-06, takes one of them as its identity.
+    s.check(SEARCH.count("data-series-id=") > 2, "the fixture keeps a related series after the results")
+    s.eq(found[-1]["volumes"], 2, "and the last result keeps its own count, not the carousel's")
+    s.eq(len(bs.tiles(SEARCH)), 2, "the carousel is not a result")
+
+    # A SERIES' OWN LIST, where every tile is a volume and the last one is the oldest. The row
+    # this used to drop is the volume `first_publication` is chosen from.
+    vols = bs.parse_listing(SERIES_LIST)
+    s.eq([r["id_kind"] for r in vols], ["detail", "detail"], "two volumes, both read")
+    s.eq(vols[-1]["id"], "bc115f65-ed0d-4802-822a-594935f9ad47",
+         "the last row survives, with its own uuid")
+    s.eq(bs.total(SERIES_LIST), 2, "and the shop's count agrees with what was read")
+
+    # A PAGE THAT STATES ROWS AND YIELDS NONE IS A TEMPLATE THAT MOVED. The walk ends a listing at
+    # the first empty page, so from 2026-12-03 every listing ended at page one and every pass said
+    # it had finished. The page past the end states no rows and is still an empty answer.
+    try:
+        bs.parse_listing('<p class="old-count">1～60件目/全2153件</p><div class="m-book-item ">x</div>')
+        s.check(False, "a stated count with no tile this reader knows raises")
+    except bs.TemplateMoved:
+        s.check(True, "a stated count with no tile this reader knows raises")
+    # AND A PARTIAL MOVE, on the real shelf: the title link renamed while every other class stays.
+    # A guard asking whether some class is still on the page would have let this through as empty.
+    moved = SHELF.replace("t-o-heading-book-title__link", "t-o-heading-book-title__anchor")
+    s.check(moved != SHELF and bs.total(moved), "the shelf fixture states its count and links titles")
+    for name, read in (("the shelf", bs.parse_listing), ("the shop query", bs.tiles)):
+        try:
+            read(moved)
+            s.check(False, f"{name} raises on a renamed title link")
+        except bs.TemplateMoved:
+            s.check(True, f"{name} raises on a renamed title link")
+    # A COUNT PAST A THOUSAND keeps its separator, as the shop prints large numbers.
+    thousand = SEARCH.replace("シリーズ8冊", "シリーズ1,024冊", 1)
+    s.check(thousand != SEARCH, "the search fixture prints a series volume count")
+    s.eq(bs.tiles(thousand)[0]["volumes"], 1024, "シリーズ1,024冊 is 1024 volumes, not 1")
+    s.eq(bs.parse_listing(""), [], "no page, no rows")
+
+    # THE FILE CARRIES THE CREDIT LINE SPLIT INTO PEOPLE, which is what shelfingest admits a work
+    # on. The line alone, `原作：… 作画：…`, became one name holding the second role.
+    import shelfingest
+    import tempfile
+    import yaml
+    row = {"listing": "manga", "id": "1", "id_kind": "series", "title": "作品",
+           "author": "原作：桃田　ロウ 作画：甘城なつき"}
+    with tempfile.TemporaryDirectory() as d:
+        out = pathlib.Path(d) / "shelf.yaml"
+        bs._write(str(out), {"retrieved": "2026-12-20", "listings": {}, "pages": {}, "facets": {},
+                             "excluded": {}, "items": {("manga", "1"): row}})
+        got = yaml.safe_load(out.read_text())["items"][0]
+    s.eq(got["authors"], ["桃田　ロウ", "甘城なつき"], "each person in the credit line, roles removed")
+    s.eq(shelfingest.normalise(got, "bookwalker.jp")["authors"], ["桃田 ロウ", "甘城なつき"],
+         "and the ingest admits the work under both of them, at its own width")
+    s.eq(bs.parse_listing("<p>全0件</p>"), [], "and a listing that states none has none")
 
     w = bs.parse_warensai(WA_ROW)
     s.eq(len(w), 1, "the 話・連載 store parses too")
@@ -179,15 +154,6 @@ def main(s):
     s.eq(bs.censored_marker("作品名【Ｒ－１８版】"), "R18版", "full-width and hyphenated alike")
     s.eq(bs.censored_marker("作品名 全年齢版"), "全年齢版",
          "and a work needing an all-ages edition had an adult one first")
-
-    # THE SHOP RENDERS AN ABSENT IMPRINT AS ――, and 143 rows on this shelf have one. Stored as
-    # written it is a publisher called "――" on a seventh of the shelf, which is the plausible
-    # wrong value STANDING-INSTRUCTIONS §4 is about. Absence is a state.
-    s.eq(bs.parse_listing('<div class="m-book-item ">'
-                          '<p class="m-book-item__title"><a class="m-book-item__title" '
-                          'href="https://bookwalker.jp/series/1/">作品名</a></p>'
-                          '<p class="m-book-item__label">――</p></div>')[0]["imprint"], None,
-         "no imprint is no imprint, not a publisher named ――")
 
     s.eq(bs.author_names("漫画: 千種みのり 他"), ["千種みのり"],
          "the role prefix and the 他 that closes a truncated list are not part of a name")
@@ -220,41 +186,8 @@ def main(s):
          {"森島 明子": ["作品A", "作品B"]},
          "one person, both their works, and a row naming nobody contributes nobody")
 
-    s.eq(bs.total(COUNT), 2153, "the shop states the size of the shelf")
+    s.eq(bs.total(SHELF), 2219, "the shop states the size of the shelf")
     s.eq(bs.total("<html>no count</html>"), None, "and where it does not, the answer is not a guess")
-
-    f = bs.facet_counts(FACETS)
-    s.eq(f["ジャンル-完結"][0], 486, "facet sizes are read off the page")
-    s.eq(f["ジャンル-同人誌・個人出版"][1], "/tag/14/?order=rank&qtag=1083",
-         "with the URL the shop gives, so a moved facet is absent rather than silently empty")
-    s.eq("ジャンル-存在しない" in f, False, "and a facet that is not there is not there")
-
-    # A ROW ENDS AT ITS OWN `</li>`, AND THAT IS WHAT THE LAST ROW NEVER HAD. Until 2026-08-06 a
-    # row ran to the next row or, for the last one, to the end of the document, so everything the
-    # shop printed after the listing belonged to the final row. On a series page that means the
-    # 関連するシリーズ block, whose `/series/<id>/` link then became the row's identity, and
-    # bookwalker_volumes keeps only rows identified by a volume uuid. A listing is sorted newest
-    # first, so the row this dropped is the OLDEST volume and `first_publication` was chosen from
-    # a set with the first volume missing.
-    last = bs.parse_listing(WRAPPED_ROW + TRAILING)
-    s.eq(len(last), 1, "the last row survives the markup printed after the listing")
-    s.eq(last[0]["id_kind"], "detail",
-         "and is still a volume, not the related series advertised underneath it")
-    s.eq(last[0]["id"], "084ab05a-417f-4264-8f92-cc5cf12eb6cd", "with its own uuid")
-    s.eq(last[0]["completed_marker"], False,
-         "the 完結 tag below the listing belongs to the related series, not to this row")
-    s.eq(last[0]["volumes"], None, "nor does the related series' volume count attach to it")
-    # THE COUNTER-CASE FOR THE `</li>` RULE. A row nests a cart list of its own, so stopping at
-    # the first `</li>` would end the row inside itself and lose whatever the shop prints after
-    # the cart. Reading the label proves the row was not cut short there.
-    s.eq(last[0]["imprint"], "電撃コミックスNEXT", "the whole row is read, cart list and all")
-    # AND THE ROW BEFORE THE LAST ONE, which the old shape got right and must keep getting right.
-    two = bs.parse_listing(WRAPPED_ROW + WRAPPED_ROW + TRAILING)
-    s.eq([r["id_kind"] for r in two], ["detail", "detail"], "two rows, both volumes")
-
-    s.eq(bs.parse_listing(""), [], "no page, no rows")
-    s.eq(bs.parse_listing('<div class="m-book-item ">no title</div>'), [],
-         "and a row with no title is dropped rather than recorded as a work with no name")
 
     # A REFRESH WALKS EVERYTHING AGAIN AND FORGETS NO ROW. The checkpoints go; the rows stay; the
     # facet ids of the last walk come back to be joined with this one's.

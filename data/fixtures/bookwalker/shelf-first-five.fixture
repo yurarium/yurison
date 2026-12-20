@@ -1,0 +1,576 @@
+agrees_with: null
+body_sha256: 48739d16921e71e29a25fc51f33fe085a21e5e3ad9c302ac9a238f12dce05261
+cached_as: fixture-capture/bookwalker/tag14-manga-page1.html
+captured: '2026-12-20'
+format: html
+keep:
+- <p class="t-c-list-main-total">
+- <div class="t-c-grid-shelf__item
+- <div class="t-c-grid-shelf__item
+- <div class="t-c-grid-shelf__item
+- <div class="t-c-grid-shelf__item
+- <div class="t-c-grid-shelf__item
+redact: []
+redact_over: 0
+retrieved: '2026-12-20'
+sample: []
+source_bytes: 1398458
+source_sha256: 5ec486cc42b006b7c0ed00138d95da0938aee9456c9630bca80e6ade6ce1329f
+trim: []
+url: https://bookwalker.jp/tag/14/?qcat=2&order=title&page=1
+why: 'The first five tiles of the 百合 shelf in the マンガ store and its 全N件 count, as
+  drawn from December 2026. Five because the fifth is the first that prints ―― in
+  its label line, the shop''s rendering of no imprint, and the first five also hold
+  both shapes of tile: a series tile, whose identity is its series id although its
+  title links to a volume, and a standalone volume, identified by its uuid. Not compared
+  with the whole page, because the page holds sixty rows and a cut to five reads five.'
+---
+<p class="t-c-list-main-total">1 ～ 60件目/全2,219件</p>
+<div class="t-c-grid-shelf__item js-series-popup-basis js-list-item" data-list-index="1">
+                            
+
+<article class="t-c-tile-card --series">
+    <div class="t-c-tile-card__main">
+                        <button
+                    type="button"
+                    class="t-c-tile-card__series-button js-series-popup-trigger"
+                    aria-label="シリーズの詳細を開く"
+                    aria-expanded="false"
+                    aria-controls="series-popup-203612"
+                    data-enable-track="1"
+                    data-ga-category="list_main"
+                    data-action-label="series_open"
+                    data-series-id="203612"
+                ></button>
+            
+                                    <div class="t-c-book-cover-general">
+    <ul class="t-c-book-cover-general__labels"></ul>
+    
+            <div class="t-c-book-cover-general__thumbnail" data-thumbnail>            
+
+<figure class="t-o-thumbnail">            <img
+            class="t-o-thumbnail__img js-lazy-load"
+            src="https://yc.bookwalker.jp/bws/assets/img_loading_dummy-CAcfCgoO-6Gl.png"
+            alt="１の色"
+            title="１の色"
+            data-lazy-src="https://rimg.bookwalker.jp/2428603/iaXKeRkK99ebC83k~4GhXA__.jpg"
+             width=112
+             height=158
+        />
+    </figure>
+        </div>
+    
+    </div>
+                    
+                    <ul class="t-c-tile-card__labels">
+                                    <li class="t-o-genre-label --manga">マンガ</li>
+
+                                                            </ul>
+        
+        
+    
+    <h3 class="t-o-heading-book-title --heading3">
+        <a
+            href="https://bookwalker.jp/def01c5438-3cee-4fc6-b53c-439cd4fe33a4/"
+            target="_top"
+            class="t-o-heading-book-title__link --12"
+            title="総集編"
+            data-ga-category="list_main"
+            data-action-label="title"
+            data-uuid="f01c5438-3cee-4fc6-b53c-439cd4fe33a4"             tabindex="-1"
+        >総集編</a>
+    </h3>
+        
+                                                    <p class="t-c-tile-card__info --author">著：桜庭友紀</p>
+                                                    <p class="t-c-tile-card__info --label">PERSONAL COLOR</p>    </div>
+
+    <div class="t-c-card-series-action">
+                <div class="t-c-card-series-action__main --tile">
+                                <div class="t-c-card-series-action__price"><div class="t-c-card-series-action__labels"></div>                    <div class="t-c-card-action-parts-price --series --tile">
+                                    <p class="t-c-card-action-parts-price__text --min-max"><small>各</small>1,100<small>円 (税込)</small></p>
+                            </div>
+        </div><div class="t-c-card-action-parts-count"><p class="t-c-card-action-parts-count__text"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.554 4.135 2.555 5.537l1.077.225 1.94-.92 9.315 1.878v13.872l.864-.332V6.2L5.554 4.135Zm2.798-1.133L5.554 4.135l1.07.219 1.803-.683 9.19 1.878v13.978l.87-.532V4.998L8.351 3.002ZM10.687 2 8.352 3.002l.807.187 1.69-.67 9.39 2.016v13.86l.538-.332V4.066L10.687 2Zm1.997 20L2.555 19.928V5.537l10.129 2.066V22Z" style="fill:var(--svg-color)"/></svg>
+シリーズ3冊</p></div></div>
+        </div>
+</article>
+
+                    
+
+<div id="series-popup-203612" class="t-c-series-popup js-series-popup">
+    <div class="t-c-series-popup__arrow _arrow" aria-hidden="true"></div>
+    <div class="t-c-series-popup__close">
+        <button
+    type="button"
+    class="c-o-small-button js-series-popup-close --size-20"
+            data-enable-track="1"
+                data-ga-category="series_shelf"
+        data-action-label="series_shelf_close"
+        aria-label="シリーズ表示を閉じる"    aria-controls="series-popup-203612"        ><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.8 21 3 19.2l7.2-7.2L3 4.8 4.8 3l7.2 7.2L19.2 3 21 4.8 13.8 12l7.2 7.2-1.8 1.8-7.2-7.2L4.8 21Z" style="fill:var(--svg-color)"/></svg>
+</button>
+    </div>
+    <div class="t-c-series-popup__content _content">
+        <div class="t-h-loading _loading" aria-hidden="true"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28.999 13.263a6.632 6.632 0 1 0 0-13.263 6.632 6.632 0 0 0 0 13.263Z" style="fill:var(--svg-color, #1D3850)"/><path d="M13.373 19.37a6.263 6.263 0 1 0 0-12.527 6.263 6.263 0 0 0 0 12.526Z" style="fill:var(--svg-color, #1D3850);opacity:.9"/><path d="M6.895 34.631a5.895 5.895 0 1 0 0-11.79 5.895 5.895 0 0 0 0 11.79Z" style="fill:var(--svg-color, #1D3850);opacity:.8"/><path d="M13.37 49.894a5.526 5.526 0 1 0 0-11.052 5.526 5.526 0 0 0 0 11.052Z" style="fill:var(--svg-color, #1D3850);opacity:.7"/><path d="M29.002 56a5.158 5.158 0 1 0 0-10.315 5.158 5.158 0 0 0 0 10.315Z" style="fill:var(--svg-color, #1D3850);opacity:.6"/><path d="M44.633 49.158a4.79 4.79 0 1 0 0-9.579 4.79 4.79 0 0 0 0 9.579Z" style="fill:var(--svg-color, #1D3850);opacity:.5"/><path d="M51.109 33.157a4.421 4.421 0 1 0 0-8.842 4.421 4.421 0 0 0 0 8.842Z" style="fill:var(--svg-color, #1D3850);opacity:.4"/><path d="M44.63 17.158a4.053 4.053 0 1 0 0-8.105 4.053 4.053 0 0 0 0 8.105Z" style="fill:var(--svg-color, #1D3850);opacity:.3"/></svg>
+</div>
+    </div>
+</div>
+                                    </div>
+<div class="t-c-grid-shelf__item js-series-popup-basis js-list-item" data-list-index="2">
+                            
+
+<article class="t-c-tile-card --series">
+    <div class="t-c-tile-card__main">
+                        <button
+                    type="button"
+                    class="t-c-tile-card__series-button js-series-popup-trigger"
+                    aria-label="シリーズの詳細を開く"
+                    aria-expanded="false"
+                    aria-controls="series-popup-295589"
+                    data-enable-track="1"
+                    data-ga-category="list_main"
+                    data-action-label="series_open"
+                    data-series-id="295589"
+                ></button>
+            
+                                    <div class="t-c-book-cover-general">
+    <ul class="t-c-book-cover-general__labels"></ul>
+    
+            <div class="t-c-book-cover-general__thumbnail" data-thumbnail>            
+
+<figure class="t-o-thumbnail">            <img
+            class="t-o-thumbnail__img js-lazy-load"
+            src="https://yc.bookwalker.jp/bws/assets/img_loading_dummy-CAcfCgoO-6Gl.png"
+            alt="Thus, We Became the Hifuu Club　そして秘封へと至る。 -英語翻訳版-"
+            title="Thus, We Became the Hifuu Club　そして秘封へと至る。 -英語翻訳版-"
+            data-lazy-src="https://rimg.bookwalker.jp/2029393/iaXKeRkK99ebC83k~4GhXA__.jpg"
+             width=112
+             height=158
+        />
+    </figure>
+        </div>
+    
+    </div>
+                    
+                    <ul class="t-c-tile-card__labels">
+                                    <li class="t-o-genre-label --manga">マンガ</li>
+
+                                                            </ul>
+        
+        
+    
+    <h3 class="t-o-heading-book-title --heading3">
+        <a
+            href="https://bookwalker.jp/de06f66f22-123b-42c6-9df3-e2af2ee79202/"
+            target="_top"
+            class="t-o-heading-book-title__link --12"
+            title="English -英語翻訳シリーズ-"
+            data-ga-category="list_main"
+            data-action-label="title"
+            data-uuid="06f66f22-123b-42c6-9df3-e2af2ee79202"             tabindex="-1"
+        >English -英語翻訳シリーズ-</a>
+    </h3>
+        
+                                                    <p class="t-c-tile-card__info --author">著：桜庭友紀</p>
+                                                    <p class="t-c-tile-card__info --label">PERSONAL COLOR</p>    </div>
+
+    <div class="t-c-card-series-action">
+                <div class="t-c-card-series-action__main --tile">
+                                <div class="t-c-card-series-action__price"><div class="t-c-card-series-action__labels"></div>                    <div class="t-c-card-action-parts-price --series --tile">
+                                    <p class="t-c-card-action-parts-price__text --price"><span>110</span><small class="--before">円 (税込)</small><small class="--between">～</small><span>550</span><small class="--after">円 (税込)</small></p>
+                            </div>
+        </div><div class="t-c-card-action-parts-count"><p class="t-c-card-action-parts-count__text"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.554 4.135 2.555 5.537l1.077.225 1.94-.92 9.315 1.878v13.872l.864-.332V6.2L5.554 4.135Zm2.798-1.133L5.554 4.135l1.07.219 1.803-.683 9.19 1.878v13.978l.87-.532V4.998L8.351 3.002ZM10.687 2 8.352 3.002l.807.187 1.69-.67 9.39 2.016v13.86l.538-.332V4.066L10.687 2Zm1.997 20L2.555 19.928V5.537l10.129 2.066V22Z" style="fill:var(--svg-color)"/></svg>
+シリーズ13冊</p></div></div>
+        </div>
+</article>
+
+                    
+
+<div id="series-popup-295589" class="t-c-series-popup js-series-popup">
+    <div class="t-c-series-popup__arrow _arrow" aria-hidden="true"></div>
+    <div class="t-c-series-popup__close">
+        <button
+    type="button"
+    class="c-o-small-button js-series-popup-close --size-20"
+            data-enable-track="1"
+                data-ga-category="series_shelf"
+        data-action-label="series_shelf_close"
+        aria-label="シリーズ表示を閉じる"    aria-controls="series-popup-295589"        ><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.8 21 3 19.2l7.2-7.2L3 4.8 4.8 3l7.2 7.2L19.2 3 21 4.8 13.8 12l7.2 7.2-1.8 1.8-7.2-7.2L4.8 21Z" style="fill:var(--svg-color)"/></svg>
+</button>
+    </div>
+    <div class="t-c-series-popup__content _content">
+        <div class="t-h-loading _loading" aria-hidden="true"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28.999 13.263a6.632 6.632 0 1 0 0-13.263 6.632 6.632 0 0 0 0 13.263Z" style="fill:var(--svg-color, #1D3850)"/><path d="M13.373 19.37a6.263 6.263 0 1 0 0-12.527 6.263 6.263 0 0 0 0 12.526Z" style="fill:var(--svg-color, #1D3850);opacity:.9"/><path d="M6.895 34.631a5.895 5.895 0 1 0 0-11.79 5.895 5.895 0 0 0 0 11.79Z" style="fill:var(--svg-color, #1D3850);opacity:.8"/><path d="M13.37 49.894a5.526 5.526 0 1 0 0-11.052 5.526 5.526 0 0 0 0 11.052Z" style="fill:var(--svg-color, #1D3850);opacity:.7"/><path d="M29.002 56a5.158 5.158 0 1 0 0-10.315 5.158 5.158 0 0 0 0 10.315Z" style="fill:var(--svg-color, #1D3850);opacity:.6"/><path d="M44.633 49.158a4.79 4.79 0 1 0 0-9.579 4.79 4.79 0 0 0 0 9.579Z" style="fill:var(--svg-color, #1D3850);opacity:.5"/><path d="M51.109 33.157a4.421 4.421 0 1 0 0-8.842 4.421 4.421 0 0 0 0 8.842Z" style="fill:var(--svg-color, #1D3850);opacity:.4"/><path d="M44.63 17.158a4.053 4.053 0 1 0 0-8.105 4.053 4.053 0 0 0 0 8.105Z" style="fill:var(--svg-color, #1D3850);opacity:.3"/></svg>
+</div>
+    </div>
+</div>
+                                    </div>
+<div class="t-c-grid-shelf__item js-series-popup-basis js-list-item" data-list-index="3">
+                                                
+
+<article class="t-c-tile-card --single">
+    <div class="t-c-tile-card__main">
+                            
+                                    <div class="t-c-book-cover-general">
+    <ul class="t-c-book-cover-general__labels"></ul>
+    
+            <div class="t-c-book-cover-general__thumbnail" data-thumbnail>                
+
+<a
+    href="https://bookwalker.jp/de42c3e217-cdd1-43bf-99c0-7759fbb651e1/"
+        target="_top"
+        class="t-o-thumbnail"
+        data-ga-category="list_main"
+    data-action-label="cover"
+        data-uuid=42c3e217-cdd1-43bf-99c0-7759fbb651e1
+>            <img
+            class="t-o-thumbnail__img js-lazy-load"
+            src="https://yc.bookwalker.jp/bws/assets/img_loading_dummy-CAcfCgoO-6Gl.png"
+            alt="相容れない関係ですが…？！"
+            title="相容れない関係ですが…？！"
+            data-lazy-src="https://rimg.bookwalker.jp/7188215/iaXKeRkK99ebC83k~4GhXA__.jpg"
+             width=112
+             height=158
+        />
+    </a>
+        </div>
+    
+    <div class="t-c-book-cover-general__check-list"><a
+                href="https://member.bookwalker.jp/app/03/webstore/cooperation?r=tag%2F14%2F%3Fqcat%3D2%26order%3Dtitle%26page%3D1:CHECK:42c3e217-cdd1-43bf-99c0-7759fbb651e1" 
+                class="t-c-check-list-button --22"
+                target="_top"
+                aria-label="Checkする"
+                data-uuid="42c3e217-cdd1-43bf-99c0-7759fbb651e1"
+                data-ga-category="list_main"
+                data-action-label="check"
+            ><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M31.5 16c0 8.56-6.94 15.5-15.5 15.5C7.44 31.5.5 24.56.5 16 .5 7.44 7.44.5 16 .5 24.56.5 31.5 7.44 31.5 16Z" style="fill:var(--svg-color);stroke:var(--svg-reverse-color)"/><path d="m5.882 16.937 2.228-2.69 6.586 5.726-2.227 2.69-6.587-5.726Z" style="fill:var(--svg-reverse-color)"/><path d="m22.699 8.789 2.334 2.456-12.107 11.841-2.501-2.388L22.699 8.789Z" style="fill:var(--svg-reverse-color)"/></svg>
+</a></div></div>
+                    
+                    <ul class="t-c-tile-card__labels">
+                                    <li class="t-o-genre-label --manga">マンガ</li>
+
+                                                            </ul>
+        
+        
+    
+    <h3 class="t-o-heading-book-title --heading3">
+        <a
+            href="https://bookwalker.jp/de42c3e217-cdd1-43bf-99c0-7759fbb651e1/"
+            target="_top"
+            class="t-o-heading-book-title__link --12"
+            title="相容れない関係ですが…？！"
+            data-ga-category="list_main"
+            data-action-label="title"
+            data-uuid="42c3e217-cdd1-43bf-99c0-7759fbb651e1"             tabindex="-1"
+        >相容れない関係ですが…？！</a>
+    </h3>
+        
+                                                    <p class="t-c-tile-card__info --author">著：sheepD 他</p>
+                                                    <p class="t-c-tile-card__info --label">BLIC-GL</p>    </div>
+
+    
+<div class="t-c-card-single-action">
+        
+                                            
+                                                                                                                                        <div class="t-c-card-single-action__main --tile">
+                                <div class="t-c-card-single-action__price">
+
+
+
+<div class="t-c-card-action-parts-price --single --tile">
+                                    <p class="t-c-card-action-parts-price__text --price">220<small>円 (税込)</small></p>
+                
+                                                    <p class="t-c-card-action-parts-price__tax">200円 (+消費税 20円)</p>
+                            </div></div><div class="t-c-card-single-action__buttons">
+                                                                                    
+                                                                                                                                                                                                                        
+                                                            <div class="t-c-card-single-action__button --trial">
+                                        
+        
+                            
+    <div class="t-c-read-trial-button">
+        
+    <a
+        href="https://bookwalker.jp/de42c3e217-cdd1-43bf-99c0-7759fbb651e1/?sample=1"
+                                    target="_blank"
+                                        class="c-o-vertical-icon-button --secondary --general"
+                                data-ga-category="list_main"
+            data-action-label="trial_reading"
+                                        
+                        rel="nofollow"
+                data-uuid="42c3e217-cdd1-43bf-99c0-7759fbb651e1"
+                >
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m2 19.5 9.319 2.5V6.925L2 4.394V19.5ZM12.625 6.925V22L22 19.5V4.394l-9.375 2.531Zm6.95-3.05L12 5.931 4.394 3.875V2L12 5.794 19.575 2v1.875Z" style="fill:var(--svg-color)"/></svg>
+
+        試し読み
+    </a>
+    </div>                                </div>
+                            
+                                                                                        <div class="t-c-card-single-action__button --action">
+                                    
+
+                <div class="t-c-cart-buttons js-cart-buttons _add">
+                                    <div class="t-c-cart-button --add">
+    <button
+        type="button"
+        class="c-o-vertical-icon-button js-cart-button-add --primary --green"
+                    data-enable-track="1"
+                        data-ga-category="list_main"
+            data-action-label="add_to_cart"
+                aria-label="カートに入れる"                        
+        data-uuid="42c3e217-cdd1-43bf-99c0-7759fbb651e1"
+        data-price="200"
+                data-owned-other="none"
+                                data-product-name="相容れない関係ですが…？！"
+                    >
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 3.14v1.723c0 .207-.207.276-.483.138h-3.24L16.31 15.965c-.069.276-.206.414-.413.414h-.483v4.689a.22.22 0 0 1-.207.206h-1.586a.22.22 0 0 1-.207-.206V19.55H6.52v1.517a.22.22 0 0 1-.207.206H4.686a.22.22 0 0 1-.207-.206v-1.476h-.483a.22.22 0 0 1-.207-.207V18.35a.22.22 0 0 1 .207-.207h9.447V16.42H4.134a.345.345 0 0 1-.345-.207l-.786-2.138-1.241-3.378-.759-1.862s-.069-.552.414-.552h13.584l1.793-5.35a.448.448 0 0 1 .345-.207h5.516c.345 0 .345.069.345.413Z" style="fill:var(--svg-color)"/></svg>
+
+        カート
+    </button>
+</div>
+                                <div class="t-c-cart-button --look">
+    <a
+        href="https://bookwalker.jp/cart/"
+                                    target="_top"
+                                        class="c-o-vertical-icon-button js-cart-button-look --secondary --green"
+                                data-ga-category="list_main"
+            data-action-label="view_cart"
+                aria-label="カートを見る"                        
+        data-uuid="42c3e217-cdd1-43bf-99c0-7759fbb651e1"    >
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 3.14v1.723c0 .207-.207.276-.483.138h-3.24L16.31 15.965c-.069.276-.206.414-.413.414h-.483v4.689a.22.22 0 0 1-.207.206h-1.586a.22.22 0 0 1-.207-.206V19.55H6.52v1.517a.22.22 0 0 1-.207.206H4.686a.22.22 0 0 1-.207-.206v-1.476h-.483a.22.22 0 0 1-.207-.207V18.35a.22.22 0 0 1 .207-.207h9.447V16.42H4.134a.345.345 0 0 1-.345-.207l-.786-2.138-1.241-3.378-.759-1.862s-.069-.552.414-.552h13.584l1.793-5.35a.448.448 0 0 1 .345-.207h5.516c.345 0 .345.069.345.413Z" style="fill:var(--svg-color)"/></svg>
+
+        見る
+    </a>
+</div>
+            </div>
+                                                                            </div>
+                                                    </div></div></div>
+</article>
+                                    </div>
+<div class="t-c-grid-shelf__item js-series-popup-basis js-list-item" data-list-index="4">
+                            
+
+<article class="t-c-tile-card --series">
+    <div class="t-c-tile-card__main">
+                        <button
+                    type="button"
+                    class="t-c-tile-card__series-button js-series-popup-trigger"
+                    aria-label="シリーズの詳細を開く"
+                    aria-expanded="false"
+                    aria-controls="series-popup-515939"
+                    data-enable-track="1"
+                    data-ga-category="list_main"
+                    data-action-label="series_open"
+                    data-series-id="515939"
+                ></button>
+            
+                                    <div class="t-c-book-cover-general">
+    <ul class="t-c-book-cover-general__labels"></ul>
+    
+            <div class="t-c-book-cover-general__thumbnail" data-thumbnail>            
+
+<figure class="t-o-thumbnail">            <img
+            class="t-o-thumbnail__img js-lazy-load"
+            src="https://yc.bookwalker.jp/bws/assets/img_loading_dummy-CAcfCgoO-6Gl.png"
+            alt="相方システム上巻"
+            title="相方システム上巻"
+            data-lazy-src="https://rimg.bookwalker.jp/51976427178119992543a576ed61411/iaXKeRkK99ebC83k~4GhXA__.jpg"
+             width=112
+             height=158
+        />
+    </figure>
+        </div>
+    
+    </div>
+                    
+                    <ul class="t-c-tile-card__labels">
+                                    <li class="t-o-genre-label --manga">マンガ</li>
+
+                                                            </ul>
+        
+        
+    
+    <h3 class="t-o-heading-book-title --heading3">
+        <a
+            href="https://bookwalker.jp/de2dc292bc-ae48-4d44-9806-630856c98195/"
+            target="_top"
+            class="t-o-heading-book-title__link --12"
+            title="相方システム（ガレットワークス）"
+            data-ga-category="list_main"
+            data-action-label="title"
+            data-uuid="2dc292bc-ae48-4d44-9806-630856c98195"             tabindex="-1"
+        >相方システム（ガレットワークス）</a>
+    </h3>
+        
+                                                    <p class="t-c-tile-card__info --author">著：袴田めら</p>
+                                                    <p class="t-c-tile-card__info --label">ガレットワークス</p>    </div>
+
+    <div class="t-c-card-series-action">
+                <div class="t-c-card-series-action__main --tile">
+                                <div class="t-c-card-series-action__price"><div class="t-c-card-series-action__labels"></div>                    <div class="t-c-card-action-parts-price --series --tile">
+                                    <p class="t-c-card-action-parts-price__text --min-max"><small>各</small>1,089<small>円 (税込)</small></p>
+                            </div>
+        </div><div class="t-c-card-action-parts-count"><p class="t-c-card-action-parts-count__text"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.554 4.135 2.555 5.537l1.077.225 1.94-.92 9.315 1.878v13.872l.864-.332V6.2L5.554 4.135Zm2.798-1.133L5.554 4.135l1.07.219 1.803-.683 9.19 1.878v13.978l.87-.532V4.998L8.351 3.002ZM10.687 2 8.352 3.002l.807.187 1.69-.67 9.39 2.016v13.86l.538-.332V4.066L10.687 2Zm1.997 20L2.555 19.928V5.537l10.129 2.066V22Z" style="fill:var(--svg-color)"/></svg>
+シリーズ2冊</p></div></div>
+        </div>
+</article>
+
+                    
+
+<div id="series-popup-515939" class="t-c-series-popup js-series-popup">
+    <div class="t-c-series-popup__arrow _arrow" aria-hidden="true"></div>
+    <div class="t-c-series-popup__close">
+        <button
+    type="button"
+    class="c-o-small-button js-series-popup-close --size-20"
+            data-enable-track="1"
+                data-ga-category="series_shelf"
+        data-action-label="series_shelf_close"
+        aria-label="シリーズ表示を閉じる"    aria-controls="series-popup-515939"        ><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.8 21 3 19.2l7.2-7.2L3 4.8 4.8 3l7.2 7.2L19.2 3 21 4.8 13.8 12l7.2 7.2-1.8 1.8-7.2-7.2L4.8 21Z" style="fill:var(--svg-color)"/></svg>
+</button>
+    </div>
+    <div class="t-c-series-popup__content _content">
+        <div class="t-h-loading _loading" aria-hidden="true"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M28.999 13.263a6.632 6.632 0 1 0 0-13.263 6.632 6.632 0 0 0 0 13.263Z" style="fill:var(--svg-color, #1D3850)"/><path d="M13.373 19.37a6.263 6.263 0 1 0 0-12.527 6.263 6.263 0 0 0 0 12.526Z" style="fill:var(--svg-color, #1D3850);opacity:.9"/><path d="M6.895 34.631a5.895 5.895 0 1 0 0-11.79 5.895 5.895 0 0 0 0 11.79Z" style="fill:var(--svg-color, #1D3850);opacity:.8"/><path d="M13.37 49.894a5.526 5.526 0 1 0 0-11.052 5.526 5.526 0 0 0 0 11.052Z" style="fill:var(--svg-color, #1D3850);opacity:.7"/><path d="M29.002 56a5.158 5.158 0 1 0 0-10.315 5.158 5.158 0 0 0 0 10.315Z" style="fill:var(--svg-color, #1D3850);opacity:.6"/><path d="M44.633 49.158a4.79 4.79 0 1 0 0-9.579 4.79 4.79 0 0 0 0 9.579Z" style="fill:var(--svg-color, #1D3850);opacity:.5"/><path d="M51.109 33.157a4.421 4.421 0 1 0 0-8.842 4.421 4.421 0 0 0 0 8.842Z" style="fill:var(--svg-color, #1D3850);opacity:.4"/><path d="M44.63 17.158a4.053 4.053 0 1 0 0-8.105 4.053 4.053 0 0 0 0 8.105Z" style="fill:var(--svg-color, #1D3850);opacity:.3"/></svg>
+</div>
+    </div>
+</div>
+                                    </div>
+<div class="t-c-grid-shelf__item js-series-popup-basis js-list-item" data-list-index="5">
+                                                
+
+<article class="t-c-tile-card --single">
+    <div class="t-c-tile-card__main">
+                            
+                                    <div class="t-c-book-cover-general">
+    <ul class="t-c-book-cover-general__labels"></ul>
+    
+            <div class="t-c-book-cover-general__thumbnail" data-thumbnail>                
+
+<a
+    href="https://bookwalker.jp/de26abf89c-ed3b-4529-9f5a-50c6754c9c44/"
+        target="_top"
+        class="t-o-thumbnail"
+        data-ga-category="list_main"
+    data-action-label="cover"
+        data-uuid=26abf89c-ed3b-4529-9f5a-50c6754c9c44
+>            <img
+            class="t-o-thumbnail__img js-lazy-load"
+            src="https://yc.bookwalker.jp/bws/assets/img_loading_dummy-CAcfCgoO-6Gl.png"
+            alt="愛カラのゆるい本。"
+            title="愛カラのゆるい本。"
+            data-lazy-src="https://rimg.bookwalker.jp/0fd080f2932651a84746bfd7e8713a1/iaXKeRkK99ebC83k~4GhXA__.jpg"
+             width=112
+             height=158
+        />
+    </a>
+        </div>
+    
+    <div class="t-c-book-cover-general__check-list"><a
+                href="https://member.bookwalker.jp/app/03/webstore/cooperation?r=tag%2F14%2F%3Fqcat%3D2%26order%3Dtitle%26page%3D1:CHECK:26abf89c-ed3b-4529-9f5a-50c6754c9c44" 
+                class="t-c-check-list-button --22"
+                target="_top"
+                aria-label="Checkする"
+                data-uuid="26abf89c-ed3b-4529-9f5a-50c6754c9c44"
+                data-ga-category="list_main"
+                data-action-label="check"
+            ><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M31.5 16c0 8.56-6.94 15.5-15.5 15.5C7.44 31.5.5 24.56.5 16 .5 7.44 7.44.5 16 .5 24.56.5 31.5 7.44 31.5 16Z" style="fill:var(--svg-color);stroke:var(--svg-reverse-color)"/><path d="m5.882 16.937 2.228-2.69 6.586 5.726-2.227 2.69-6.587-5.726Z" style="fill:var(--svg-reverse-color)"/><path d="m22.699 8.789 2.334 2.456-12.107 11.841-2.501-2.388L22.699 8.789Z" style="fill:var(--svg-reverse-color)"/></svg>
+</a></div></div>
+                    
+                    <ul class="t-c-tile-card__labels">
+                                    <li class="t-o-genre-label --manga">マンガ</li>
+
+                                                            </ul>
+        
+        
+    
+    <h3 class="t-o-heading-book-title --heading3">
+        <a
+            href="https://bookwalker.jp/de26abf89c-ed3b-4529-9f5a-50c6754c9c44/"
+            target="_top"
+            class="t-o-heading-book-title__link --12"
+            title="愛カラのゆるい本。"
+            data-ga-category="list_main"
+            data-action-label="title"
+            data-uuid="26abf89c-ed3b-4529-9f5a-50c6754c9c44"             tabindex="-1"
+        >愛カラのゆるい本。</a>
+    </h3>
+        
+                                                    <p class="t-c-tile-card__info --author">著：生肉</p>
+                                                    <p class="t-c-tile-card__info --label">――</p>    </div>
+
+    
+<div class="t-c-card-single-action">
+        
+                                            
+                                                                                                                                        <div class="t-c-card-single-action__main --tile">
+                                <div class="t-c-card-single-action__price">
+
+
+
+<div class="t-c-card-action-parts-price --single --tile">
+                                    <p class="t-c-card-action-parts-price__text --price">550<small>円 (税込)</small></p>
+                
+                                                    <p class="t-c-card-action-parts-price__tax">500円 (+消費税 50円)</p>
+                            </div></div><div class="t-c-card-single-action__buttons">
+                                                                                    
+                                                                                                                                                                                                                        
+                                                            <div class="t-c-card-single-action__button --trial">
+                                        
+        
+                            
+    <div class="t-c-read-trial-button">
+        
+    <a
+        href="https://bookwalker.jp/de26abf89c-ed3b-4529-9f5a-50c6754c9c44/?sample=1"
+                                    target="_blank"
+                                        class="c-o-vertical-icon-button --secondary --general"
+                                data-ga-category="list_main"
+            data-action-label="trial_reading"
+                                        
+                        rel="nofollow"
+                data-uuid="26abf89c-ed3b-4529-9f5a-50c6754c9c44"
+                >
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m2 19.5 9.319 2.5V6.925L2 4.394V19.5ZM12.625 6.925V22L22 19.5V4.394l-9.375 2.531Zm6.95-3.05L12 5.931 4.394 3.875V2L12 5.794 19.575 2v1.875Z" style="fill:var(--svg-color)"/></svg>
+
+        試し読み
+    </a>
+    </div>                                </div>
+                            
+                                                                                        <div class="t-c-card-single-action__button --action">
+                                    
+
+                <div class="t-c-cart-buttons js-cart-buttons _add">
+                                    <div class="t-c-cart-button --add">
+    <button
+        type="button"
+        class="c-o-vertical-icon-button js-cart-button-add --primary --green"
+                    data-enable-track="1"
+                        data-ga-category="list_main"
+            data-action-label="add_to_cart"
+                aria-label="カートに入れる"                        
+        data-uuid="26abf89c-ed3b-4529-9f5a-50c6754c9c44"
+        data-price="500"
+                data-owned-other="none"
+                                data-product-name="愛カラのゆるい本。"
+                    >
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 3.14v1.723c0 .207-.207.276-.483.138h-3.24L16.31 15.965c-.069.276-.206.414-.413.414h-.483v4.689a.22.22 0 0 1-.207.206h-1.586a.22.22 0 0 1-.207-.206V19.55H6.52v1.517a.22.22 0 0 1-.207.206H4.686a.22.22 0 0 1-.207-.206v-1.476h-.483a.22.22 0 0 1-.207-.207V18.35a.22.22 0 0 1 .207-.207h9.447V16.42H4.134a.345.345 0 0 1-.345-.207l-.786-2.138-1.241-3.378-.759-1.862s-.069-.552.414-.552h13.584l1.793-5.35a.448.448 0 0 1 .345-.207h5.516c.345 0 .345.069.345.413Z" style="fill:var(--svg-color)"/></svg>
+
+        カート
+    </button>
+</div>
+                                <div class="t-c-cart-button --look">
+    <a
+        href="https://bookwalker.jp/cart/"
+                                    target="_top"
+                                        class="c-o-vertical-icon-button js-cart-button-look --secondary --green"
+                                data-ga-category="list_main"
+            data-action-label="view_cart"
+                aria-label="カートを見る"                        
+        data-uuid="26abf89c-ed3b-4529-9f5a-50c6754c9c44"    >
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 3.14v1.723c0 .207-.207.276-.483.138h-3.24L16.31 15.965c-.069.276-.206.414-.413.414h-.483v4.689a.22.22 0 0 1-.207.206h-1.586a.22.22 0 0 1-.207-.206V19.55H6.52v1.517a.22.22 0 0 1-.207.206H4.686a.22.22 0 0 1-.207-.206v-1.476h-.483a.22.22 0 0 1-.207-.207V18.35a.22.22 0 0 1 .207-.207h9.447V16.42H4.134a.345.345 0 0 1-.345-.207l-.786-2.138-1.241-3.378-.759-1.862s-.069-.552.414-.552h13.584l1.793-5.35a.448.448 0 0 1 .345-.207h5.516c.345 0 .345.069.345.413Z" style="fill:var(--svg-color)"/></svg>
+
+        見る
+    </a>
+</div>
+            </div>
+                                                                            </div>
+                                                    </div></div></div>
+</article>
+                                    </div>

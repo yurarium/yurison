@@ -1005,8 +1005,19 @@ def main(argv=None):
             time.sleep(a.pause)
             if first is None:
                 first = page_html
-            rows = [r["id"] for r in shelf.parse_listing(page_html)
-                    if r["id_kind"] == "detail" and r["id"]]
+            try:
+                listed_rows = shelf.parse_listing(page_html)
+            except shelf.TemplateMoved:
+                # A 話・連載 SERIES PAGE IS NOT A MOVED TEMPLATE. It may state a count and holds no
+                # volume tile, and the caller reads it with `warensai`. Nor is a page past the end
+                # once page one was read, which may repeat the count: the listing simply stops,
+                # and `listing_short` below still compares what was read with the stated count.
+                if pages == 1 and warensai(page_html, series_id):
+                    return [], pages, first, shelf.total(first)
+                if pages == 1:
+                    raise
+                listed_rows = []
+            rows = [r["id"] for r in listed_rows if r["id_kind"] == "detail" and r["id"]]
             fresh = [u for u in rows if u not in uuids]
             uuids += fresh
             # A page repeating what the last one held is a pager that has run past the end and is

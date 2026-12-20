@@ -52,18 +52,12 @@ BASE = "https://bookwalker.jp"
 # light novels and magazines, which are not the volumes this route is looking for.
 SEARCH = BASE + "/search/?word={word}&qcat=2"
 
-# One result tile. The shop repeats the same block for every hit, so the document is split on the
-# opening marker and each piece is read on its own. Reading the whole page with one pattern per
-# field pairs the first title with the third label the moment a tile omits one.
-TILE = '<li class="m-tile">'
-
-_SERIES = re.compile(r'data-series-id="(\d+)"')
-_TITLE = re.compile(r'<p class="m-book-item__title">.*?title="([^"]*)"', re.S)
-_LABEL = re.compile(r'<p class="m-book-item__label">(.*?)</p>', re.S)
-_TAG = re.compile(r'<span class="a-tag-([a-z]+)">([^<]*)</span>')
-_COUNT = re.compile(r'<span class="ico-txt">\s*シリーズ([\d,]+)冊')
-# A volume's product page, as `bookwalker.py` defines it for reading a series list.
-from bookwalker import PRODUCT as _VOLUME                                 # noqa: E402
+# ONE RESULT TILE IS THE SHELF'S TILE. The search page draws the same card as the 百合 shelf and a
+# series list, and this module kept its own reading of it, so when the shop redrew the card in
+# December 2026 both readers went blind together and each had to be found separately.
+# `recon/bookwalker_shelf.tiles` is the one reading now.
+from recon import bookwalker_shelf as _shelf
+from recon.bookwalker_shelf import TemplateMoved  # noqa: F401  (raised by tiles)                              # noqa: E402
 
 # The 作品情報 table on a volume's own page. Each row is a label and a value.
 #
@@ -79,10 +73,9 @@ from bookwalker import PRODUCT as _VOLUME                                 # noqa
 # days, so it bounds nothing in either direction. It is read and named as what it is.
 _ROW = _htmlbits.DT_DD
 
-# The shop marks a finished series on the tile. `bookwalker.py` reads the same fact off a series
-# page and off a volume list; this is the third place it is printed and the cheapest to read,
-# because it arrives with the search answer and costs no request.
-FINISHED = "完結"
+# The shop marks a finished series on the tile, read by `bookwalker_shelf.tiles` as `completed`.
+# `bookwalker.py` reads the same fact off a series page and off a volume list; this is the third
+# place it is printed and the cheapest to read, because it arrives with the search answer.
 
 
 def query_url(word):
@@ -99,25 +92,20 @@ def tiles(html):
 
     A field the tile does not carry is absent instead of guessed, which is the rule
     `bookwalker-yuri.yaml` states about its own rows: `author: null` there means the listing
-    printed none, and the same is meant here.
+    printed none, and the same is meant here. Only the results grid is read: the page also draws
+    a carousel of related titles, which is the shop's suggestion and not an answer to the query.
     """
     out = []
-    for part in str(html or "").split(TILE)[1:]:
-        title = _TITLE.search(part)
-        if not title:
-            continue
-        series = _SERIES.search(part)
-        label = _LABEL.search(part)
-        count = _COUNT.search(part)
-        tags = {v.strip() for _k, v in _TAG.findall(part)}
+    for t in _shelf.tiles(html):
+        sid = t["series_id"]
         out.append({
-            "series_id": series.group(1) if series else None,
-            "series_url": f"{BASE}/series/{series.group(1)}/list/" if series else None,
-            "title_listed": _text(title.group(1)),
-            "imprint": _text(label.group(1)) or None if label else None,
-            "volumes_stated": int(count.group(1).replace(",", "")) if count else None,
-            "completed_marker": FINISHED in tags,
-            "volume_urls": _VOLUME.findall(part),
+            "series_id": sid,
+            "series_url": f"{BASE}/series/{sid}/list/" if sid else None,
+            "title_listed": t["title"],
+            "imprint": _text(t["label"] or "") or None,
+            "volumes_stated": t["volumes"],
+            "completed_marker": t["completed"],
+            "volume_urls": [f"{BASE}/de{t['uuid']}/"] if t["uuid"] else [],
         })
     return out
 

@@ -1240,6 +1240,8 @@ def newest_sighting_first(s):
     s.check('r["seen_at"] = sighting_minute(ledger.get(key), ledger_at.get(key))' in src
             and "ledger_at[key] = now_at" in src,
             "a new sighting writes its minute and every row carries one")
+    s.check("today_iso = now_at[:10]" in src and "today_iso = str(_dating.today())" not in src,
+            "a sighting's day and minute come from one reading of the clock")
 
 
 def one_story(s):

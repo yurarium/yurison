@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """shop.py: the shop answers what it stocks, and a title alone is never a join."""
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
@@ -9,50 +10,31 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import testkit                                                                 # noqa: E402
 from shopquery import capture, shop                                            # noqa: E402
 
-COVERS = ["adapters/shopquery/shop.py", "adapters/shopquery/capture.py"]
+# shop.tiles is the shelf's reader, so a change there must re-run this suite.
+COVERS = ["adapters/shopquery/shop.py", "adapters/shopquery/capture.py",
+          "adapters/recon/bookwalker_shelf.py"]
 
-# Saved from https://bookwalker.jp/search/?word=%E5%8D%AF%E8%8A%B1%E3%82%8A%E3%82%8A%E3%81%8B&qcat=2
-# on 2026-08-07, trimmed to the elements read. TWO RESULTS, and only one of them is the work: the
-# author search returns コンカフェ嬢は恋を着る and also なかよし, the magazine she has drawn in. That
-# second row is the whole reason `pick` exists and is kept in the fixture on purpose.
-AUTHOR_SEARCH = """
-<ul class="m-tile-list">
-<li class="m-tile">
-<div class="m-book-item ">
-<a href="https://bookwalker.jp/series/490418/list/" class="m-thumb__image" data-series-id="490418"></a>
-<div class="m-book-item__tag-box"><span class="a-tag-comic">マンガ</span>
-<span class="a-tag-comp">完結</span></div>
-<p class="m-book-item__title">
-<a href="https://bookwalker.jp/series/490418/list/" data-series-id="490418"
-   title="コンカフェ嬢は恋を着る（ＦＵＺコミックス）">
-コンカフェ嬢は恋を着る（ＦＵＺコミックス）
-</a>
-</p>
-<p class="m-book-item__label">ＦＵＺコミックス</p>
-<div class="m-book-item__series"><span class="ico-txt">シリーズ3冊</span></div>
-<ul class="m-book-item__btn-box">
-<li><a href="https://bookwalker.jp/de286eb300-ea25-41f1-8918-aee33bfeeead/"><span class="ico">1巻</span></a></li>
-<li><a href="https://bookwalker.jp/de8c546680-ed18-40ff-bc63-b4395376b5f9/"><span class="ico">2巻</span></a></li>
-</ul>
-</div>
-</li>
-<li class="m-tile">
-<div class="m-book-item ">
-<a href="https://bookwalker.jp/series/46180/list/" class="m-thumb__image" data-series-id="46180"></a>
-<div class="m-book-item__tag-box"><span class="a-tag-comic">マンガ</span></div>
-<p class="m-book-item__title">
-<a href="https://bookwalker.jp/series/46180/list/" data-series-id="46180" title="なかよし（なかよし）">
-なかよし（なかよし）
-</a>
-</p>
-<p class="m-book-item__label">なかよし</p>
-<ul class="m-book-item__btn-box">
-<li><a href="https://bookwalker.jp/dea987c8ae-e9a5-4311-9030-65e562c6dbc5/"><span class="ico">1巻</span></a></li>
-</ul>
-</div>
-</li>
-</ul>
-"""
+import fixtures                                                                # noqa: E402
+
+# A REAL SEARCH, CUT. The tile is the shelf's, read by `bookwalker_shelf.tiles`; the fixture says
+# where it came from and why the related carousel under the results was kept.
+# data/fixtures/bookwalker/search-results-and-related.fixture, named in full so test.py keys
+# this suite on it.
+SEARCH = fixtures.load("bookwalker/search-results-and-related")
+
+# WHAT A TILE GAVE FOR AN AUTHOR SEARCH on 2026-08-07, as rows. The search for 卯花りりか answered
+# コンカフェ嬢は恋を着る and also なかよし, the magazine she has drawn in. That second row is the
+# whole reason `pick` exists, and `pick` reads these fields and no markup.
+AUTHOR_ROWS = [
+    {"series_id": "490418", "series_url": "https://bookwalker.jp/series/490418/list/",
+     "title_listed": "コンカフェ嬢は恋を着る（ＦＵＺコミックス）", "imprint": "ＦＵＺコミックス",
+     "volumes_stated": 3, "completed_marker": True,
+     "volume_urls": ["https://bookwalker.jp/de286eb300-ea25-41f1-8918-aee33bfeeead/"]},
+    {"series_id": "46180", "series_url": "https://bookwalker.jp/series/46180/list/",
+     "title_listed": "なかよし（なかよし）", "imprint": "なかよし", "volumes_stated": None,
+     "completed_marker": False,
+     "volume_urls": ["https://bookwalker.jp/dea987c8ae-e9a5-4311-9030-65e562c6dbc5/"]},
+]
 
 # Saved from https://bookwalker.jp/de286eb300-ea25-41f1-8918-aee33bfeeead/ on 2026-08-07, trimmed to
 # the 作品情報 rows. NO ISBN APPEARS ANYWHERE ON THE PAGE, which is the fact that decides how
@@ -80,28 +62,38 @@ DIGITAL_ONLY = """
 </dl>
 """
 
-# A page whose markup changed: the tile wrapper is there and the title block is not. A parser that
-# answers with a row full of Nones here is worse than one that answers with nothing, because the
-# capture would store a hit that names no work.
-BROKEN = '<ul class="m-tile-list"><li class="m-tile"><div class="m-book-item "></div></li></ul>'
-
-
 def main(s):
-    rows = shop.tiles(AUTHOR_SEARCH)
-    s.eq(len(rows), 2, "both results are read, including the one that is not the work")
+    rows = shop.tiles(SEARCH)
+    s.eq(len(rows), 2, "both results are read, and the related titles under them are not")
     first = rows[0]
-    s.eq(first["series_id"], "490418", "the series the tile identifies")
-    s.eq(first["title_listed"], "コンカフェ嬢は恋を着る（ＦＵＺコミックス）", "the title as listed")
-    s.eq(first["imprint"], "ＦＵＺコミックス", "the shop prints the publisher's own label")
-    s.eq(first["volumes_stated"], 3, "and how many volumes it stocks")
+    s.eq(first["series_id"], "54921", "the series the tile identifies")
+    s.eq(first["title_listed"], "やがて君になる（電撃コミックスNEXT）", "the title as listed")
+    s.eq(first["imprint"], "電撃コミックスNEXT", "the shop prints the publisher's own label")
+    s.eq(first["volumes_stated"], 8, "and how many volumes it stocks")
     s.eq(first["completed_marker"], True, "完結 on the tile, which costs no extra request")
-    s.eq(len(first["volume_urls"]), 2, "with a link to each volume it listed")
+    s.eq(first["volume_urls"], ["https://bookwalker.jp/de9eef5254-35d4-4d29-9ee1-a8ab024d66d3/"],
+         "with a link to the volume its title opens, which is where the capture reads 底本発行日")
     s.eq(rows[1]["completed_marker"], False,
          "and a running series carries no marker, so the tag distinguishes")
 
-    s.eq(shop.tiles(BROKEN), [], "a tile with no title block produces no row at all")
-    s.eq(shop.tiles(""), [], "and neither does an empty answer")
+    s.eq(shop.tiles(""), [], "an empty answer produces no row")
+    # ONE TITLE LINK GONE FROM THE REAL PAGE: that tile gives no row and the other still does. A row
+    # full of Nones would be worse than no row, because the capture would store a hit naming no work.
+    title_link = r'<a\b[^>]*t-o-heading-book-title__link[^>]*>.*?</a>'
+    one_gone = re.sub(title_link, "", SEARCH, count=1, flags=re.S)
+    s.check(one_gone != SEARCH, "the fixture holds the title links this check removes")
+    s.eq([t["series_id"] for t in shop.tiles(one_gone)], ["186141"],
+         "a tile whose title block is missing produces no row, and its neighbour is still read")
+    # EVERY TITLE LINK GONE, on a page that still states its count: a template that moved, which
+    # the query must hear as a failure rather than as the shop answering nothing.
+    untitled = re.sub(title_link, "", SEARCH, flags=re.S)
+    try:
+        shop.tiles(untitled)
+        s.check(False, "a page stating a count and yielding no tile raises TemplateMoved")
+    except shop.TemplateMoved:
+        s.check(True, "a page stating a count and yielding no tile raises TemplateMoved")
 
+    rows = AUTHOR_ROWS
     # THE FILTER. An author search answers with everything that author is on, and only one of the
     # two names the work. Without this the capture would store なかよし as a print edition of
     # コンカフェ嬢は恋を着る, which is the wrong-join class this whole route is built around.

@@ -38627,12 +38627,17 @@ names:
       has Shiori meeting a girl who calls herself an angel. The title is rendered as The Trolley Angel.
     verified: false
   トロワ・フルールは嘘をつく:
-    basis: translated
-    en: Trois Fleurs Lie
-    en_at: '2026-12-18'
-    en_reviewed: '2026-12-18'
-    en_source: yurarium
-    en_source_kind: derived
+    basis: official-jp
+    en: Les Trois Fleurs Mentent.
+    en_at: '2026-12-20'
+    en_conflicts:
+    - basis: translated
+      source: yurarium
+      value: Trois Fleurs Lie
+    en_reviewed: '2026-12-20'
+    en_source: chapter-art
+    en_source_kind: platform
+    en_url: https://comic-walker.com/detail/KC_021828_S/episodes/KC_0218280000200011_E
     furigana_spans:
     - - トロワ・フルールは
       - null
@@ -38640,10 +38645,9 @@ names:
       - うそ
     - - をつく
       - null
-    note: 'トロワ・フルール is the nickname of the school''s three flower girls (French trois fleurs, ''three
-      flowers''). The title says that the Trois Fleurs tell lies, which matches the synopsis on the カドコミ
-      page: three girls each claim to be the amnesiac Haruka''s lover, and two of them are lying. I kept
-      the name in its French form and translated the rest.'
+    note: The work's own Latin title, set in French with its full stop on the cover page of Episode.1-1
+      at カドコミ, read by the project owner on 2026-12-20. It is taken as the work gives it, as 贋作の第十番's
+      German title is, although it is not English.
     reading: トロワ・ フルール ワ ウソ ヲ ツク
     reading_at: '2026-12-18'
     reading_basis: analyser
@@ -38652,6 +38656,11 @@ names:
     reading_pass: 4
     reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
+    translation_note: 'トロワ・フルール is the nickname of the school''s three flower girls (French trois fleurs,
+      ''three flowers''). The title says that the Trois Fleurs tell lies, which matches the synopsis on
+      the カドコミ page: three girls each claim to be the amnesiac Haruka''s lover, and two of them are lying.
+      Our rendering, which stood here until the cover page was read, kept the name in its French form
+      and translated the rest.'
     verified: false
   トワイライトメモリーズ:
     basis: translated

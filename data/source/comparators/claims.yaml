@@ -11,27 +11,69 @@ role: provisional-claims
 retrieved: 2026-12-21
 record_type: update_claims
 window_days: 60
-claims: 425
+claims: 426
 updates:
+  - work: "鬼売れアイドルが今日も私を推してくる"
+    platform: "マンガよもんが"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.yomonga.com/titles/2514/"
+    listing_tags: ["百合"]
+  - work: "私のブルーガーネット"
+    platform: "マンガPark"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga-park.com/title/98459"
+    listing_tags: ["百合", "エロ"]
   - work: "晴れ晴れ日和 吉村佳"
     platform: "カドコミ"
     date: 2026-12-21
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
+  - work: "優等生がアダルトグッズを買いに来た"
+    platform: "コミックガルド"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-gardo.com/episode/12207421984094260425"
+    listing_tags: ["百合"]
+  - work: "今日はカノジョがいないから"
+    platform: "マガポケ"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/01839"
+    listing_tags: ["百合", "女子高生", "三角関係", "浮気・不倫", "お色気・微エロ"]
+  - work: "ボイタボイネ"
+    platform: "pixivコミック"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic.pixiv.net/works/12194"
+    listing_tags: ["百合"]
+  - work: "ベイビー車中ハッカーズ"
+    platform: "ヤンジャン+"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ynjn.jp/title/16787"
+    listing_tags: ["百合", "ブロ・シスマンス", "女子高生", "車", "旅・紀行", "青春"]
   - work: "ケイヤクシマイ ヒジキ"
     platform: "カドコミ"
     date: 2026-12-21
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "私のブルーガーネット"
-    platform: "マンガPark"
-    date: 2026-12-20
+  - work: "ケイヤクシマイ"
+    platform: "カドコミ"
+    date: 2026-12-21
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://manga-park.com/title/98459"
-    listing_tags: ["百合", "エロ"]
+    url: "https://comic-walker.com/detail/KC_001277_S"
+    listing_tags: ["最近のコメント数"]
   - work: "盗賊少女に転生したけど、周回ボーナスで楽勝です! 100%盗む&逃げるでラクラク冒険者生活"
     platform: "カドコミ"
     date: 2026-12-20
@@ -60,13 +102,6 @@ updates:
     provenance: claimed
     url: "https://shonenjumpplus.com/episode/9253191258425837529"
     listing_tags: ["百合", "読み切り"]
-  - work: "今日はカノジョがいないから"
-    platform: "マガポケ"
-    date: 2026-12-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/01839"
-    listing_tags: ["百合", "女子高生", "三角関係", "浮気・不倫", "お色気・微エロ"]
   - work: "ワインガールズ"
     platform: "キミコミ"
     date: 2026-12-20
@@ -81,13 +116,6 @@ updates:
     provenance: claimed
     url: "https://manga-park.com/title/67724"
     listing_tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
-  - work: "ベイビー車中ハッカーズ"
-    platform: "ヤンジャン+"
-    date: 2026-12-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ynjn.jp/title/16787"
-    listing_tags: ["百合", "ブロ・シスマンス", "女子高生", "車", "旅・紀行", "青春"]
   - work: "ゆりゆりぱにっく～尊すぎる事案が発生しています!～"
     platform: "がうがうモンスター"
     date: 2026-12-20
@@ -135,7 +163,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://takecomic.jp/series/0d7dee548d547"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["魔法少女", "お色気・微エロ", "百合", "バトル", "ギャグ・コメディ", "変態", "怪人", "エロ", "アニメ化", "フェチ・性癖"]
   - work: "魔女とJK"
     platform: "ヤンマガWeb"
     date: 2026-12-19
@@ -182,7 +210,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_002994_S"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["学園", "ゲーム・eスポーツ", "令嬢", "女子高生", "百合", "アニメ化", "ギャグ・コメディ", "青春", "動画配信者", "メスガキ"]
   - work: "ダメ犬彼女 くわばらたもつ"
     platform: "カドコミ"
     date: 2026-12-19
@@ -1555,13 +1583,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "優等生がアダルトグッズを買いに来た"
-    platform: "コミックガルド"
-    date: 2026-12-07
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-gardo.com/episode/12207421984094260425"
-    listing_tags: ["百合"]
   - work: "ボイタボイネ 夏草"
     platform: "pixivコミック"
     date: 2026-12-07
@@ -2484,20 +2505,6 @@ updates:
     provenance: claimed
     url: "https://kimicomi.com/series/0cd32d6a7efc2"
     listing_tags: ["百合"]
-  - work: "ボイタボイネ"
-    platform: "pixivコミック"
-    date: 2026-11-16
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic.pixiv.net/works/12194"
-    listing_tags: ["百合"]
-  - work: "ケイヤクシマイ"
-    platform: "カドコミ"
-    date: 2026-11-16
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_001277_S"
-    listing_tags: ["百合", "社会人", "女子高生", "同棲"]
   - work: "見える子ちゃん"
     platform: "ニコニコ漫画"
     date: 2026-11-14

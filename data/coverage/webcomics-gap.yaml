@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-21
+retrieved: 2026-12-22
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -36,6 +36,11 @@ platforms_missing:
   - platform: "COMIC ポルタ"
     works: 1
 works_missing:
+  - title: "しゅがー・みーつ・がーる!"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3108"
+    antenna_id: "166358"
+    tags: ["百合", "学園", "料理・グルメ", "女子高生"]
   - title: "江口さんちの純情サキュバス"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3776"
@@ -76,11 +81,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/3397"
     antenna_id: "159994"
     tags: ["百合", "女子高生", "4コマ"]
-  - title: "しゅがー・みーつ・がーる!"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3108"
-    antenna_id: "166358"
-    tags: ["百合", "学園", "料理・グルメ", "女子高生"]
   - title: "このままモブじゃ終われない!"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3700"
@@ -650,7 +650,7 @@ works_missing:
     platform: "キミコミ"
     url: "https://kimicomi.com/series/01e004cee82d9"
     antenna_id: "111314"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "エロ", "年の差", "恋愛", "人妻", "女子高生"]
   - title: "暗殺組合の山田さん"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/397963f4f9cfd"
@@ -885,7 +885,7 @@ works_missing:
     platform: "ビッコミ"
     url: "https://bigcomics.jp/series/23dd7174ec764"
     antenna_id: "219885"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "読み切り"]
   - title: "酒と鬼は二合まで"
     platform: "ビッコミ"
     url: "https://bigcomics.jp/series/dd9141c4d469c"
@@ -1061,6 +1061,11 @@ works_missing:
     url: "http://neetsha.jp/inside/comic.php?id=24919"
     antenna_id: "161864"
     tags: ["魔法少女", "エロ", "百合"]
+  - title: "百合神さまの言うとおり!"
+    platform: "竹コミ‎‏‎"
+    url: "https://takecomic.jp/series/5b8e11d2274cc"
+    antenna_id: "189396"
+    tags: ["百合"]
   - title: "OL Vtuberと推しJKちゃん"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/0e7fd362c2c11"
@@ -1076,11 +1081,6 @@ works_missing:
     url: "https://takecomic.jp/series/b53a116d9f0e7"
     antenna_id: "171566"
     tags: ["百合", "運動系部活", "女子高生", "マイナースポーツ"]
-  - title: "百合神さまの言うとおり!"
-    platform: "竹コミ‎‏‎"
-    url: "https://takecomic.jp/series/5b8e11d2274cc"
-    antenna_id: "189396"
-    tags: ["百合"]
   - title: "白き乙女の人狼"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/d8e8c084c4c6c"

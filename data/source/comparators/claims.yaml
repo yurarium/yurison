@@ -8,17 +8,36 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-21
+retrieved: 2026-12-22
 record_type: update_claims
 window_days: 60
-claims: 426
+claims: 421
 updates:
+  - work: "新米姉妹のふたりごはん 柊ゆたか"
+    platform: "カドコミ"
+    date: 2026-12-22
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "保健室の鍵閉めてっ 蕗屋文字"
+    platform: "きららベース"
+    date: 2026-12-22
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "鬼売れアイドルが今日も私を推してくる"
     platform: "マンガよもんが"
     date: 2026-12-21
     source: "webcomics.jp"
     provenance: claimed
     url: "https://www.yomonga.com/titles/2514/"
+    listing_tags: ["百合"]
+  - work: "私の焦がれる彼女"
+    platform: "フラコミlike!"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://flowercomics.jp/title/6162"
     listing_tags: ["百合"]
   - work: "私のブルーガーネット"
     platform: "マンガPark"
@@ -27,6 +46,13 @@ updates:
     provenance: claimed
     url: "https://manga-park.com/title/98459"
     listing_tags: ["百合", "エロ"]
+  - work: "百合神さまの言うとおり!"
+    platform: "竹コミ‎‏‎"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://takecomic.jp/series/5b8e11d2274cc"
+    listing_tags: ["百合"]
   - work: "晴れ晴れ日和 吉村佳"
     platform: "カドコミ"
     date: 2026-12-21
@@ -47,6 +73,13 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/01839"
     listing_tags: ["百合", "女子高生", "三角関係", "浮気・不倫", "お色気・微エロ"]
+  - work: "乙女のおかず"
+    platform: "ヤンマガWeb"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://yanmaga.jp/comics/%E4%B9%99%E5%A5%B3%E3%81%AE%E3%81%8A%E3%81%8B%E3%81%9A"
+    listing_tags: ["エロ", "女子高生", "日常", "ギャグ・コメディ", "百合", "フェチ・性癖"]
   - work: "ボイタボイネ"
     platform: "pixivコミック"
     date: 2026-12-21
@@ -74,6 +107,27 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_001277_S"
     listing_tags: ["最近のコメント数"]
+  - work: "なとりとしずは"
+    platform: "サンデーうぇぶり"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.sunday-webry.com/episode/12207421983745504350"
+    listing_tags: ["百合", "女子高生", "運動系部活", "柔道"]
+  - work: "しゅがー・みーつ・がーる!"
+    platform: "COMIC FUZ"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/3108"
+    listing_tags: ["百合", "学園", "料理・グルメ", "女子高生"]
+  - work: "#ギャルとギャルの百合"
+    platform: "サンデーうぇぶり"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.sunday-webry.com/episode/2550912965814192510"
+    listing_tags: ["百合", "女子高生", "恋愛"]
   - work: "盗賊少女に転生したけど、周回ボーナスで楽勝です! 100%盗む&逃げるでラクラク冒険者生活"
     platform: "カドコミ"
     date: 2026-12-20
@@ -271,7 +325,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://bigcomics.jp/series/23dd7174ec764"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "読み切り"]
   - work: "球詠"
     platform: "COMIC FUZ"
     date: 2026-12-18
@@ -759,13 +813,6 @@ updates:
     provenance: claimed
     url: "https://www.yomonga.com/titles/2571/"
     listing_tags: ["百合"]
-  - work: "乙女のおかず"
-    platform: "ヤンマガWeb"
-    date: 2026-12-15
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://yanmaga.jp/comics/%E4%B9%99%E5%A5%B3%E3%81%AE%E3%81%8A%E3%81%8B%E3%81%9A"
-    listing_tags: ["エロ", "女子高生", "日常", "ギャグ・コメディ", "百合", "フェチ・性癖"]
   - work: "一畳間まんきつ暮らし！ ひさまくまこ"
     platform: "きららベース"
     date: 2026-12-15
@@ -1045,13 +1092,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "百合神さまの言うとおり!"
-    platform: "竹コミ‎‏‎"
-    date: 2026-12-11
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://takecomic.jp/series/5b8e11d2274cc"
-    listing_tags: ["百合"]
   - work: "白き乙女の人狼 アジイチ/王月よう"
     platform: "竹コミ！"
     date: 2026-12-11
@@ -1511,13 +1551,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "なとりとしずは"
-    platform: "サンデーうぇぶり"
-    date: 2026-12-08
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://www.sunday-webry.com/episode/12207421983745504350"
-    listing_tags: ["百合", "女子高生", "運動系部活", "柔道"]
   - work: "ときときチャンネル とこみち/宮澤伊織"
     platform: "カドコミ"
     date: 2026-12-08
@@ -1531,13 +1564,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_007121_S"
     listing_tags: ["百合", "SF", "動画配信者", "シュール", "現代", "同居人・居候", "ギャグ・コメディ", "コミカライズ"]
-  - work: "しゅがー・みーつ・がーる!"
-    platform: "COMIC FUZ"
-    date: 2026-12-08
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3108"
-    listing_tags: ["百合", "学園", "料理・グルメ", "女子高生"]
   - work: "ささやくように恋を唄う"
     platform: "pixivコミック"
     date: 2026-12-08
@@ -1557,20 +1583,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "#ギャルとギャルの百合"
-    platform: "サンデーうぇぶり"
-    date: 2026-12-08
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://www.sunday-webry.com/episode/2550912965814192510"
-    listing_tags: ["百合", "女子高生", "恋愛"]
-  - work: "私の焦がれる彼女"
-    platform: "フラコミlike!"
-    date: 2026-12-07
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://flowercomics.jp/title/6162"
-    listing_tags: ["百合"]
   - work: "彗星、ロック・ユー 晴瀬ひろき"
     platform: "カドコミ"
     date: 2026-12-07
@@ -2707,7 +2719,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://kimicomi.com/series/01e004cee82d9"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "エロ", "年の差", "恋愛", "人妻", "女子高生"]
   - work: "タマさんの猥談原稿"
     platform: "くらげバンチ"
     date: 2026-11-03
@@ -2841,52 +2853,3 @@ updates:
     provenance: claimed
     url: "https://g-comi.jp/series/fef424c168c44"
     listing_tags: ["百合", "先輩と後輩", "大学生"]
-  - work: "骨に願いを、星に呪いを"
-    platform: "一迅プラス"
-    date: 2026-10-22
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/2551460909961555949"
-    listing_tags: ["百合", "サスペンス"]
-  - work: "晴れた日のドレスコード"
-    platform: "一迅プラス"
-    date: 2026-10-22
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/2551460909807196609"
-    listing_tags: ["百合", "女子高生"]
-  - work: "悪いが私は百合じゃない"
-    platform: "カドコミ"
-    date: 2026-10-22
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_004432_S"
-    listing_tags: ["百合", "ギャグ・コメディ", "エロ", "女子高生", "女性向け", "お色気・微エロ", "現代", "同性愛・LGBTQ+", "青春"]
-  - work: "マユノウタ"
-    platform: "一迅プラス"
-    date: 2026-10-22
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/2550912966077881821"
-    listing_tags: ["百合", "ホラー"]
-  - work: "セイ少女黙示録 ですぺあ"
-    platform: "ビッコミ"
-    date: 2026-10-22
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://bigcomics.jp/series/2c1db177ce231"
-    listing_tags: ["百合", "バトル", "ファンタジー", "残酷・グロテスク"]
-  - work: "エイティエイトを2でわって"
-    platform: "COMIC FUZ"
-    date: 2026-10-22
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3423"
-    listing_tags: ["百合", "ギャグ・コメディ", "音楽", "4コマ"]
-  - work: "おみかんジュースと、レモネード"
-    platform: "コミック アース・スター"
-    date: 2026-10-22
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-earthstar.com/episode/12207421984388736593"
-    listing_tags: ["百合", "読み切り"]

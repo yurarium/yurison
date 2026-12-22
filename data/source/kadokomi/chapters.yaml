@@ -2472,9 +2472,14 @@ works:
       retrieved: "2026-12-22"
       note: "Publisher applies the tag 百合 on カドコミ."
     stated_schedule:
-      next_update: "2026-12-21"
-    chapter_count: 47
+      next_update: "2027-01-18"
+    chapter_count: 48
     chapters:
+      - code: "KC_0012770003800011_E"
+        title: "第36話"
+        updated: "2026-12-21"
+        access_modes: ["free"]
+        free_until: "2027-02-15"
       - code: "KC_0012770003700021_E"
         title: "第35話後編"
         updated: "2026-11-16"
@@ -2488,13 +2493,9 @@ works:
       - code: "KC_0012770003600021_E"
         title: "第34話後編"
         updated: "2026-08-17"
-        access_modes: ["free"]
-        free_until: "2026-12-21"
       - code: "KC_0012770003600011_E"
         title: "第34話前編"
         updated: "2026-07-20"
-        access_modes: ["free"]
-        free_until: "2026-12-21"
       - code: "KC_0012770003500021_E"
         title: "第33話後編"
         updated: "2026-06-15"
@@ -4314,12 +4315,16 @@ works:
       retrieved: "2026-12-22"
       note: "Publisher applies the tag 百合 on カドコミ."
     stated_schedule:
-      next_update: "2026-12-22"
-    chapter_count: 102
+      next_update: "2027-01-26"
+    chapter_count: 103
     chapters:
       - code: "KC_0027430007300011_E"
         title: "第1巻"
         updated: "2017-08-25"
+      - code: "KC_0027430009800011_E"
+        title: "第81話①"
+        updated: "2026-12-22"
+        access_modes: ["free"]
       - code: "KC_0027430009700011_E"
         title: "第80話"
         updated: "2026-11-24"
@@ -4328,8 +4333,6 @@ works:
       - code: "KC_0027430009600021_E"
         title: "第79話②"
         updated: "2026-10-27"
-        access_modes: ["free"]
-        free_until: "2026-12-22"
       - code: "KC_0027430009600011_E"
         title: "第79話①"
         updated: "2026-09-22"
@@ -6175,7 +6178,7 @@ works:
       retrieved: "2026-12-22"
       note: "Publisher applies the tag 百合 on カドコミ."
     stated_schedule:
-      next_update: "2027-01-05"
+      next_update: "2027-02-02"
     chapter_count: 68
     chapters:
       - code: "KC_0032550005700011_E"
@@ -9574,10 +9577,12 @@ works:
         title: "Chapter57-2 クラス旅行編②"
         updated: "2026-10-22"
         access_modes: ["free"]
+        free_until: "2026-12-24"
       - code: "KC_0044320006400011_E"
         title: "Chapter57-1 クラス旅行編②"
         updated: "2026-10-22"
         access_modes: ["free"]
+        free_until: "2026-12-24"
       - code: "KC_0044320006300031_E"
         title: "Chapter56-3 クラス旅行編①"
         updated: "2026-09-24"
@@ -14505,6 +14510,7 @@ works:
         title: "第21話後編"
         updated: "2026-11-12"
         access_modes: ["free"]
+        free_until: "2026-12-24"
       - code: "KC_0060920003300011_E"
         title: "第21話前編"
         updated: "2026-10-22"
@@ -15071,7 +15077,7 @@ works:
     url: "https://comic-walker.com/detail/KC_006303_S"
     status: "finished"
     marketing_label: "yuri"
-    tags: ["日常系", "現代", "ほのぼの", "笑える", "癒やされる", "百合", "ショート", "同居", "クセになる", "働く女子", "社会人", "ギャップ女子", "生活・ライフスタイル", "妹", "女子大生"]
+    tags: ["日常系", "現代", "ほのぼの", "笑える", "癒やされる", "百合", "ショート", "同居", "働く女子", "クセになる", "社会人", "ギャップ女子", "生活・ライフスタイル", "妹", "女子大生"]
     authors: ["渡りに船"]
     marketing_label_basis:
       source: kadokomi
@@ -15367,7 +15373,7 @@ works:
     url: "https://comic-walker.com/detail/KC_006488_S"
     status: "ongoing"
     marketing_label: "yuri"
-    tags: ["日常系", "現代", "学園モノ", "美少女", "ほのぼの", "ドラマ", "女主人公", "女子高校生(JK)", "友情・仲間", "笑える", "家族", "癒やされる", "ハッピー", "百合", "高校生", "社会", "アツい", "動物", "クセになる", "働く女子", "スローライフ", "生活・ライフスタイル", "萌え", "競馬"]
+    tags: ["日常系", "現代", "学園モノ", "美少女", "ほのぼの", "ドラマ", "女主人公", "女子高校生(JK)", "友情・仲間", "笑える", "家族", "癒やされる", "ハッピー", "百合", "高校生", "社会", "アツい", "動物", "働く女子", "クセになる", "スローライフ", "生活・ライフスタイル", "萌え", "競馬"]
     authors: ["葵蜜柑"]
     marketing_label_basis:
       source: kadokomi
@@ -16304,7 +16310,7 @@ works:
     url: "https://comic-walker.com/detail/KC_006671_S"
     status: "ongoing"
     marketing_label: "yuri"
-    tags: ["コミカライズ", "美少女", "女主人公", "ドキドキハラハラ", "友情・仲間", "シリアス", "百合", "ダーク", "クセになる", "働く女子", "裏社会・アングラ", "ヤンデレ", "音楽", "ボカロ系"]
+    tags: ["コミカライズ", "美少女", "女主人公", "ドキドキハラハラ", "友情・仲間", "シリアス", "百合", "ダーク", "働く女子", "クセになる", "裏社会・アングラ", "ヤンデレ", "音楽", "ボカロ系"]
     authors: ["深津", "煮ル果実", "WOOMA"]
     marketing_label_basis:
       source: kadokomi
@@ -18374,7 +18380,7 @@ works:
     url: "https://comic-walker.com/detail/KC_008654_S"
     status: "ongoing"
     marketing_label: "yuri"
-    tags: ["コミカライズ", "異世界", "ラブコメ", "女主人公", "ドキドキハラハラ", "なろう系", "友情・仲間", "切ない", "カクヨム", "カッコいい", "ハッピー", "百合", "冒険", "異能力", "スカッとする", "ラノベ原作", "アツい", "WEB小説", "ツンデレ", "最強", "デキる女", "悪役令嬢", "角川ビーンズ文庫"]
+    tags: ["コミカライズ", "異世界", "ラブコメ", "女主人公", "ドキドキハラハラ", "なろう系", "友情・仲間", "切ない", "カクヨム", "カッコいい", "ハッピー", "百合", "冒険", "スカッとする", "異能力", "ラノベ原作", "アツい", "WEB小説", "ツンデレ", "最強", "デキる女", "悪役令嬢", "角川ビーンズ文庫"]
     authors: ["新城一", "二三　夏一", "久賀　フーナ"]
     marketing_label_basis:
       source: kadokomi
@@ -18738,6 +18744,7 @@ works:
         title: "第15話"
         updated: "2026-12-12"
         access_modes: ["free"]
+        free_until: "2027-01-09"
       - code: "KC_0094880001500011_E"
         title: "第14話"
         updated: "2026-11-28"
@@ -19256,7 +19263,7 @@ works:
     url: "https://comic-walker.com/detail/KC_018205_S"
     status: "unknown"
     marketing_label: "yuri"
-    tags: ["現代", "ドラマ", "女主人公", "百合", "社会", "おっぱい", "アツい", "ツンデレ", "生活・ライフスタイル", "ギャル", "デキる女", "メカ"]
+    tags: ["現代", "ドラマ", "女主人公", "百合", "社会", "アツい", "おっぱい", "ツンデレ", "生活・ライフスタイル", "ギャル", "デキる女", "メカ"]
     authors: ["御名原 雅"]
     marketing_label_basis:
       source: kadokomi
@@ -19757,7 +19764,7 @@ works:
     url: "https://comic-walker.com/detail/KC_020013_S"
     status: "unknown"
     marketing_label: "yuri"
-    tags: ["ラブコメ", "現代", "美少女", "女主人公", "笑える", "ハッピー", "百合", "魔法", "おっぱい", "アツい", "ギャップ女子", "巨乳", "デキる女"]
+    tags: ["ラブコメ", "現代", "美少女", "女主人公", "笑える", "ハッピー", "百合", "魔法", "アツい", "おっぱい", "ギャップ女子", "巨乳", "デキる女"]
     authors: ["霜月汐"]
     marketing_label_basis:
       source: kadokomi
@@ -19881,6 +19888,7 @@ works:
         title: "その後の4月"
         updated: "2026-12-02"
         access_modes: ["free"]
+        free_until: "2027-01-02"
       - code: "KC_0200670000400011_E"
         title: "その後の3月"
         updated: "2026-11-02"
@@ -19975,7 +19983,7 @@ works:
     url: "https://comic-walker.com/detail/KC_020389_S"
     status: "ongoing"
     marketing_label: "yuri"
-    tags: ["コミカライズ", "異世界", "美少女", "女主人公", "ドキドキハラハラ", "なろう系", "友情・仲間", "転生", "カッコいい", "百合", "冒険", "異能力", "スカッとする", "チート", "ラノベ原作", "WEB小説", "最強", "無双", "子ども", "MFブックス"]
+    tags: ["コミカライズ", "異世界", "美少女", "女主人公", "ドキドキハラハラ", "なろう系", "友情・仲間", "転生", "カッコいい", "百合", "冒険", "スカッとする", "異能力", "チート", "ラノベ原作", "WEB小説", "最強", "無双", "子ども", "MFブックス"]
     authors: ["邪武丸", "遠藤だいず", "ファルまろ"]
     marketing_label_basis:
       source: kadokomi
@@ -20154,6 +20162,7 @@ works:
         title: "第11話"
         updated: "2026-12-16"
         access_modes: ["free"]
+        free_until: "2026-12-30"
       - code: "KC_0214880001100011_E"
         title: "第10話"
         updated: "2026-12-09"
@@ -20814,9 +20823,14 @@ works:
     tags: ["ほのぼの", "働く女子", "妹"]
     authors: ["吉村佳"]
     stated_schedule:
-      next_update: "2026-12-21"
-    chapter_count: 66
+      next_update: "2026-12-25"
+    chapter_count: 67
     chapters:
+      - code: "KC_0008480004500021_E"
+        title: "第37話後編-1　ルイくんの大晦日"
+        updated: "2026-12-21"
+        access_modes: ["free"]
+        free_until: "2027-01-18"
       - code: "KC_0008480004500011_E"
         title: "第37話前編　ルイくんの大晦日"
         updated: "2026-10-19"
@@ -25827,7 +25841,8 @@ works:
         updated: "2025-04-24"
       - code: "KC_0062450000400011_E"
         title: "第3話"
-        updated: "2026-02-20"
+        opens_on: "2027-01-05"
+        not_yet_delivered: true
       - code: "KC_0062450000300011_E"
         title: "第2話"
         updated: "2025-02-24"
@@ -26106,14 +26121,17 @@ works:
     tags: ["現代", "女主人公", "ドキドキハラハラ", "シリアス", "ダーク", "コスプレ"]
     authors: ["猫にゃん"]
     stated_schedule:
-      next_update: "2026-12-22"
-    chapter_count: 12
+      next_update: "2027-01-22"
+    chapter_count: 13
     chapters:
+      - code: "KC_0079520001200011_E"
+        title: "第11話"
+        updated: "2026-12-22"
+        access_modes: ["free"]
+        free_until: "2027-01-22"
       - code: "KC_0079520001100011_E"
         title: "第10話"
         updated: "2026-11-22"
-        access_modes: ["free"]
-        free_until: "2026-12-22"
       - code: "KC_0079520001000011_E"
         title: "第9話"
         updated: "2026-10-22"
@@ -26610,6 +26628,7 @@ works:
         title: "第81話"
         updated: "2026-09-10"
         access_modes: ["free"]
+        free_until: "2026-12-24"
       - code: "KC_0049730008600011_E"
         title: "第80話"
         updated: "2026-06-18"
@@ -27318,9 +27337,13 @@ works:
     tags: ["日常系", "学園モノ", "女子高校生(JK)", "アニメ化", "ショート", "4コマ"]
     authors: ["ビーノ"]
     stated_schedule:
-      next_update: "2026-12-22"
-    chapter_count: 166
+      next_update: "2027-01-05"
+    chapter_count: 167
     chapters:
+      - code: "KC_0006960033200011_E"
+        title: "第152話　かぜ"
+        updated: "2026-12-22"
+        access_modes: ["free"]
       - code: "KC_0006960033100011_E"
         title: "ばんがいへん"
         updated: "2026-12-08"
@@ -30303,9 +30326,13 @@ works:
     tags: ["現代", "学園モノ", "美少女", "ドラマ", "女主人公", "友情・仲間", "アツい", "音楽"]
     authors: ["晴瀬ひろき"]
     stated_schedule:
-      next_update: "2026-12-21"
-    chapter_count: 23
+      next_update: "2027-01-11"
+    chapter_count: 24
     chapters:
+      - code: "KC_0094910001800021_E"
+        title: "第９話★残念②"
+        updated: "2026-12-21"
+        access_modes: ["free"]
       - code: "KC_0094910001800011_E"
         title: "第９話★残念①"
         updated: "2026-12-07"
@@ -30313,8 +30340,6 @@ works:
       - code: "KC_0094910001700021_E"
         title: "第８話★ごめん②"
         updated: "2026-11-23"
-        access_modes: ["free"]
-        free_until: "2026-12-21"
       - code: "KC_0094910001700011_E"
         title: "第８話★ごめん①"
         updated: "2026-11-16"

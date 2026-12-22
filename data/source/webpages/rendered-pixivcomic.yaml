@@ -10,7 +10,7 @@ source: webpages
 platform: pixivcomic
 platform_name: "pixivコミック"
 publisher: "ピクシブ"
-retrieved: 2026-12-22
+retrieved: 2026-12-23
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -64,6 +64,27 @@ works:
         date_basis: rendered
       - title: "第1話 二人の女"
         updated: 2021-01-20
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "バカ女26時"
+    author: "原作：遠野めざ, 作画：彩乃浦助"
+    url: "https://comic.pixiv.net/works/9913"
+    chapter_count: 4
+    chapters:
+      - title: "EPISODE 34"
+        updated: 2026-11-25
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "EPISODE 33"
+        updated: 2026-10-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "EPISODE 02①"
+        updated: 2023-11-22
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "EPISODE 01"
+        updated: 2023-11-15
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "姫騎士と姫巫女"
@@ -2203,27 +2224,6 @@ works:
         date_basis: rendered
       - title: "♥1 「映画オタクはめんどくさい」"
         updated: 2023-11-08
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "バカ女26時"
-    author: "原作：遠野めざ, 作画：彩乃浦助"
-    url: "https://comic.pixiv.net/works/9913"
-    chapter_count: 4
-    chapters:
-      - title: "EPISODE 34"
-        updated: 2026-11-25
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "EPISODE 33"
-        updated: 2026-10-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "EPISODE 02①"
-        updated: 2023-11-22
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "EPISODE 01"
-        updated: 2023-11-15
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "嫌われ魔女令嬢と男装皇子の婚約"

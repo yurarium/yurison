@@ -12,10 +12,29 @@
 source: webpages
 platform: backfill
 platform_name: ""
-retrieved: 2026-12-22
+retrieved: 2026-12-23
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "オカルトタイムズ"
+    author: "いどんち"
+    url: "https://pocket.shonenmagazine.com/title/03282/episode/446245"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 3
+    chapters:
+      - title: "【第27話】百人一首がおにあいどす"
+        updated: 2026-11-11
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03282/episode/446245"
+      - title: "【第28話】かるた死合い"
+        updated: 2026-12-09
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03282/episode/447807"
+      - title: "【第29話】変な風呂（リミナルスパ）"
+        updated: 2026-12-23
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03282/episode/448898"
   - work_title: "獄門撫子此処ニ在リ"
     author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
     url: "https://www.corocoro.jp/title/773"
@@ -2040,13 +2059,13 @@ works:
         access_modes: ["purchase"]
       - title: "第5話"
         updated: 2025-08-08
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第4話"
         updated: 2025-08-08
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第3話"
         updated: 2025-08-08
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第2話"
         updated: 2025-08-08
         access_modes: ["free"]
@@ -2627,19 +2646,19 @@ works:
         access_modes: ["purchase"]
       - title: "７冊目：あこがれのまち"
         updated: 2025-07-17
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "６冊目：妄想委員会"
         updated: 2025-07-03
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "５冊目：確率の壁を超えろ！"
         updated: 2025-06-19
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "４冊目：SNSラプソディ"
         updated: 2025-06-05
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "３冊目：ブランコ・脳内・トーク"
         updated: 2025-05-15
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "２冊目：ファミレス・嫁・トーク"
         updated: 2025-05-01
         access_modes: ["free"]
@@ -4704,21 +4723,6 @@ works:
         updated: 2026-12-09
         access_modes: ["purchase"]
         url: "https://pocket.shonenmagazine.com/title/03273/episode/447918"
-  - work_title: "オカルトタイムズ"
-    author: "いどんち"
-    url: "https://pocket.shonenmagazine.com/title/03282/episode/446245"
-    platform_name: "マガポケ"
-    route: "magapoke-episode"
-    chapter_count: 2
-    chapters:
-      - title: "【第27話】百人一首がおにあいどす"
-        updated: 2026-11-11
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/03282/episode/446245"
-      - title: "【第28話】かるた死合い"
-        updated: 2026-12-09
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/03282/episode/447807"
   - work_title: "御贖事処 煮るばあな"
     author: "城生"
     url: "https://pocket.shonenmagazine.com/title/03292/episode/446658"
@@ -4941,7 +4945,7 @@ works:
         url: "https://pocket.shonenmagazine.com/title/02758/episode/446039"
       - title: "【第63話】先輩は☆過去の女☆ガール"
         updated: 2026-11-04
-        access_modes: ["purchase"]
+        access_modes: ["free-timed"]
         url: "https://pocket.shonenmagazine.com/title/02758/episode/446290"
   - work_title: "小林さんちのメイドラゴン"
     author: "クール教信者"
@@ -6025,10 +6029,10 @@ works:
         access_modes: ["purchase"]
       - title: "第３話　少女と少女２"
         updated: 2024-10-25
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第２話　少女と少女"
         updated: 2024-09-26
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第１話　少女と暗殺者の世界"
         updated: 2024-08-26
         access_modes: ["free"]
@@ -6041,19 +6045,19 @@ works:
     chapters:
       - title: "【第6話】怖がりと幽霊さん"
         updated: 2026-10-07
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
         url: "https://pocket.shonenmagazine.com/title/03338/episode/445065"
       - title: "【第7話】幽霊さんとデート"
         updated: 2026-10-14
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
         url: "https://pocket.shonenmagazine.com/title/03338/episode/445457"
       - title: "【第8話】続・幽霊さんとデート"
         updated: 2026-10-21
-        access_modes: ["purchase"]
+        access_modes: ["free-timed"]
         url: "https://pocket.shonenmagazine.com/title/03338/episode/445801"
       - title: "【第9話】ギャルとバイト"
         updated: 2026-11-04
-        access_modes: ["purchase"]
+        access_modes: ["free-timed"]
         url: "https://pocket.shonenmagazine.com/title/03338/episode/446299"
   - work_title: "ファーストペンギン・レクイエム"
     author: "タダノなつ"

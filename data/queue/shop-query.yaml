@@ -37,14 +37,14 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-22
+retrieved: 2026-12-23
 key: work_url
 counts:
-  hits_agreeing_on_a_creator: 277
+  hits_agreeing_on_a_creator: 278
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 226
-  works_asked: 1024
-  works_with_a_hit: 298
+  works_asked: 1025
+  works_with_a_hit: 299
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
     id: "w03552"
@@ -8682,6 +8682,21 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
+  - work_url: "https://pocket.shonenmagazine.com/title/03338/episode/449150"
+    id: "w03314"
+    work: "怨霊日和"
+    author: "イマイ悠"
+    platform: "マガポケ"
+    query: "author"
+    retrieved: "2026-12-23"
+    hits:
+      - series_url: null
+        title_listed: "怨霊日和（１）"
+        shop_author: "イマイ 悠(著)"
+        imprint: "週刊少年マガジン"
+        publisher: "講談社"
+        agreement: "creator"
+        completed_marker: false
   - work_url: "https://pocket.shonenmagazine.com/title/03349/episode/444683"
     id: "w03309"
     work: "ぎるてぃらいぶらり"

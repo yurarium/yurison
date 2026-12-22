@@ -8,25 +8,11 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-22
+retrieved: 2026-12-23
 record_type: update_claims
 window_days: 60
-claims: 421
+claims: 419
 updates:
-  - work: "私の焦がれる彼女"
-    platform: "フラコミlike!"
-    date: 2026-12-22
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://flowercomics.jp/title/6162"
-    listing_tags: ["百合"]
-  - work: "百合神さまの言うとおり!"
-    platform: "竹コミ‎‏‎"
-    date: 2026-12-22
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://takecomic.jp/series/5b8e11d2274cc"
-    listing_tags: ["百合"]
   - work: "病弱少女、転生して健康な肉体(最強)を手に入れる ～友達が欲しくて魔境から旅立ったのですが、どうやら..."
     platform: "コミックガルド"
     date: 2026-12-22
@@ -137,6 +123,13 @@ updates:
     provenance: claimed
     url: "https://www.yomonga.com/titles/2514/"
     listing_tags: ["百合"]
+  - work: "私の焦がれる彼女"
+    platform: "フラコミlike!"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://flowercomics.jp/title/6162"
+    listing_tags: ["百合"]
   - work: "私のブルーガーネット"
     platform: "マンガPark"
     date: 2026-12-21
@@ -144,6 +137,13 @@ updates:
     provenance: claimed
     url: "https://manga-park.com/title/98459"
     listing_tags: ["百合", "エロ"]
+  - work: "百合神さまの言うとおり!"
+    platform: "竹コミ‎‏‎"
+    date: 2026-12-21
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://takecomic.jp/series/5b8e11d2274cc"
+    listing_tags: ["百合"]
   - work: "晴れ晴れ日和 吉村佳"
     platform: "カドコミ"
     date: 2026-12-21
@@ -197,7 +197,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_020389_S"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["ゲーム世界", "転生", "ファンタジー", "百合", "チート"]
   - work: "百合のはじまりは奴隷から"
     platform: "pixivコミック"
     date: 2026-12-20
@@ -253,7 +253,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_003240_S"
-    listing_tags: ["転生", "異種族・人外", "ファンタジー", "チートなし", "残酷・グロテスク", "反社・ヤクザ", "障害者", "百合", "タイムスリップ"]
+    listing_tags: ["最近のコメント数"]
   - work: "お姉さまと巨人 ～お嬢さまが異世界転生～ Be-con"
     platform: "カドコミ"
     date: 2026-12-20
@@ -2839,17 +2839,3 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_002973_S"
     listing_tags: ["東方", "百合", "ギャグ・コメディ"]
-  - work: "暗殺組合の山田さん"
-    platform: "キミコミ"
-    date: 2026-10-23
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://kimicomi.com/series/397963f4f9cfd"
-    listing_tags: ["百合", "暗殺者・殺し屋"]
-  - work: "たゆたうふたり"
-    platform: "Gコミ"
-    date: 2026-10-23
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://g-comi.jp/series/fef424c168c44"
-    listing_tags: ["百合", "先輩と後輩", "大学生"]

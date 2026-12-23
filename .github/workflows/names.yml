@@ -55,11 +55,11 @@ jobs:
       # the next run compares with whichever store was published last. A loss, or a comparison that
       # could not be made, holds the publish (PERSISTENCE-PLAN step 1).
       - name: Fetch the last published store
-        timeout-minutes: 8
+        timeout-minutes: 15
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 adapters/relational/persistence.py --fetch
+        run: adapters/retry.sh python3 adapters/relational/persistence.py --fetch
 
       - name: Compile
         run: python3 build.py --unattended
@@ -89,11 +89,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 adapters/relational/__init__.py --publish corpus.sqlite
-          TAG="store-$(date -u +%Y%m%d-%H%M)"
-          gh release create "$TAG" corpus.sqlite --title "$TAG" \
-            --notes "The compiled corpus, with the names run ${{ github.run_id }} wrote. A consumer \
-          reads \`store_stamp\` and refuses what it does not know."
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          python3 adapters/storerelease.py corpus.sqlite --notes "The compiled corpus, with the names run ${{ github.run_id }} wrote. A consumer reads \`store_stamp\` and refuses what it does not know."
 
       - name: Tell a consumer the store has moved
         if: steps.publish.outputs.tag != '' && vars.CONSUMER_REPO != '' && vars.CONSUMER_WORKFLOW != ''
@@ -101,7 +97,7 @@ jobs:
           GH_TOKEN: ${{ secrets.CONSUMER_TOKEN }}
           TAG: ${{ steps.publish.outputs.tag }}
         run: |
-          gh workflow run "${{ vars.CONSUMER_WORKFLOW }}" \
+          adapters/retry.sh gh workflow run "${{ vars.CONSUMER_WORKFLOW }}" \
             --repo "${{ vars.CONSUMER_REPO }}" --field release="$TAG" \
           || echo "::warning::the consumer at ${{ vars.CONSUMER_REPO }} was not reachable; \
           $TAG is published and its own schedule will find it"

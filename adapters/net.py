@@ -57,6 +57,7 @@ adapters/checkstate.py, which persists. This layer reports what happened once, a
 import collections
 import concurrent.futures
 import hashlib
+import http.client
 import os
 import pathlib
 import re
@@ -396,18 +397,28 @@ def _once(url, host, f, binary=False):
             moved = final if _differs(url, final) else None
             if binary:
                 if f is not None:
-                    f.write_bytes(data)
+                    _keep(f, data)
                 return Result(None, r.status, final, moved, False, None, host, 1, data)
             text = data.decode("utf-8", "replace")
             if f is not None:
-                f.write_text(text)
+                _keep(f, text.encode("utf-8"))
             return Result(text, r.status, final, moved, False, None, host)
     except urllib.error.HTTPError as e:
         return Result(None, e.code, url, None, False, f"HTTP {e.code}", host)
     except urllib.error.URLError as e:
         return Result(None, None, url, None, False, f"network: {e.reason}", host)
-    except (OSError, ValueError) as e:
+    # A BODY CUT SHORT IS NEITHER OF THOSE. `IncompleteRead` is an HTTPException, which is not an
+    # OSError, so a connection dropped mid-page raised out of a function that says it never raises.
+    except (OSError, ValueError, http.client.HTTPException) as e:
         return Result(None, None, url, None, False, f"{type(e).__name__}: {e}", host)
+
+
+def _keep(f, data):
+    """Write one cached page whole or not at all. A command stopped at its time limit mid-write
+    left half a page that every later run inside the cache's age read as the host's answer."""
+    tmp = f.with_name(f"{f.name}.{os.getpid()}.{threading.get_ident()}.part")
+    tmp.write_bytes(data)
+    os.replace(tmp, f)
 
 
 def _differs(a, b):

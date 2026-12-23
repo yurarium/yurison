@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 def main(s):
     a_hanging_command_is_one_failure(s)
+    asked_again(s)
     # Substitution is what lets CI and a person run the same command with different roots.
     got = run_stage.expand(["a", "{CACHE}/giga", "--retrieved", "{R}"],
                            {"CACHE": "/c", "R": "2026-08-03"})
@@ -85,6 +86,54 @@ def a_hanging_command_is_one_failure(s):
     cid, rc, _secs, _out, err = run_stage.run_one(cmd, {})
     s.eq((cid, rc), ("sleeper", 124), "a command past its limit is stopped with a failure code")
     s.check("did not finish" in err, "and the reason says so")
+
+
+def asked_again(s):
+    """A network fault is worth one more try, and the stage's own time limit is kept."""
+    import json
+    import subprocess
+    import tempfile
+    t = run_stage.transient
+    s.check(t(1, "Traceback…\nhttp.client.IncompleteRead: IncompleteRead(3 bytes read)"),
+            "a body cut short is a network fault")
+    s.check(t(1, "urllib.error.HTTPError: HTTP Error 503: Service Unavailable"), "and so is a busy host")
+    s.check(not t(1, "KeyError: 'title'"), "a page of another shape is not")
+    s.check(not t(1, "HTTP Error 404: Not Found"), "nor a page that is not there")
+    s.check(not t(1, "3 of 40 timed out\nHEALTH: resolved 3 works. Refusing to write."),
+            "nor an adapter that refused to write")
+    s.check(not t(124, "stopped after 40 minute(s); connection reset"), "nor one that had its time")
+    s.check(not t(0, "1 page timed out"), "nor one that worked")
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d)
+        (d / "flaky.py").write_text(
+            "import pathlib,sys\np=pathlib.Path(sys.argv[1]); n=p.exists(); p.touch()\n"
+            "sys.exit(0 if n else 'ConnectionResetError: connection reset by peer')\n")
+        (d / "down.py").write_text("import sys; sys.exit('URLError: timed out')\n")
+        (d / "slow.py").write_text("import time; time.sleep(30)\n")
+        def go(cmds, *extra, after=0.1):
+            (d / "m.yaml").write_text(yaml.safe_dump({"sequential": True, "commands": [
+                dict(c, optional=True) for c in cmds]}))
+            (d / "r.json").unlink(missing_ok=True)
+            code = ("import sys; sys.path.insert(0, %r); import run_stage; run_stage.AGAIN_AFTER = %r; "
+                    "sys.exit(run_stage.main())" % (str(ROOT / "adapters"), after))
+            subprocess.run([sys.executable, "-c", code, str(d / "m.yaml"), "--retrieved", "2026-12-24",
+                            "--cache", str(d), "--report", str(d / "r.json"), *extra],
+                           capture_output=True, text=True)
+            return [(o["id"], o["ok"], o["error"]) for o in json.loads((d / "r.json").read_text())]
+        s.eq(go([{"id": "flaky", "argv": [str(d / "flaky.py"), str(d / "seen")]},
+                 {"id": "down", "argv": [str(d / "down.py")]}]),
+             [("flaky", True, ""), ("down", False, "URLError: timed out")],
+             "what a network fault stopped is asked once more, and reported once")
+        import time
+        t = time.time()
+        s.eq(go([{"id": "down", "argv": [str(d / "down.py")]}], "--minutes", "0.5", after=20),
+             [("down", False, "URLError: timed out")], "with no time for another try, the first is the answer")
+        s.check(time.time() - t < 10, "and it is not waited for")
+        got = go([{"id": "slow", "argv": [str(d / "slow.py")]},
+                  {"id": "after", "argv": [str(d / "slow.py")]}], "--minutes", "0.03")
+        s.eq([(i, ok) for i, ok, _ in got], [("slow", False), ("after", False)],
+             "a stage out of time records what was stopped and what never started")
+        s.check("did not finish" in got[0][2] and "run out" in got[1][2], "and says which")
 
 
 if __name__ == "__main__":

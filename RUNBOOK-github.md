@@ -218,7 +218,28 @@ previous run's `data/source/` file in place, and the build proceeds on it. This 
 behaviour for a source that is briefly down — マンガよもんが spent a stretch in maintenance and the
 right response was to keep its last known rows, not to drop the platform.
 
-Give Stage C `continue-on-error: true`. A browser flake should not cost the day's feed.
+**What may stop a run is the compile and the publish.** `adapters/test_workflow.py` holds
+`update.yml` to it: every other step before the publish either continues on error or runs under
+`adapters/guarded.py`, which puts back what a failed step half wrote and records the failure where
+an issue is raised if it persists.
+
+| what goes wrong | what the run does |
+|---|---|
+| a network fault ends an adapter | the stage asks once more at its end (`run_stage.py`) |
+| a capture does not parse, or holds under half of what it held | it is set back to the last commit before the compile (`captureguard.py`) |
+| a capture parses and the compiler cannot read it | the producer is found by halves and set back (`salvage.py`) |
+| a stage or a step hangs | its own limit stops it and what it started; the limits add up to less than the job's |
+| a step after the compile fails | the store the compile left is what is published (`guarded.py`) |
+| GitHub does not answer a push or a release | it is asked again for about five minutes (`push.sh`, `storerelease.py`, `retry.sh`) |
+| a work is unaccounted for, or there is no store to compare with | the publish is held and one issue says so (`runhealth.py notice`) |
+
+A capture set back counts as its command failing, so an issue opens after three runs. If the fall
+is real, such as a platform closing its back catalogue, run the adapter by hand and commit what it
+writes: the commit is the baseline.
+
+The site does the same on its side. `site.yml` ticks six times a day and builds only a store it is
+not yet serving, publishes past a few bad rows with an issue naming them, checks that readers are
+given the store it built, and raises an issue when no store has come for 40 hours.
 
 ## 5. What to commit back
 

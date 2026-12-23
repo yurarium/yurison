@@ -11,12 +11,14 @@ counts them like any other source that is not working.
 import argparse
 import datetime
 import fnmatch
-import json
 import pathlib
 import re
 import sys
 
 import yaml
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import run_stage  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "adapters" / "producers.yaml"
@@ -118,9 +120,7 @@ def main(argv=None):
     print(f"{len(by)} producer(s) with stale output, {len(fresh)} current, "
           f"{len(unmeasured)} not measured (no age limit, or no file): {', '.join(unmeasured)}")
     if a.report:
-        rp = pathlib.Path(a.report)
-        prior = json.loads(rp.read_text()) if rp.exists() else []
-        rp.write_text(json.dumps(prior + outcomes, ensure_ascii=False, indent=1))
+        run_stage.write_report(a.report, "freshness", outcomes)
     return 0
 
 

@@ -22,13 +22,15 @@ diffable, runnable locally, and names each command so the report can say which o
 import argparse
 import concurrent.futures
 import pathlib
-import subprocess
+import re
 import sys
 import time
 
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import childproc  # noqa: E402
 
 
 def expand(argv, subs):
@@ -45,7 +47,26 @@ def expand(argv, subs):
 DEFAULT_TIMEOUT_MINUTES = 40
 
 
-def run_one(cmd, subs, dry=False):
+#: A failure that says "not now": the network or a busy host, seen in the last lines of what a
+#: command printed. An adapter mostly catches these itself. What reaches here is the one it did
+#: not, such as a body cut short, which ends a pass over forty sites for one site's connection.
+TRANSIENT = re.compile(
+    r"timed? ?out|temporary failure|name resolution|connection (?:reset|refused|aborted)"
+    r"|remote end closed|incompleteread|ssl[:.]|network is unreachable"
+    r"|http(?: error)? (?:429|50[0234])\b", re.I)
+
+#: Seconds to wait before asking again, so a host that was busy has a moment.
+AGAIN_AFTER = 60
+
+
+def transient(rc, text):
+    """Whether a failed command is worth one more try. Not one stopped at its limit, which has had
+    its time, nor one that refused to write on what it read, which reads the same again."""
+    tail = "\n".join((text or "").strip().splitlines()[-3:])
+    return rc not in (0, 124) and "HEALTH" not in tail and bool(TRANSIENT.search(tail))
+
+
+def run_one(cmd, subs, dry=False, ends=None):
     argv = [sys.executable] + expand(cmd["argv"], subs)
     if dry:
         return cmd["id"], 0, 0, " ".join(argv[1:]), ""
@@ -55,14 +76,17 @@ def run_one(cmd, subs, dry=False):
     # before the compile, and published nothing that night. `timeout_minutes` on a command sets
     # its limit, and a timed-out command is recorded as failed like any other.
     limit = float(cmd.get("timeout_minutes") or DEFAULT_TIMEOUT_MINUTES) * 60
-    try:
-        r = subprocess.run(argv, capture_output=True, text=True, cwd=ROOT, timeout=limit)
-    except subprocess.TimeoutExpired as e:
-        out = e.stdout.decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
-        return (cmd["id"], 124, round(time.time() - t0), _both_ends(out),
-                f"stopped after {limit / 60:g} minute(s): the command did not finish")
-    return (cmd["id"], r.returncode, round(time.time() - t0),
-            _both_ends(r.stdout), _both_ends(r.stderr))
+    # AND THE STAGE'S OWN LIMIT, `--minutes`. Several commands each within theirs can together
+    # outlast the job, which is then stopped before it publishes. What is left when the stage's
+    # time is up is recorded as not run, and its last capture stands.
+    if ends is not None:
+        limit = min(limit, ends - t0)
+        if limit < 1:
+            return cmd["id"], 124, 0, "", "not started: the stage's time had run out"
+    rc, out, err = childproc.run(argv, limit=limit, cwd=ROOT)
+    if rc == 124:
+        err = f"{err}\nstopped after {limit / 60:.3g} minute(s): the command did not finish"
+    return cmd["id"], rc, round(time.time() - t0), _both_ends(out), _both_ends(err)
 
 
 def _both_ends(s, keep=1500):
@@ -113,13 +137,51 @@ def outcome(cid, rc, secs, text, cmd):
 
 
 def write_report(path, stage, outcomes):
-    """Append this stage's outcomes to the run's report, one file across every stage."""
+    """Append this stage's outcomes to the run's report, one file across every stage.
+
+    WHOLE OR NOT AT ALL, since a stage stopped at its step's limit while writing left half a report,
+    and every later step that adds to it failed on reading that. One found torn is begun again, and
+    says so.
+    """
     import json
+    import os
     p = pathlib.Path(path)
-    got = json.loads(p.read_text()) if p.exists() else []
+    try:
+        got = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+    except ValueError:
+        got = [{"id": "report:torn", "ok": False, "stage": "report",
+                "error": "the run's report was cut short, and what it held is lost"}]
     got += [dict(o, stage=stage) for o in outcomes]
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(got, ensure_ascii=False, indent=1))
+    tmp = p.with_name(p.name + ".part")
+    tmp.write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, p)
+
+
+def run_turn(cmds, workers, subs, dry, ends, rows, outcomes, again):
+    """Run `cmds`, adding each result to `rows` and `outcomes`. One worth another try goes on
+    `again` instead, or, where `again` is None, is final."""
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = {pool.submit(run_one, c, subs, dry, ends): c for c in cmds}
+        for f in concurrent.futures.as_completed(futs):
+            cid, rc, secs, out, err = f.result()
+            print(f"  {'ok  ' if rc == 0 else 'FAIL'} {cid:26} {secs:5}s", flush=True)
+            # Output is printed WHOLE and unfiltered. Piping build output through grep has swallowed
+            # a traceback three times in this project (STANDING-INSTRUCTIONS §1).
+            if out.strip():
+                print("\n".join(f"       | {l}" for l in out.strip().splitlines()), flush=True)
+            # To STDOUT, not stderr. A CI log, a background capture or a pipe routinely keeps
+            # one stream and drops the other, and the whole point of this driver is that a failing
+            # adapter is visible rather than swallowed. Writing the reason somewhere it can be
+            # separated from its own heading is the same mistake in a new place.
+            if rc != 0 and err.strip():
+                print("\n".join(f"       ! {l}" for l in err.strip().splitlines()), flush=True)
+            if (again is not None and transient(rc, err or out)
+                    and (ends is None or ends - time.time() > 2 * AGAIN_AFTER)):
+                again.append(futs[f])
+                continue
+            rows.append((cid, rc, secs))
+            outcomes.append(outcome(cid, rc, secs, err or out, futs[f]))
 
 
 def main():
@@ -128,6 +190,9 @@ def main():
     ap.add_argument("--retrieved", required=True)
     ap.add_argument("--cache", required=True)
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--minutes", type=float, default=None,
+                    help="how long the whole stage may take; what has not run by then is recorded "
+                         "as failed")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--report", default=None,
@@ -152,29 +217,24 @@ def main():
     workers = 1 if spec.get("sequential") else a.workers
 
     t0 = time.time()
+    ends = t0 + a.minutes * 60 if a.minutes else None
     rows, outcomes = [], []
     # THE REPORT IS WRITTEN HOWEVER THIS ENDS. It was written at the very end, so a stage that
     # raised part-way left no report, and runhealth read every source in it as "not run this time":
     # no count moved and no issue opened. A command that never finished is a failure here.
     try:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-            futs = {pool.submit(run_one, c, subs, a.dry_run): c for c in cmds}
-            for f in concurrent.futures.as_completed(futs):
-                cid, rc, secs, out, err = f.result()
-                rows.append((cid, rc, secs))
-                outcomes.append(outcome(cid, rc, secs, err or out,
-                                        next(x for x in cmds if x["id"] == cid)))
-                print(f"  {'ok  ' if rc == 0 else 'FAIL'} {cid:26} {secs:5}s", flush=True)
-                # Output is printed WHOLE and unfiltered. Piping build output through grep has swallowed
-                # a traceback three times in this project (STANDING-INSTRUCTIONS §1).
-                if out.strip():
-                    print("\n".join(f"       | {l}" for l in out.strip().splitlines()), flush=True)
-                # To STDOUT, not stderr. A CI log, a background capture or a pipe routinely keeps
-                # one stream and drops the other, and the whole point of this driver is that a failing
-                # adapter is visible rather than swallowed. Writing the reason somewhere it can be
-                # separated from its own heading is the same mistake in a new place.
-                if rc != 0 and err.strip():
-                    print("\n".join(f"       ! {l}" for l in err.strip().splitlines()), flush=True)
+        again = []
+        for turn, todo in (("first", cmds), ("second", again)):
+            if turn == "second":
+                # ONE MORE TRY FOR WHAT A NETWORK FAULT STOPPED, once everything else has run. The
+                # pages it had read are cached, so it asks only for what it was missing.
+                if not todo:
+                    break
+                print(f"  again in {AGAIN_AFTER}s, after a network fault: "
+                      f"{', '.join(c['id'] for c in todo)}", flush=True)
+                time.sleep(AGAIN_AFTER)
+            run_turn(todo, workers, subs, a.dry_run, ends, rows, outcomes,
+                     again if turn == "first" else None)
     finally:
         if a.report:
             done = {o["id"] for o in outcomes}

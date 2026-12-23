@@ -255,10 +255,8 @@ def main(argv=None):
         print(f"  quarantined {f}: its last committed capture is published instead")
     outcomes = audit_outcomes(got, lost, bad)
     if a.report:
-        import json
-        rp = pathlib.Path(a.report)
-        got_r = json.loads(rp.read_text()) if rp.exists() else []
-        rp.write_text(json.dumps(got_r + outcomes, ensure_ascii=False, indent=1))
+        import run_stage
+        run_stage.write_report(a.report, "checks", outcomes)
     # TELL THE WORKFLOW TO COMPILE AGAIN, because the store it holds was built from what was just
     # set back.
     import os

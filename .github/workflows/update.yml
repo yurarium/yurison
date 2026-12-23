@@ -118,12 +118,21 @@ jobs:
     needs: due
     if: ${{ needs.due.outputs.due == 'yes' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    # MORE THAN ITS STEPS CAN TAKE TOGETHER UP TO THE PUBLISH, which `adapters/test_workflow.py`
+    # holds it to. It was 110 while Stage C alone could take 50 and the naming job 45, and a job
+    # stopped at its limit publishes nothing. Every step below has its own limit, so one that hangs
+    # costs itself, and the naming runs only where there is room for it. A usual run takes about an
+    # hour, GitHub allows six, and the planned times are eleven apart at the nearest.
+    timeout-minutes: 358
     steps:
       # WHEN THIS RUN BEGAN, which the ledger records and `runslot.py` reads to decide whether the
       # planned time it ran for has been covered.
       - name: Record the start
-        run: echo "RUN_STARTED=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" >> "$GITHUB_ENV"
+        timeout-minutes: 1
+        run: |
+          echo "RUN_STARTED=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" >> "$GITHUB_ENV"
+          # When the naming may no longer start: its 45 minutes, and the steps after it, still fit.
+          echo "NAME_BEFORE=$(( $(date +%s) + 260 * 60 ))" >> "$GITHUB_ENV"
       # ENOUGH HISTORY FOR `persistence.py --fetch` to find the store this tree descends from; see
       # the same setting in gate.yml.
       - uses: actions/checkout@v5
@@ -132,7 +141,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      - name: Install what the pipeline needs
+        timeout-minutes: 8
+        run: adapters/retry.sh pip install -r requirements.txt
 
       # THE SITE REPOSITORY, WHICH SEVERAL CHECKS READ. `kari/app.js` and `kari/status.html` are the
       # interface's own source, and `check.py` asks questions of them that have nothing to do with a
@@ -145,6 +156,7 @@ jobs:
       # THE SITE IS NOT CLONED ANY MORE, §11. The suites that read it moved to the repository
       # that renders it, and nothing here names it.
       - name: Confirm a browser is present
+        timeout-minutes: 1
         id: browser
         run: |
           for c in google-chrome chromium chromium-browser; do
@@ -164,6 +176,8 @@ jobs:
       # The key is the run id and so never hits; `restore-keys: fetch-` is what does the restoring,
       # taking the newest cache with that prefix. GitHub evicts a cache untouched for 7 days.
       - name: Restore fetches and rendered DOMs
+        timeout-minutes: 5
+        continue-on-error: true
         id: cache
         uses: actions/cache/restore@v5
         with:
@@ -172,6 +186,7 @@ jobs:
           restore-keys: fetch-
 
       - name: Set the retrieval date once, for every adapter
+        timeout-minutes: 1
         # JST, not UTC. Every publication date in this database is Japanese and stated in JST, and
         # the most valuable run of the day sits just after midnight Tokyo, which is 15:30 UTC on the
         # PREVIOUS UTC day. Dating that run from UTC records a chapter as retrieved the day before
@@ -190,7 +205,9 @@ jobs:
       # exactly as before and their listing-site reports go on publishing. The key is restricted on
       # the server to these forwards; it opens no shell.
       - name: Open the route through Tokyo for geoblocked sites
+        id: route
         continue-on-error: true
+        timeout-minutes: 5
         env:
           JP_ROUTE_KEY: ${{ secrets.JP_ROUTE_KEY }}
           JP_ROUTE_LOGIN: ${{ secrets.JP_ROUTE_LOGIN }}
@@ -261,8 +278,10 @@ jobs:
       # a run that discovered nothing from a run that discovered nothing NEW. So each pass now
       # reports its own outcome, and the step ends by saying which of them ran.
       - name: Stage 0 — discovery queue
+        timeout-minutes: 15
+        continue-on-error: true
         run: |
-          python3 adapters/run_stage.py adapters/stage-0.yaml \
+          python3 adapters/run_stage.py adapters/stage-0.yaml --minutes 13 \
             --retrieved "$R" --cache "$CACHE" --report "$REPORT"
 
       # ── Stage A — feeds, APIs and server-rendered markup. No browser. ────────────────────
@@ -285,8 +304,10 @@ jobs:
       # below fails the JOB after the data is published rather than instead of it.
       - name: Stage A — feeds and APIs
         id: stage_a
+        timeout-minutes: 50
+        continue-on-error: true
         run: |
-          python3 adapters/run_stage.py adapters/stage-a.yaml \
+          python3 adapters/run_stage.py adapters/stage-a.yaml --minutes 45 \
             --retrieved "$R" --cache "$CACHE" --workers 6 --report "$REPORT"
 
       # WHERE THE FIXTURES GET CHECKED AGAINST REALITY. A committed fixture is a page as it stood
@@ -299,6 +320,7 @@ jobs:
       # schedule gets switched off rather than obeyed.
       - name: Fixtures against today's pages (reports, does not block)
         continue-on-error: true
+        timeout-minutes: 5
         run: python3 adapters/fixtures.py recheck
 
       # ── Stage C — browser. Slow, flaky by nature, must not cost the run. ──────────────────────
@@ -309,24 +331,44 @@ jobs:
       - name: Stage C — browser adapters
         if: ${{ steps.browser.outputs.present == 'yes' && !inputs.skip_browser }}
         continue-on-error: true
-        timeout-minutes: 50
+        timeout-minutes: 40
         run: |
-          python3 adapters/run_stage.py adapters/stage-c.yaml \
+          python3 adapters/run_stage.py adapters/stage-c.yaml --minutes 36 \
             --retrieved "$R" --cache "$CACHE" --report "$REPORT"
+
+      # A CAPTURE THIS RUN BROKE IS SET BACK BEFORE THE COMPILE READS IT: one that does not parse,
+      # as a command stopped mid-write leaves it, or one holding under half of what it held. The
+      # command that wrote it is recorded as failed. See adapters/captureguard.py.
+      - name: Set back any capture this run broke
+        timeout-minutes: 3
+        run: python3 adapters/guarded.py run --id capture-guard --report "$REPORT" --minutes 2 --
+          python3 adapters/captureguard.py --report "$REPORT"
 
       # ── Stage D — compile. This one is allowed to fail the run. ───────────────────────────────
       # THE LAST PUBLISHED STORE, which `no work leaves without a ruling` compares this build with
       # (PERSISTENCE-PLAN step 1). Fetched rather than skipped: with no baseline the check fails,
       # because a comparison that was not made has not passed.
+      # ASKED AGAIN WHERE IT FAILS, because no baseline means no publish, and a dropped connection
+      # here held back a whole run's work.
       - name: Fetch the last published store
-        timeout-minutes: 8
+        timeout-minutes: 10
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 adapters/relational/persistence.py --fetch
+        run: adapters/retry.sh python3 adapters/relational/persistence.py --fetch
         continue-on-error: true
 
+      # AND WITHOUT THE ONE SOURCE THAT BREAKS IT, where one does. This fails only where the
+      # committed tree does not compile either. See adapters/salvage.py.
       - name: Compile
-        run: python3 build.py --unattended
+        timeout-minutes: 30
+        run: python3 adapters/salvage.py --report "$REPORT" --minutes 25 -- python3 build.py --unattended
+
+      # WHAT IS FIT TO PUBLISH FROM HERE ON. Every step from this one to the publish adds to it, and
+      # one that fails is put back to it and recorded (adapters/guarded.py), so none can withhold it.
+      - name: Keep what the compile left
+        timeout-minutes: 2
+        run: python3 adapters/guarded.py keep "$RUNNER_TEMP/compiled" data/names data/identity data/relational.db
+          data/source data/coverage data/queue
 
       # ── WHAT THE COMPILED DATABASE IS MISSING, which only a compile can say ────────────────
       #
@@ -339,17 +381,27 @@ jobs:
       # IT ASKS THE STORE NOW, §11, so the question goes to the compiled form rather than out
       # through a file the store emits and back in.
       - name: Ask the shops what the compile leaves open
+        timeout-minutes: 20
+        continue-on-error: true
         run: |
-          python3 adapters/run_stage.py adapters/stage-post.yaml \
+          python3 adapters/run_stage.py adapters/stage-post.yaml --minutes 17 \
             --retrieved "$R" --cache "$CACHE" --report "$REPORT"
 
       # THE PRINT INTAKE, WEEKLY, docs/LAUNCH-PLAN.md section 2. Each command says `every_days: 7`
       # and the stage runner's ledger decides, so on six days in seven this step runs nothing. What
       # it writes reaches the next run's compile.
       - name: Weekly print intake
+        timeout-minutes: 30
+        continue-on-error: true
         run: |
-          python3 adapters/run_stage.py adapters/stage-print.yaml \
+          python3 adapters/run_stage.py adapters/stage-print.yaml --minutes 27 \
             --retrieved "$R" --cache "$CACHE" --report "$REPORT"
+
+      # AND WHAT THOSE TWO STAGES WROTE, before the second compile reads it.
+      - name: Set back any capture the later stages broke
+        timeout-minutes: 3
+        run: python3 adapters/guarded.py run --id capture-guard-late --report "$REPORT" --minutes 2 --
+          python3 adapters/captureguard.py --report "$REPORT"
 
       # ── Stage E — names. ──────────────────────────────────────────────────────────────────────
       #
@@ -377,28 +429,31 @@ jobs:
       # PRINT WORKS A SHELF ADMITTED ARE MINTED HERE, which needs no judgement: each stands on one
       # shop record the designation test already passed (adapters/naming/mint.py).
       - name: Mint the print works the shelves admitted
-        run: python3 adapters/naming/mint.py
+        timeout-minutes: 3
+        run: python3 adapters/guarded.py run --id mint --report "$REPORT" --minutes 2
+          --restore data/identity data/names -- python3 adapters/naming/mint.py
 
       # AND WEB WORKS, by the same bookkeeping the naming job used to do with the whole registry in
       # its context (adapters/naming/induct.py). One that may be a work we hold is left awaiting,
       # named in the run summary, and still counted on the status page until a person places it.
       - name: Induct the web works nobody has ruled on
-        run: |
-          python3 adapters/naming/induct.py | tee "$RUNNER_TEMP/induct.txt"
-          { echo "### Induction"; echo; echo '```'; cat "$RUNNER_TEMP/induct.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        timeout-minutes: 3
+        run: python3 adapters/guarded.py run --id induct --report "$REPORT" --minutes 2 --summary Induction
+          --restore data/identity data/names -- python3 adapters/naming/induct.py
 
       # A CREDIT IDENTIFIER FOR EVERY NEW CREDIT, LAUNCH-PLAN section 4. Nothing ran this between
       # 2026-08-11 and 2026-10-16, when 147 credits were waiting and the script itself could not
       # start. Append-only; a surface that is not one credit (a copyright line, two names joined,
       # a job title) is held back and stays counted by `credit fields an identifier does not cover`.
       - name: Mint identifiers for new credits
-        run: |
-          python3 adapters/credit_identity.py | tee "$RUNNER_TEMP/credits.txt"
-          { echo "### Credits"; echo; echo '```'; grep -v UNRULED "$RUNNER_TEMP/credits.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        timeout-minutes: 3
+        run: python3 adapters/guarded.py run --id credit-identity --report "$REPORT" --minutes 2 --summary Credits
+          --hide UNRULED --restore data/identity -- python3 adapters/credit_identity.py
 
       - name: Name what this run brought in
         id: names
         continue-on-error: true
+        timeout-minutes: 10
         run: |
           python3 adapters/names/resolve.py --run 1
           python3 adapters/names/pass0_cache.py --surfaces-only
@@ -410,10 +465,17 @@ jobs:
       # reaches nobody until the next one. Rebuilding unconditionally would pay for a full compile
       # on every run to catch the runs that brought in a new work; asking git whether the store
       # actually moved costs nothing and is exact.
-      - name: Compile again, if the passes named anything
+      # AND WHERE THE STAGES SINCE THE FIRST COMPILE WROTE A CAPTURE, which the commit below carries
+      # into the tree every later run falls back to: nothing is committed that has not compiled. A
+      # capture that breaks this one is found and set back as in the first (adapters/salvage.py).
+      # Where none is to blame the names are, so everything goes back to what the first compile left.
+      - name: Compile again, if anything was named or captured since
+        timeout-minutes: 18
         run: |
-          python3 - <<'PY'
-          import subprocess, sys
+          cat > "$RUNNER_TEMP/recompile.py" <<'PY'
+          import os, subprocess, sys
+          sys.path.insert(0, "adapters")
+          import salvage
           # AND THE REGISTRY, where the step above may have minted a work this compile has not seen.
           diff = subprocess.run(["git", "diff", "-U0", "--", "data/names", "data/identity"],
                                 capture_output=True, text=True).stdout.splitlines()
@@ -424,14 +486,22 @@ jobs:
           moved = [l for l in diff
                    if l[:1] in "+-" and not l.startswith(("+++", "---"))
                    and not l[1:].lstrip().startswith("generated:")]
-          if not moved:
-              print("the passes named nothing new; this build already carries every name we hold")
+          kept = os.path.join(os.environ["RUNNER_TEMP"], "compiled")
+          wrote, _base = salvage.since(".", kept)
+          if not moved and not wrote:
+              print("nothing was named or captured since; this build already carries everything we hold")
               raise SystemExit(0)
-          print(f"{len(moved)} line(s) of names moved; compiling again")
+          print(f"{len(moved)} line(s) of names moved and {len(wrote)} capture(s) written; compiling again")
           # UNATTENDED, AS THE OTHER COMPILES IN THIS JOB ARE. Without it the quarantine is off, and
           # a row the schema refused would fail this compile rather than be set aside and counted.
-          raise SystemExit(subprocess.run([sys.executable, "build.py", "--unattended"]).returncode)
+          raise SystemExit(subprocess.run(
+              [sys.executable, "adapters/salvage.py", "--report", os.environ["REPORT"], "--minutes", "14",
+               "--since", kept, "--", sys.executable, "build.py", "--unattended"]).returncode)
           PY
+          python3 adapters/guarded.py run --id recompile --report "$REPORT" --minutes 16 \
+            --restore data/names data/identity data/relational.db data/source data/coverage data/queue \
+            --back-to "$RUNNER_TEMP/compiled" \
+            -- python3 "$RUNNER_TEMP/recompile.py"
 
       # The hooks in .githooks are per-clone local config — a fresh checkout has none, which is
       # exactly why the leak guard documents CI as its backstop. The same argument applies to the
@@ -461,7 +531,9 @@ jobs:
       # is rebuilt rather than fatal.
 
       - name: Invariants and budgets (runtime — reports, does not block)
-        run: python3 check.py --runtime
+        timeout-minutes: 8
+        run: python3 adapters/guarded.py run --id checks --report "$REPORT" --minutes 7
+          --restore data/relational.db -- python3 check.py --runtime
 
       # THE LEDGER, AND A PROOF THE SITE'S DOCUMENT CAN BE BUILT FROM THIS STORE.
       #
@@ -475,9 +547,15 @@ jobs:
       # whether the store about to be published can produce that document. `data/build/status.json`
       # is what a person reads without a browser.
       - name: The ledger and the status page's data
+        timeout-minutes: 6
         run: |
-          python3 adapters/ledger.py
-          python3 adapters/status.py
+          python3 adapters/guarded.py run --id ledger --report "$REPORT" --minutes 2 \
+            --restore data/ledger data/relational.db -- python3 adapters/ledger.py
+          # A run is a run though its counts were not written, or every tick would run it again.
+          python3 adapters/guarded.py run --id ledger-slot --report "$REPORT" --minutes 0.5 \
+            --restore data/ledger -- python3 adapters/ledger.py --cover-slot
+          python3 adapters/guarded.py run --id status-page --report "$REPORT" --minutes 3 \
+            -- python3 adapters/status.py
 
       # THE ONE CODE-TIER PROOF THIS RUN STILL NEEDS, and the reason it is not the others (B3).
       # A canary is planted in a context built from TODAY'S corpus, so this asks whether the checks
@@ -487,6 +565,7 @@ jobs:
       - name: Prove the checks can fail against today's corpus
         id: selftest
         continue-on-error: true
+        timeout-minutes: 8
         run: python3 check.py --self-test
 
       # THE UNIT TESTS ARE GONE FROM HERE, and that is B3's answer rather than an omission. This
@@ -513,26 +592,35 @@ jobs:
       # withheld every platform's updates for one platform's fault.
       - name: Field audit — a moved selector is silent otherwise
         id: fieldaudit
-        run: python3 adapters/fieldaudit.py --quarantine --report "$REPORT"
+        timeout-minutes: 3
+        run: python3 adapters/guarded.py run --id fieldaudit-step --report "$REPORT" --minutes 2 --
+          python3 adapters/fieldaudit.py --quarantine --report "$REPORT"
 
       - name: Compile again, if a platform was set back
         if: ${{ steps.fieldaudit.outputs.rebuild == 'yes' }}
-        run: python3 build.py --unattended
+        timeout-minutes: 8
+        run: python3 adapters/guarded.py run --id recompile-set-back --report "$REPORT" --minutes 7
+          --restore data/names data/identity data/relational.db -- python3 build.py --unattended
 
       # AN OUTPUT OLDER THAN ITS PRODUCER'S CADENCE ALLOWS is a failed outcome too, so an adapter
       # that exits 0 and writes nothing is caught. The registry is adapters/producers.yaml.
       - name: Check every scheduled output is current
         if: always()
-        run: python3 adapters/producers.py --today "$R" --report "$REPORT"
+        timeout-minutes: 3
+        run: python3 adapters/guarded.py run --id freshness --report "$REPORT" --minutes 2 --
+          python3 adapters/producers.py --today "$R" --report "$REPORT"
 
       # THE RUN'S OUTCOMES, KEPT. Every source this run touched, how it went, and how many runs in a
       # row it has failed, into data/ledger/source-health.yaml, which the commit below carries.
       - name: Record how each source fared
         if: always()
+        continue-on-error: true
+        timeout-minutes: 3
         run: |
           python3 adapters/runhealth.py record --report "$REPORT" --date "$R" \
             --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             --outcome "names=${{ steps.names.outcome == 'success' && 'ok' || 'fail:the naming passes did not complete' }}" \
+                      "route=${{ steps.route.outcome == 'success' && 'ok' || 'fail:the route through Tokyo did not open, so geoblocked sites were asked directly' }}" \
                       "self-test=${{ steps.selftest.outcome == 'success' && 'ok' || 'fail:a check could not be shown to fail against today' }}"
 
       # No content scan on this path. The guard's content half looks for real-name strings, and
@@ -548,6 +636,7 @@ jobs:
       # half of the guard runs automatically here. That does not matter for content. It would
       # matter if a future edit made the run commit as github.actor instead of the bot.
       - name: Assert the commit identity
+        timeout-minutes: 1
         env:
           LEAK_DENY: ${{ secrets.LEAK_DENY }}
         run: |
@@ -562,6 +651,7 @@ jobs:
           .githooks/leak-guard.sh identity-config
 
       - name: Commit the sources and the build
+        timeout-minutes: 2
         run: |
           # data/build IS NOT COMMITTED. It is derived from the three directories beside it, and
           # the site repository's kari/data history already holds the exact bytes readers were
@@ -582,24 +672,18 @@ jobs:
           git add data/source data/coverage data/ledger data/names data/queue data/state data/identity
           git diff --cached --quiet || git commit -m "update: run ${{ github.run_id }}"
 
-      # ONTO WHATEVER LANDED MEANWHILE. A person pushing code during a run made the push a
-      # non-fast-forward on 2026-10-15, and the store was never published. The run's commit holds
-      # only data, so it rebases cleanly onto a code commit. Where a person also regenerated a file
-      # this run writes, the run's hunk wins (`-X theirs` is the commit being replayed): it is the
-      # later reading of the same source, and the next run would write it again regardless.
+      # ONTO WHATEVER LANDED MEANWHILE, and again where the host does not answer: adapters/push.sh.
       - name: Push
-        run: |
-          for i in 1 2 3; do
-            git push && exit 0
-            git pull --rebase -X theirs --no-edit origin main || { git rebase --abort; exit 1; }
-          done
-          exit 1
+        timeout-minutes: 8
+        run: adapters/push.sh
 
       # SAVED WHETHER OR NOT THE JOB PASSED, which is the whole point of splitting the step. It
       # sits after the work that fills the cache and before nothing in particular; `if: always()`
       # is what makes a failed compile cost one run's fetching instead of two.
       - name: Save fetches and rendered DOMs
         if: always()
+        continue-on-error: true
+        timeout-minutes: 10
         uses: actions/cache/save@v5
         with:
           path: .cache
@@ -619,10 +703,20 @@ jobs:
       # the remote. A refused run still pushes its usage line, and its judge rebuilt the store with
       # the refused names in it, so the push alone is not the test.
       - name: Keep the store as the compile left it
+        timeout-minutes: 1
         run: cp data/relational.db "$RUNNER_TEMP/store-compiled.db"
+
+
+      - name: Is there room for the naming
+        id: room
+        timeout-minutes: 1
+        run: |
+          if [ "$(date +%s)" -lt "$NAME_BEFORE" ]; then echo "yes=1" >> "$GITHUB_OUTPUT"
+          else echo "::warning::this run has taken too long to name anything; the next one will"; fi
 
       - name: Names and one-shot verdicts
         id: naming
+        if: steps.room.outputs.yes == '1'
         continue-on-error: true
         timeout-minutes: 45
         uses: ./.github/actions/naming
@@ -635,6 +729,7 @@ jobs:
           claude-version: ${{ vars.CLAUDE_CODE_VERSION || 'latest' }}
 
       - name: Put the compile's store back unless the names landed
+        timeout-minutes: 1
         if: always() && !(steps.naming.outputs.pushed == 'yes' && steps.naming.outputs.outcome == 'committed')
         run: |
           # A run that stopped before the compile has no compiled store to put back.
@@ -664,6 +759,7 @@ jobs:
       - name: No work leaves without a ruling
         id: persist
         continue-on-error: true
+        timeout-minutes: 3
         run: |
           python3 adapters/relational/persistence.py --check \
             || { echo "::warning::a work the last published store held is not answered for, or no comparison could be made; see the log"; exit 1; }
@@ -671,16 +767,12 @@ jobs:
       - name: Publish the store
         id: publish
         if: steps.persist.outcome == 'success'
+        timeout-minutes: 15
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 adapters/relational/__init__.py --publish corpus.sqlite
-          TAG="store-$(date -u +%Y%m%d-%H%M)"
-          gh release create "$TAG" corpus.sqlite \
-            --title "$TAG" \
-            --notes "The compiled corpus. Schema and format carry no guarantee; a consumer reads \
-          \`store_stamp\` and refuses what it does not know."
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          python3 adapters/storerelease.py corpus.sqlite
 
       # A CONSUMER IS TOLD, AND THIS FILE DOES NOT KNOW WHICH ONE. The mechanism is here and the
       # subscriber is repository configuration: `CONSUMER_REPO` and `CONSUMER_WORKFLOW` are Actions
@@ -698,15 +790,40 @@ jobs:
       # overnight costs latency rather than the update. The annotation is what stops that decaying
       # into a notification nobody notices has stopped arriving.
       - name: Tell a consumer the store has moved
+        id: told
+        continue-on-error: true
+        timeout-minutes: 7
         if: ${{ vars.CONSUMER_REPO != '' && vars.CONSUMER_WORKFLOW != '' && steps.publish.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ secrets.CONSUMER_TOKEN }}
           TAG: ${{ steps.publish.outputs.tag }}
         run: |
-          gh workflow run "${{ vars.CONSUMER_WORKFLOW }}" \
+          adapters/retry.sh gh workflow run "${{ vars.CONSUMER_WORKFLOW }}" \
             --repo "${{ vars.CONSUMER_REPO }}" --field release="$TAG" \
-          || echo "::warning::the consumer at ${{ vars.CONSUMER_REPO }} was not reachable; \
-          $TAG is published and its own schedule will find it"
+          || { echo "::warning::the consumer at ${{ vars.CONSUMER_REPO }} was not reachable; $TAG is published and its own schedule will find it"; exit 1; }
+
+      # A RUN CAN END GREEN AND LEAVE THE SITE WHERE IT WAS. A held publish and a consumer nobody
+      # could tell were each one warning in a log, and a site stopped that way looks like a quiet
+      # week. Each opens one issue and closes it on the first run that does not meet it.
+      - name: Say so where the store was held back or nobody was told
+        if: always() && steps.persist.outcome != 'skipped'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          export RETRY_WAITS="10 30"
+          unsaid=0
+          adapters/retry.sh python3 adapters/runhealth.py notice --title "The store was compiled and not published" \
+            --bad "${{ steps.publish.outcome == 'success' && 'no' || 'yes' }}" \
+            --body "The site still serves the store before this one. ${{ steps.persist.outcome == 'success' && 'The release could not be made.' || 'The check that no work leaves without a ruling did not pass: a work is unaccounted for and needs a ruling, or the last store could not be fetched to compare with.' }} The run says more: $RUN" || unsaid=1
+          if [ "${{ steps.told.outcome }}" != skipped ]; then
+            adapters/retry.sh python3 adapters/runhealth.py notice --title "The site could not be told of a new store" \
+              --bad "${{ steps.told.outcome == 'success' && 'no' || 'yes' }}" \
+              --body "The store is published and the site's own schedule will build it, hours later than it should. CONSUMER_TOKEN has probably expired: a fine-grained token with Actions write on the site repository alone. $RUN" || unsaid=1
+          fi
+          exit "$unsaid"
 
       # ONE ISSUE PER SOURCE THAT KEEPS FAILING, opened, updated and closed to match the ledger.
       # This replaces the step that failed the run whenever any adapter failed: a source down for a
@@ -714,6 +831,7 @@ jobs:
       - name: Raise or close an issue for each source that keeps failing
         if: always()
         continue-on-error: true
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 adapters/runhealth.py sync
@@ -726,6 +844,7 @@ jobs:
       - name: Raise or close an issue for each work carried forward
         if: always() && steps.persist.outcome == 'success'
         continue-on-error: true
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 adapters/relational/persistence.py --issues sync

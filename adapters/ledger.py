@@ -123,6 +123,24 @@ def append(runs, snap, at=None, keep=KEEP, started=None):
     return ((runs or []) + [row])[-keep:]
 
 
+def cover_slot(path, started):
+    """Record that a run happened, where the full entry could not be written. True where it was added.
+
+    A RUN WITH NO ENTRY IS RUN AGAIN by every tick that follows (`runslot.py`), whose limit of two
+    counts only jobs that failed, and a run now publishes though this file could not be written. The
+    sources are the last entry's, so the next comparison is with something real.
+    """
+    p = pathlib.Path(path)
+    doc = (yaml.safe_load(p.read_text()) if p.exists() else None) or {}
+    runs = doc.get("runs") or []
+    if not started or (runs and str(runs[-1].get("started")) == str(started)):
+        return False
+    doc["runs"] = append(runs, runs[-1]["sources"] if runs else {}, started=started)
+    doc["days"] = latefind.with_day(doc.get("days"), doc["runs"][-1]["at"])
+    p.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False))
+    return True
+
+
 def main(argv=None):
     import argparse, json                                                   # noqa: E401
 
@@ -135,7 +153,13 @@ def main(argv=None):
     ap.add_argument("--emit-json", action="store_true", help="also write --out")
     ap.add_argument("--started", default=os.environ.get("RUN_STARTED"),
                     help="when this run began, ISO UTC; the update workflow sets RUN_STARTED")
+    ap.add_argument("--cover-slot", action="store_true",
+                    help="only record that this run happened, where the entry is not there")
     a = ap.parse_args(argv)
+    if a.cover_slot:
+        print("ledger: " + ("the run is recorded without its counts" if cover_slot(a.file, a.started)
+                            else "the run has its entry"))
+        return 0
 
     p = pathlib.Path(a.file)
     doc = yaml.safe_load(p.read_text()) if p.exists() else None

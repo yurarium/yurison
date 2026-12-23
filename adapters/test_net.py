@@ -32,8 +32,65 @@ def _binary(s):
          "a Result built the old way still constructs, with no bytes on it")
 
 
+def _cut_short(s):
+    """A body that stops part-way is a refusal, asked again, and is never kept as the page."""
+    import tempfile
+
+    class Cut:
+        """A response whose body ends early, as urlopen hands it over."""
+        status, headers = 200, {}
+
+        def __init__(self, whole):
+            self.whole = whole
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def geturl(self):
+            return "https://a.jp/x"
+
+        def read(self):
+            if not self.whole:
+                raise net.http.client.IncompleteRead(b"half a pa")
+            return "全文".encode()
+    was, wait = net.urllib.request.urlopen, net._wait
+    try:
+        net._wait = lambda host: None
+        with tempfile.TemporaryDirectory() as d:
+            turns = [False, True]
+            net.urllib.request.urlopen = lambda *a, **k: Cut(turns.pop(0))
+            r = net.fetch("https://a.jp/x", d, attempts=2)
+            s.eq((r.text, r.attempts), ("全文", 2), "a page cut short is asked for again")
+            s.eq([f.read_text(encoding="utf-8") for f in pathlib.Path(d).iterdir()], ["全文"],
+                 "and only the whole page is kept, with nothing half written beside it")
+            # WRITTEN WHOLE OR NOT AT ALL: stopped before the rename, the page is not there yet.
+            real = net.os.replace
+            try:
+                def stopped(*a):
+                    raise KeyboardInterrupt
+                net.os.replace = stopped
+                net.urllib.request.urlopen = lambda *a, **k: Cut(True)
+                try:
+                    net.fetch("https://a.jp/z", d, attempts=1)
+                except KeyboardInterrupt:
+                    pass
+            finally:
+                net.os.replace = real
+            s.eq(net.cached("https://a.jp/z", d), None, "a write that was stopped leaves no page to be read")
+            net.urllib.request.urlopen = lambda *a, **k: Cut(False)
+            r = net.fetch("https://a.jp/y", d, attempts=1)
+            s.eq((net.outcome(r), r.error.split(":")[0]), (net.REFUSED, "IncompleteRead"),
+                 "one that never comes whole is a refusal and does not raise")
+    finally:
+        net.urllib.request.urlopen, net._wait = was, wait
+
+
 def main(s):
     _binary(s)
+    _cut_short(s)
 
     # A MOVE is a change of host or path, and nothing else. Comparing raw strings would report a
     # move every time a server added a trailing slash, and then "moved" would mean nothing.

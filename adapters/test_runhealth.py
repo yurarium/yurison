@@ -12,6 +12,8 @@ import runhealth as rh                                                  # noqa: 
 
 
 def main(s):
+    a_failure_stands_over_a_success(s)
+    an_issue_about_the_run(s)
     a_missing_report_is_a_failure(s)
     down = {"id": "comicboost", "ok": False, "error": "HTTP 503", "stage": "stage-a"}
     up = {"id": "comicboost", "ok": True, "stage": "stage-a"}
@@ -68,8 +70,32 @@ def a_missing_report_is_a_failure(s):
         good = pathlib.Path(d) / "a.json"
         good.write_text('[{"id": "x", "ok": true}]')
         got = rh.read_reports([good, pathlib.Path(d) / "stage-b.json"])
-        s.eq([(o["id"], o["ok"]) for o in got], [("x", True), ("report:stage-b", False)],
+        s.eq([(o["id"], o["ok"]) for o in got],
+             [("x", True), ("report:a", True), ("report:stage-b", False)],
              "a report that is not there becomes a failed outcome")
+
+
+def a_failure_stands_over_a_success(s):
+    """A command that exits 0 and has its capture set back failed, on every run it does so."""
+    led = {}
+    both = [{"id": "x", "ok": True, "stage": "stage-a"}, {"id": "x", "ok": False, "error": "set back"}]
+    for day in ("01", "02", "03"):
+        led = rh.record(led, both, f"2026-12-{day}")
+    e = led["sources"]["x"]
+    s.eq((e["consecutive"], e.get("last_ok"), e["error"]), (3, None, "set back"),
+         "the two outcomes of one run are one failure, so the count reaches an issue and a weekly "
+         "command stays due")
+    s.eq(rh.record({}, both[::-1], "2026-12-01")["sources"]["x"]["consecutive"], 1,
+         "in whichever order they were reported")
+
+
+def an_issue_about_the_run(s):
+    p = rh.notice_plan
+    s.eq(p("T", True, "why", {})["action"], "open", "trouble with no issue opens one")
+    s.eq(p("T", True, "why", {"T": 4, "U": 5}),
+         {"action": "update", "number": 4, "title": "T", "body": "why"}, "trouble that lasts updates it")
+    s.eq((p("T", False, "", {"T": 4})["action"], p("T", False, "", {"U": 5})), ("close", None),
+         "and it is closed when it stops, with nobody else's touched")
 
 
 if __name__ == "__main__":

@@ -15,7 +15,25 @@ BEFORE = {"magapoke": {"files": 4, "works": 37, "rows": 1952, "retrieved": "2026
           "tiny": {"files": 1, "works": 1, "rows": 9, "retrieved": "2026-08-04"}}
 
 
+def a_run_is_a_run(s):
+    """A run whose counts could not be written still covers its slot, once."""
+    import tempfile
+    import yaml as _yaml
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d) / "runs.yaml"
+        f.write_text(_yaml.safe_dump({"note": "n", "days": ["2026-12-23"], "runs": [
+            {"at": "a", "started": "2026-12-23T03:00:00+00:00", "sources": {"x": {"rows": 9}}}]}))
+        now = "2026-12-23T16:00:00+00:00"
+        s.eq([ledger.cover_slot(f, now), ledger.cover_slot(f, now), ledger.cover_slot(f, None)],
+             [True, False, False], "it is recorded where it is missing, and not twice")
+        doc = _yaml.safe_load(f.read_text())
+        s.eq((len(doc["runs"]), doc["runs"][-1]["started"], doc["runs"][-1]["sources"], len(doc["days"])),
+             (2, now, {"x": {"rows": 9}}, 2),
+             "with the last counts, so the next run is compared with something, and its day")
+
+
 def main(s):
+    a_run_is_a_run(s)
     # THE CASE THIS EXISTS FOR. マガポケ returned ten well-formed episodes where the platform
     # published 147, for months. Every row was faultless and the file was fresh.
     now = dict(BEFORE, magapoke={"files": 4, "works": 37, "rows": 316, "retrieved": "2026-08-05"})

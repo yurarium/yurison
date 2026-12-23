@@ -20,6 +20,7 @@ new problem rather than one per run. `plan` is the decision and is tested; `sync
     runhealth.py record --report R.json [--outcome id=ok|fail:message ...] --date D [--run URL]
     runhealth.py plan                  # the issue actions, as JSON, against the open issues
     runhealth.py sync                  # apply them with gh
+    runhealth.py notice --title T --bad yes|no [--body B]   # one issue about the run itself
 """
 import argparse
 import json
@@ -35,6 +36,8 @@ LEDGER = pathlib.Path("data/ledger/source-health.yaml")
 #: in front of somebody before a week of a platform's updates is missed.
 THRESHOLD = 3
 LABEL = "source-health"
+#: For issues about the update itself. See `notice_plan`.
+RUN_LABEL = "update-run"
 TITLE = "Source failing: {id}"
 
 
@@ -43,10 +46,24 @@ def load(path=LEDGER):
     return (yaml.safe_load(p.read_text(encoding="utf-8")) or {}) if p.exists() else {}
 
 
+def settle(outcomes):
+    """One outcome per source, a failure standing over a success.
+
+    A capture can be written by a command that exited 0 and set back afterwards by the capture
+    guard, and both are reported. Folded in one after the other, the success cleared the count and
+    the failure made it one, so a source broken every run never reached the threshold.
+    """
+    out = {}
+    for o in outcomes:
+        if o["id"] not in out or out[o["id"]].get("ok"):
+            out[o["id"]] = o
+    return list(out.values())
+
+
 def record(ledger, outcomes, date, run=None):
     """The ledger with this run's outcomes folded in. A source not run this time is left as it was."""
     sources = dict((ledger or {}).get("sources") or {})
-    for o in outcomes:
+    for o in settle(outcomes):
         cur = dict(sources.get(o["id"]) or {})
         cur["stage"] = o.get("stage") or cur.get("stage")
         if o.get("ok"):
@@ -119,10 +136,44 @@ def _gh(*args):
     return subprocess.run(["gh", *args], capture_output=True, text=True, check=True).stdout
 
 
-def open_issues_now():
-    got = json.loads(_gh("issue", "list", "--label", LABEL, "--state", "open",
+def open_issues_now(label=LABEL):
+    got = json.loads(_gh("issue", "list", "--label", label, "--state", "open",
                          "--json", "number,title", "--limit", "200") or "[]")
     return {i["title"]: i["number"] for i in got}
+
+
+def notice_plan(title, bad, body, open_issues):
+    """The one action that makes the issue `title` match whether its trouble holds, or None.
+
+    AN ISSUE ABOUT THE RUN, NOT A SOURCE: a publish held back, a consumer that could not be told.
+    These end in a warning on a green run, which nobody is sent, and the ledger is already
+    committed when they happen. One issue however many runs it lasts, closed when it stops.
+    """
+    if bad and title in open_issues:
+        return {"action": "update", "number": open_issues[title], "title": title, "body": body}
+    if bad:
+        return {"action": "open", "title": title, "body": body}
+    if title in open_issues:
+        return {"action": "close", "number": open_issues[title], "title": title,
+                "body": "This run did not meet it."}
+    return None
+
+
+def _label(name, colour, what):
+    try:
+        _gh("label", "create", name, "--color", colour, "--description", what)
+    except subprocess.CalledProcessError:
+        pass                                    # it exists already
+
+
+def _apply(x, label):
+    if x["action"] == "open":
+        _gh("issue", "create", "--title", x["title"], "--body", x["body"], "--label", label)
+    elif x["action"] == "update":
+        _gh("issue", "edit", str(x["number"]), "--body", x["body"])
+    else:
+        _gh("issue", "close", str(x["number"]), "--comment", x["body"])
+    print(f"  {x['action']:6} {x['title']}")
 
 
 def rows(ledger):
@@ -179,6 +230,9 @@ def read_reports(paths):
             out.append({"id": f"report:{p.stem}", "ok": False, "stage": "report",
                         "error": f"the stage's report could not be read ({type(e).__name__}); "
                                  "it did not finish"})
+        else:
+            # SAID WHEN IT WORKS TOO, or three bad nights a year apart are three in a row.
+            out.append({"id": f"report:{p.stem}", "ok": True, "stage": "report"})
     return out
 
 
@@ -192,7 +246,18 @@ def main(argv=None):
     r.add_argument("--run", default=None)
     sub.add_parser("plan")
     sub.add_parser("sync")
+    n = sub.add_parser("notice")
+    n.add_argument("--title", required=True)
+    n.add_argument("--bad", choices=("yes", "no"), required=True)
+    n.add_argument("--body", default="")
     a = ap.parse_args(argv)
+
+    if a.cmd == "notice":
+        _label(RUN_LABEL, "B60205", "the update ran and something about it needs a person")
+        got = notice_plan(a.title, a.bad == "yes", a.body, open_issues_now(RUN_LABEL))
+        if got:
+            _apply(got, RUN_LABEL)
+        return 0
 
     if a.cmd == "record":
         outcomes = []
@@ -214,19 +279,9 @@ def main(argv=None):
     if a.cmd == "plan":
         print(json.dumps(actions, ensure_ascii=False, indent=1))
         return 0
-    try:
-        _gh("label", "create", LABEL, "--color", "D93F0B",
-            "--description", "a source failing several update runs in a row")
-    except subprocess.CalledProcessError:
-        pass                                    # it exists already
+    _label(LABEL, "D93F0B", "a source failing several update runs in a row")
     for x in actions:
-        if x["action"] == "open":
-            _gh("issue", "create", "--title", x["title"], "--body", x["body"], "--label", LABEL)
-        elif x["action"] == "update":
-            _gh("issue", "edit", str(x["number"]), "--body", x["body"])
-        else:
-            _gh("issue", "close", str(x["number"]), "--comment", x["body"])
-        print(f"  {x['action']:6} {x['title']}")
+        _apply(x, LABEL)
     print(f"{len(actions)} issue action(s)")
     return 0
 

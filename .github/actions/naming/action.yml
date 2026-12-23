@@ -203,13 +203,7 @@ runs:
           git add data/names data/completion-reviewed.yaml
         fi
         git commit -qm "names: run ${{ github.run_id }} ($OUTCOME)"
-        for i in 1 2 3; do
-          if git push; then echo "pushed=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # `--autostash`, because what the gate rewrote (budgets, the tracker) is left in the tree
-          # uncommitted and a rebase refuses a dirty one.
-          git pull --rebase --autostash -X theirs --no-edit origin main || { git rebase --abort; exit 1; }
-        done
-        exit 1
+        adapters/push.sh && echo "pushed=yes" >> "$GITHUB_OUTPUT"
 
     - name: Say why work was left uncommitted
       if: steps.judge.outputs.outcome != '' && steps.judge.outputs.outcome != 'committed' && steps.judge.outputs.outcome != 'nothing'
@@ -224,5 +218,10 @@ runs:
           echo "Its diff is the run's artifact \`naming-job-${{ github.run_id }}\`."
           echo; echo '```'; cat "$RUNNER_TEMP/verdict.txt"; echo '```'
         } > "$RUNNER_TEMP/issue.md"
-        gh issue create --title "Naming job left its work uncommitted ($OUTCOME)" \
-          --label naming --body-file "$RUNNER_TEMP/issue.md"
+        # ONE OPEN ISSUE PER KIND OF TROUBLE. An expired token fails every run the same way, and a new
+        # issue each time would be two a day until somebody replaced it.
+        title="Naming job left its work uncommitted ($OUTCOME)"
+        n=$(gh issue list --label naming --state open --json number,title \
+              --jq "[.[] | select(.title == \"$title\") | .number][0] // empty")
+        if [ -n "$n" ]; then gh issue edit "$n" --body-file "$RUNNER_TEMP/issue.md"
+        else gh issue create --title "$title" --label naming --body-file "$RUNNER_TEMP/issue.md"; fi

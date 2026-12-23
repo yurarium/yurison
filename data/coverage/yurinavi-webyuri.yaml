@@ -6,13 +6,13 @@ source: yurinavi-webyuri
 role: coverage-yardstick
 retrieved: 2026-12-23
 record_type: coverage_gap
-works_listed: 140
+works_listed: 143
 platforms_total: 25
 platforms_watched: 15
-works_on_watched_platforms: 100
+works_on_watched_platforms: 102
 platforms:
   - platform: "カドコミ"
-    works: 56
+    works: 58
     watched: true
   - platform: "きららベース"
     works: 24
@@ -26,12 +26,12 @@ platforms:
   - platform: "ガンガンONLINE"
     works: 5
     watched: true
+  - platform: "マガポケ"
+    works: 4
+    watched: false
   - platform: "コミックDAYS"
     works: 4
     watched: true
-  - platform: "マガポケ"
-    works: 3
-    watched: false
   - platform: "サンデーうぇぶり"
     works: 3
     watched: false
@@ -525,6 +525,12 @@ works:
     watched_platform: true
     title: "月はタピオカみたいに"
     url: "https://comic-walker.com/detail/KC_008658_S"
+  - raw: "朝食は8時のカフェで 真くん"
+    platform: "カドコミ"
+    last_update_seen: 01-09
+    watched_platform: true
+    title: "朝食は8時のカフェで"
+    url: "https://comic-walker.com/detail/KC_021755_S"
   - raw: "機動戦士ガンダム 水星の魔女 青春フロンティア 波多ヒロ/HISADAKE"
     platform: "カドコミ"
     last_update_seen: 12-25
@@ -567,6 +573,12 @@ works:
     watched_platform: true
     title: "私の可愛いボーイッシュちゃん"
     url: "https://comic-walker.com/detail/KC_021614_S"
+  - raw: "私の彼女はボディビルダー sono.N"
+    platform: "カドコミ"
+    last_update_seen: 12-26
+    watched_platform: true
+    title: "私の彼女はボディビルダー"
+    url: "https://comic-walker.com/detail/KC_021669_S"
   - raw: "紅魔館の女たち risui"
     platform: "カドコミ"
     last_update_seen: 12-28
@@ -741,6 +753,12 @@ works:
     watched_platform: false
     title: "アイ・ヘイ・チュー"
     url: "https://pocket.shonenmagazine.com/title/03273/episode/445153"
+  - raw: "ハラカラ とみもと祐理"
+    platform: "マガポケ"
+    last_update_seen: 01-08
+    watched_platform: false
+    title: "ハラカラ"
+    url: "https://pocket.shonenmagazine.com/title/03387/episode/447909"
   - raw: "怨霊日和 イマイ悠"
     platform: "マガポケ"
     last_update_seen: 12-02

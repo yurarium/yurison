@@ -677,11 +677,11 @@ sources:
     last_ok: '2026-12-23'
   stale:stage-print:cmoa-volumes:
     stage: freshness
-    consecutive: 145
+    consecutive: 146
     last_failed: '2026-12-23'
     failing_since: '2026-10-16'
     error: 1 file(s) past their age, e.g. data/queue/cmoa-volumes.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/51116192962
+    last_run: https://github.com/yurarium/yurison/actions/runs/51263160311
   stale:stage-print:madb-*:
     stage: freshness
     last_ok: '2026-12-23'
@@ -704,17 +704,19 @@ sources:
     consecutive: 0
   stale:stage-print:shop-volume-names:
     stage: freshness
-    consecutive: 93
+    consecutive: 94
     last_failed: '2026-12-23'
     failing_since: '2026-11-09'
     error: 1 file(s) past their age, e.g. data/source/comparators/shop-volume-names.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/51116192962
+    last_run: https://github.com/yurarium/yurison/actions/runs/51263160311
   webcomics-coverage:
     stage: stage-0
     last_ok: '2026-12-23'
-    consecutive: 0
-    last_failed: '2026-11-26'
-    last_run: https://github.com/yurarium/yurison/actions/runs/45751008247
+    consecutive: 1
+    last_failed: '2026-12-23'
+    last_run: https://github.com/yurarium/yurison/actions/runs/51263160311
+    failing_since: '2026-12-23'
+    error: 'urllib.error.HTTPError: HTTP Error 502: Bad Gateway'
   webpages:
     stage: stage-a
     last_ok: '2026-12-23'

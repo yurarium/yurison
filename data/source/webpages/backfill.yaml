@@ -12,10 +12,56 @@
 source: webpages
 platform: backfill
 platform_name: ""
-retrieved: 2026-12-23
+retrieved: 2026-12-24
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "ぎるてぃらいぶらり"
+    author: "閉伊川広輔"
+    url: "https://pocket.shonenmagazine.com/title/03349/episode/445525"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 4
+    chapters:
+      - title: "【第4話】言いなり"
+        updated: 2026-10-22
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/03349/episode/445525"
+      - title: "【第6話】1年で1番多い日"
+        updated: 2026-11-05
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/03349/episode/446085"
+      - title: "【第7話】厚さ数ミリ"
+        updated: 2026-11-12
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/03349/episode/446326"
+      - title: "【第8話】溜まったモン"
+        updated: 2026-11-19
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/03349/episode/446744"
+  - work_title: "ファタールゲーム"
+    author: "ばったん"
+    url: "https://pocket.shonenmagazine.com/title/03056/episode/445876"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 4
+    chapters:
+      - title: "【17話(1)】やっぱり叩き潰します!!  漫画で"
+        updated: 2026-10-23
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/03056/episode/445876"
+      - title: "【17話(2)】やっぱり叩き潰します!!  漫画で"
+        updated: 2026-10-23
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/03056/episode/445877"
+      - title: "【19話(1)】私は誰のことも愛したりしない"
+        updated: 2026-12-24
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03056/episode/448942"
+      - title: "【19話(2)】私は誰のことも愛したりしない"
+        updated: 2026-12-24
+        access_modes: ["purchase"]
+        url: "https://pocket.shonenmagazine.com/title/03056/episode/448943"
   - work_title: "獄門撫子此処ニ在リ"
     author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
     url: "https://www.corocoro.jp/title/773"
@@ -3362,25 +3408,6 @@ works:
       - title: "第1話"
         updated: 2026-01-01
         access_modes: ["free"]
-  - work_title: "ぎるてぃらいぶらり"
-    author: "閉伊川広輔"
-    url: "https://pocket.shonenmagazine.com/title/03349/episode/445525"
-    platform_name: "マガポケ"
-    route: "magapoke-episode"
-    chapter_count: 3
-    chapters:
-      - title: "【第4話】言いなり"
-        updated: 2026-10-22
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/03349/episode/445525"
-      - title: "【第6話】1年で1番多い日"
-        updated: 2026-11-05
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/03349/episode/446085"
-      - title: "【第7話】厚さ数ミリ"
-        updated: 2026-11-12
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/03349/episode/446326"
   - work_title: "バカ女26時"
     author: "遠野めざ/彩乃浦助"
     url: "https://tonarinoyj.jp/episode/12207421984638295895"
@@ -5953,8 +5980,11 @@ works:
     url: "https://comic-days.com/episode/12207421984565861008"
     platform_name: "コミックDAYS"
     route: "gigaviewer-feed"
-    chapter_count: 27
+    chapter_count: 28
     chapters:
+      - title: "第２８話　ブックマンを捜せ"
+        updated: 2026-12-24
+        access_modes: ["purchase"]
       - title: "第２７話　特別なイベント２"
         updated: 2026-11-26
         access_modes: ["purchase"]
@@ -5963,10 +5993,10 @@ works:
         access_modes: ["purchase"]
       - title: "第２５話　チョコレートパニック２"
         updated: 2026-09-25
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第２４話　チョコレートパニック"
         updated: 2026-08-26
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "第２３話　襲撃２"
         updated: 2026-07-24
         access_modes: ["purchase"]
@@ -7875,21 +7905,6 @@ works:
       - title: "読み切り作品"
         updated: 2026-10-30
         access_modes: ["free"]
-  - work_title: "ファタールゲーム"
-    author: "ばったん"
-    url: "https://pocket.shonenmagazine.com/title/03056/episode/445876"
-    platform_name: "マガポケ"
-    route: "magapoke-episode"
-    chapter_count: 2
-    chapters:
-      - title: "【17話(1)】やっぱり叩き潰します!!  漫画で"
-        updated: 2026-10-23
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/03056/episode/445876"
-      - title: "【17話(2)】やっぱり叩き潰します!!  漫画で"
-        updated: 2026-10-23
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/03056/episode/445877"
   - work_title: "姫野姫子の奴隷みてえな彼氏"
     author: "麦トラM"
     url: "https://pocket.shonenmagazine.com/title/03301/episode/440916"

@@ -23,7 +23,7 @@ source: magapoke
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-23
+retrieved: 2026-12-24
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: platform-stated
@@ -1041,8 +1041,12 @@ works:
     title_id: "3349"
     url: "https://pocket.shonenmagazine.com/title/03349"
     feed: "https://mgpk-cdn.magazinepocket.com/static/rss/3349/feed.xml"
-    chapter_count: 12
+    chapter_count: 13
     chapters:
+      - title: "【第13話】体験入店"
+        updated: 2026-12-24
+        author: "閉伊川広輔"
+        url: "https://pocket.shonenmagazine.com/title/03349/episode/448597"
       - title: "【第12話】ぐちゃぐちゃ"
         updated: 2026-12-17
         author: "閉伊川広輔"
@@ -3659,8 +3663,16 @@ works:
     title_id: "3056"
     url: "https://pocket.shonenmagazine.com/title/03056"
     feed: "https://mgpk-cdn.magazinepocket.com/static/rss/3056/feed.xml"
-    chapter_count: 33
+    chapter_count: 35
     chapters:
+      - title: "【19話(2)】私は誰のことも愛したりしない"
+        updated: 2026-12-24
+        author: "ばったん"
+        url: "https://pocket.shonenmagazine.com/title/03056/episode/448943"
+      - title: "【19話(1)】私は誰のことも愛したりしない"
+        updated: 2026-12-24
+        author: "ばったん"
+        url: "https://pocket.shonenmagazine.com/title/03056/episode/448942"
       - title: "【18話(2)】あたしが恋に落ちるには充分な時間だった"
         updated: 2026-11-25
         author: "ばったん"

@@ -37,14 +37,14 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-23
+retrieved: 2026-12-24
 key: work_url
 counts:
-  hits_agreeing_on_a_creator: 278
+  hits_agreeing_on_a_creator: 279
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 226
-  works_asked: 1025
-  works_with_a_hit: 299
+  works_asked: 1026
+  works_with_a_hit: 300
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
     id: "w03552"
@@ -8807,6 +8807,23 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query answered nothing"
+  - work_url: "https://pocket.shonenmagazine.com/title/03349/episode/448597"
+    id: "w03309"
+    work: "ぎるてぃらいぶらり"
+    author: "閉伊川広輔"
+    platform: "マガポケ"
+    query: "title"
+    retrieved: "2026-12-24"
+    hits:
+      - series_url: null
+        title_listed: "ぎるてぃらいぶらり（１）"
+        shop_author: "閉伊川広輔(著)"
+        imprint: "マガジンポケット"
+        publisher: "講談社"
+        agreement: "creator"
+        completed_marker: false
+    notes:
+      - "author query returned no title this database recognises"
   - work_url: "https://pocket.shonenmagazine.com/title/03368/episode/446347"
     id: "w03550"
     work: "瑠夏と杏珠の逃避行"

@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-23
+retrieved: 2026-12-24
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -36,6 +36,16 @@ platforms_missing:
   - platform: "COMIC ポルタ"
     works: 1
 works_missing:
+  - title: "エイティエイトを2でわって"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3423"
+    antenna_id: "187224"
+    tags: ["百合", "ギャグ・コメディ", "音楽", "4コマ"]
+  - title: "IDOL×IDOL STORY!"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3140"
+    antenna_id: "138856"
+    tags: ["百合", "アイドル"]
   - title: "しゅがー・みーつ・がーる!"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3108"
@@ -61,11 +71,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/441"
     antenna_id: "88071"
     tags: ["野球", "女子高生", "アニメ化", "百合"]
-  - title: "IDOL×IDOL STORY!"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3140"
-    antenna_id: "138856"
-    tags: ["百合", "アイドル"]
   - title: "君が一等星に光るまで"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/4133"
@@ -86,11 +91,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/3700"
     antenna_id: "203870"
     tags: ["百合", "サキュバス"]
-  - title: "エイティエイトを2でわって"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3423"
-    antenna_id: "187224"
-    tags: ["百合", "ギャグ・コメディ", "音楽", "4コマ"]
   - title: "誰が駒鳥逃がしたの?"
     platform: "COMIC ポルタ"
     url: "https://comic-porta.com/series/8449/"
@@ -276,6 +276,16 @@ works_missing:
     url: "https://namicomic.jp/series/548c0ea1765bd"
     antenna_id: "219672"
     tags: ["百合"]
+  - title: "アウトサイダーパラダイス"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_021488_S"
+    antenna_id: "217263"
+    tags: ["百合"]
+  - title: "らぶぶいっ!"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_008372_S"
+    antenna_id: "201618"
+    tags: ["百合", "お色気・微エロ", "異種族・人外"]
   - title: "新米姉妹のふたりごはん"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_002743_S"
@@ -300,7 +310,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_003240_S"
     antenna_id: "128693"
-    tags: ["最近のコメント数"]
+    tags: ["転生", "異種族・人外", "ファンタジー", "チートなし", "残酷・グロテスク", "反社・ヤクザ", "障害者", "百合", "タイムスリップ"]
   - title: "ダメ犬彼女"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006666_S"
@@ -340,11 +350,6 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_007220_S"
     antenna_id: "198866"
-    tags: ["百合"]
-  - title: "アウトサイダーパラダイス"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_021488_S"
-    antenna_id: "217263"
     tags: ["百合"]
   - title: "咲きそめコンプレックス"
     platform: "カドコミ"
@@ -391,11 +396,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_006092_S"
     antenna_id: "178772"
     tags: ["百合", "オムニバス・短編集", "女子高生"]
-  - title: "らぶぶいっ!"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_008372_S"
-    antenna_id: "201618"
-    tags: ["百合", "お色気・微エロ", "異種族・人外"]
   - title: "ときときチャンネル"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_007121_S"
@@ -530,7 +530,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_004432_S"
     antenna_id: "99613"
-    tags: ["百合", "ギャグ・コメディ", "エロ", "女子高生", "女性向け", "お色気・微エロ", "現代", "同性愛・LGBTQ+", "青春"]
+    tags: ["最近のコメント数"]
   - title: "安達としまむら"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_004197_S"
@@ -621,6 +621,11 @@ works_missing:
     url: "https://www.ganganonline.com/title/29"
     antenna_id: "745"
     tags: ["アニメ化", "女子高生", "日常", "学園", "百合", "ギャグ・コメディ", "現代", "ボーイミーツガール", "同性愛・LGBTQ+"]
+  - title: "新米錬金術師の店舗経営"
+    platform: "キミコミ"
+    url: "https://kimicomi.com/series/3e22b763a1c0f"
+    antenna_id: "112400"
+    tags: ["アニメ化", "スローライフ", "ファンタジー", "仕事", "錬金術師", "店舗経営", "百合"]
   - title: "ワインガールズ"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/f42014b3e7df6"
@@ -636,11 +641,6 @@ works_missing:
     url: "https://kimicomi.com/series/330f3ad1270c8"
     antenna_id: "136634"
     tags: ["幽霊", "アイドル", "百合", "女子高生", "ホラー"]
-  - title: "新米錬金術師の店舗経営"
-    platform: "キミコミ"
-    url: "https://kimicomi.com/series/3e22b763a1c0f"
-    antenna_id: "112400"
-    tags: ["アニメ化", "スローライフ", "ファンタジー", "仕事", "錬金術師", "店舗経営", "百合"]
   - title: "魔王城デート大作戦!"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/0cd32d6a7efc2"
@@ -665,7 +665,7 @@ works_missing:
     platform: "コミックガルド"
     url: "https://comic-gardo.com/episode/2550912966011803878"
     antenna_id: "191960"
-    tags: ["最近のコメント数"]
+    tags: ["異世界", "転生", "無自覚チート", "学園", "百合"]
   - title: "DOUBLE HELIX BLOSSOM"
     platform: "コロコロオンライン"
     url: "https://www.corocoro.jp/title/65"
@@ -1011,6 +1011,11 @@ works_missing:
     url: "https://ynjn.jp/title/16787"
     antenna_id: "174151"
     tags: ["百合", "ブロ・シスマンス", "女子高生", "車", "旅・紀行", "青春"]
+  - title: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
+    platform: "ヤンチャンWeb"
+    url: "https://youngchampion.jp/series/e95df2815bad1"
+    antenna_id: "171118"
+    tags: ["百合", "女子高生", "コミカライズ"]
   - title: "スカベンジャーズアナザースカイ"
     platform: "ヤンチャンWeb"
     url: "https://youngchampion.jp/series/81d9b296d7bc7"
@@ -1021,11 +1026,6 @@ works_missing:
     url: "https://youngchampion.jp/series/86c1162f34a04"
     antenna_id: "197348"
     tags: ["ファンタジー", "令嬢", "百合"]
-  - title: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
-    platform: "ヤンチャンWeb"
-    url: "https://youngchampion.jp/series/e95df2815bad1"
-    antenna_id: "171118"
-    tags: ["百合", "女子高生", "コミカライズ"]
   - title: "限界OLさんは悪役令嬢さまに仕えたい"
     platform: "ヤンチャンWeb"
     url: "https://youngchampion.jp/series/90af950945671"
@@ -1075,7 +1075,7 @@ works_missing:
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/0d7dee548d547"
     antenna_id: "87811"
-    tags: ["魔法少女", "お色気・微エロ", "百合", "バトル", "ギャグ・コメディ", "変態", "怪人", "エロ", "アニメ化", "フェチ・性癖"]
+    tags: ["最近のコメント数"]
   - title: "今年注目のエースちゃん"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/b53a116d9f0e7"
@@ -1146,16 +1146,16 @@ works_missing:
     url: "https://takecomic.jp/series/ae1cf555c8b01"
     antenna_id: "189230"
     tags: ["百合", "エロ", "女子高生", "教師", "先生と生徒・師弟", "完結"]
-  - title: "運命は役に立たない"
-    platform: "花とゆめ+"
-    url: "https://hanayume.com/series/ca4ef0eb47ea3"
-    antenna_id: "206126"
-    tags: ["百合"]
   - title: "フレンドガールフレンド"
     platform: "花とゆめ+"
     url: "https://hanayume.com/series/f3ce082d639de"
     antenna_id: "206108"
     tags: ["百合", "女子高生", "うぶ恋・ピュア恋"]
+  - title: "運命は役に立たない"
+    platform: "花とゆめ+"
+    url: "https://hanayume.com/series/ca4ef0eb47ea3"
+    antenna_id: "206126"
+    tags: ["百合"]
   - title: "おつかれ☆魔法少女"
     platform: "花とゆめ+"
     url: "https://hanayume.com/series/991142318f415"

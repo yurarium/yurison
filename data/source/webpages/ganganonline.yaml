@@ -13,7 +13,7 @@ source: webpages
 platform: ganganonline
 platform_name: "ガンガンONLINE"
 publisher: "スクウェア・エニックス"
-retrieved: 2026-12-23
+retrieved: 2026-12-24
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: platform-stated
@@ -96,12 +96,12 @@ works:
     author: "matoba"
     url: "https://www.ganganonline.com/title/2768"
     stated_schedule:
-      next_update: "2026-12-24"
+      next_update: "2026-12-31"
     chapter_count: 2
     chapters:
+      - title: "第2話-4"
+        updated: 2026-12-24
+        access_modes: ["free"]
       - title: "第2話-3"
         updated: 2026-12-17
-        access_modes: ["free"]
-      - title: "第2話-2"
-        updated: 2026-12-10
         access_modes: ["purchase"]

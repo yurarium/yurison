@@ -10,12 +10,161 @@ source: webpages
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-23
+retrieved: 2026-12-24
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
 date_confidence: reported
 works:
+  - work_title: "雨夜の月"
+    author: "くずしろ"
+    url: "https://pocket.shonenmagazine.com/title/02202"
+    stated_schedule:
+      cadence: "毎週火曜"
+      next_update: "2026-12-29"
+    chapter_count: 10
+    chapters:
+      - title: "【第53話(2)】放課後"
+        updated: 2026-12-19
+        access_modes: ["purchase"]
+        access_note: "point price 70"
+        date_basis: rendered
+      - title: "【第53話(1)】放課後"
+        updated: 2026-12-05
+        access_modes: ["purchase"]
+        access_note: "point price 70"
+        date_basis: rendered
+      - title: "【第52話(3)】相愛"
+        updated: 2026-11-14
+        access_modes: ["purchase"]
+        access_note: "point price 70"
+        date_basis: rendered
+      - title: "【第52話(2)】相愛"
+        updated: 2026-10-31
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第52話(1)】相愛"
+        updated: 2026-10-17
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第3話(1)】聖域"
+        updated: 2023-06-01
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第2話(2)】鍵"
+        updated: 2023-06-01
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第2話(1)】鍵"
+        updated: 2023-06-01
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(2)】奏音と咲希"
+        updated: 2023-06-01
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(1)】奏音と咲希"
+        updated: 2023-06-01
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "アイドラトリィ"
+    author: "原作/大鷹シン 漫画/ホマレ"
+    url: "https://pocket.shonenmagazine.com/title/02901"
+    stated_schedule:
+      cadence: "毎週水曜"
+      next_update: "2026-12-30"
+    chapter_count: 10
+    chapters:
+      - title: "【#64】Melody"
+        updated: 2026-12-16
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【#63】Piano"
+        updated: 2026-12-09
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【#62】Confliction"
+        updated: 2026-12-02
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【#61】ワカレミチ"
+        updated: 2026-11-25
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【#60】Blossom"
+        updated: 2026-11-18
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【#5】Pinkie swan"
+        updated: 2025-08-20
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【#4】シンデレラ"
+        updated: 2025-08-06
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【#3】set sail"
+        updated: 2025-07-30
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【#2】アクマ ノ ケイヤク"
+        updated: 2025-07-23
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【#1】ハルミ ジュンナ"
+        updated: 2025-07-16
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "ぎるてぃらいぶらり"
+    author: "閉伊川広輔"
+    url: "https://pocket.shonenmagazine.com/title/03349"
+    stated_schedule:
+      cadence: "毎週木曜"
+      next_update: "2027-01-07"
+    chapter_count: 10
+    chapters:
+      - title: "【第13話】体験入店"
+        updated: 2026-12-24
+        access_modes: ["purchase"]
+        access_note: "point price 70"
+        date_basis: rendered
+      - title: "【第12話】ぐちゃぐちゃ"
+        updated: 2026-12-17
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第11話】耳をすませば"
+        updated: 2026-12-10
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第10話】誘い方"
+        updated: 2026-12-03
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第9話】エロい目で"
+        updated: 2026-11-26
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第5話】漫画じゃないんだから"
+        updated: 2026-10-29
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第4話】言いなり"
+        updated: 2026-10-22
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第3話】一緒に入ろっか"
+        updated: 2026-10-15
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第2話】キスマークってなんですか？／君のナカ"
+        updated: 2026-10-08
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話】フィニッシュの定義／パンツの色／窒息するなら"
+        updated: 2026-10-08
+        access_modes: ["free"]
+        date_basis: rendered
   - work_title: "将来的に死んでくれ"
     author: "長門知大"
     url: "https://pocket.shonenmagazine.com/title/00195"
@@ -738,6 +887,59 @@ works:
         updated: 2022-08-02
         access_modes: ["free"]
         date_basis: rendered
+  - work_title: "今日はカノジョがいないから"
+    author: "岩見樹代子"
+    url: "https://pocket.shonenmagazine.com/title/01839"
+    stated_schedule:
+      cadence: "毎月第3月曜"
+      next_update: "2027-03-15"
+    chapter_count: 10
+    chapters:
+      - title: "【第41話】「仲戯」(2)"
+        updated: 2026-11-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第41話】「仲戯」(1)"
+        updated: 2026-11-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第40話】「柔難」(3)"
+        updated: 2026-10-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第40話】「柔難」(2)"
+        updated: 2026-10-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第40話】「柔難」(1)"
+        updated: 2026-10-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第2話(1)】「懐柔」"
+        updated: 2022-07-22
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第1話(4)】「接触」"
+        updated: 2022-07-22
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(3)】「接触」"
+        updated: 2022-07-22
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(2)】「接触」"
+        updated: 2022-07-22
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(1)】「接触」"
+        updated: 2022-07-22
+        access_modes: ["free"]
+        date_basis: rendered
   - work_title: "甘えさせて雛森さん!"
     url: "https://pocket.shonenmagazine.com/title/02043"
     stated_schedule:
@@ -949,6 +1151,59 @@ works:
         date_basis: rendered
       - title: "【第1話】悪役令嬢の身体を手に入れたぞ"
         updated: 2023-10-20
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "ぜんぶ壊して地獄で愛して"
+    author: "くわばらたもつ"
+    url: "https://pocket.shonenmagazine.com/title/02367"
+    stated_schedule:
+      cadence: "毎週土曜"
+      next_update: "2026-12-26"
+    chapter_count: 10
+    chapters:
+      - title: "【第35話】錆びた檻の中で(3)"
+        updated: 2026-12-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第35話】錆びた檻の中で(2)"
+        updated: 2026-12-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第35話】錆びた檻の中で(1)"
+        updated: 2026-12-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第34話】嘘(3)"
+        updated: 2026-10-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第34話】嘘(2)"
+        updated: 2026-10-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第2話(1)】逃げ場なんてない"
+        updated: 2023-10-06
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第1話(4)】悪い子だね"
+        updated: 2023-10-06
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(3)】悪い子だね"
+        updated: 2023-10-06
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(2)】悪い子だね"
+        updated: 2023-10-06
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(1)】悪い子だね"
+        updated: 2023-10-06
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "最果てのセレナード"
@@ -1490,55 +1745,6 @@ works:
         updated: 2026-06-30
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "ぎるてぃらいぶらり"
-    author: "閉伊川広輔"
-    url: "https://pocket.shonenmagazine.com/title/03349"
-    stated_schedule:
-      cadence: "毎週木曜"
-      next_update: "2026-12-24"
-    chapter_count: 10
-    chapters:
-      - title: "【第12話】ぐちゃぐちゃ"
-        updated: 2026-12-17
-        access_modes: ["purchase"]
-        access_note: "point price 70"
-        date_basis: rendered
-      - title: "【第11話】耳をすませば"
-        updated: 2026-12-10
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第10話】誘い方"
-        updated: 2026-12-03
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第9話】エロい目で"
-        updated: 2026-11-26
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第8話】溜まったモン"
-        updated: 2026-11-19
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第5話】漫画じゃないんだから"
-        updated: 2026-10-29
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第4話】言いなり"
-        updated: 2026-10-22
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第3話】一緒に入ろっか"
-        updated: 2026-10-15
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話】キスマークってなんですか？／君のナカ"
-        updated: 2026-10-08
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話】フィニッシュの定義／パンツの色／窒息するなら"
-        updated: 2026-10-08
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "姫野姫子の奴隷みてえな彼氏"
     author: "麦トラM"
     url: "https://pocket.shonenmagazine.com/title/03301"
@@ -1639,215 +1845,5 @@ works:
         date_basis: rendered
       - title: "【第1話】呪い髪の女"
         updated: 2026-09-09
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "今日はカノジョがいないから"
-    author: "岩見樹代子"
-    url: "https://pocket.shonenmagazine.com/title/01839"
-    read: "2026-12-23"
-    stated_schedule:
-      cadence: "毎月第3月曜"
-      next_update: "2027-03-15"
-    chapter_count: 10
-    chapters:
-      - title: "【第41話】「仲戯」(2)"
-        updated: 2026-11-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第41話】「仲戯」(1)"
-        updated: 2026-11-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第40話】「柔難」(3)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第40話】「柔難」(2)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第40話】「柔難」(1)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第2話(1)】「懐柔」"
-        updated: 2022-07-22
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第1話(4)】「接触」"
-        updated: 2022-07-22
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(3)】「接触」"
-        updated: 2022-07-22
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(2)】「接触」"
-        updated: 2022-07-22
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(1)】「接触」"
-        updated: 2022-07-22
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "雨夜の月"
-    author: "くずしろ"
-    url: "https://pocket.shonenmagazine.com/title/02202"
-    read: "2026-12-23"
-    stated_schedule:
-      cadence: "毎週火曜"
-      next_update: "2026-12-29"
-    chapter_count: 10
-    chapters:
-      - title: "【第53話(2)】放課後"
-        updated: 2026-12-19
-        access_modes: ["purchase"]
-        access_note: "point price 70"
-        date_basis: rendered
-      - title: "【第53話(1)】放課後"
-        updated: 2026-12-05
-        access_modes: ["purchase"]
-        access_note: "point price 70"
-        date_basis: rendered
-      - title: "【第52話(3)】相愛"
-        updated: 2026-11-14
-        access_modes: ["purchase"]
-        access_note: "point price 70"
-        date_basis: rendered
-      - title: "【第52話(2)】相愛"
-        updated: 2026-10-31
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第52話(1)】相愛"
-        updated: 2026-10-17
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第3話(1)】聖域"
-        updated: 2023-06-01
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話(2)】鍵"
-        updated: 2023-06-01
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話(1)】鍵"
-        updated: 2023-06-01
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(2)】奏音と咲希"
-        updated: 2023-06-01
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(1)】奏音と咲希"
-        updated: 2023-06-01
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "アイドラトリィ"
-    author: "原作/大鷹シン 漫画/ホマレ"
-    url: "https://pocket.shonenmagazine.com/title/02901"
-    read: "2026-12-23"
-    stated_schedule:
-      cadence: "毎週水曜"
-      next_update: "2026-12-30"
-    chapter_count: 10
-    chapters:
-      - title: "【#64】Melody"
-        updated: 2026-12-16
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【#63】Piano"
-        updated: 2026-12-09
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【#62】Confliction"
-        updated: 2026-12-02
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【#61】ワカレミチ"
-        updated: 2026-11-25
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【#60】Blossom"
-        updated: 2026-11-18
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【#5】Pinkie swan"
-        updated: 2025-08-20
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【#4】シンデレラ"
-        updated: 2025-08-06
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【#3】set sail"
-        updated: 2025-07-30
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【#2】アクマ ノ ケイヤク"
-        updated: 2025-07-23
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【#1】ハルミ ジュンナ"
-        updated: 2025-07-16
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "ぜんぶ壊して地獄で愛して"
-    author: "くわばらたもつ"
-    url: "https://pocket.shonenmagazine.com/title/02367"
-    read: "2026-12-23"
-    stated_schedule:
-      cadence: "毎週土曜"
-      next_update: "2026-12-26"
-    chapter_count: 10
-    chapters:
-      - title: "【第34話】嘘(3)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第34話】嘘(2)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第34話】嘘(1)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第33話】朱くて空っぽ(3)"
-        updated: 2026-09-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第33話】朱くて空っぽ(2)"
-        updated: 2026-09-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第2話(1)】逃げ場なんてない"
-        updated: 2023-10-06
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第1話(4)】悪い子だね"
-        updated: 2023-10-06
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(3)】悪い子だね"
-        updated: 2023-10-06
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(2)】悪い子だね"
-        updated: 2023-10-06
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(1)】悪い子だね"
-        updated: 2023-10-06
         access_modes: ["free"]
         date_basis: rendered

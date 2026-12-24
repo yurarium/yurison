@@ -26,7 +26,7 @@
 # `credits sharing a reading nobody has ruled on`, so a newly sourced reading that puts two credits
 # together arrives as a number that has risen.
 retrieved: 2026-08-09
-count: 271
+count: 276
 rulings:
   - reading: "4kaエンピツ"
     surfaces:
@@ -2718,3 +2718,25 @@ rulings:
     decision: "merge"
     keep: "よつば◎ますみ。"
     basis: "よつばますみ is the media arts database's catalogue form, with the pen name's ◎ and 。 dropped, and it credits no work of its own. MADB writes it, with its reading ヨツバマスミ, as the creator of ユリノコ (KADOKAWA, 角川コミックス・エース), which the platforms credit to よつば◎ますみ。. So よつばますみ is attached to the identifier よつば◎ますみ。 holds, and any later run that meets it resolves to the same address."
+  - reading: "アユ"
+    surfaces:
+      - "あゆ"
+      - "鮎"
+    shape: "kana-reading"
+    decision: "keep"
+    basis: "Two credits on different works, and nothing ties them. BOOK☆WALKER credits あゆ among the contributors to ガレットmeets2 (クロスフォリオ出版, 2018-10-05, https://bookwalker.jp/series/171151/). 鮎 credits じわじわ百合になっていくJK on カドコミ. A merge would need a page naming both, and the captures held on 2026-12-24 have none."
+  - reading: "ハヅキ"
+    surfaces:
+      - "はづき"
+      - "ハヅキ"
+    shape: "full-script-flip"
+    decision: "merge"
+    keep: "はづき"
+    basis: "ハヅキ is the same spelling in the other kana, and it appears on one shop page only. BOOK☆WALKER's listing of コミック百合姫 (https://bookwalker.jp/series/91324/) credits ハヅキ in the 2019年6月号 and 7月号 and はづき from the 8月号 on, in no issue both. はづき's ゆめぐりゆりめぐり from 一迅社 was first collected on 2019-10-01. ハヅキ was never published with an identifier of its own, and the one minted for it on 2026-12-24 retires into the one はづき holds."
+  - reading: "ハヅキ"
+    surfaces:
+      - "はづき"
+      - "葉月"
+    shape: "kana-reading"
+    decision: "keep"
+    basis: "Two credits on different kinds of work, and nothing ties them. BOOK☆WALKER credits 葉月 beside the writers of two books from 竹書房 (https://bookwalker.jp/series/597268/), and はづき as the artist of ゆめぐりゆりめぐり and おそとごはんをご一緒に from 一迅社. The reading ハヅキ for 葉月 is an analyser's and no source states it."

@@ -389,6 +389,35 @@ def distinct_listings(path=DISTINCT):
     return {str(x["shop_id"]) for x in doc.get("listings") or [] if x.get("shop") == SHOP}
 
 
+def anchored(path="data/identity/works.yaml"):
+    """The ids of this shop's listings the registry already gives to a work, live or retired."""
+    import yaml
+    p = pathlib.Path(path)
+    doc = (yaml.load(p.read_text(encoding="utf-8"), yaml.CSafeLoader) or {}) if p.exists() else {}
+    return {x[len("madb:bw-"):] for e in doc.get("works") or [] for x in e.get("anchors") or []
+            if x.startswith("madb:bw-")}
+
+
+def sold_as_works(records, ids, distinct=()):
+    """`(rest, regrouped)`: listings whose volumes the registry already holds as works, kept apart.
+
+    THE SHOP GATHERS SINGLE BOOKS INTO A SERIES LATER. サークル「ユーリカ」百合アンソロジー came as six
+    books with a page each, held as six works, and on 2026-12-24 as series 642215 of the same six.
+    The two spell their titles differently, so nothing that compares titles saw one set of books
+    entering twice. The volume's own id does, and which of the two is the work is a person's to say.
+    A listing the registry already holds is not asked again.
+    """
+    rest, regrouped = [], []
+    for r in records:
+        sid = str(r.get("shop_id"))
+        held = sorted((set(r.get("_volumes") or ()) - {sid}) & ids)
+        if sid in ids or sid in distinct or not held:
+            rest.append(r)
+        else:
+            regrouped.append(dict(r, gathers=held))
+    return rest, regrouped
+
+
 def split(records, held, distinct=()):
     """`(new, review)`: works whose title we do not hold, and works whose title we already do.
 
@@ -455,6 +484,8 @@ def main(argv=None):
                     help="where the 単話 go, as chapters (see chapter_rows)")
     ap.add_argument("--distinct", default=DISTINCT,
                     help="rulings that a listing is not the work whose title it shares")
+    ap.add_argument("--registry", default="data/identity/works.yaml",
+                    help="the work registry, read for the listings it already holds")
     ap.add_argument("--admitted", default="data/queue/admitted.yaml",
                     help="the admitted rows, read for the publisher labels some of them carry")
     a = ap.parse_args(argv)
@@ -476,6 +507,7 @@ def main(argv=None):
         # ON THE TITLE WITHOUT ITS EDITION APPARATUS, so 【単行本版】 or 【総集編】 of a work we hold
         # is a lead for review rather than a work of its own.
         r["_key"] = norm_work(_cat.without_edition_apparatus(r["title"]))
+        r["_volumes"] = [str(v["uuid"]) for v in w.get("volumes") or [] if v.get("uuid")]
         records.append(r)
 
     # WHAT WE HOLD FROM SOMEWHERE ELSE. titles.json is the build stating its corpus (GAPS §12), and
@@ -497,11 +529,13 @@ def main(argv=None):
     # title would send it to review before the ruling was asked.
     ruled = distinct_listings(a.distinct)
     written |= ruled
+    # BEFORE THE FOLD, so a series sent to a person does not first displace the books it gathers.
+    records, regrouped = sold_as_works(records, anchored(a.registry), ruled)
     records, doubles = one_per_title(records, written, key="series_id")
     records, more = one_per_title(records, written)
     doubles += more
     new, review = split(records, held, ruled)
-    review += doubles
+    review += doubles + regrouped
 
     js = lambda v: json.dumps(v, ensure_ascii=False)                          # noqa: E731
     out = pathlib.Path(a.out)
@@ -569,13 +603,16 @@ def main(argv=None):
     R = ["# BOOK☆WALKER works whose title already names something we hold. NOT merged: a title is",
          "# the strongest lead available here and the weakest kind of identifier, and トワ・エ・モア",
          "# is one title over two unrelated works. Each of these needs a person to say whether the",
-         "# two records are one work.",
+         "# two records are one work. One with `gathers` is a series whose listed books are works we",
+         "# hold already, each `bw-` and the id given, and whether it replaces them is the question.",
          f"retrieved: {retrieved}", f"pending: {len(review)}", "works:"]
     for r in sorted(review, key=lambda x: x["title"]):
         R.append(f"  - title: {js(r['title'])}")
         for k in ("shop_id", "url", "creator", "publisher", "volume_count", "first_published"):
             if r.get(k) is not None:
                 R.append(f"    {k}: {js(r[k])}")
+        if r.get("gathers"):
+            R.append(f"    gathers: {js(r['gathers'])}")
     R.append("")
     pathlib.Path(a.review).write_text("\n".join(R))
 

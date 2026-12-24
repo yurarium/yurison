@@ -229,6 +229,15 @@ def main(s):
     doc = {"rulings": [{"surfaces": ["かぼちゃ", "カボちゃ"], "decision": "keep", "basis": "x"}]}
     s.eq([rd for rd, _s in ci.unruled(shipped, doc)], ["タキ"],
          "and the pair with no ruling is the one reported")
+    # THREE SPELLINGS OF ONE READING, two of them one person.
+    three = {n: {"reading": "ハヅキ"} for n in ("はづき", "ハヅキ", "葉月")}
+    one = {"surfaces": ["はづき", "ハヅキ"], "decision": "merge", "keep": "はづき", "basis": "x"}
+    apart = {"surfaces": ["はづき", "葉月"], "decision": "keep", "basis": "x"}
+    s.eq([bool(ci.unruled(three, {"rulings": rs})) for rs in ([], [one], [apart], [one, apart])],
+         [True, True, True, False], "are settled when every pair of them is, and not before")
+    for refused in (dict(one, basis=None), dict(one, keep="葉月")):
+        s.check(ci.unruled(three, {"rulings": [refused, apart]}),
+                "and a merge that is refused, for want of a basis or of its survivor, settles none")
 
     # ── The measure that does not share the assigner's blind spot ─────────────────────────────
     surfaces = {"羽田遼亮", "中島零", "潮一葉", "赤衣丸歩郎"}

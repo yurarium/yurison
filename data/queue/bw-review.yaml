@@ -1,9 +1,10 @@
 # BOOK☆WALKER works whose title already names something we hold. NOT merged: a title is
 # the strongest lead available here and the weakest kind of identifier, and トワ・エ・モア
 # is one title over two unrelated works. Each of these needs a person to say whether the
-# two records are one work.
+# two records are one work. One with `gathers` is a series whose listed books are works we
+# hold already, each `bw-` and the id given, and whether it replaces them is the question.
 retrieved: 2026-12-25
-pending: 580
+pending: 581
 works:
   - title: "2DK、Gペン、アフタータイム。　大沢やよい短編集"
     shop_id: "84acaca0-eb92-4488-94c7-e6c7ce3a0d23"
@@ -39,6 +40,7 @@ works:
     creator: "快晴"
     publisher: "ナンバーナイン"
     volume_count: 2
+    gathers: ["88061f85-d192-4662-a521-2c771a768781"]
   - title: "JKとともだちのオカン"
     shop_id: "097b15b2-1b2d-4ab9-a026-ccafc3e842fb"
     url: "https://bookwalker.jp/de097b15b2-1b2d-4ab9-a026-ccafc3e842fb/"
@@ -141,6 +143,7 @@ works:
     creator: "焼肉定食 / 遮二無二 / 犬井あゆ / 栗崎きんぐ / 梶井　スパナ / あらやかわい / ぴかち / フライ / 春日沙生 / みもと / 焔すばる / むぐら / 三嶋くるみ"
     publisher: "ぶんか社"
     volume_count: 2
+    gathers: ["676ad57d-04c9-4b50-9d95-45053a3e7e9c"]
   - title: "yrhm 百合姫20thアンソロジー"
     shop_id: "004c4a12-2375-4c3f-876e-218ed593de49"
     url: "https://bookwalker.jp/de004c4a12-2375-4c3f-876e-218ed593de49/"
@@ -299,6 +302,7 @@ works:
     publisher: "KADOKAWA"
     volume_count: 2
     first_published: "2025-12-10"
+    gathers: ["9cca4392-86b8-464c-918e-8b3b6cc01f9c"]
   - title: "かいじゅう色の島"
     shop_id: "289999"
     url: "https://bookwalker.jp/series/289999/"
@@ -312,6 +316,7 @@ works:
     creator: "空くれない"
     publisher: "芳文社"
     volume_count: 1
+    gathers: ["265ea33b-cb03-4245-8ba8-a24c12d2a441"]
   - title: "きさらぎ異聞"
     shop_id: "454447"
     url: "https://bookwalker.jp/series/454447/"
@@ -354,6 +359,7 @@ works:
     publisher: "KADOKAWA"
     volume_count: 2
     first_published: "2026-02-27"
+    gathers: ["d2c9b990-b985-484f-b04b-d39780263137"]
   - title: "きもちわるいから君がすき"
     shop_id: "387674"
     url: "https://bookwalker.jp/series/387674/"
@@ -437,19 +443,20 @@ works:
     volume_count: 1
     first_published: "2014-11-28"
   - title: "この恋、一旦持ち帰らせていただきます！"
-    shop_id: "604190"
-    url: "https://bookwalker.jp/series/604190/"
-    creator: "あおと響"
-    publisher: "KADOKAWA"
-    volume_count: 2
-    first_published: "2026-06-27"
-  - title: "この恋、一旦持ち帰らせていただきます！"
     shop_id: "e6437379-995c-47c1-9aa3-b2146e2624c8"
     url: "https://bookwalker.jp/dee6437379-995c-47c1-9aa3-b2146e2624c8/"
     creator: "あおと響"
     publisher: "KADOKAWA"
     volume_count: 1
     first_published: "2026-06-27"
+  - title: "この恋、一旦持ち帰らせていただきます！"
+    shop_id: "604190"
+    url: "https://bookwalker.jp/series/604190/"
+    creator: "あおと響"
+    publisher: "KADOKAWA"
+    volume_count: 2
+    first_published: "2026-06-27"
+    gathers: ["e6437379-995c-47c1-9aa3-b2146e2624c8"]
   - title: "この恋を星には願わない"
     shop_id: "420612"
     url: "https://bookwalker.jp/series/420612/"
@@ -530,6 +537,7 @@ works:
     creator: "薗田かんきつ"
     publisher: "芳文社"
     volume_count: 1
+    gathers: ["29709146-f9fd-4e74-979a-8c178c167f77"]
   - title: "しあわせ鳥見んぐ"
     shop_id: "321202"
     url: "https://bookwalker.jp/series/321202/"
@@ -812,6 +820,7 @@ works:
     creator: "ふぁゆ瀬"
     publisher: "ナンバーナイン"
     volume_count: 2
+    gathers: ["767d1e63-329f-4806-90a2-f2f1d9e27db1"]
   - title: "ほんとのかのじょ"
     shop_id: "349e53cf-cf49-4080-9e2f-3657d65ae1bc"
     url: "https://bookwalker.jp/de349e53cf-cf49-4080-9e2f-3657d65ae1bc/"
@@ -1077,19 +1086,20 @@ works:
     publisher: "KADOKAWA"
     volume_count: 2
   - title: "ウィキッドスポット"
-    shop_id: "509513"
-    url: "https://bookwalker.jp/series/509513/"
-    creator: "Sal Jiang"
-    publisher: "KADOKAWA"
-    volume_count: 2
-    first_published: "2025-02-07"
-  - title: "ウィキッドスポット"
     shop_id: "60ca3f9c-9c98-46e6-a7ea-fbaf4e3d3829"
     url: "https://bookwalker.jp/de60ca3f9c-9c98-46e6-a7ea-fbaf4e3d3829/"
     creator: "Sal Jiang"
     publisher: "KADOKAWA"
     volume_count: 2
     first_published: "2025-02-07"
+  - title: "ウィキッドスポット"
+    shop_id: "509513"
+    url: "https://bookwalker.jp/series/509513/"
+    creator: "Sal Jiang"
+    publisher: "KADOKAWA"
+    volume_count: 2
+    first_published: "2025-02-07"
+    gathers: ["60ca3f9c-9c98-46e6-a7ea-fbaf4e3d3829"]
   - title: "ウイニングアンサー！"
     shop_id: "1bea1807-1412-41d9-965a-b71233e05ef0"
     url: "https://bookwalker.jp/de1bea1807-1412-41d9-965a-b71233e05ef0/"
@@ -1103,12 +1113,14 @@ works:
     publisher: "KADOKAWA"
     volume_count: 2
     first_published: "2026-08-12"
+    gathers: ["34429081-bd58-46d3-ad0c-a24bdc76018f"]
   - title: "ウチから何キロメートル？"
     shop_id: "619916"
     url: "https://bookwalker.jp/series/619916/"
     creator: "蚕二号"
     publisher: "芳文社"
     volume_count: 1
+    gathers: ["bb810197-544b-4861-9379-c2d23ca98fe3"]
   - title: "エイティエイトを２でわって"
     shop_id: "452629"
     url: "https://bookwalker.jp/series/452629/"
@@ -1224,6 +1236,7 @@ works:
     creator: "ゐぬゐ"
     publisher: "芳文社"
     volume_count: 1
+    gathers: ["d0e2a002-87a2-43b3-a775-38be3271316f"]
   - title: "キミが吠えるための歌を、"
     shop_id: "504176"
     url: "https://bookwalker.jp/series/504176/"
@@ -1319,6 +1332,7 @@ works:
     creator: "けんたうろす"
     publisher: "芳文社"
     volume_count: 1
+    gathers: ["e8bda51f-da8c-49eb-847e-7d6717dad2d8"]
   - title: "コスプレ百合えっちアンソロジー"
     shop_id: "f634d18e-2f7d-4c6a-a111-1cde3534868f"
     url: "https://bookwalker.jp/def634d18e-2f7d-4c6a-a111-1cde3534868f/"
@@ -1354,6 +1368,13 @@ works:
     publisher: "一迅社"
     volume_count: 2
     first_published: "2025-04-17"
+  - title: "サークル「ユーリカ」百合アンソロジー"
+    shop_id: "642215"
+    url: "https://bookwalker.jp/series/642215/"
+    creator: "tsuke / ｒａｃｃｏ"
+    publisher: "ユーリカ"
+    volume_count: 6
+    gathers: ["0bc72cfb-621a-4794-8584-80e2f5375236", "17a32890-6ae0-4d49-b8ce-1ea1e8e20e37", "729ddf31-c03c-4ff4-8719-464f023c0067", "8f07f1ca-d751-4101-a9a1-570b60be6305", "be768085-9aa6-4cc0-b6d7-e869fe426ed4", "f02cc863-bd26-4c9c-ae5c-46f69ba4ede0"]
   - title: "シャイなあの子に懐かれたい"
     shop_id: "493464"
     url: "https://bookwalker.jp/series/493464/"
@@ -1409,6 +1430,7 @@ works:
     creator: "絵茶漬け"
     publisher: "芳文社"
     volume_count: 1
+    gathers: ["ce75926b-1693-4bfc-920f-4f0da5a8613a"]
   - title: "ストレッチ"
     shop_id: "125961"
     url: "https://bookwalker.jp/series/125961/"
@@ -1464,12 +1486,14 @@ works:
     creator: "霧島 / 低東走"
     publisher: "ナンバーナイン"
     volume_count: 2
+    gathers: ["a73caae2-6e6b-4652-b26d-b0c5213a766e"]
   - title: "タバコとか吸わなそうな後輩"
     shop_id: "617632"
     url: "https://bookwalker.jp/series/617632/"
     creator: "稲葉白"
     publisher: "ナンバーナイン"
     volume_count: 2
+    gathers: ["a255360e-4fca-454e-aa80-1c6d287ec31e"]
   - title: "ダメ犬彼女"
     shop_id: "3d8088d0-7304-4d72-9a5b-e6437b819384"
     url: "https://bookwalker.jp/de3d8088d0-7304-4d72-9a5b-e6437b819384/"
@@ -1548,19 +1572,20 @@ works:
     volume_count: 4
     first_published: "2019-11-01"
   - title: "バカに告白"
-    shop_id: "560339"
-    url: "https://bookwalker.jp/series/560339/"
-    creator: "矢坂しゅう"
-    publisher: "KADOKAWA"
-    volume_count: 3
-    first_published: "2025-11-07"
-  - title: "バカに告白"
     shop_id: "c8120dd9-dd0b-4ab8-ab40-a8d447d73eb1"
     url: "https://bookwalker.jp/dec8120dd9-dd0b-4ab8-ab40-a8d447d73eb1/"
     creator: "矢坂しゅう"
     publisher: "KADOKAWA"
     volume_count: 1
     first_published: "2025-11-07"
+  - title: "バカに告白"
+    shop_id: "560339"
+    url: "https://bookwalker.jp/series/560339/"
+    creator: "矢坂しゅう"
+    publisher: "KADOKAWA"
+    volume_count: 3
+    first_published: "2025-11-07"
+    gathers: ["c8120dd9-dd0b-4ab8-ab40-a8d447d73eb1"]
   - title: "バクガタリzzZ"
     shop_id: "de0c5336-0108-49e2-bc6f-c5427cf9bdaf"
     url: "https://bookwalker.jp/dede0c5336-0108-49e2-bc6f-c5427cf9bdaf/"
@@ -1755,6 +1780,7 @@ works:
     creator: "桜家ゆきの"
     publisher: "クロスフォリオ出版"
     volume_count: 2
+    gathers: ["154a2126-dcbf-4732-b9d8-78242ebd9432"]
   - title: "ライカ、パブロフ、ポチハチ公"
     shop_id: "bb7769c6-26ac-4eb1-8fe1-f030c63cf9d8"
     url: "https://bookwalker.jp/debb7769c6-26ac-4eb1-8fe1-f030c63cf9d8/"
@@ -1763,19 +1789,20 @@ works:
     volume_count: 1
     first_published: "2013-07-29"
   - title: "ライバルアライバル"
-    shop_id: "599874"
-    url: "https://bookwalker.jp/series/599874/"
-    creator: "永田　さんずい"
-    publisher: "KADOKAWA"
-    volume_count: 2
-    first_published: "2026-06-07"
-  - title: "ライバルアライバル"
     shop_id: "9be902f5-399a-4abc-9b65-0e7f5e1bdb11"
     url: "https://bookwalker.jp/de9be902f5-399a-4abc-9b65-0e7f5e1bdb11/"
     creator: "永田　さんずい"
     publisher: "KADOKAWA"
     volume_count: 1
     first_published: "2026-06-07"
+  - title: "ライバルアライバル"
+    shop_id: "599874"
+    url: "https://bookwalker.jp/series/599874/"
+    creator: "永田　さんずい"
+    publisher: "KADOKAWA"
+    volume_count: 2
+    first_published: "2026-06-07"
+    gathers: ["9be902f5-399a-4abc-9b65-0e7f5e1bdb11"]
   - title: "ラブかライクか分からない！"
     shop_id: "6f1fd2c5-80b5-428b-b3c1-9a5b559b070f"
     url: "https://bookwalker.jp/de6f1fd2c5-80b5-428b-b3c1-9a5b559b070f/"
@@ -1927,6 +1954,7 @@ works:
     creator: "姫海月　スグル"
     publisher: "ナンバーナイン"
     volume_count: 4
+    gathers: ["8557fd28-7dff-480f-a9a7-2ff4ab6fd6eb"]
   - title: "二輪乃花"
     shop_id: "a5d0f83f-2a07-4867-99cc-418c93cd3484"
     url: "https://bookwalker.jp/dea5d0f83f-2a07-4867-99cc-418c93cd3484/"
@@ -1996,13 +2024,7 @@ works:
     publisher: "イースト・プレス"
     volume_count: 2
     first_published: "2019-06-15"
-  - title: "仕事の後は抱きしめて"
-    shop_id: "449628"
-    url: "https://bookwalker.jp/series/449628/"
-    creator: "岩下継"
-    publisher: "イースト・プレス"
-    volume_count: 2
-    first_published: "2023-12-08"
+    gathers: ["5fd4239b-a945-4fe7-a7c2-5d79bdfa8bae"]
   - title: "仕事の後は抱きしめて"
     shop_id: "ea446b0b-ec8a-4a24-bda9-799c4aaab766"
     url: "https://bookwalker.jp/deea446b0b-ec8a-4a24-bda9-799c4aaab766/"
@@ -2010,6 +2032,14 @@ works:
     publisher: "イースト・プレス"
     volume_count: 2
     first_published: "2023-12-08"
+  - title: "仕事の後は抱きしめて"
+    shop_id: "449628"
+    url: "https://bookwalker.jp/series/449628/"
+    creator: "岩下継"
+    publisher: "イースト・プレス"
+    volume_count: 2
+    first_published: "2023-12-08"
+    gathers: ["ea446b0b-ec8a-4a24-bda9-799c4aaab766"]
   - title: "付き合ってあげてもいいかな"
     shop_id: "189924"
     url: "https://bookwalker.jp/series/189924/"
@@ -2140,6 +2170,7 @@ works:
     creator: "鹿冬カト"
     publisher: "芳文社"
     volume_count: 1
+    gathers: ["6b2c1a82-0466-4248-b3e9-f48fc62eb7e8"]
   - title: "前略、百合の園より"
     shop_id: "18871"
     url: "https://bookwalker.jp/series/18871/"
@@ -2187,6 +2218,7 @@ works:
     creator: "高野裕也"
     publisher: "ナンバーナイン"
     volume_count: 2
+    gathers: ["7da0f5e0-4ebd-425b-8b57-1f96c8f94ec6"]
   - title: "午前二時は食卓で"
     shop_id: "505806"
     url: "https://bookwalker.jp/series/505806/"
@@ -2467,19 +2499,20 @@ works:
     publisher: "芳文社"
     volume_count: 5
   - title: "妄執女と芥川"
-    shop_id: "590784"
-    url: "https://bookwalker.jp/series/590784/"
-    creator: "鈴木二三江"
-    publisher: "KADOKAWA"
-    volume_count: 2
-    first_published: "2026-04-07"
-  - title: "妄執女と芥川"
     shop_id: "b462e9a6-57b3-4a30-9cf2-129eac333454"
     url: "https://bookwalker.jp/deb462e9a6-57b3-4a30-9cf2-129eac333454/"
     creator: "鈴木二三江"
     publisher: "KADOKAWA"
     volume_count: 2
     first_published: "2026-04-07"
+  - title: "妄執女と芥川"
+    shop_id: "590784"
+    url: "https://bookwalker.jp/series/590784/"
+    creator: "鈴木二三江"
+    publisher: "KADOKAWA"
+    volume_count: 2
+    first_published: "2026-04-07"
+    gathers: ["b462e9a6-57b3-4a30-9cf2-129eac333454"]
   - title: "妄想アカデミズム"
     shop_id: "439001"
     url: "https://bookwalker.jp/series/439001/"
@@ -2652,6 +2685,7 @@ works:
     publisher: "KADOKAWA"
     volume_count: 2
     first_published: "2026-01-07"
+    gathers: ["a660d3c7-29ab-49bf-82bf-bf9b6b8b7f0d"]
   - title: "幼なじみが絶対に結ばれる百合アンソロジー"
     shop_id: "57307462-cd7a-4262-8618-a2dc78797843"
     url: "https://bookwalker.jp/de57307462-cd7a-4262-8618-a2dc78797843/"
@@ -2836,6 +2870,7 @@ works:
     publisher: "芳文社"
     volume_count: 2
     first_published: "2026-04-10"
+    gathers: ["964c22a5-a966-4336-8897-90b05022c94f"]
   - title: "感覚共有メイドさん"
     shop_id: "422331"
     url: "https://bookwalker.jp/series/422331/"
@@ -3196,6 +3231,7 @@ works:
     creator: "花宮みぃ"
     publisher: "芳文社"
     volume_count: 1
+    gathers: ["ae2e0208-95c4-450c-8cec-6b3bd17511af"]
   - title: "海猫荘days"
     shop_id: "204965"
     url: "https://bookwalker.jp/series/204965/"
@@ -3259,19 +3295,20 @@ works:
     volume_count: 1
     first_published: "2020-12-24"
   - title: "猫に白鳥、蛍に小判"
-    shop_id: "580385"
-    url: "https://bookwalker.jp/series/580385/"
-    creator: "ヨドカワ"
-    publisher: "KADOKAWA"
-    volume_count: 2
-    first_published: "2026-03-07"
-  - title: "猫に白鳥、蛍に小判"
     shop_id: "aff8de0d-ccfc-4911-8bd9-f7fab3b89963"
     url: "https://bookwalker.jp/deaff8de0d-ccfc-4911-8bd9-f7fab3b89963/"
     creator: "ヨドカワ"
     publisher: "KADOKAWA"
     volume_count: 2
     first_published: "2026-03-07"
+  - title: "猫に白鳥、蛍に小判"
+    shop_id: "580385"
+    url: "https://bookwalker.jp/series/580385/"
+    creator: "ヨドカワ"
+    publisher: "KADOKAWA"
+    volume_count: 2
+    first_published: "2026-03-07"
+    gathers: ["aff8de0d-ccfc-4911-8bd9-f7fab3b89963"]
   - title: "猫魔法が世界に革命を起こすそうですよ？"
     shop_id: "459252"
     url: "https://bookwalker.jp/series/459252/"
@@ -3552,6 +3589,7 @@ works:
     publisher: "KADOKAWA"
     volume_count: 2
     first_published: "2026-03-09"
+    gathers: ["ed74d146-54e7-43b1-a0d0-445b1306cb3a"]
   - title: "箱庭コスモス"
     shop_id: "5b448cd2-61b0-42ee-a867-4f181bb524aa"
     url: "https://bookwalker.jp/de5b448cd2-61b0-42ee-a867-4f181bb524aa/"
@@ -3744,6 +3782,7 @@ works:
     publisher: "KADOKAWA"
     volume_count: 2
     first_published: "2025-02-27"
+    gathers: ["5f9f6fc3-69fd-4234-8600-2d8a84c7ee88"]
   - title: "転生王女と天才令嬢の魔法革命"
     shop_id: "285398"
     url: "https://bookwalker.jp/series/285398/"
@@ -3890,6 +3929,7 @@ works:
     publisher: "KADOKAWA"
     volume_count: 2
     first_published: "2025-12-17"
+    gathers: ["08c20c4a-0caf-472b-acd7-3f1f29ee3d1c"]
   - title: "魔王さま、リリリベンジ！"
     shop_id: "b5c2ae95-84ea-48c1-b737-ce3b48b6a38a"
     url: "https://bookwalker.jp/deb5c2ae95-84ea-48c1-b737-ce3b48b6a38a/"

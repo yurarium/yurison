@@ -311,11 +311,50 @@ def main(s):
             out = d / f"out-{ruling}"
             bw.main(["--capture", str(d / "cap.yaml"), "--build", str(d), "--out", str(out),
                      "--review", str(d / "review.yaml"), "--chapters", str(d / "tanwa.yaml"),
-                     "--admitted", str(d / "none.yaml"), "--distinct", str(d / ruling)])
+                     "--admitted", str(d / "none.yaml"), "--distinct", str(d / ruling),
+                     "--registry", str(d / "registry.yaml")])
             return sorted(f.stem for f in out.glob("*.yaml"))
         s.eq((run("absent.yaml"), run("ruled.yaml")), ([], ["bw-531757"]),
              "without the ruling both wait for a person, and with it the ruled listing is a record "
              "while one whose number another shop's ruling names still waits")
+        # A SERIES OF BOOKS THE REGISTRY HOLDS ONE BY ONE waits for a person, and one it holds as a
+        # series does not wait again.
+        for anchors, want in ((["madb:bw-531757-2"], []),
+                              (["madb:bw-531757-2", "madb:bw-531757"], ["bw-531757"]), ([], ["bw-531757"])):
+            (d / "registry.yaml").write_text(__import__("json").dumps(
+                {"works": [{"id": "w1", "anchors": anchors}]}), encoding="utf-8")
+            (d / "titles.json").write_text('{"titles": []}', encoding="utf-8")
+            (d / "one.yaml").write_text(__import__("json").dumps(
+                {"retrieved": "2026-12-24", "works": [listing("531757", "蒼樹めい", 2)]}))
+            out = d / f"series-{len(anchors)}"
+            bw.main(["--capture", str(d / "one.yaml"), "--build", str(d), "--out", str(out),
+                     "--review", str(d / "review.yaml"), "--chapters", str(d / "tanwa.yaml"),
+                     "--admitted", str(d / "none.yaml"), "--distinct", str(d / "absent.yaml"),
+                     "--registry", str(d / "registry.yaml")])
+            s.eq(sorted(f.stem for f in out.glob("*.yaml")), want,
+                 f"a series is written unless a volume of it is another work ({anchors})")
+            s.eq("531757" in (d / "review.yaml").read_text(), not want, "and otherwise is in review")
+        # THE BOOKS A SERIES GATHERS KEEP THEIR PLACE. The series is set aside before the folds, so a
+        # held book with no record on disk is still written. A ruling lets the series in, and the two
+        # then meet in the fold on their shared title, where the ruled one is written.
+        book = dict(listing("bbb", "蒼樹めい", 0), volumes=[{"uuid": "bbb", "title": "春夏秋冬"}])
+        series = listing("9", "蒼樹めい", 3)
+        series["volumes"][0]["uuid"] = "bbb"
+        (d / "both.yaml").write_text(__import__("json").dumps(
+            {"retrieved": "2026-12-24", "works": [book, series]}))
+        (d / "registry.yaml").write_text('{"works": [{"id": "w1", "anchors": ["madb:bw-bbb"]}]}')
+        (d / "nine.yaml").write_text(
+            '{"listings": [{"shop": "bookwalker.jp", "shop_id": "9"}]}')
+        for ruling, want in (("absent.yaml", ["bw-bbb"]), ("nine.yaml", ["bw-9"])):
+            out = d / f"both-{ruling}"
+            bw.main(["--capture", str(d / "both.yaml"), "--build", str(d), "--out", str(out),
+                     "--review", str(d / "review.yaml"), "--chapters", str(d / "tanwa.yaml"),
+                     "--admitted", str(d / "none.yaml"), "--distinct", str(d / ruling),
+                     "--registry", str(d / "registry.yaml")])
+            got = {f.stem for f in out.glob("*.yaml")}
+            s.eq(sorted(got), want, f"the book is written and the series waits, or as ruled ({ruling})")
+            s.eq('gathers: ["bbb"]' in (d / "review.yaml").read_text(), want == ["bw-bbb"],
+                 "and the row of a series that waits names the books held")
         s.check("distinct-titles.yaml" in (d / "out-ruled.yaml" / "bw-531757.yaml").read_text(),
                 "and the record says it is here by a ruling")
 

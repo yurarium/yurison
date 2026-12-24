@@ -40,6 +40,7 @@ duplication in our data and it merges. Two credits a source filed differently on
 two objects, and `homophones` records that the question was asked and answered instead of leaving it
 to be re-derived. See `relation` for the test and `data/identity/credit-rulings.yaml` for the calls.
 """
+import itertools
 import pathlib
 import re
 import sys
@@ -478,11 +479,21 @@ def unruled(shipped, doc):
     two credits together that nobody has looked at, and this is what makes that arrive as a number
     that has risen rather than as one artist quietly holding two addresses.
     """
-    ruled = {frozenset(credit_key(s) for s in (r.get("surfaces") or []))
-             for r in (doc or {}).get("rulings") or []}
+    # A MERGE `apply_rulings` REFUSES settles nothing: no basis, or a survivor it does not name.
+    rulings = [r for r in (doc or {}).get("rulings") or [] if r.get("decision") != "merge"
+               or (r.get("basis") and r.get("keep") in (r.get("surfaces") or []))]
+    ruled = {frozenset(credit_key(s) for s in (r.get("surfaces") or [])) for r in rulings}
+    # MORE THAN TWO SPELLINGS ARE SETTLED PAIR BY PAIR. はづき, ハヅキ and 葉月 share a reading: the
+    # first two are one person and the third is another, which no single ruling can say. A merged
+    # spelling stands as the one that survived it, and what is left is settled when every pair is.
+    into = {credit_key(s): credit_key(r["keep"]) for r in rulings
+            if r.get("decision") == "merge" for s in r.get("surfaces") or []}
     out = []
     for rd, surfaces in sorted(shared_readings(shipped).items()):
-        if frozenset(credit_key(s) for s in surfaces) not in ruled:
+        keys = {credit_key(s) for s in surfaces}
+        left = sorted({into.get(k, k) for k in keys})
+        if frozenset(keys) not in ruled and any(
+                frozenset(pair) not in ruled for pair in itertools.combinations(left, 2)):
             out.append((rd, surfaces))
     return out
 

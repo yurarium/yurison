@@ -9,7 +9,7 @@
 # 3,076 of its 3,077 rows name nobody's job. The labels come from the release rows, which
 # keep the field as the platform wrote it. See docs/GAPS.md.
 generated: 2026-12-24
-count: 2476
+count: 2644
 credits:
   - id: c00001
     works:
@@ -131,10 +131,12 @@ credits:
       - id: w00502
       - id: w00612
       - id: w00615
+      - id: w02706
   - id: c00027
     works:
       - id: w00211
       - id: w00476
+      - id: w02706
   - id: c00028
     works:
       - id: w00211
@@ -150,6 +152,7 @@ credits:
       - id: w00295
       - id: w00301
       - id: w00461
+      - id: w02706
   - id: c00032
     works:
       - id: w00052
@@ -190,6 +193,7 @@ credits:
       - id: w01324
       - id: w01378
       - id: w01389
+      - id: w01615
       - id: w01752
       - id: w02706
       - id: w03453
@@ -209,6 +213,7 @@ credits:
   - id: c00044
     works:
       - id: w00207
+      - id: w02706
   - id: c00045
     works:
       - id: w00133
@@ -252,12 +257,16 @@ credits:
   - id: c00055
     works:
       - id: w00008
+      - id: w02076
+        roles: ["表紙 ・ 漫画"]
   - id: c00056
     works:
       - id: w00008
+      - id: w02076
   - id: c00057
     works:
       - id: w00008
+      - id: w02076
   - id: c00058
     works:
       - id: w00003
@@ -327,6 +336,7 @@ credits:
         roles: ["原作"]
       - id: w00350
       - id: w02786
+      - id: w03349
   - id: c00073
     works:
       - id: w00017
@@ -500,6 +510,9 @@ credits:
       - id: w01205
       - id: w01327
       - id: w01356
+      - id: w01676
+      - id: w01854
+      - id: w02706
       - id: w02854
   - id: c00118
     works:
@@ -515,6 +528,8 @@ credits:
       - id: w01399
       - id: w01473
       - id: w02212
+      - id: w02341
+      - id: w02706
       - id: w03499
       - id: w03588
   - id: c00120
@@ -564,6 +579,7 @@ credits:
       - id: w02325
       - id: w02514
       - id: w02528
+      - id: w02706
       - id: w02986
   - id: c00133
     works:
@@ -573,6 +589,7 @@ credits:
       - id: w01325
       - id: w01356
       - id: w01371
+      - id: w02706
   - id: c00134
     works:
       - id: w00065
@@ -602,6 +619,8 @@ credits:
     works:
       - id: w00066
       - id: w00474
+      - id: w01854
+      - id: w02706
   - id: c00140
     works:
       - id: w00068
@@ -629,6 +648,7 @@ credits:
         roles: ["漫画"]
       - id: w01424
       - id: w02278
+      - id: w02706
   - id: c00142
     works:
       - id: w00071
@@ -713,6 +733,8 @@ credits:
       - id: w01356
       - id: w01469
       - id: w01476
+      - id: w01655
+      - id: w01689
       - id: w01964
       - id: w01999
       - id: w02706
@@ -731,6 +753,7 @@ credits:
       - id: w00419
       - id: w00445
       - id: w00830
+      - id: w02706
       - id: w03536
   - id: c00165
     works:
@@ -801,6 +824,7 @@ credits:
       - id: w01309
         roles: ["著"]
       - id: w01325
+      - id: w01655
       - id: w01664
       - id: w01683
       - id: w01843
@@ -860,9 +884,11 @@ credits:
       - id: w01909
       - id: w02053
       - id: w02258
+      - id: w02706
       - id: w03162
         roles: ["著"]
       - id: w03489
+      - id: w03588
   - id: c00189
     works:
       - id: w00101
@@ -901,6 +927,8 @@ credits:
       - id: w01379
       - id: w01422
       - id: w01615
+      - id: w01683
+      - id: w02706
       - id: w02998
       - id: w03483
   - id: c00197
@@ -931,6 +959,8 @@ credits:
       - id: w00105
       - id: w00896
       - id: w01240
+      - id: w01700
+      - id: w02706
       - id: webaction:https://gaugau.futabanet.jp/list/work/EnQ4mmd2IQQHmeBN3H2KsMU5P:第12話(2) E・E・S② 後編
   - id: c00203
     works:
@@ -963,6 +993,7 @@ credits:
       - id: w00114
       - id: w00471
       - id: w02102
+      - id: w02706
   - id: c00212
     works:
       - id: w00117
@@ -983,6 +1014,7 @@ credits:
   - id: c00216
     works:
       - id: w00119
+      - id: w02706
       - id: w03498
   - id: c00217
     works:
@@ -1067,6 +1099,7 @@ credits:
       - id: w01078
         roles: ["著"]
       - id: w01541
+      - id: w01655
       - id: w01802
       - id: w02094
       - id: w02919
@@ -1120,6 +1153,7 @@ credits:
       - id: w01384
         roles: ["イラスト・漫画"]
       - id: w01676
+      - id: w01736
       - id: w02205
       - id: w02278
         roles: ["イラスト・漫画"]
@@ -1133,6 +1167,7 @@ credits:
     works:
       - id: w00146
       - id: w01211
+      - id: w02706
   - id: c00242
     works:
       - id: w00148
@@ -1155,6 +1190,7 @@ credits:
         roles: ["著者"]
       - id: w01587
         roles: ["著者"]
+      - id: w01689
       - id: w01733
         roles: ["著者"]
       - id: w02669
@@ -1186,6 +1222,7 @@ credits:
       - id: w00156
       - id: w00469
       - id: w00486
+      - id: w02706
   - id: c00255
     works:
       - id: w00159
@@ -1224,6 +1261,7 @@ credits:
       - id: w01211
       - id: w01368
       - id: w01525
+      - id: w01676
       - id: w02706
       - id: w03221
         roles: ["キャラクター原案"]
@@ -1233,17 +1271,20 @@ credits:
       - id: w01205
       - id: w01211
       - id: w01476
+      - id: w02706
       - id: w02744
   - id: c00264
     works:
       - id: w00165
       - id: w00462
       - id: w02207
+      - id: w02706
       - id: w02744
   - id: c00265
     works:
       - id: w00165
       - id: w00462
+      - id: w02706
       - id: w02744
   - id: c00267
     works:
@@ -1264,6 +1305,7 @@ credits:
     works:
       - id: w00168
       - id: w01207
+      - id: w02706
   - id: c00274
     works:
       - id: w00169
@@ -1271,11 +1313,14 @@ credits:
       - id: w01207
       - id: w01368
       - id: w01676
+      - id: w01854
+      - id: w02706
   - id: c00275
     works:
       - id: w00161
       - id: w00480
       - id: w00490
+      - id: w02706
       - id: w02990
   - id: c00276
     works:
@@ -1302,6 +1347,7 @@ credits:
     works:
       - id: w00175
         roles: ["作画"]
+      - id: w01689
   - id: c00282
     works:
       - id: w00176
@@ -1353,6 +1399,7 @@ credits:
         roles: ["著者"]
       - id: w01332
       - id: w01660
+      - id: w01689
       - id: w02021
       - id: w02207
       - id: w02506
@@ -1372,10 +1419,12 @@ credits:
       - id: w01644
         roles: ["著者"]
       - id: w02328
+      - id: w02397
       - id: w02419
   - id: c00296
     works:
       - id: w00187
+      - id: w02706
   - id: c00297
     works:
       - id: w00188
@@ -1392,6 +1441,7 @@ credits:
       - id: w01219
         roles: ["著"]
       - id: w01327
+      - id: w02706
   - id: c00300
     works:
       - id: w00191
@@ -1443,8 +1493,12 @@ credits:
     works:
       - id: w00200
       - id: w00312
+      - id: w01700
+      - id: w01854
       - id: w02076
+      - id: w02706
       - id: w03317
+      - id: w03588
   - id: c00313
     works:
       - id: w00201
@@ -1456,6 +1510,7 @@ credits:
       - id: w00203
       - id: w00463
       - id: w01399
+      - id: w02706
       - id: w03476
       - id: w03587
   - id: c00315
@@ -1488,6 +1543,7 @@ credits:
   - id: c00323
     works:
       - id: w00213
+      - id: w03601
   - id: c00324
     works:
       - id: w00214
@@ -1522,6 +1578,7 @@ credits:
       - id: w01561
       - id: w02053
       - id: w02550
+      - id: w02706
       - id: w03355
       - id: w03356
   - id: c00332
@@ -1538,6 +1595,8 @@ credits:
     works:
       - id: w00223
       - id: w01476
+      - id: w01854
+      - id: w02706
   - id: c00336
     works:
       - id: w00224
@@ -1557,6 +1616,7 @@ credits:
       - id: w01356
       - id: w01460
       - id: w02468
+      - id: w02706
   - id: c00340
     works:
       - id: w00230
@@ -1619,6 +1679,7 @@ credits:
   - id: c00349
     works:
       - id: w00238
+      - id: w01689
       - id: w01929
       - id: w03389
       - id: w03454
@@ -1639,12 +1700,14 @@ credits:
     works:
       - id: w00242
       - id: w00497
+      - id: w02706
   - id: c00355
     works:
       - id: w00243
       - id: w01212
       - id: w01424
       - id: w01460
+      - id: w02706
       - id: w02803
   - id: c00357
     works:
@@ -1653,6 +1716,8 @@ credits:
       - id: w01372
         roles: ["著"]
       - id: w01477
+      - id: w01854
+      - id: w02706
       - id: w03588
   - id: c00358
     works:
@@ -1670,6 +1735,7 @@ credits:
       - id: w01683
       - id: w01741
       - id: w02474
+      - id: w02706
       - id: w02898
       - id: w03005
   - id: c00359
@@ -1677,6 +1743,7 @@ credits:
       - id: w00247
       - id: w00696
       - id: w01211
+      - id: w02706
   - id: c00360
     works:
       - id: w00248
@@ -1708,9 +1775,12 @@ credits:
       - id: w01325
       - id: w01421
       - id: w01460
+      - id: w01741
       - id: w01827
       - id: w01976
+      - id: w01996
       - id: w02485
+      - id: w02706
       - id: w02962
       - id: w03240
         roles: ["著者"]
@@ -1724,6 +1794,7 @@ credits:
       - id: w01425
       - id: w01937
       - id: w01996
+      - id: w02706
       - id: w02808
       - id: w03063
       - id: w03101
@@ -1748,6 +1819,7 @@ credits:
       - id: w01676
       - id: w01736
       - id: w01843
+      - id: w02232
       - id: w02450
       - id: w02706
       - id: w02746
@@ -1757,11 +1829,14 @@ credits:
   - id: c00370
     works:
       - id: w00975
+      - id: w01676
       - id: w02021
       - id: w02706
+      - id: w03588
   - id: c00371
     works:
       - id: w00257
+      - id: w02706
   - id: c00372
     works:
       - id: w00258
@@ -1787,10 +1862,14 @@ credits:
       - id: w01355
         roles: ["著"]
       - id: w01622
+      - id: w01655
       - id: w01676
       - id: w01683
+      - id: w01689
+      - id: w01736
       - id: w02376
       - id: w02397
+      - id: w02706
       - id: w02761
       - id: w02893
       - id: w03346
@@ -1802,6 +1881,7 @@ credits:
       - id: w01086
         roles: ["著"]
       - id: w01356
+      - id: w01676
   - id: c00374
     works:
       - id: w00260
@@ -1809,6 +1889,7 @@ credits:
         roles: ["作画"]
       - id: w01064
         roles: ["作画"]
+      - id: w02706
   - id: c00375
     works:
       - id: w00260
@@ -1816,6 +1897,7 @@ credits:
         roles: ["原作"]
       - id: w01064
         roles: ["原作"]
+      - id: w02706
   - id: c00376
     works:
       - id: w00261
@@ -1831,6 +1913,7 @@ credits:
       - id: w01365
         roles: ["著"]
       - id: w01654
+      - id: w01655
       - id: w01689
       - id: w01800
       - id: w01843
@@ -1845,6 +1928,7 @@ credits:
   - id: c00377
     works:
       - id: w00266
+      - id: w02706
   - id: c00378
     works:
       - id: w00270
@@ -1867,6 +1951,7 @@ credits:
   - id: c00384
     works:
       - id: w01491
+      - id: w01736
       - id: w02305
   - id: c00385
     works:
@@ -1930,6 +2015,7 @@ credits:
       - id: w00285
       - id: w00300
       - id: w01565
+      - id: w02706
   - id: c00400
     works:
       - id: w00286
@@ -1945,6 +2031,7 @@ credits:
       - id: w00289
       - id: w01362
         roles: ["著"]
+      - id: w02706
   - id: c00404
     works:
       - id: w00290
@@ -1997,6 +2084,8 @@ credits:
       - id: w01386
         roles: ["著"]
       - id: w01424
+      - id: w01683
+      - id: w02706
   - id: c00416
     works:
       - id: w00306
@@ -2022,6 +2111,7 @@ credits:
   - id: c00422
     works:
       - id: w00310
+      - id: w02341
       - id: w03450
   - id: c00423
     works:
@@ -2142,6 +2232,7 @@ credits:
       - id: w00333
       - id: w00476
       - id: w02582
+      - id: w02706
   - id: c00452
     works:
       - id: w00334
@@ -2183,6 +2274,7 @@ credits:
     works:
       - id: w00340
       - id: w00847
+      - id: w01655
       - id: w01658
       - id: w01689
       - id: w01730
@@ -2216,6 +2308,7 @@ credits:
       - id: w01476
       - id: w01816
         roles: ["著者"]
+      - id: w02706
       - id: w03334
   - id: c00465
     works:
@@ -2249,7 +2342,9 @@ credits:
       - id: w00352
       - id: w01211
       - id: w01560
+      - id: w01700
       - id: w02212
+      - id: w02706
   - id: c00475
     works:
       - id: w02249
@@ -2274,7 +2369,10 @@ credits:
       - id: w00358
       - id: w00446
       - id: w01447
+      - id: w01700
+      - id: w01854
       - id: w02599
+      - id: w02706
       - id: w03300
   - id: c00482
     works:
@@ -2284,6 +2382,7 @@ credits:
       - id: w00360
       - id: w01242
         roles: ["著"]
+      - id: w01655
       - id: w02026
   - id: c00484
     works:
@@ -2347,6 +2446,7 @@ credits:
     works:
       - id: w00372
         roles: ["著者"]
+      - id: w01689
       - id: w02212
   - id: c00502
     works:
@@ -2361,6 +2461,9 @@ credits:
       - id: w00645
       - id: w01182
       - id: w01447
+      - id: w01700
+      - id: w01854
+      - id: w02706
   - id: c00505
     works:
       - id: w00380
@@ -2426,21 +2529,25 @@ credits:
     works:
       - id: w00392
       - id: w01129
+      - id: w01683
   - id: c00522
     works:
       - id: w00393
       - id: w01129
+      - id: w02706
       - id: w03163
         roles: ["著"]
   - id: c00523
     works:
       - id: w00394
       - id: w00417
+      - id: w01655
   - id: c00524
     works:
       - id: w00395
       - id: w00808
       - id: w00862
+      - id: w01660
       - id: w01902
         roles: ["著者"]
   - id: c00525
@@ -2540,11 +2647,13 @@ credits:
       - id: w00805
       - id: w00935
       - id: w01368
+      - id: w02706
       - id: w03355
       - id: w03356
   - id: c00548
     works:
       - id: w00416
+      - id: w02706
   - id: c00549
     works:
       - id: w00418
@@ -2610,9 +2719,11 @@ credits:
   - id: c00568
     works:
       - id: w01218
+      - id: w02706
   - id: c00569
     works:
       - id: w01218
+      - id: w02706
       - id: w03270
   - id: c00570
     works:
@@ -2623,6 +2734,7 @@ credits:
       - id: w00546
       - id: w00643
       - id: w01460
+      - id: w01689
       - id: w03102
       - id: w03451
   - id: c00572
@@ -2645,12 +2757,15 @@ credits:
       - id: w00438
       - id: w00484
       - id: w01211
+      - id: w02706
   - id: c00575
     works:
       - id: w00439
       - id: w01476
+      - id: w01854
       - id: w01887
         roles: ["漫画"]
+      - id: w02706
   - id: c00576
     works:
       - id: w02724
@@ -2659,6 +2774,8 @@ credits:
       - id: w00448
       - id: w00488
       - id: w00492
+      - id: w02341
+      - id: w02706
       - id: w03263
   - id: c00578
     works:
@@ -2684,6 +2801,8 @@ credits:
   - id: c00585
     works:
       - id: w00455
+      - id: w01655
+      - id: w02706
       - id: w03558
   - id: c00586
     works:
@@ -2712,6 +2831,7 @@ credits:
       - id: w01356
       - id: w01367
       - id: w01572
+      - id: w01683
       - id: w02053
       - id: w02464
       - id: w02656
@@ -2726,12 +2846,14 @@ credits:
       - id: w00943
       - id: w01205
       - id: w01371
+      - id: w02706
       - id: w03276
   - id: c00591
     works:
       - id: w00461
       - id: w02480
         roles: ["企画"]
+      - id: w02706
       - id: w03061
         roles: ["企画"]
   - id: c00592
@@ -2749,10 +2871,12 @@ credits:
       - id: w02563
       - id: w02569
       - id: w02697
+      - id: w02706
       - id: w02885
       - id: w02923
       - id: w03020
       - id: w03407
+      - id: w03597
   - id: c00593
     works:
       - id: w01129
@@ -2762,6 +2886,7 @@ credits:
         roles: ["著"]
       - id: w01149
       - id: w01676
+      - id: w01683
       - id: w02706
       - id: w03144
   - id: c00594
@@ -2769,6 +2894,7 @@ credits:
       - id: w00978
       - id: w01129
       - id: w01683
+      - id: w02706
   - id: c00595
     works:
       - id: w00465
@@ -2776,22 +2902,27 @@ credits:
     works:
       - id: w00466
       - id: w01377
+      - id: w02706
   - id: c00597
     works:
       - id: w00467
       - id: w00644
+      - id: w02706
   - id: c00598
     works:
       - id: w00468
+      - id: w02706
       - id: w03375
   - id: c00599
     works:
       - id: w00470
       - id: w00524
+      - id: w02706
   - id: c00600
     works:
       - id: w00472
       - id: w01131
+      - id: w02706
       - id: w03355
   - id: c00601
     works:
@@ -2800,13 +2931,16 @@ credits:
   - id: c00602
     works:
       - id: w00475
+      - id: w02706
   - id: c00603
     works:
       - id: w00477
+      - id: w02706
   - id: c00604
     works:
       - id: w00479
       - id: w02053
+      - id: w02706
       - id: w02875
   - id: c00605
     works:
@@ -2817,43 +2951,56 @@ credits:
         roles: ["著者"]
       - id: w01211
       - id: w01473
+      - id: w02341
+      - id: w02706
   - id: c00606
     works:
       - id: w00482
       - id: w00501
+      - id: w02706
   - id: c00607
     works:
       - id: w00483
       - id: w01211
+      - id: w02706
   - id: c00608
     works:
       - id: w00485
       - id: w01661
+      - id: w01689
+      - id: w02706
       - id: w03462
   - id: c00609
     works:
       - id: w00487
+      - id: w02706
   - id: c00610
     works:
       - id: w00489
       - id: w00493
+      - id: w02706
   - id: c00611
     works:
       - id: w00495
+      - id: w02706
   - id: c00612
     works:
       - id: w00498
+      - id: w02341
   - id: c00613
     works:
       - id: w00499
       - id: w01473
+      - id: w02706
   - id: c00614
     works:
       - id: w01168
+      - id: w02706
   - id: c00615
     works:
       - id: w00503
       - id: w00865
+      - id: w02706
   - id: c00616
     works:
       - id: w00504
@@ -2862,10 +3009,12 @@ credits:
       - id: w01460
       - id: w01469
       - id: w01854
+      - id: w02706
       - id: w02783
   - id: c00617
     works:
       - id: w00505
+      - id: w02706
   - id: c00618
     works:
       - id: w00506
@@ -2956,6 +3105,7 @@ credits:
       - id: w01399
       - id: w01500
       - id: w02145
+      - id: w02706
   - id: c00641
     works:
       - id: w00523
@@ -3081,6 +3231,8 @@ credits:
       - id: w01154
         roles: ["著"]
       - id: w01399
+      - id: w01854
+      - id: w02706
   - id: c00676
     works:
       - id: w00560
@@ -3091,6 +3243,7 @@ credits:
   - id: c00678
     works:
       - id: w00563
+      - id: w03588
   - id: c00679
     works:
       - id: w00564
@@ -3264,11 +3417,13 @@ credits:
       - id: w00609
       - id: w01198
       - id: w01425
+      - id: w01676
       - id: w01854
       - id: w02053
       - id: w02135
       - id: w02513
       - id: w02648
+      - id: w02706
   - id: c00725
     works:
       - id: w00610
@@ -3321,8 +3476,10 @@ credits:
   - id: c00740
     works:
       - id: w00627
+      - id: w01655
       - id: w02053
       - id: w02256
+      - id: w02341
       - id: w03363
       - id: w03419
   - id: c00741
@@ -3370,6 +3527,8 @@ credits:
       - id: w00637
       - id: w01396
         roles: ["著"]
+      - id: w01854
+      - id: w02706
   - id: c00752
     works:
       - id: w00638
@@ -3391,6 +3550,7 @@ credits:
       - id: w01367
       - id: w01375
       - id: w01854
+      - id: w02706
       - id: w03499
   - id: c00757
     works:
@@ -3456,6 +3616,9 @@ credits:
       - id: w00974
       - id: w01347
         roles: ["著"]
+      - id: w01655
+      - id: w01660
+      - id: w01689
       - id: w01697
       - id: w02021
       - id: w02091
@@ -3465,6 +3628,7 @@ credits:
       - id: w02288
       - id: w02571
       - id: w02670
+      - id: w02706
       - id: w02773
       - id: w03042
       - id: w03103
@@ -3479,6 +3643,7 @@ credits:
   - id: c00777
     works:
       - id: w00673
+      - id: w02076
       - id: w02470
   - id: c00778
     works:
@@ -3537,6 +3702,8 @@ credits:
       - id: w01356
       - id: w01682
         roles: ["著"]
+      - id: w01736
+      - id: w02706
       - id: w03031
       - id: w03520
   - id: c00791
@@ -3566,6 +3733,7 @@ credits:
   - id: c00798
     works:
       - id: w00691
+      - id: w02341
       - id: w03588
   - id: c00799
     works:
@@ -3600,6 +3768,7 @@ credits:
       - id: w00699
   - id: c00809
     works:
+      - id: w01676
       - id: w02665
   - id: c00810
     works:
@@ -3810,7 +3979,9 @@ credits:
   - id: c00874
     works:
       - id: w01421
+      - id: w01741
       - id: w01786
+      - id: w02706
   - id: c00875
     works:
       - id: w00032
@@ -3830,6 +4001,7 @@ credits:
   - id: c00879
     works:
       - id: w02122
+      - id: w03349
   - id: c00880
     works:
       - id: w02122
@@ -3859,6 +4031,7 @@ credits:
       - id: w01198
       - id: w01371
       - id: w01676
+      - id: w02706
   - id: c00886
     works:
       - id: w00779
@@ -3880,6 +4053,7 @@ credits:
   - id: c00892
     works:
       - id: w00441
+      - id: w01741
       - id: w01872
   - id: c00893
     works:
@@ -3907,6 +4081,7 @@ credits:
       - id: w01616
         roles: ["著者"]
       - id: w01876
+      - id: w02706
       - id: w03148
         roles: ["著者"]
       - id: w03301
@@ -3996,6 +4171,7 @@ credits:
         roles: ["著"]
       - id: w01356
       - id: w02295
+      - id: w02706
       - id: w03025
       - id: w03091
   - id: c00921
@@ -4009,6 +4185,7 @@ credits:
   - id: c00923
     works:
       - id: w01694
+      - id: w01736
   - id: c00924
     works:
       - id: w00823
@@ -4207,10 +4384,12 @@ credits:
       - id: w01375
       - id: w01947
         roles: ["著者"]
+      - id: w02706
       - id: w03084
   - id: c00978
     works:
       - id: w00873
+      - id: w02706
   - id: c00979
     works:
       - id: w00875
@@ -4320,6 +4499,7 @@ credits:
       - id: w00917
       - id: w00979
       - id: w01460
+      - id: w02706
       - id: w02891
   - id: c01014
     works:
@@ -4329,6 +4509,8 @@ credits:
         roles: ["著"]
       - id: w01369
         roles: ["著"]
+      - id: w01683
+      - id: w02706
   - id: c01015
     works:
       - id: w00918
@@ -4345,6 +4527,7 @@ credits:
     works:
       - id: w00922
         roles: ["原作"]
+      - id: w02706
   - id: c01020
     works:
       - id: w00923
@@ -4366,6 +4549,7 @@ credits:
   - id: c01026
     works:
       - id: w00930
+      - id: w02706
   - id: c01027
     works:
       - id: w00931
@@ -4385,10 +4569,12 @@ credits:
   - id: c01032
     works:
       - id: w00936
+      - id: w02706
       - id: w03363
   - id: c01033
     works:
       - id: w00937
+      - id: w02706
   - id: c01034
     works:
       - id: w00938
@@ -4434,6 +4620,7 @@ credits:
     works:
       - id: w00956
       - id: w01325
+      - id: w02706
   - id: c01048
     works:
       - id: w00958
@@ -4489,6 +4676,7 @@ credits:
       - id: w01356
       - id: w01424
       - id: w01467
+      - id: w01683
       - id: w02207
       - id: w02706
       - id: w02739
@@ -4660,6 +4848,7 @@ credits:
         roles: ["著"]
       - id: w01357
       - id: w02021
+      - id: w02207
       - id: w02645
       - id: w03397
       - id: w03507
@@ -4679,6 +4868,7 @@ credits:
   - id: c01104
     works:
       - id: w01421
+      - id: w01741
       - id: w01890
         roles: ["著者"]
   - id: c01105
@@ -4690,6 +4880,7 @@ credits:
       - id: w01450
       - id: w02786
       - id: w02995
+      - id: w03349
       - id: w03355
       - id: w03430
   - id: c01107
@@ -4719,7 +4910,9 @@ credits:
       - id: w01377
       - id: w01412
         roles: ["著"]
+      - id: w01676
       - id: w01876
+      - id: w02706
   - id: c01113
     works:
       - id: w01412
@@ -4754,6 +4947,7 @@ credits:
       - id: w01428
         roles: ["著"]
       - id: w01676
+      - id: w01736
       - id: w01876
   - id: c01118
     works:
@@ -4857,6 +5051,7 @@ credits:
   - id: c01138
     works:
       - id: w01423
+      - id: w01910
       - id: w02379
   - id: c01139
     works:
@@ -4864,9 +5059,11 @@ credits:
   - id: c01140
     works:
       - id: w01423
+      - id: w01910
   - id: c01141
     works:
       - id: w01423
+      - id: w01910
       - id: w02379
       - id: w02844
   - id: c01142
@@ -4916,6 +5113,7 @@ credits:
   - id: c01152
     works:
       - id: w02703
+      - id: w02706
       - id: w03038
   - id: c01153
     works:
@@ -4953,6 +5151,7 @@ credits:
       - id: w01473
       - id: w01921
         roles: ["著者"]
+      - id: w02706
       - id: w03227
   - id: c01161
     works:
@@ -5050,10 +5249,12 @@ credits:
       - id: w01367
       - id: w01368
       - id: w01377
+      - id: w01700
       - id: w01715
       - id: w01741
       - id: w02053
       - id: w02615
+      - id: w02706
       - id: w02934
   - id: c01180
     works:
@@ -5128,6 +5329,7 @@ credits:
     works:
       - id: w01392
         roles: ["漫画"]
+      - id: w02706
   - id: c01198
     works:
       - id: w02649
@@ -5138,6 +5340,7 @@ credits:
       - id: w03233
   - id: c01200
     works:
+      - id: w01736
       - id: w02294
         roles: ["著者"]
   - id: c01201
@@ -5251,10 +5454,12 @@ credits:
       - id: w01384
         roles: ["漫画"]
       - id: w02278
+      - id: w02706
   - id: c01231
     works:
       - id: w01384
         roles: ["漫画"]
+      - id: w01676
       - id: w02278
   - id: c01232
     works:
@@ -5395,6 +5600,8 @@ credits:
         roles: ["著"]
       - id: w01432
         roles: ["著者"]
+      - id: w01660
+      - id: w01683
   - id: c01267
     works:
       - id: w01900
@@ -5438,6 +5645,7 @@ credits:
         roles: ["キャラクター原案"]
       - id: w01324
       - id: w01371
+      - id: w01615
       - id: w01736
       - id: w02389
         roles: ["著者"]
@@ -5509,6 +5717,7 @@ credits:
       - id: w01199
       - id: w01948
       - id: w02477
+      - id: w02706
   - id: c01297
     works:
       - id: w01995
@@ -5771,6 +5980,7 @@ credits:
         roles: ["著"]
       - id: w01279
         roles: ["著"]
+      - id: w01655
       - id: w01843
   - id: c01348
     works:
@@ -5798,6 +6008,7 @@ credits:
       - id: w01129
       - id: w01284
         roles: ["著"]
+      - id: w01683
       - id: w01843
   - id: c01353
     works:
@@ -5840,12 +6051,14 @@ credits:
       - id: w01069
         roles: ["著"]
       - id: w01325
+      - id: w02706
   - id: c01361
     works:
       - id: w00996
       - id: w01001
       - id: w01016
         roles: ["著"]
+      - id: w02706
   - id: c01362
     works:
       - id: w00996
@@ -5862,7 +6075,9 @@ credits:
       - id: w01129
       - id: w01132
         roles: ["著"]
+      - id: w01655
       - id: w01657
+      - id: w01683
       - id: w01689
       - id: w01746
       - id: w01904
@@ -5871,11 +6086,13 @@ credits:
   - id: c01365
     works:
       - id: w00996
+      - id: w01655
   - id: c01366
     works:
       - id: w00996
       - id: w01333
         roles: ["著"]
+      - id: w02706
   - id: c01367
     works:
       - id: w00996
@@ -5883,6 +6100,7 @@ credits:
         roles: ["著"]
       - id: w01089
       - id: w01325
+      - id: w02706
   - id: c01368
     works:
       - id: w00996
@@ -5956,6 +6174,7 @@ credits:
         roles: ["著"]
       - id: w01182
       - id: w01198
+      - id: w01676
       - id: w02706
       - id: w02710
   - id: c01382
@@ -6035,6 +6254,7 @@ credits:
   - id: c01396
     works:
       - id: w01298
+      - id: w02706
       - id: w02988
   - id: c01397
     works:
@@ -6081,6 +6301,7 @@ credits:
       - id: w01037
         roles: ["著"]
       - id: w01129
+      - id: w02397
   - id: c01404
     works:
       - id: w01038
@@ -6101,6 +6322,7 @@ credits:
       - id: w01194
       - id: w01375
       - id: w01676
+      - id: w02706
   - id: c01407
     works:
       - id: w01047
@@ -6313,6 +6535,8 @@ credits:
       - id: w01129
       - id: w01321
         roles: ["著"]
+      - id: w01683
+      - id: w02706
   - id: c01454
     works:
       - id: w01323
@@ -6339,6 +6563,8 @@ credits:
       - id: w01379
       - id: w01424
       - id: w01615
+      - id: w01854
+      - id: w02706
   - id: c01457
     works:
       - id: w01323
@@ -6355,6 +6581,7 @@ credits:
       - id: w01379
       - id: w01381
         roles: ["著"]
+      - id: w01615
       - id: w01873
   - id: c01460
     works:
@@ -6389,23 +6616,29 @@ credits:
   - id: c01461
     works:
       - id: w01324
+      - id: w01615
   - id: c01462
     works:
       - id: w01324
+      - id: w01615
   - id: c01463
     works:
       - id: w01324
+      - id: w01615
   - id: c01464
     works:
       - id: w01324
       - id: w01378
       - id: w01379
+      - id: w01615
   - id: c01465
     works:
       - id: w01324
+      - id: w01615
   - id: c01466
     works:
       - id: w01324
+      - id: w01615
   - id: c01467
     works:
       - id: w01128
@@ -6416,6 +6649,8 @@ credits:
     works:
       - id: w01128
       - id: w01129
+      - id: w01683
+      - id: w02706
   - id: c01470
     works:
       - id: w01128
@@ -6429,13 +6664,16 @@ credits:
       - id: w01128
       - id: w01191
         roles: ["著"]
+      - id: w01689
       - id: w01736
+      - id: w02706
   - id: c01473
     works:
       - id: w01128
   - id: c01474
     works:
       - id: w01325
+      - id: w01700
       - id: w01785
   - id: c01475
     works:
@@ -6447,6 +6685,7 @@ credits:
       - id: w01367
       - id: w01377
       - id: w01741
+      - id: w02706
   - id: c01476
     works:
       - id: w01166
@@ -6455,11 +6694,14 @@ credits:
       - id: w01325
       - id: w01367
       - id: w01375
+      - id: w01736
+      - id: w02706
   - id: c01477
     works:
       - id: w01325
       - id: w01327
       - id: w01367
+      - id: w02706
   - id: c01478
     works:
       - id: w01325
@@ -6475,9 +6717,11 @@ credits:
       - id: w01424
       - id: w01683
       - id: w01741
+      - id: w02706
   - id: c01480
     works:
       - id: w01129
+      - id: w01683
   - id: c01481
     works:
       - id: w01129
@@ -6503,6 +6747,7 @@ credits:
         roles: ["著"]
       - id: w01675
       - id: w01676
+      - id: w01736
       - id: w02016
       - id: w02270
       - id: w02343
@@ -6519,6 +6764,7 @@ credits:
       - id: w01676
       - id: w01736
       - id: w02566
+      - id: w02706
       - id: w03499
   - id: c01486
     works:
@@ -6533,15 +6779,20 @@ credits:
     works:
       - id: w01131
       - id: w01854
+      - id: w02706
   - id: c01490
     works:
       - id: w01131
+      - id: w01676
       - id: w01854
+      - id: w02706
   - id: c01491
     works:
       - id: w01131
       - id: w01163
         roles: ["著"]
+      - id: w01676
+      - id: w02706
   - id: c01492
     works:
       - id: w01326
@@ -6581,12 +6832,14 @@ credits:
       - id: w01140
         roles: ["著"]
       - id: w01736
+      - id: w02706
   - id: c01500
     works:
       - id: w01141
         roles: ["著"]
       - id: w01356
       - id: w01368
+      - id: w02706
   - id: c01504
     works:
       - id: w01340
@@ -6606,21 +6859,27 @@ credits:
       - id: w01424
       - id: w01458
         roles: ["著"]
+      - id: w01700
       - id: w01854
+      - id: w02706
   - id: c01508
     works:
       - id: w01151
         roles: ["著"]
+      - id: w02706
   - id: c01509
     works:
       - id: w01155
         roles: ["著"]
+      - id: w02706
   - id: c01510
     works:
       - id: w01158
         roles: ["著"]
       - id: w01356
+      - id: w01676
       - id: w02638
+      - id: w02706
   - id: c01511
     works:
       - id: w01343
@@ -6630,6 +6889,8 @@ credits:
       - id: w01159
         roles: ["著"]
       - id: w01421
+      - id: w01741
+      - id: w02706
   - id: c01513
     works:
       - id: w01345
@@ -6638,6 +6899,7 @@ credits:
     works:
       - id: w01160
         roles: ["著"]
+      - id: w02706
       - id: w03443
   - id: c01515
     works:
@@ -6659,6 +6921,7 @@ credits:
       - id: w01356
       - id: w01673
       - id: w02661
+      - id: w02706
   - id: c01519
     works:
       - id: w01358
@@ -6667,6 +6930,7 @@ credits:
     works:
       - id: w01172
         roles: ["著"]
+      - id: w02706
   - id: c01521
     works:
       - id: w01175
@@ -6676,18 +6940,22 @@ credits:
     works:
       - id: w01361
         roles: ["原作"]
+      - id: w02706
   - id: c01523
     works:
       - id: w01361
         roles: ["漫画"]
+      - id: w02706
   - id: c01524
     works:
       - id: w01363
         roles: ["著"]
+      - id: w01689
   - id: c01525
     works:
       - id: w01364
         roles: ["著"]
+      - id: w01660
       - id: w02197
       - id: w02279
       - id: w02397
@@ -6719,6 +6987,7 @@ credits:
   - id: c01530
     works:
       - id: w01368
+      - id: w01676
   - id: c01531
     works:
       - id: w01368
@@ -6739,15 +7008,18 @@ credits:
       - id: w01182
       - id: w01394
         roles: ["著"]
+      - id: w02706
   - id: c01537
     works:
       - id: w00244
       - id: w01371
       - id: w01854
+      - id: w02706
   - id: c01538
     works:
       - id: w01371
       - id: w01854
+      - id: w02706
   - id: c01539
     works:
       - id: w01376
@@ -6765,21 +7037,27 @@ credits:
   - id: c01543
     works:
       - id: w01378
+      - id: w01615
   - id: c01544
     works:
       - id: w01378
       - id: w01379
+      - id: w01615
+      - id: w01676
   - id: c01545
     works:
       - id: w01378
       - id: w01389
+      - id: w01615
   - id: c01546
     works:
       - id: w01379
+      - id: w01615
   - id: c01547
     works:
       - id: w01379
       - id: w01422
+      - id: w01615
   - id: c01548
     works:
       - id: w01387
@@ -6818,6 +7096,7 @@ credits:
     works:
       - id: w01193
         roles: ["著"]
+      - id: w02706
   - id: c01558
     works:
       - id: w01398
@@ -6825,6 +7104,8 @@ credits:
   - id: c01559
     works:
       - id: w01399
+      - id: w01700
+      - id: w02706
       - id: w03355
   - id: c01560
     works:
@@ -6835,6 +7116,7 @@ credits:
       - id: w01447
       - id: w01718
       - id: w02671
+      - id: w02706
   - id: c01562
     works:
       - id: w01194
@@ -6855,6 +7137,7 @@ credits:
   - id: c01567
     works:
       - id: w01194
+      - id: w02706
   - id: c01568
     works:
       - id: w01194
@@ -6919,10 +7202,18 @@ credits:
     works:
       - id: w01401
       - id: w01507
+  - id: c01586
+    works:
+      - id: w01676
   - id: c01587
     works:
       - id: w01223
         roles: ["著"]
+      - id: w01676
+      - id: w02706
+  - id: c01588
+    works:
+      - id: w01676
       - id: w02706
   - id: c01589
     works:
@@ -6943,6 +7234,7 @@ credits:
     works:
       - id: w01411
         roles: ["著"]
+      - id: w02706
   - id: c01594
     works:
       - id: w01413
@@ -6973,18 +7265,22 @@ credits:
     works:
       - id: w01198
       - id: w01854
+      - id: w02706
   - id: c01601
     works:
       - id: w01198
       - id: w01854
+      - id: w02706
   - id: c01602
     works:
       - id: w01198
       - id: w01425
+      - id: w02706
   - id: c01603
     works:
       - id: w01198
       - id: w01425
+      - id: w02706
   - id: c01604
     works:
       - id: w01414
@@ -7000,12 +7296,15 @@ credits:
     works:
       - id: w01217
       - id: w01421
+      - id: w01741
       - id: w03275
   - id: c01607
     works:
       - id: w01421
+      - id: w01741
       - id: w01776
       - id: w02429
+      - id: w02706
       - id: w03560
   - id: c01608
     works:
@@ -7013,6 +7312,7 @@ credits:
   - id: c01609
     works:
       - id: w01422
+      - id: w02706
   - id: c01610
     works:
       - id: w01422
@@ -7037,6 +7337,7 @@ credits:
   - id: c01616
     works:
       - id: w01425
+      - id: w02706
   - id: c01617
     works:
       - id: w01425
@@ -7100,6 +7401,7 @@ credits:
   - id: c01628
     works:
       - id: w01515
+      - id: w01655
       - id: w01656
       - id: w01689
       - id: w01757
@@ -7307,6 +7609,8 @@ credits:
   - id: c01660
     works:
       - id: w01562
+      - id: w01689
+      - id: w02050
       - id: w02357
       - id: w02359
       - id: w02362
@@ -7323,6 +7627,7 @@ credits:
       - id: w02697
       - id: w02885
       - id: w03407
+      - id: w03597
   - id: c01662
     works:
       - id: w01564
@@ -7364,6 +7669,7 @@ credits:
       - id: w01578
       - id: w02554
       - id: w02785
+      - id: w03604
   - id: c01671
     works:
       - id: w01579
@@ -7451,6 +7757,7 @@ credits:
       - id: w01627
         roles: ["著"]
       - id: w01883
+      - id: w02706
   - id: c01692
     works:
       - id: w01628
@@ -7489,6 +7796,7 @@ credits:
       - id: w03366
   - id: c01702
     works:
+      - id: w01655
       - id: w01657
   - id: c01703
     works:
@@ -7507,12 +7815,14 @@ credits:
       - id: w01670
   - id: c01709
     works:
+      - id: w01660
       - id: w01677
       - id: w01678
       - id: w01679
       - id: w02609
   - id: c01710
     works:
+      - id: w01655
       - id: w01685
       - id: w02010
   - id: c01711
@@ -7531,7 +7841,9 @@ credits:
       - id: w02576
   - id: c01714
     works:
+      - id: w01655
       - id: w01689
+      - id: w02050
       - id: w02264
       - id: w02835
       - id: w03331
@@ -7539,6 +7851,7 @@ credits:
       - id: w03366
   - id: c01715
     works:
+      - id: w01655
       - id: w01689
   - id: c01716
     works:
@@ -7581,6 +7894,7 @@ credits:
       - id: w01700
   - id: c01726
     works:
+      - id: w01660
       - id: w01700
   - id: c01727
     works:
@@ -7669,6 +7983,9 @@ credits:
   - id: c01747
     works:
       - id: w01761
+  - id: c01748
+    works:
+      - id: w01689
   - id: c01749
     works:
       - id: w01764
@@ -7791,6 +8108,7 @@ credits:
   - id: c01779
     works:
       - id: w01854
+      - id: w02706
   - id: c01780
     works:
       - id: w01856
@@ -7845,6 +8163,7 @@ credits:
   - id: c01794
     works:
       - id: w01909
+      - id: w03349
   - id: c01795
     works:
       - id: w01910
@@ -7904,6 +8223,7 @@ credits:
       - id: w01942
   - id: c01807
     works:
+      - id: w01910
       - id: w01946
       - id: w01987
       - id: w02039
@@ -8013,6 +8333,7 @@ credits:
   - id: c01832
     works:
       - id: w01996
+      - id: w03349
   - id: c01833
     works:
       - id: w01996
@@ -8034,6 +8355,8 @@ credits:
   - id: c01838
     works:
       - id: w01469
+      - id: w01689
+      - id: w01700
       - id: w02006
       - id: w02038
       - id: w02638
@@ -8065,6 +8388,7 @@ credits:
       - id: w02719
   - id: c01845
     works:
+      - id: w01689
       - id: w02021
   - id: c01846
     works:
@@ -8095,11 +8419,14 @@ credits:
       - id: w02380
   - id: c01853
     works:
+      - id: w01655
+      - id: w01689
       - id: w02050
       - id: w03034
       - id: w03367
   - id: c01854
     works:
+      - id: w01689
       - id: w02050
   - id: c01855
     works:
@@ -8109,6 +8436,7 @@ credits:
       - id: w02050
   - id: c01857
     works:
+      - id: w01689
       - id: w02050
   - id: c01858
     works:
@@ -8297,6 +8625,7 @@ credits:
   - id: c01912
     works:
       - id: w02212
+      - id: w03588
   - id: c01913
     works:
       - id: w02212
@@ -8481,6 +8810,7 @@ credits:
   - id: c01964
     works:
       - id: w02341
+      - id: w03588
   - id: c01965
     works:
       - id: w02346
@@ -8756,6 +9086,8 @@ credits:
       - id: w03528
   - id: c02046
     works:
+      - id: w01655
+      - id: w01689
       - id: w02509
       - id: w02651
       - id: w02733
@@ -8868,6 +9200,7 @@ credits:
       - id: w02633
   - id: c02079
     works:
+      - id: w01660
       - id: w02634
       - id: w02638
   - id: c02080
@@ -8883,18 +9216,23 @@ credits:
   - id: c02083
     works:
       - id: w02637
+      - id: w02706
   - id: c02084
     works:
+      - id: w01660
       - id: w02638
   - id: c02085
     works:
       - id: w01204
+      - id: w02706
   - id: c02086
     works:
       - id: w01204
+      - id: w02706
   - id: c02087
     works:
       - id: w01204
+      - id: w02706
   - id: c02088
     works:
       - id: w02643
@@ -9004,29 +9342,37 @@ credits:
   - id: c02119
     works:
       - id: w02786
+      - id: w03349
   - id: c02120
     works:
       - id: w02786
+      - id: w03349
   - id: c02121
     works:
       - id: w02786
+      - id: w03349
   - id: c02122
     works:
       - id: w02786
+      - id: w03349
   - id: c02123
     works:
       - id: w02786
+      - id: w03349
   - id: c02124
     works:
       - id: w02786
       - id: w03207
       - id: w03210
+      - id: w03349
   - id: c02125
     works:
       - id: w02786
+      - id: w03349
   - id: c02126
     works:
       - id: w02786
+      - id: w03349
   - id: c02127
     works:
       - id: w01469
@@ -9084,6 +9430,7 @@ credits:
       - id: w03142
   - id: c02144
     works:
+      - id: w01700
       - id: w02849
   - id: c02145
     works:
@@ -9100,6 +9447,7 @@ credits:
       - id: w02856
   - id: c02149
     works:
+      - id: w01655
       - id: w02862
   - id: c02150
     works:
@@ -9381,9 +9729,11 @@ credits:
   - id: c02239
     works:
       - id: w00166
+      - id: w02706
   - id: c02240
     works:
       - id: w00166
+      - id: w02706
   - id: c02241
     works:
       - id: w01497
@@ -9699,6 +10049,7 @@ credits:
   - id: c02342
     works:
       - id: w03309
+      - id: w03588
   - id: c02343
     works:
       - id: w03315
@@ -10074,6 +10425,7 @@ credits:
       - id: w03554
   - id: c02464
     works:
+      - id: w01676
       - id: w03527
   - id: c02465
     works:
@@ -10131,6 +10483,7 @@ credits:
       - id: w03560
   - id: c02484
     works:
+      - id: w01689
       - id: w03561
   - id: c02485
     works:
@@ -10220,3 +10573,513 @@ credits:
   - id: c02513
     works:
       - id: w03591
+  - id: c02514
+    works:
+      - id: w01655
+  - id: c02515
+    works:
+      - id: w01655
+      - id: w01689
+  - id: c02516
+    works:
+      - id: w01655
+  - id: c02517
+    works:
+      - id: w01655
+      - id: w01700
+  - id: c02518
+    works:
+      - id: w01655
+  - id: c02519
+    works:
+      - id: w01655
+  - id: c02520
+    works:
+      - id: w01655
+      - id: w01689
+  - id: c02521
+    works:
+      - id: w01655
+  - id: c02522
+    works:
+      - id: w01655
+  - id: c02523
+    works:
+      - id: w01660
+  - id: c02524
+    works:
+      - id: w01660
+  - id: c02525
+    works:
+      - id: w01676
+  - id: c02526
+    works:
+      - id: w01689
+  - id: c02527
+    works:
+      - id: w01689
+  - id: c02528
+    works:
+      - id: w01689
+      - id: w02050
+  - id: c02529
+    works:
+      - id: w01689
+  - id: c02530
+    works:
+      - id: w01689
+  - id: c02531
+    works:
+      - id: w01689
+      - id: w02050
+      - id: w03595
+  - id: c02532
+    works:
+      - id: w01689
+  - id: c02533
+    works:
+      - id: w01689
+  - id: c02534
+    works:
+      - id: w01689
+  - id: c02535
+    works:
+      - id: w01689
+  - id: c02536
+    works:
+      - id: w01689
+  - id: c02537
+    works:
+      - id: w01689
+  - id: c02538
+    works:
+      - id: w01689
+  - id: c02539
+    works:
+      - id: w01689
+  - id: c02540
+    works:
+      - id: w01689
+  - id: c02541
+    works:
+      - id: w01689
+  - id: c02542
+    works:
+      - id: w01689
+  - id: c02543
+    works:
+      - id: w01689
+  - id: c02544
+    works:
+      - id: w01689
+  - id: c02545
+    works:
+      - id: w01689
+  - id: c02546
+    works:
+      - id: w01689
+      - id: w02050
+  - id: c02547
+    works:
+      - id: w01689
+  - id: c02548
+    works:
+      - id: w01689
+  - id: c02549
+    works:
+      - id: w01689
+      - id: w02050
+  - id: c02550
+    works:
+      - id: w01689
+  - id: c02551
+    works:
+      - id: w01689
+  - id: c02552
+    works:
+      - id: w01689
+      - id: w02050
+  - id: c02553
+    works:
+      - id: w01689
+      - id: w02050
+  - id: c02554
+    works:
+      - id: w01700
+  - id: c02555
+    works:
+      - id: w01700
+  - id: c02556
+    works:
+      - id: w01700
+  - id: c02557
+    works:
+      - id: w01700
+  - id: c02558
+    works:
+      - id: w01700
+  - id: c02559
+    works:
+      - id: w01700
+  - id: c02560
+    works:
+      - id: w01700
+  - id: c02561
+    works:
+      - id: w01700
+        roles: ["原作・漫画"]
+  - id: c02562
+    works:
+      - id: w01700
+        roles: ["原作・漫画"]
+  - id: c02563
+    works:
+      - id: w01700
+  - id: c02564
+    works:
+      - id: w01700
+  - id: c02565
+    works:
+      - id: w01700
+  - id: c02566
+    works:
+      - id: w01700
+  - id: c02567
+    works:
+      - id: w01700
+  - id: c02568
+    works:
+      - id: w01700
+  - id: c02569
+    works:
+      - id: w01736
+  - id: c02570
+    works:
+      - id: w01736
+  - id: c02571
+    works:
+      - id: w01741
+  - id: c02572
+    works:
+      - id: w01854
+      - id: w02706
+  - id: c02573
+    works:
+      - id: w01854
+      - id: w02706
+  - id: c02574
+    works:
+      - id: w01910
+        roles: ["カバーイラスト"]
+  - id: c02575
+    works:
+      - id: w01996
+  - id: c02576
+    works:
+      - id: w01996
+  - id: c02577
+    works:
+      - id: w01996
+  - id: c02578
+    works:
+      - id: w01996
+  - id: c02579
+    works:
+      - id: w01996
+  - id: c02580
+    works:
+      - id: w01996
+  - id: c02581
+    works:
+      - id: w01996
+  - id: c02582
+    works:
+      - id: w02050
+  - id: c02583
+    works:
+      - id: w02050
+  - id: c02584
+    works:
+      - id: w02050
+  - id: c02585
+    works:
+      - id: w02050
+  - id: c02586
+    works:
+      - id: w02076
+  - id: c02587
+    works:
+      - id: w02076
+  - id: c02588
+    works:
+      - id: w02076
+  - id: c02589
+    works:
+      - id: w02076
+  - id: c02590
+    works:
+      - id: w02341
+  - id: c02591
+    works:
+      - id: w03349
+  - id: c02592
+    works:
+      - id: w03349
+  - id: c02593
+    works:
+      - id: w03349
+  - id: c02594
+    works:
+      - id: w03349
+  - id: c02595
+    works:
+      - id: w03349
+  - id: c02596
+    works:
+      - id: w03349
+  - id: c02597
+    works:
+      - id: w03349
+  - id: c02598
+    works:
+      - id: w03349
+  - id: c02599
+    works:
+      - id: w03349
+  - id: c02600
+    works:
+      - id: w03349
+  - id: c02601
+    works:
+      - id: w03349
+  - id: c02602
+    works:
+      - id: w03349
+  - id: c02603
+    works:
+      - id: w03349
+  - id: c02604
+    works:
+      - id: w03349
+  - id: c02605
+    works:
+      - id: w03349
+  - id: c02606
+    works:
+      - id: w03349
+  - id: c02607
+    works:
+      - id: w03349
+  - id: c02608
+    works:
+      - id: w03349
+  - id: c02609
+    works:
+      - id: w03349
+  - id: c02610
+    works:
+      - id: w03349
+  - id: c02611
+    works:
+      - id: w03349
+  - id: c02612
+    works:
+      - id: w03349
+  - id: c02613
+    works:
+      - id: w03349
+  - id: c02614
+    works:
+      - id: w03349
+  - id: c02615
+    works:
+      - id: w03349
+  - id: c02616
+    works:
+      - id: w03349
+  - id: c02617
+    works:
+      - id: w03349
+  - id: c02618
+    works:
+      - id: w03349
+  - id: c02619
+    works:
+      - id: w03349
+  - id: c02620
+    works:
+      - id: w03349
+  - id: c02621
+    works:
+      - id: w03349
+  - id: c02622
+    works:
+      - id: w03349
+  - id: c02623
+    works:
+      - id: w03349
+  - id: c02624
+    works:
+      - id: w03349
+  - id: c02625
+    works:
+      - id: w03349
+  - id: c02626
+    works:
+      - id: w03349
+  - id: c02627
+    works:
+      - id: w03349
+  - id: c02628
+    works:
+      - id: w03349
+  - id: c02629
+    works:
+      - id: w03349
+  - id: c02630
+    works:
+      - id: w03349
+  - id: c02631
+    works:
+      - id: w03349
+  - id: c02632
+    works:
+      - id: w03349
+  - id: c02633
+    works:
+      - id: w03349
+  - id: c02634
+    works:
+      - id: w03349
+  - id: c02635
+    works:
+      - id: w03349
+  - id: c02636
+    works:
+      - id: w03349
+  - id: c02637
+    works:
+      - id: w03349
+  - id: c02638
+    works:
+      - id: w03349
+  - id: c02639
+    works:
+      - id: w03349
+  - id: c02640
+    works:
+      - id: w03349
+  - id: c02641
+    works:
+      - id: w03349
+  - id: c02642
+    works:
+      - id: w03349
+  - id: c02643
+    works:
+      - id: w03349
+  - id: c02644
+    works:
+      - id: w03349
+  - id: c02645
+    works:
+      - id: w03349
+  - id: c02646
+    works:
+      - id: w03349
+  - id: c02647
+    works:
+      - id: w03349
+  - id: c02648
+    works:
+      - id: w03349
+  - id: c02649
+    works:
+      - id: w02706
+  - id: c02650
+    works:
+      - id: w02706
+  - id: c02651
+    works:
+      - id: w02706
+  - id: c02653
+    works:
+      - id: w02706
+  - id: c02654
+    works:
+      - id: w02706
+  - id: c02655
+    works:
+      - id: w02706
+  - id: c02656
+    works:
+      - id: w02706
+  - id: c02657
+    works:
+      - id: w02706
+  - id: c02658
+    works:
+      - id: w02706
+  - id: c02659
+    works:
+      - id: w02706
+  - id: c02660
+    works:
+      - id: w02706
+  - id: c02661
+    works:
+      - id: w02706
+  - id: c02662
+    works:
+      - id: w02706
+  - id: c02663
+    works:
+      - id: w02706
+  - id: c02664
+    works:
+      - id: w02706
+  - id: c02665
+    works:
+      - id: w02706
+  - id: c02666
+    works:
+      - id: w02706
+  - id: c02667
+    works:
+      - id: w02706
+  - id: c02668
+    works:
+      - id: w02706
+  - id: c02669
+    works:
+      - id: w02706
+  - id: c02670
+    works:
+      - id: w03588
+  - id: c02671
+    works:
+      - id: w03596
+  - id: c02672
+    works:
+      - id: w03598
+  - id: c02673
+    works:
+      - id: w03599
+  - id: c02674
+    works:
+      - id: w03600
+  - id: c02675
+    works:
+      - id: w03602
+  - id: c02676
+    works:
+      - id: w03603
+  - id: c02677
+    works:
+      - id: w03603
+  - id: c02678
+    works:
+      - id: w03605
+  - id: c02679
+    works:
+      - id: w03605

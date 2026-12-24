@@ -729,11 +729,11 @@ sources:
     last_ok: '2026-12-24'
   stale:stage-print:cmoa-volumes:
     stage: freshness
-    consecutive: 148
+    consecutive: 149
     last_failed: '2026-12-24'
     failing_since: '2026-10-16'
     error: 1 file(s) past their age, e.g. data/queue/cmoa-volumes.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/51470114750
+    last_run: https://github.com/yurarium/yurison/actions/runs/51525198604
   stale:stage-print:kadokomi-label:
     stage: freshness
     last_ok: '2026-12-24'
@@ -764,11 +764,11 @@ sources:
     consecutive: 0
   stale:stage-print:shop-volume-names:
     stage: freshness
-    consecutive: 96
+    consecutive: 97
     last_failed: '2026-12-24'
     failing_since: '2026-11-09'
     error: 1 file(s) past their age, e.g. data/source/comparators/shop-volume-names.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/51470114750
+    last_run: https://github.com/yurarium/yurison/actions/runs/51525198604
   status-page:
     stage: update
     last_ok: '2026-12-24'

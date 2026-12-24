@@ -4,7 +4,7 @@
 # shop says is all there is. Joined presumptively on its title, and a title that
 # already names a work we hold went to data/queue/bw-review.yaml instead of here.
 source: bookwalker
-retrieved: 2026-10-31
+retrieved: 2026-12-25
 work_id: "bw-523710"
 record_type: retailer_work_record
 shop_id: "523710"
@@ -14,7 +14,7 @@ title:
 creator: "はりかも"
 publisher: "KADOKAWA"
 imprint: "HARTA COMIX"
-volume_count: 2
+volume_count: 3
 first_published: "2025-05-15"
 venue: "KADOKAWA"
 completed: false
@@ -27,6 +27,10 @@ volumes:
     number: "2"
     published: "2026-01-15"
     delivered: "2026-01-15"
+  - title: "【最新刊】11番目のねこはねね　３"
+    number: "3"
+    published: "2026-12-15"
+    delivered: "2026-12-15"
 marketing_label: yuri
 marketing_label_basis:
   source: "kadokomi"

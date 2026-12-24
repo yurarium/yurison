@@ -2009,6 +2009,14 @@ names:
     note: 'The company signs its own site No9 Inc. Not a romanisation: the katakana spells an English
       name, and syllable by syllable it would come out Nanbanain.'
     verified: true
+  ニチブンコミックス:
+    basis: romaji
+    reading: ニチブンコミックス
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ネジ式１３番地:
     basis: romaji
     en: Nejishiki 13-banchi
@@ -3330,6 +3338,24 @@ names:
     en_url: https://www.shinchosha.co.jp/
     note: The company signs its own site SHINCHOSHA.
     verified: true
+  日本文芸社:
+    basis: romaji
+    furigana_spans:
+    - - 日本
+      - にっぽん
+    - - 文芸
+      - ぶんげい
+    - - 社
+      - しゃ
+    reading: ニッポン ブンゲイ シャ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   星屑ドルチェ:
     basis: romaji
     en: Hoshikuzu Dolce
@@ -3730,6 +3756,22 @@ names:
     en_url: https://www.takeshobo.co.jp/
     note: The company signs its own site TAKESHOBO Co.,ltd.
     verified: true
+  花とゆめ＋:
+    basis: romaji
+    furigana_spans:
+    - - 花
+      - はな
+    - - とゆめ＋
+      - null
+    reading: ハナ ト ユメ ＋
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   芳文社:
     basis: official-jp
     en: Houbunsha

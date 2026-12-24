@@ -943,6 +943,21 @@ names:
     note: already Latin on the platform's own page; no romanisation involved
     script: latin
     verified: true
+  TOもえ:
+    basis: romaji
+    furigana_spans:
+    - - TOもえ
+      - null
+    reading: TO モエ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   TamakiJillian:
     basis: stated
     en: TamakiJillian
@@ -2118,6 +2133,14 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/10100
     verified: false
+  あぐ:
+    basis: romaji
+    reading: アグ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   あげはる:
     basis: romaji
     en_at: '2026-08-02'
@@ -2211,6 +2234,14 @@ names:
     basis: romaji
     reading: アトキ
     reading_at: '2026-08-06'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  あとみ:
+    basis: romaji
+    reading: アトミ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -2360,6 +2391,14 @@ names:
     en_source: surface
     reading: アメミクロ
     reading_at: '2026-08-02'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  あゆ:
+    basis: romaji
+    reading: アユ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -2698,14 +2737,23 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  いなば　みね:
+    basis: romaji
+    reading: イナバ　ミネ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   いなばみね:
     basis: romaji
     en_at: '2026-08-02'
     en_pass: 1
     en_source: surface
-    reading: イナバミネ
+    reading: イナバ ミネ
     reading_at: '2026-08-02'
     reading_basis: surface
+    reading_boundary: いなば　みね
     reading_pass: 1
     reading_source: surface
     verified: true
@@ -2800,6 +2848,25 @@ names:
     reading_reviewed: '2026-08-07'
     reading_source_kind: derived
     verified: true
+  うさ沢妹子:
+    basis: romaji
+    furigana_spans:
+    - - うさ
+      - null
+    - - 沢
+      - さわ
+    - - 妹子
+      - いもこ
+    reading: ウサ サワイモコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   うた:
     basis: romaji
     reading: ウタ
@@ -2886,6 +2953,14 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/43614
     verified: false
+  えいな:
+    basis: romaji
+    reading: エイナ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   えすえす:
     basis: romaji
     reading: エスエス
@@ -2912,6 +2987,14 @@ names:
     en_source: surface
     reading: エモフウ
     reading_at: '2026-08-02'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  おおきたつぐみ:
+    basis: romaji
+    reading: オオキタツグミ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -3101,6 +3184,14 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  おーはしるい:
+    basis: romaji
+    reading: オーハシルイ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   お久しぶり:
     basis: romaji
     furigana_spans:
@@ -3227,6 +3318,14 @@ names:
     basis: romaji
     reading: カゴノトリ
     reading_at: '2026-08-13'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  かし:
+    basis: romaji
+    reading: カシ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -3916,6 +4015,14 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  ぐすく:
+    basis: romaji
+    reading: グスク
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ぐらんで:
     basis: romaji
     reading: グランデ
@@ -3944,6 +4051,14 @@ names:
     basis: romaji
     reading: ケンタウロス
     reading_at: '2026-10-15'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  けーしん:
+    basis: romaji
+    reading: ケーシン
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -4164,6 +4279,14 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  さかずきうた:
+    basis: romaji
+    reading: サカズキウタ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   さかた　はるき:
     basis: romaji
     reading: サカタ　ハルキ
@@ -4212,6 +4335,23 @@ names:
     reading_source_kind: publisher-jp
     reading_url: https://api.openbd.jp/v1/get?isbn=9784758071765
     verified: true
+  さがら梨々:
+    basis: romaji
+    furigana_spans:
+    - - さがら
+      - null
+    - - 梨々
+      - りり
+    reading: サガラ リリ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   さき:
     basis: romaji
     reading: サキ
@@ -4513,6 +4653,22 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  しき乃:
+    basis: romaji
+    furigana_spans:
+    - - しき
+      - null
+    - - 乃
+      - の
+    reading: シキノ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   しくへく:
     basis: romaji
     reading: シクヘク
@@ -4761,6 +4917,14 @@ names:
     basis: romaji
     reading: ジャコ
     reading_at: '2026-08-06'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  じゅうぜん:
+    basis: romaji
+    reading: ジュウゼン
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -5049,6 +5213,23 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  たちばな　立花:
+    basis: romaji
+    furigana_spans:
+    - - たちばな　
+      - null
+    - - 立花
+      - たちばな
+    reading: タチバナ タチバナ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   たぢまよしかづ:
     basis: romaji
     reading: タヂマ ヨシカヅ
@@ -5302,6 +5483,14 @@ names:
     basis: romaji
     reading: ツゴモリ
     reading_at: '2026-08-06'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  つさやま:
+    basis: romaji
+    reading: ツサヤマ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -5666,6 +5855,14 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  どまっしゅの:
+    basis: romaji
+    reading: ドマッシュノ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   どらいれもん:
     basis: romaji
     reading: ドライレモン
@@ -5790,6 +5987,14 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/31342
     verified: false
+  なつたろ:
+    basis: romaji
+    reading: ナツタロ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ななせ悠:
     basis: romaji
     reading: ナナセ ハルカ
@@ -5838,6 +6043,14 @@ names:
     reading_source: national-library
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I034407211
+    verified: true
+  なにもわからん:
+    basis: romaji
+    reading: ナニモワカラン
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
     verified: true
   なにゃ:
     basis: romaji
@@ -5917,6 +6130,23 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  にいな涼:
+    basis: romaji
+    furigana_spans:
+    - - にいな
+      - null
+    - - 涼
+      - りょう
+    reading: ニイナ リョウ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   にじまあるく:
     basis: romaji
     en_at: '2026-08-02'
@@ -5969,6 +6199,14 @@ names:
     basis: romaji
     reading: ニビ
     reading_at: '2026-08-07'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  にむ:
+    basis: romaji
+    reading: ニム
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -6632,6 +6870,14 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  ぱいしぇん:
+    basis: romaji
+    reading: パイシェン
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ぱちお:
     basis: romaji
     reading: パチオ
@@ -6809,6 +7055,23 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  ひむかい日向:
+    basis: romaji
+    furigana_spans:
+    - - ひむかい
+      - null
+    - - 日向
+      - ひなた
+    reading: ヒムカイ ヒナタ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   ひるのつき子:
     basis: romaji
     reading: ヒルノ ツキコ
@@ -6924,6 +7187,14 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  ふくまーや:
+    basis: romaji
+    reading: フクマーヤ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ふじい葛西:
     basis: romaji
     furigana_spans:
@@ -7006,6 +7277,22 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  ふとん:
+    basis: romaji
+    reading: フトン
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  ふみ:
+    basis: romaji
+    reading: フミ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ふみつき:
     basis: romaji
     reading: フミツキ
@@ -7031,6 +7318,14 @@ names:
     reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
+  ふらつ:
+    basis: romaji
+    reading: フラツ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ふらみんこ:
     basis: romaji
     en_at: '2026-08-02'
@@ -7089,6 +7384,14 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  ぶんたそん:
+    basis: romaji
+    reading: ブンタソン
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ぶーち:
     basis: romaji
     reading: ブーチ
@@ -7111,6 +7414,40 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  ぷくた菜々:
+    basis: romaji
+    furigana_spans:
+    - - ぷくた
+      - null
+    - - 菜々
+      - なな
+    reading: プクタ ナナ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  ぷよ猫:
+    basis: romaji
+    furigana_spans:
+    - - ぷよ
+      - null
+    - - 猫
+      - ねこ
+    reading: プヨ ネコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   ぷらこ:
     basis: romaji
     reading: プラコ
@@ -7150,6 +7487,14 @@ names:
     basis: romaji
     reading: ベニシャケ
     reading_at: '2026-08-06'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  ぺい:
+    basis: romaji
+    reading: ペイ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -7353,6 +7698,14 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/19923
     verified: false
+  ぼーかん:
+    basis: romaji
+    reading: ボーカン
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ぽぬむら:
     basis: romaji
     reading: ポヌムラ
@@ -7436,6 +7789,14 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/44267
     verified: false
+  まお・あんどろめだ:
+    basis: romaji
+    reading: マオ・アンドロメダ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   まきたこん:
     basis: romaji
     reading: マキタコン
@@ -7518,6 +7879,14 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/58336
     verified: false
+  まつおまり:
+    basis: romaji
+    reading: マツオマリ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   まつだ ひかり:
     basis: romaji
     reading: マツダ ヒカリ
@@ -7543,6 +7912,23 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  まどろみ太郎:
+    basis: romaji
+    furigana_spans:
+    - - まどろみ
+      - null
+    - - 太郎
+      - たろう
+    reading: マドロミ タロウ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   まに:
     basis: romaji
     en_at: '2026-08-05'
@@ -7575,6 +7961,22 @@ names:
       value: シノザキ レイ
     reading_family: シノザキ
     reading_given: レイ
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  まぴる:
+    basis: romaji
+    reading: マピル
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  まめちょろ:
+    basis: romaji
+    reading: マメチョロ
+    reading_at: '2026-12-24'
+    reading_basis: surface
     reading_pass: 1
     reading_source: surface
     verified: true
@@ -7670,6 +8072,22 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/46216
     verified: false
+  まるかわ:
+    basis: romaji
+    reading: マルカワ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  まるぜん:
+    basis: romaji
+    reading: マルゼン
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   まるとと:
     basis: romaji
     reading: マルトト
@@ -7721,6 +8139,14 @@ names:
     reading_pass: 1
     reading_reviewed: '2026-08-07'
     reading_source_kind: derived
+    verified: true
+  みかろく:
+    basis: romaji
+    reading: ミカロク
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
     verified: true
   みかん氏:
     basis: romaji
@@ -7795,6 +8221,14 @@ names:
     reading_source: openBD
     reading_source_kind: publisher-jp
     reading_url: https://api.openbd.jp/v1/get?isbn=9784847099830
+    verified: true
+  みずあそう:
+    basis: romaji
+    reading: ミズアソウ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
     verified: true
   みずき:
     basis: romaji
@@ -7904,6 +8338,14 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/55096
     verified: false
+  みほ:
+    basis: romaji
+    reading: ミホ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   みみ:
     basis: romaji
     reading: ミミ
@@ -7970,6 +8412,14 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  みゅさ:
+    basis: romaji
+    reading: ミュサ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   みら:
     basis: romaji
     en_at: '2026-08-02'
@@ -7985,6 +8435,14 @@ names:
     basis: romaji
     reading: ミラクルル
     reading_at: '2026-08-06'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  みるこ:
+    basis: romaji
+    reading: ミルコ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -8722,6 +9180,14 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  ゆなまろ:
+    basis: romaji
+    reading: ユナマロ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ゆりかご:
     basis: romaji
     en: Yurikago
@@ -8789,6 +9255,14 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/42859
     verified: false
+  ゆん:
+    basis: romaji
+    reading: ユン
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   よしのかや:
     basis: romaji
     reading: ヨシノカヤ
@@ -8909,6 +9383,14 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/20456
     verified: false
+  よひ:
+    basis: romaji
+    reading: ヨヒ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   らぐほのえりか:
     basis: romaji
     en: Ragho no Erika
@@ -9135,6 +9617,22 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  れつな:
+    basis: romaji
+    reading: レツナ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  ろうか:
+    basis: romaji
+    reading: ロウカ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ろここ:
     basis: romaji
     en_at: '2026-08-02'
@@ -9142,6 +9640,14 @@ names:
     en_source: surface
     reading: ロココ
     reading_at: '2026-08-02'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  ろるあ:
+    basis: romaji
+    reading: ロルア
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -9785,6 +10291,22 @@ names:
     basis: romaji
     reading: ウメ
     reading_at: '2026-08-06'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  ウルア:
+    basis: romaji
+    reading: ウルア
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  ウルシノ:
+    basis: romaji
+    reading: ウルシノ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -10588,6 +11110,14 @@ names:
     reading_source: SudachiPy 0.6.11, SudachiDict-core 20260723
     reading_source_kind: analyser
     verified: false
+  ジャッキィ:
+    basis: romaji
+    reading: ジャッキィ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ジョーさん。:
     basis: romaji
     en_at: '2026-08-02'
@@ -11015,6 +11545,14 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000137-I9784048119917
     verified: true
+  デルタ:
+    basis: romaji
+    reading: デルタ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   トクヲツム:
     basis: romaji
     en_at: '2026-08-02'
@@ -11052,6 +11590,22 @@ names:
     basis: romaji
     reading: ドスコイ
     reading_at: '2026-08-06'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  ドドもり:
+    basis: romaji
+    reading: ドドモリ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  ナオダツボコ:
+    basis: romaji
+    reading: ナオダツボコ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -11265,6 +11819,14 @@ names:
     reading_reviewed: '2026-08-07'
     reading_source_kind: derived
     verified: true
+  ハヅキ:
+    basis: romaji
+    reading: ハヅキ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ハマゴウ:
     basis: romaji
     en_at: '2026-08-02'
@@ -11381,6 +11943,14 @@ names:
     basis: romaji
     reading: ヒツジ
     reading_at: '2026-10-15'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  ヒナユキウサ:
+    basis: romaji
+    reading: ヒナユキウサ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -11524,6 +12094,14 @@ names:
     basis: romaji
     reading: ファルマロ
     reading_at: '2026-10-15'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  フカヒレ:
+    basis: romaji
+    reading: フカヒレ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -11769,6 +12347,14 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/57224
     verified: false
+  マチバリ:
+    basis: romaji
+    reading: マチバリ
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   マツダイヨ:
     basis: romaji
     en_at: '2026-08-02'
@@ -11828,6 +12414,14 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I033348144
     verified: true
+  マリン:
+    basis: romaji
+    reading: マリン
+    reading_at: '2026-12-24'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   マルイノ:
     basis: romaji
     reading: マルイノ
@@ -11840,6 +12434,14 @@ names:
     basis: romaji
     reading: ミズタマ
     reading_at: '2026-08-06'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  ミズメ:
+    basis: romaji
+    reading: ミズメ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -11946,6 +12548,14 @@ names:
     basis: romaji
     reading: ミルクセーキ
     reading_at: '2026-10-18'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  ムイミ:
+    basis: romaji
+    reading: ムイミ
+    reading_at: '2026-12-24'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -12422,6 +13032,36 @@ names:
     reading_source: mangaupdates
     reading_source_kind: community-db
     reading_url: https://www.mangaupdates.com/author/bjjzllz/kashi-michiyo
+    verified: false
+  一丸煮:
+    basis: romaji
+    furigana_spans:
+    - - 一丸
+      - いちがん
+    - - 煮
+      - に
+    reading: イチガンニ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  一色:
+    basis: romaji
+    furigana_spans:
+    - - 一色
+      - いっしょく
+    reading: イッショク
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   一花ハナ:
     basis: romaji
@@ -13407,6 +14047,23 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/19741
     verified: false
+  中村 ユキチ:
+    basis: romaji
+    furigana_spans:
+    - - 中村
+      - なかむら
+    - - ' ユキチ'
+      - null
+    reading: ナカムラ ユキチ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   中村 朱里:
     basis: romaji
     furigana_spans:
@@ -13424,6 +14081,23 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: SudachiPy 0.6.11, SudachiDict-core 20260723
+    reading_source_kind: analyser
+    verified: false
+  中村くらら:
+    basis: romaji
+    furigana_spans:
+    - - 中村
+      - なかむら
+    - - くらら
+      - null
+    reading: ナカムラ クララ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   中村たいやき:
@@ -14303,6 +14977,26 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/14951
     verified: false
+  亜篠　あさき:
+    basis: romaji
+    furigana_spans:
+    - - 亜
+      - あ
+    - - 篠
+      - しの
+    - - 　あさき
+      - null
+    reading: アシノ アサキ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    reading_uncertain: true
+    verified: false
   京村秋:
     basis: romaji
     furigana_spans:
@@ -15003,6 +15697,24 @@ names:
     reading_source_kind: analyser
     reading_uncertain: true
     verified: false
+  伴名練:
+    basis: romaji
+    furigana_spans:
+    - - 伴
+      - とも
+    - - 名
+      - めい
+    - - 練
+      - れん
+    reading: トモメイレン
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   低東走:
     basis: romaji
     reading: テイトウハシリ
@@ -15022,6 +15734,25 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/57233
+    verified: false
+  住咲 ゆづな:
+    basis: romaji
+    furigana_spans:
+    - - 住
+      - じゅう
+    - - 咲
+      - さき
+    - - ' ゆづな'
+      - null
+    reading: ジュウサキ ユヅナ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   住咲ゆづな:
     basis: romaji
@@ -15262,6 +15993,23 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: SudachiPy 0.6.11, SudachiDict-core 20260723
+    reading_source_kind: analyser
+    verified: false
+  保科まこ:
+    basis: romaji
+    furigana_spans:
+    - - 保科
+      - ほしな
+    - - まこ
+      - null
+    reading: ホシナ マコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   俵之七十郎:
@@ -15922,6 +16670,36 @@ names:
     reading_source_kind: publisher-jp
     reading_url: https://api.openbd.jp/v1/get?isbn=9784801983144
     verified: true
+  冬嶋:
+    basis: romaji
+    furigana_spans:
+    - - 冬
+      - ふゆ
+    - - 嶋
+      - しま
+    reading: フユシマ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  冬木:
+    basis: romaji
+    furigana_spans:
+    - - 冬木
+      - ふゆき
+    reading: フユキ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   冬梨。:
     basis: romaji
     furigana_spans:
@@ -16104,6 +16882,23 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  出水　ウニ:
+    basis: romaji
+    furigana_spans:
+    - - 出水
+      - いずみ
+    - - 　ウニ
+      - null
+    reading: イズミ ウニ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   出路かし魚:
@@ -16442,6 +17237,25 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/57229
+    verified: false
+  十葉かさね:
+    basis: romaji
+    furigana_spans:
+    - - 十
+      - じゅう
+    - - 葉
+      - よう
+    - - かさね
+      - null
+    reading: ジュウヨウ カサネ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   千図丸:
     basis: romaji
@@ -17050,6 +17864,23 @@ names:
     reading_source_kind: publisher-jp
     reading_url: https://api.openbd.jp/v1/get?isbn=9784801972766
     verified: true
+  印度カリー:
+    basis: romaji
+    furigana_spans:
+    - - 印度
+      - いんど
+    - - カリー
+      - null
+    reading: インド カリー
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   原初:
     basis: romaji
     furigana_spans:
@@ -17413,6 +18244,25 @@ names:
     reading_source_kind: publisher-jp
     reading_url: https://api.openbd.jp/v1/get?isbn=9784758071000
     verified: true
+  古賀　由人:
+    basis: romaji
+    furigana_spans:
+    - - 古賀
+      - こが
+    - - 　
+      - null
+    - - 由人
+      - よしと
+    reading: コガ ヨシト
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   古賀亮一:
     basis: romaji
     en: Ryōichi Koga
@@ -18016,6 +18866,23 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I034363049
     verified: true
+  和泉 キリフ:
+    basis: romaji
+    furigana_spans:
+    - - 和泉
+      - いずみ
+    - - ' キリフ'
+      - null
+    reading: イズミ キリフ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   和泉キリフ:
     basis: romaji
     furigana_spans:
@@ -18362,6 +19229,23 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I030003868
     verified: true
+  土屋 うさぎ:
+    basis: romaji
+    furigana_spans:
+    - - 土屋
+      - つちや
+    - - ' うさぎ'
+      - null
+    reading: ツチヤ ウサギ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   土屋うさぎ:
     basis: romaji
     en: Usagi Tsuchiya
@@ -18518,6 +19402,23 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  坂本 しぐま:
+    basis: romaji
+    furigana_spans:
+    - - 坂本
+      - さかもと
+    - - ' しぐま'
+      - null
+    reading: サカモト シグマ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   坂本しぐま:
@@ -18948,6 +19849,23 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  夏木　つな:
+    basis: romaji
+    furigana_spans:
+    - - 夏木
+      - なつき
+    - - 　つな
+      - null
+    reading: ナツキ ツナ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   夏村東和:
@@ -20266,6 +21184,23 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/49090
     verified: false
+  宇仁田ゆみ:
+    basis: romaji
+    furigana_spans:
+    - - 宇仁田
+      - うにた
+    - - ゆみ
+      - null
+    reading: ウニタ ユミ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   宇佐楢春:
     basis: romaji
     reading: ウサ ナラハル
@@ -20819,6 +21754,20 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000137-I8211DV00CALEG013000X
     verified: true
+  家:
+    basis: romaji
+    furigana_spans:
+    - - 家
+      - いえ
+    reading: イエ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   寄り未知:
     basis: romaji
     furigana_spans:
@@ -20878,6 +21827,23 @@ names:
     reading_source_kind: national-library
     reading_url: https://mediaarts-db.artmuseums.go.jp/id/M373389
     verified: true
+  富士とまと:
+    basis: romaji
+    furigana_spans:
+    - - 富士
+      - ふじ
+    - - とまと
+      - null
+    reading: フジ トマト
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   富沢　未知果:
     basis: romaji
     reading: トミザワ ミチカ
@@ -21474,6 +22440,25 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/18079
     verified: false
+  小鳩 子鈴:
+    basis: romaji
+    furigana_spans:
+    - - 小鳩
+      - こばと
+    - - ' '
+      - null
+    - - 子鈴
+      - こすず
+    reading: コバト コスズ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   小鳩ねねこ:
     basis: romaji
     reading: コバト ネネコ
@@ -21597,6 +22582,26 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/26215
+    verified: false
+  屋月トム伽:
+    basis: romaji
+    furigana_spans:
+    - - 屋
+      - おく
+    - - 月
+      - がつ
+    - - トム
+      - null
+    - - 伽
+      - とぎ
+    reading: オクガツトムトギ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   屋草だしまき:
     basis: romaji
@@ -22569,6 +23574,23 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/37244
     verified: false
+  川奈あさ:
+    basis: romaji
+    furigana_spans:
+    - - 川奈
+      - かわな
+    - - あさ
+      - null
+    reading: カワナ アサ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   川村マユ見:
     basis: romaji
     furigana_spans:
@@ -22819,6 +23841,23 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/api/opensearch?creator=%E5%B8%82%E5%B7%9D%E3%83%92%E3%83%AD%E3%83%9F
     verified: true
+  帯屋ミドリ:
+    basis: romaji
+    furigana_spans:
+    - - 帯屋
+      - おびや
+    - - ミドリ
+      - null
+    reading: オビヤ ミドリ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   幌山　あき:
     basis: romaji
     reading: ポロヤマ アキ
@@ -23135,6 +24174,23 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I034463606
     verified: true
+  当麻 リコ:
+    basis: romaji
+    furigana_spans:
+    - - 当麻
+      - たいま
+    - - ' リコ'
+      - null
+    reading: タイマ リコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   彦田ジュン:
     basis: romaji
     en: YAMAMOTO Urara
@@ -23216,6 +24272,23 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/30092
     verified: false
+  彩瀬 あいり:
+    basis: romaji
+    furigana_spans:
+    - - 彩瀬
+      - あやせ
+    - - ' あいり'
+      - null
+    reading: アヤセ アイリ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   彩瀬ありす:
     basis: romaji
     reading: アヤセアリス
@@ -23268,6 +24341,42 @@ names:
     reading_source: wikidata
     reading_source_kind: community-db
     reading_url: http://www.wikidata.org/entity/Q445234
+    verified: false
+  彼川 春生:
+    basis: romaji
+    furigana_spans:
+    - - 彼
+      - かれ
+    - - 川
+      - かわ
+    - - ' '
+      - null
+    - - 春生
+      - はるお
+    reading: カレカワハルオ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  待鳥園子:
+    basis: romaji
+    furigana_spans:
+    - - 待鳥
+      - まちどり
+    - - 園子
+      - そのこ
+    reading: マチドリソノコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   後藤うどん:
     basis: romaji
@@ -24289,6 +25398,41 @@ names:
     reading_source: SudachiPy 0.6.11, SudachiDict-core 20260723
     reading_source_kind: analyser
     verified: false
+  斜線堂 有紀:
+    basis: romaji
+    furigana_spans:
+    - - 斜線
+      - しゃせん
+    - - 堂
+      - どう
+    - - ' '
+      - null
+    - - 有紀
+      - ゆうき
+    reading: シャセンドウ ユウキ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  斯波:
+    basis: romaji
+    furigana_spans:
+    - - 斯波
+      - しば
+    reading: シバ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   新井 すみこ:
     basis: romaji
     reading: アライ スミコ
@@ -24398,6 +25542,23 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I032756864
     verified: true
+  新條にいな:
+    basis: romaji
+    furigana_spans:
+    - - 新條
+      - しんじょう
+    - - にいな
+      - null
+    reading: シンジョウ ニイナ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   新野みら:
     basis: romaji
     furigana_spans:
@@ -24525,6 +25686,22 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/57226
     verified: false
+  日本一ソフトウェア:
+    basis: romaji
+    furigana_spans:
+    - - 日本一
+      - にっぽんいち
+    - - ソフトウェア
+      - null
+    reading: ニッポンイチソフトウェア
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   日野アラシ:
     basis: romaji
     en: HINO Arashi (日野アラシ)
@@ -24561,6 +25738,23 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/9302
+    verified: false
+  早川パオ:
+    basis: romaji
+    furigana_spans:
+    - - 早川
+      - はやかわ
+    - - パオ
+      - null
+    reading: ハヤカワ パオ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   早未広:
     basis: romaji
@@ -24725,6 +25919,23 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  星埜 かなた:
+    basis: romaji
+    furigana_spans:
+    - - 星埜
+      - ほしの
+    - - ' かなた'
+      - null
+    reading: ホシノ カナタ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   星埜かなた:
@@ -24892,6 +26103,25 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  春夏冬ゆう:
+    basis: romaji
+    furigana_spans:
+    - - 春夏
+      - はるなつ
+    - - 冬
+      - ふゆ
+    - - ゆう
+      - null
+    reading: ハルナツフユ ユウ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   春夏秋冬鈴:
@@ -26038,6 +27268,22 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/api/opensearch?creator=%E6%9D%89%E8%B0%B7%E3%83%A6%E3%82%AB%E3%83%AA
     verified: true
+  杏乃:
+    basis: romaji
+    furigana_spans:
+    - - 杏
+      - あんず
+    - - 乃
+      - の
+    reading: アンズノ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   村岡ユウ:
     basis: romaji
     en: Yū Muraoka
@@ -26084,6 +27330,24 @@ names:
     reading_source_kind: community-db
     reading_url: http://www.wikidata.org/entity/Q11523489
     verified: false
+  杓子ねこ:
+    basis: romaji
+    furigana_spans:
+    - - 杓
+      - ひしゃく
+    - - 子
+      - こ
+    - - ねこ
+      - null
+    reading: ヒシャクコネコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   杜若彩:
     basis: romaji
     reading: カキツバタ サイ
@@ -26101,6 +27365,23 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I034411725
     verified: true
+  来須みかん:
+    basis: romaji
+    furigana_spans:
+    - - 来須
+      - くるす
+    - - みかん
+      - null
+    reading: クルス ミカン
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   東385:
     basis: romaji
     reading: ヒガシサンハチゴ
@@ -26121,6 +27402,22 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/25597
+    verified: false
+  東屋めめ:
+    basis: romaji
+    furigana_spans:
+    - - 東屋
+      - あずまや
+    - - めめ
+      - null
+    reading: アズマヤメメ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   東山千:
     basis: romaji
@@ -26268,6 +27565,25 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  東金 桜:
+    basis: romaji
+    furigana_spans:
+    - - 東金
+      - とうがね
+    - - ' '
+      - null
+    - - 桜
+      - さくら
+    reading: トウガネ サクラ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   東金桜:
@@ -26579,6 +27895,22 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/14659
+    verified: false
+  林倉吉:
+    basis: romaji
+    furigana_spans:
+    - - 林倉
+      - はやしくら
+    - - 吉
+      - きち
+    reading: ハヤシクラキチ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   林家志弦:
     basis: romaji
@@ -27231,6 +28563,23 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/api/opensearch?creator=%E6%A0%B9%E5%B2%B8%E5%B2%B3%E6%98%A5
     verified: true
+  桂イチホ:
+    basis: romaji
+    furigana_spans:
+    - - 桂
+      - かつら
+    - - イチホ
+      - null
+    reading: カツラ イチホ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   桃枝司:
     basis: romaji
     reading: モモエ ツカサ
@@ -27629,6 +28978,24 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000137-I9784049722307
     verified: true
+  桜田霊子:
+    basis: romaji
+    furigana_spans:
+    - - 桜田
+      - さくらだ
+    - - 霊
+      - れい
+    - - 子
+      - し
+    reading: サクラダレイシ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   桜那えいか:
     basis: romaji
     reading: サクラナエイカ
@@ -27717,6 +29084,23 @@ names:
     reading_source_kind: national-library
     reading_url: https://mediaarts-db.artmuseums.go.jp/id/M1064546
     verified: true
+  梅咲 しゃきこ:
+    basis: romaji
+    furigana_spans:
+    - - 梅咲
+      - うめさき
+    - - ' しゃきこ'
+      - null
+    reading: ウメサキ シャキコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   梅咲しゃきこ:
     basis: romaji
     reading: ウメサキ シャキコ
@@ -27986,6 +29370,25 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  森乃あち:
+    basis: romaji
+    furigana_spans:
+    - - 森
+      - もり
+    - - 乃
+      - の
+    - - あち
+      - null
+    reading: モリノ アチ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   森井暁正:
@@ -28314,6 +29717,23 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  森脇かみん:
+    basis: romaji
+    furigana_spans:
+    - - 森脇
+      - もりわき
+    - - かみん
+      - null
+    reading: モリワキ カミン
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   椋木ななつ:
     basis: romaji
     en: Nanatsu Mukunoki
@@ -28353,6 +29773,23 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/32274
+    verified: false
+  椎名 くろ:
+    basis: romaji
+    furigana_spans:
+    - - 椎名
+      - しいな
+    - - ' くろ'
+      - null
+    reading: シイナ クロ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   椎名くろ:
     basis: romaji
@@ -28514,6 +29951,56 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  楠元 とうか:
+    basis: romaji
+    furigana_spans:
+    - - 楠元
+      - くすもと
+    - - ' とうか'
+      - null
+    reading: クスモト トウカ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  楠結衣:
+    basis: romaji
+    furigana_spans:
+    - - 楠
+      - くすのき
+    - - 結衣
+      - ゆい
+    reading: クスノキユイ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  楯山ヒロコ:
+    basis: romaji
+    furigana_spans:
+    - - 楯山
+      - たてやま
+    - - ヒロコ
+      - null
+    reading: タテヤマ ヒロコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   楽弌思慕:
     basis: romaji
     reading: ラクイツシボ
@@ -28539,6 +30026,39 @@ names:
     reading_source_kind: publisher-jp
     reading_url: https://api.openbd.jp/v1/get?isbn=9784758073929
     verified: true
+  榊こつぶ:
+    basis: romaji
+    furigana_spans:
+    - - 榊
+      - さかき
+    - - こつぶ
+      - null
+    reading: サカキ コツブ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  榛名丼:
+    basis: romaji
+    furigana_spans:
+    - - 榛名
+      - はるな
+    - - 丼
+      - どん
+    reading: ハルナドン
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   槌居:
     basis: romaji
     en: Tsuchii
@@ -28739,6 +30259,26 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/api/opensearch?creator=%E6%A9%8B%E6%9C%AC%E3%83%A9%E3%82%A4%E3%83%89%E3%83%B3
     verified: true
+  橘 歩空:
+    basis: romaji
+    furigana_spans:
+    - - 橘
+      - たちばなの
+    - - ' '
+      - null
+    - - 歩
+      - ふ
+    - - 空
+      - そら
+    reading: タチバナノフソラ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   橘あゆん:
     basis: romaji
     reading: タチバナ アユン
@@ -28885,6 +30425,22 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/54601
     verified: false
+  橙山しゃげ:
+    basis: romaji
+    furigana_spans:
+    - - 橙山
+      - とうやま
+    - - しゃげ
+      - null
+    reading: トウヤマシャゲ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   檜乃坂耀季:
     basis: romaji
     reading: ヒノキノサカヨウキ
@@ -28968,6 +30524,18 @@ names:
     reading_pass: 4
     reading_source: sudachi
     reading_source_kind: analyser
+    verified: false
+  櫁屋涼:
+    basis: romaji
+    reading: ミツヤリョウ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    reading_uncertain: true
     verified: false
   櫻井:
     basis: romaji
@@ -29808,6 +31376,22 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/23672
+    verified: false
+  江本晴:
+    basis: romaji
+    furigana_spans:
+    - - 江本
+      - えもと
+    - - 晴
+      - はる
+    reading: エモトハル
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   池中織奈:
     basis: romaji
@@ -30870,6 +32454,23 @@ names:
     reading_source: SudachiPy 0.6.11, SudachiDict-core 20260723
     reading_source_kind: analyser
     verified: false
+  深水チロリ:
+    basis: romaji
+    furigana_spans:
+    - - 深水
+      - ふかみ
+    - - チロリ
+      - null
+    reading: フカミ チロリ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   深水紅茶:
     basis: romaji
     reading: フカミ コウチャ
@@ -30978,6 +32579,23 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/10191
+    verified: false
+  清水ひかりの:
+    basis: romaji
+    furigana_spans:
+    - - 清水
+      - しみず
+    - - ひかりの
+      - null
+    reading: シミズ ヒカリノ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   清水幸:
     basis: romaji
@@ -31385,6 +33003,22 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/26429
     verified: false
+  瀬尾優梨:
+    basis: romaji
+    furigana_spans:
+    - - 瀬尾
+      - せお
+    - - 優梨
+      - ゆうり
+    reading: セオユウリ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   瀬戸かもめ:
     basis: romaji
     reading: セトカモメ
@@ -31707,6 +33341,20 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I031969086
     verified: true
+  煎餅:
+    basis: romaji
+    furigana_spans:
+    - - 煎餅
+      - せんべい
+    reading: センベイ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   煮ル果実:
     basis: romaji
     reading: ニル カジツ
@@ -31874,6 +33522,24 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/34267
+    verified: false
+  犬上いの字:
+    basis: romaji
+    furigana_spans:
+    - - 犬上
+      - いぬかみ
+    - - いの
+      - null
+    - - 字
+      - じ
+    reading: イヌカミイノジ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   犬丸:
     basis: romaji
@@ -32161,6 +33827,23 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I033374777
     verified: true
+  狭山　ひびき:
+    basis: romaji
+    furigana_spans:
+    - - 狭山
+      - さやま
+    - - 　ひびき
+      - null
+    reading: サヤマ ヒビキ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   狼:
     basis: romaji
     furigana_spans:
@@ -32299,6 +33982,22 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/44288
+    verified: false
+  猫虎狼:
+    basis: romaji
+    furigana_spans:
+    - - 猫
+      - ねこ
+    - - 虎狼
+      - ころう
+    reading: ネココロウ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   獅尾:
     basis: romaji
@@ -32710,6 +34409,39 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I026722088
     verified: true
+  甘味:
+    basis: romaji
+    furigana_spans:
+    - - 甘味
+      - あまみ
+    reading: アマミ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  甘咲 イロハ:
+    basis: romaji
+    furigana_spans:
+    - - 甘
+      - かん
+    - - 咲
+      - さき
+    - - ' イロハ'
+      - null
+    reading: カンサキ イロハ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   甘城　なつき:
     basis: romaji
     furigana_spans:
@@ -32765,6 +34497,22 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I033378876
     verified: true
+  甘木花:
+    basis: romaji
+    furigana_spans:
+    - - 甘木
+      - あまぎ
+    - - 花
+      - はな
+    reading: アマギハナ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   甘露アメ:
     basis: romaji
     reading: カンロアメ
@@ -33120,6 +34868,24 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000137-I06A0000000000412191I
     verified: true
+  町田とし子:
+    basis: romaji
+    furigana_spans:
+    - - 町田
+      - まちだ
+    - - とし
+      - null
+    - - 子
+      - こ
+    reading: マチダトシコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   畳ゆか:
     basis: romaji
     furigana_spans:
@@ -33421,6 +35187,22 @@ names:
     reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
+  白身魚:
+    basis: romaji
+    furigana_spans:
+    - - 白身
+      - しろみ
+    - - 魚
+      - さかな
+    reading: シロミサカナ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   白野 アキヒロ:
     basis: romaji
     reading: シラノ アキヒロ
@@ -33529,6 +35311,22 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  皐月めい:
+    basis: romaji
+    furigana_spans:
+    - - 皐月
+      - さつき
+    - - めい
+      - null
+    reading: サツキメイ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   皐月木獏:
     basis: romaji
     reading: サツキギ バク
@@ -33617,6 +35415,23 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  相良ちえ:
+    basis: romaji
+    furigana_spans:
+    - - 相良
+      - さがら
+    - - ちえ
+      - null
+    reading: サガラ チエ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   眞銅七号:
@@ -33761,6 +35576,25 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/41850
+    verified: false
+  眠井フジ:
+    basis: romaji
+    furigana_spans:
+    - - 眠
+      - ねむ
+    - - 井
+      - い
+    - - フジ
+      - null
+    reading: ネムイ フジ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   眼魔礼:
     basis: romaji
@@ -34605,6 +36439,25 @@ names:
     reading_source_kind: national-library
     reading_url: https://mediaarts-db.artmuseums.go.jp/id/M1079613
     verified: true
+  稚野まちこ:
+    basis: romaji
+    furigana_spans:
+    - - 稚
+      - ち
+    - - 野
+      - や
+    - - まちこ
+      - null
+    reading: チヤ マチコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   稲本いねこ:
     basis: romaji
     reading: イナモト イネコ
@@ -34703,6 +36556,25 @@ names:
     reading_source_kind: national-library
     reading_url: https://mediaarts-db.artmuseums.go.jp/id/M1113568
     verified: true
+  空倉 シキジ:
+    basis: romaji
+    furigana_spans:
+    - - 空
+      - くう
+    - - 倉
+      - そう
+    - - ' シキジ'
+      - null
+    reading: クウソウ シキジ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   空倉シキジ:
     basis: romaji
     reading: ソラクラ シキジ
@@ -34765,6 +36637,23 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I033648981
     verified: true
+  空木あんぐ:
+    basis: romaji
+    furigana_spans:
+    - - 空木
+      - うつぎ
+    - - あんぐ
+      - null
+    reading: ウツギ アング
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   空木帆子:
     basis: romaji
     furigana_spans:
@@ -35585,6 +37474,37 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/api/opensearch?creator=%E7%B4%AB%E3%81%AE%E3%81%82
     verified: true
+  紫のの:
+    basis: romaji
+    furigana_spans:
+    - - 紫
+      - むらさき
+    - - のの
+      - null
+    reading: ムラサキ ノノ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  紫乃:
+    basis: romaji
+    furigana_spans:
+    - - 紫乃
+      - しの
+    reading: シノ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   紫真依:
     basis: romaji
     furigana_spans:
@@ -35653,6 +37573,39 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  紺乃藍:
+    basis: romaji
+    furigana_spans:
+    - - 紺
+      - こん
+    - - 乃藍
+      - のあ
+    reading: コンノア
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  紺子ゆきめ:
+    basis: romaji
+    furigana_spans:
+    - - 紺子
+      - こんこ
+    - - ゆきめ
+      - null
+    reading: コンコ ユキメ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   紺色3号:
@@ -35732,6 +37685,22 @@ names:
     reading_source_kind: publisher-jp
     reading_url: https://api.openbd.jp/v1/get?isbn=9784403671401
     verified: true
+  結うき。:
+    basis: romaji
+    furigana_spans:
+    - - 結
+      - ゆ
+    - - うき。
+      - null
+    reading: ユウキ。
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   結城結月:
     basis: romaji
     reading: ユウキ ユヅキ
@@ -35784,6 +37753,20 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/30125
+    verified: false
+  結布:
+    basis: romaji
+    furigana_spans:
+    - - 結布
+      - ゆう
+    reading: ユウ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   結木ユウ:
     basis: romaji
@@ -36087,6 +38070,24 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/45233
+    verified: false
+  編乃肌:
+    basis: romaji
+    furigana_spans:
+    - - 編
+      - へん
+    - - 乃
+      - の
+    - - 肌
+      - はだ
+    reading: ヘンノハダ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   練りこみ藤吉郎:
     basis: romaji
@@ -36859,6 +38860,26 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000137-I04000000A25754300000
     verified: true
+  花散 ここ:
+    basis: romaji
+    furigana_spans:
+    - - 花
+      - はな
+    - - 散
+      - さん
+    - - ' ここ'
+      - null
+    reading: ハナサン ココ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    reading_uncertain: true
+    verified: false
   花曇パスタ:
     basis: romaji
     furigana_spans:
@@ -36899,6 +38920,25 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I034008845
     verified: true
+  花芽宮るる:
+    basis: romaji
+    furigana_spans:
+    - - 花芽
+      - かが
+    - - 宮
+      - ぐう
+    - - るる
+      - null
+    reading: カガグウ ルル
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   花野ちあき:
     basis: romaji
     en: HANANO Chiaki
@@ -36993,6 +39033,23 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  若村まいこ:
+    basis: romaji
+    furigana_spans:
+    - - 若村
+      - わかむら
+    - - まいこ
+      - null
+    reading: ワカムラ マイコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   若林アスカ:
@@ -37423,6 +39480,25 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  菓月わわの:
+    basis: romaji
+    furigana_spans:
+    - - 菓
+      - このみ
+    - - 月
+      - つき
+    - - わわの
+      - null
+    reading: コノミツキ ワワノ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   菜種梅雨:
     basis: romaji
     furigana_spans:
@@ -37525,6 +39601,20 @@ names:
     reading_source_kind: national-library
     reading_url: https://mediaarts-db.artmuseums.go.jp/id/M1032900
     verified: true
+  葉月:
+    basis: romaji
+    furigana_spans:
+    - - 葉月
+      - はづき
+    reading: ハヅキ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   葉賀ユイ:
     basis: romaji
     furigana_spans:
@@ -37783,6 +39873,24 @@ names:
     reading_source_kind: publisher-jp
     reading_url: https://api.openbd.jp/v1/get?isbn=9784866252230
     verified: true
+  蓮城 はに:
+    basis: romaji
+    furigana_spans:
+    - - 蓮
+      - れん
+    - - 城
+      - じょう
+    - - ' はに'
+      - null
+    reading: レンジョウワニ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   蓮城はに:
     basis: romaji
     reading: レンジョウ ハニ
@@ -37941,6 +40049,24 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  藍瀬青:
+    basis: romaji
+    furigana_spans:
+    - - 藍
+      - あい
+    - - 瀬
+      - せ
+    - - 青
+      - あお
+    reading: アイセアオ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   藍藤 唯:
     basis: romaji
     furigana_spans:
@@ -38040,6 +40166,23 @@ names:
       - null
     reading: フジワラ ハル
     reading_at: '2026-11-12'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  藤咲ゆう:
+    basis: romaji
+    furigana_spans:
+    - - 藤咲
+      - ふじさき
+    - - ゆう
+      - null
+    reading: フジサキ ユウ
+    reading_at: '2026-12-24'
     reading_basis: analyser
     reading_boundary: the kana in its own surface
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
@@ -38298,6 +40441,22 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/55440
+    verified: false
+  藤近小梅:
+    basis: romaji
+    furigana_spans:
+    - - 藤近
+      - とうちか
+    - - 小梅
+      - こうめ
+    reading: トウチカコウメ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   藤野可織:
     basis: romaji
@@ -39536,6 +41695,22 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/46672
     verified: false
+  軽井広:
+    basis: romaji
+    furigana_spans:
+    - - 軽井
+      - かるい
+    - - 広
+      - ひろし
+    reading: カルイヒロシ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   轟斗ソラ:
     basis: romaji
     reading: ゴウトソラ
@@ -39556,6 +41731,22 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/25865
+    verified: false
+  辺野夏子:
+    basis: romaji
+    furigana_spans:
+    - - 辺野
+      - へんの
+    - - 夏子
+      - なつこ
+    reading: ヘンノナツコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   辻 柚那:
     basis: romaji
@@ -39696,6 +41887,38 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/43586
     verified: false
+  道満晴明:
+    basis: romaji
+    furigana_spans:
+    - - 道満
+      - どうまん
+    - - 晴明
+      - せいめい
+    reading: ドウマンセイメイ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  道草家守:
+    basis: romaji
+    furigana_spans:
+    - - 道草
+      - みちくさ
+    - - 家守
+      - かもり
+    reading: ミチクサカモリ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   道雪葵:
     basis: romaji
     reading: ミチユキ アオイ
@@ -39820,6 +42043,23 @@ names:
     reading: エンドウカイセイ
     reading_at: '2026-10-15'
     reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  遠野いぬのひ:
+    basis: romaji
+    furigana_spans:
+    - - 遠野
+      - とおの
+    - - いぬのひ
+      - null
+    reading: トオノ イヌノヒ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
     reading_pass: 4
@@ -40272,6 +42512,22 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/books/R100000002-I032648341
     verified: true
+  鈴木先輩:
+    basis: romaji
+    furigana_spans:
+    - - 鈴木
+      - すずき
+    - - 先輩
+      - せんぱい
+    reading: スズキセンパイ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   鈴木快:
     basis: romaji
     reading: スズキカイ
@@ -40701,6 +42957,22 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/20624
     verified: false
+  閃凡人:
+    basis: romaji
+    furigana_spans:
+    - - 閃
+      - せん
+    - - 凡人
+      - ぼんじん
+    reading: センボンジン
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   閉伊川広輔:
     basis: romaji
     furigana_spans:
@@ -40979,6 +43251,18 @@ names:
     reading_source_kind: analyser
     reading_uncertain: true
     verified: false
+  雁屋雪袮:
+    basis: romaji
+    reading: カリヤユキネ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    reading_uncertain: true
+    verified: false
   雁須磨子:
     basis: romaji
     en: Sumako Kari
@@ -41046,6 +43330,23 @@ names:
       weakest on pen names and coinages
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  雨宮もえ:
+    basis: romaji
+    furigana_spans:
+    - - 雨宮
+      - あまみや
+    - - もえ
+      - null
+    reading: アマミヤ モエ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   雨宮メム:
@@ -41623,6 +43924,51 @@ names:
     reading_source_kind: publisher-jp
     reading_url: https://api.openbd.jp/v1/get?isbn=9784758071086
     verified: true
+  青木潤太朗・品佳直:
+    basis: romaji
+    furigana_spans:
+    - - 青木
+      - あおき
+    - - 潤
+      - じゅん
+    - - 太朗
+      - たろう
+    - - ・
+      - null
+    - - 品
+      - しな
+    - - 佳
+      - けい
+    - - 直
+      - じか
+    reading: アオキジュンタロウシナケイジカ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  青椿 トト:
+    basis: romaji
+    furigana_spans:
+    - - 青
+      - あお
+    - - 椿
+      - つばき
+    - - ' トト'
+      - null
+    reading: アオツバキ トト
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   青椿トト:
     basis: romaji
     furigana_spans:
@@ -43134,6 +45480,23 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/10157
     verified: false
+  鶴山ミト:
+    basis: romaji
+    furigana_spans:
+    - - 鶴山
+      - つるせん
+    - - ミト
+      - null
+    reading: ツルセン ミト
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   鷹条色s:
     basis: romaji
     reading: タカジョウ カラーズ
@@ -43455,6 +45818,25 @@ names:
     reading_source_kind: publisher-jp
     reading_url: https://api.openbd.jp/v1/get?isbn=9784758071741
     verified: true
+  黒湖クロコ:
+    basis: romaji
+    furigana_spans:
+    - - 黒
+      - くろ
+    - - 湖
+      - こ
+    - - クロコ
+      - null
+    reading: クロコ クロコ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   黒瀬一:
     basis: romaji
     furigana_spans:
@@ -43620,6 +46002,23 @@ names:
     reading_source: まんが王国
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/8709
+    verified: false
+  龍田たると:
+    basis: romaji
+    furigana_spans:
+    - - 龍田
+      - たつた
+    - - たると
+      - null
+    reading: タツタ タルト
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_boundary: the kana in its own surface
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   Ａｊｉ:
     basis: stated

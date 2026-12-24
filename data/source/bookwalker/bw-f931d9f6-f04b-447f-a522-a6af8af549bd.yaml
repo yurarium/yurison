@@ -1,0 +1,38 @@
+# Source-layer record. Stored as fetched; never hand-edited (REQUIREMENTS §5).
+#
+# BOOK☆WALKER states no ISBN, so no catalogue record stands behind this one: what the
+# shop says is all there is. Joined presumptively on its title, and a title that
+# already names a work we hold went to data/queue/bw-review.yaml instead of here.
+source: bookwalker
+retrieved: 2026-12-25
+work_id: "bw-f931d9f6-f04b-447f-a522-a6af8af549bd"
+record_type: retailer_work_record
+shop_id: "f931d9f6-f04b-447f-a522-a6af8af549bd"
+shop_url: "https://bookwalker.jp/def931d9f6-f04b-447f-a522-a6af8af549bd/"
+title:
+  ja: "TVアニメ きみが死ぬまで恋をしたい 公式設定資料集"
+creator: "百合姫編集部"
+publisher: "一迅社"
+imprint: "一迅社"
+volume_count: 1
+date_basis: "print-edition-unknown"
+venue: "一迅社"
+completed: false
+volumes:
+  - title: "TVアニメ きみが死ぬまで恋をしたい 公式設定資料集"
+    delivered: "2026-12-25"
+admitted_by:
+  - comparator: "bookwalker.jp"
+    shelf: "tag 14 (百合)"
+    retrieved: 2026-12-25
+    note: >-
+      A licensed retailer's yuri shelf is a comparator (DEFINITIONS §2). Presumptive and
+      rebuttable, and never a marketing_label (§4).
+marketing_label: none
+marketing_label_basis:
+  source: bookwalker
+  url: "https://bookwalker.jp/def931d9f6-f04b-447f-a522-a6af8af549bd/"
+  retrieved: 2026-12-25
+  note: >-
+    Admitted on BOOK☆WALKER's yuri shelf. A shop's shelf is never publisher-side
+    labelling (§4), so this axis stays `none`, which says nothing about content.

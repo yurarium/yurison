@@ -6,11 +6,28 @@ source: gigaviewer
 platform: shonenjumpplus
 platform_name: "少年ジャンプ+"
 publisher: "集英社"
-retrieved: 2026-12-24
+retrieved: 2026-12-25
 record_type: web_releases
 identification_mode: known-works
 yuri_series_count: 0
 releases:
+  - release_id: "jump_plus:episode:9253191258425838492"
+    work_title: "春雷卓球"
+    web_status: "serialised"
+    identified_via: "discovery-candidate"
+    episode_title: "[第31打]春雷卓球"
+    release_type: "unclassified"
+    date: "2026-12-25"
+    date_basis: "observed"
+    first_seen: "2026-12-25"
+    first_reported: "2026-12-24T15:00:00Z"
+    platform_updated: "2026-12-24T15:00:00Z"
+    date_confidence: "reported"
+    url: "https://shonenjumpplus.com/episode/9253191258425838492"
+    author: "平方昌宏"
+    free_term_start: "2026-12-24T15:00:00Z"
+    raw_title: "[第31打]春雷卓球"
+    advances_narrative: false
   - release_id: "jump_plus:episode:9253191258425837529"
     work_title: "時を止めるギャル"
     web_status: "serialised"
@@ -29,6 +46,7 @@ releases:
     raw_title: "時を止めるギャル"
     advances_narrative: false
   - release_id: "jump_plus:episode:9253191258425837251"
+    in_current_window: false
     work_title: "春雷卓球"
     web_status: "serialised"
     identified_via: "discovery-candidate"

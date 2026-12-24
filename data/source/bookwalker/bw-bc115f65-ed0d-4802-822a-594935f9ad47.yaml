@@ -4,21 +4,25 @@
 # shop says is all there is. Joined presumptively on its title, and a title that
 # already names a work we hold went to data/queue/bw-review.yaml instead of here.
 source: bookwalker
-retrieved: 2026-08-05
+retrieved: 2026-12-20
 work_id: "bw-bc115f65-ed0d-4802-822a-594935f9ad47"
 record_type: retailer_work_record
 shop_id: "bc115f65-ed0d-4802-822a-594935f9ad47"
 shop_url: "https://bookwalker.jp/debc115f65-ed0d-4802-822a-594935f9ad47/"
 title:
   ja: "部活動百合アンソロジー"
-creator: "メレ / 遠野めざ / くわばら たもつ / 大倉ナタ / FLOWERCHILD / 薬師寺　うつつ / 霧島　たまぽ / 徒歩10分 / 瑠夏子"
+creator: "NARUE / 類家海 / 閉伊川広輔 / あとみ / 出水　ウニ / 金子ある / みもと / 葵山　わさび / tMnR / メレ / 遠野めざ / くわばら たもつ / 大倉ナタ / FLOWERCHILD / 薬師寺　うつつ / 霧島　たまぽ / 徒歩10分 / 瑠夏子"
 publisher: "KADOKAWA"
 imprint: "カドコミ"
-volume_count: 1
+volume_count: 2
 first_published: "2026-12-07"
 venue: "KADOKAWA"
 completed: false
 volumes:
+  - title: "【最新刊】部活動百合アンソロジー 文化部編"
+    designation: "文化部編"
+    published: "2026-12-07"
+    delivered: "2026-12-07"
   - title: "部活動百合アンソロジー 運動部編"
     designation: "運動部編"
     published: "2026-12-07"

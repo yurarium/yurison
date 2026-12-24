@@ -4945,6 +4945,34 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  TVアニメ きみが死ぬまで恋をしたい 公式設定資料集:
+    basis: romaji
+    furigana_spans:
+    - - TVアニメ きみが
+      - null
+    - - 死
+      - し
+    - - ぬまで
+      - null
+    - - 恋
+      - こい
+    - - 'をしたい '
+      - null
+    - - 公式
+      - こうしき
+    - - 設定
+      - せってい
+    - - 資料集
+      - しりょうしゅう
+    reading: TV アニメ   キミ ガ シヌ マデ コイ ヲ シタイ   コウシキ セッテイ シリョウシュウ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   Third Party:
     basis: translated
     en: Third Party
@@ -19790,6 +19818,29 @@ names:
       a story in the gal and plain girl anthology on the BOOK☆WALKER series page. The English conveys
       the plaintive tone without dialect.'
     verified: false
+  だめユニ！～だめだめなユニコーン娘を召喚してしまいました～:
+    basis: romaji
+    furigana_spans:
+    - - だめユニ！～だめだめなユニコーン
+      - null
+    - - 娘
+      - むすめ
+    - - を
+      - null
+    - - 召喚
+      - しょうかん
+    - - してしまいました～
+      - null
+    reading: ダメ ユニ！ ～ ダメ ダメナ ユニコーン ムスメ ヲ ショウカン シテ シマイマシタ ～
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_ordinary: true
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   ちいさい百合の花束:
     basis: translated
     en: A Small Bunch of Lilies
@@ -24372,6 +24423,20 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  まどろみバーメイド:
+    basis: romaji
+    furigana_spans:
+    - - まどろみバーメイド
+      - null
+    reading: マドロミ バーメイド
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   まぶしさの向こう側:
     basis: translated
     en: The Far Side of the Glare
@@ -26001,6 +26066,21 @@ names:
     reading_source: surface
     reading_source_kind: analyser
     verified: true
+  ゆゆのゆ！:
+    basis: romaji
+    furigana_spans:
+    - - ゆゆのゆ！
+      - null
+    reading: ユ ユ ノ ユ！
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_ordinary: true
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   ゆゆ式:
     basis: translated
     en: The Yuyu Style
@@ -27534,6 +27614,29 @@ names:
     reading_source_kind: derived
     translation_note: The licensed title compresses the doubled ムリムリ and the asterisked correction after
       it into one word, and the correction is the joke the title is built on.
+    verified: false
+  わたしたち、付き合いませんか？:
+    basis: romaji
+    furigana_spans:
+    - - わたしたち、
+      - null
+    - - 付
+      - つ
+    - - き
+      - null
+    - - 合
+      - あ
+    - - いませんか？
+      - null
+    reading: ワタシタチ、 ツキアイマセン カ？
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_ordinary: true
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   わたしたちそれぞれ。水曜日の百合。短編集:
     basis: translated
@@ -31764,6 +31867,56 @@ names:
     en_source_kind: derived
     note: 新・ marks a new series in a line whose base title is licensed in English.
     verified: false
+  キコ先生のあるむな異世界観光旅行～仕事を休んで成長した生徒に会いに行きます～:
+    basis: romaji
+    furigana_spans:
+    - - キコ
+      - null
+    - - 先生
+      - せんせい
+    - - のあるむな
+      - null
+    - - 異世界
+      - いせかい
+    - - 観光
+      - かんこう
+    - - 旅行
+      - りょこう
+    - - ～
+      - null
+    - - 仕事
+      - しごと
+    - - を
+      - null
+    - - 休
+      - やす
+    - - んで
+      - null
+    - - 成長
+      - せいちょう
+    - - した
+      - null
+    - - 生徒
+      - せいと
+    - - に
+      - null
+    - - 会
+      - あ
+    - - いに
+      - null
+    - - 行
+      - い
+    - - きます～
+      - null
+    reading: キコ センセイ ノ アルムナ イセカイ カンコウ リョコウ ～ シゴト ヲ ヤスンデ セイチョウ シタ セイト ニ アイ ニ イキマス ～
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   キジとイナサ:
     basis: translated
     en: Kiji and Inasa
@@ -34832,6 +34985,24 @@ names:
     reading_basis: analyser
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  サークル「ユーリカ」百合アンソロジー:
+    basis: romaji
+    furigana_spans:
+    - - サークル「ユーリカ」
+      - null
+    - - 百合
+      - ゆり
+    - - アンソロジー
+      - null
+    reading: サークル 「ユーリカ」 ユリ アンソロジー
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   サークル「ユーリカ」百合アンソロジー　たったひとつの地味なやりかた×AND-ONE!!:
@@ -38035,6 +38206,26 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  チルするふたり【連載版】:
+    basis: romaji
+    furigana_spans:
+    - - チルするふたり【
+      - null
+    - - 連載
+      - れんさい
+    - - 版
+      - ばん
+    - - 】
+      - null
+    reading: チル スル フタリ 【レンサイ バン】
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   'チートイーター : 異世界召喚尽く滅ぶべし':
     basis: romaji
     furigana_spans:
@@ -38167,6 +38358,17 @@ names:
     en_source_kind: derived
     note: The title is about Tsukumo-san, the narrator's daily life with her, and their future. The honorific
       is kept after a hyphen, and the BOOK☆WALKER series page gives no English title.
+    verified: false
+  ツナガール!!:
+    basis: romaji
+    reading: ツナガール!!
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   ツンアリチビマリ全編:
     basis: translated
@@ -43364,6 +43566,18 @@ names:
     translation_refused: The kana are the two English words the publisher prints in capitals, so ours
       re- typesets the attributed name.
     verified: true
+  マジック・パニック！:
+    basis: romaji
+    reading: マジック・ パニック！
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_ordinary: true
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   'マッチングアプリ : 百合アンソロジー':
     basis: translated
     en: 'Dating App: A Yuri Anthology'
@@ -56601,6 +56815,25 @@ names:
     reading_ordinary: true
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  名前のない天使:
+    basis: romaji
+    furigana_spans:
+    - - 名前
+      - なまえ
+    - - のない
+      - null
+    - - 天使
+      - てんし
+    reading: ナマエ ノ ナイ テンシ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_ordinary: true
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   名前はまだない:
@@ -90037,6 +90270,25 @@ names:
     note: 'The BookWalker page shows two stories in this volume: a tea contest between maids that turns
       into a Russian-roulette style game, and a friendship formed over matching frills. The title is translated
       directly, keeping the Battle Royale allusion. No official English title is listed.'
+    verified: false
+  紅葉と紅葉:
+    basis: romaji
+    furigana_spans:
+    - - 紅葉
+      - こうよう
+    - - と
+      - null
+    - - 紅葉
+      - こうよう
+    reading: コウヨウ ト コウヨウ
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_ordinary: true
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   紅蓮紀:
     basis: translated

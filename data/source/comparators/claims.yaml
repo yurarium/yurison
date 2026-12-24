@@ -8,11 +8,35 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-24
+retrieved: 2026-12-25
 record_type: update_claims
 window_days: 60
-claims: 436
+claims: 440
 updates:
+  - work: "負けませんからと言い張る顔のいい女の子を、全力で屈服させる百合のお話 倉崎もろこ/みかみてれん"
+    platform: "ニコニコ静画"
+    date: 2026-12-25
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "機動戦士ガンダム 水星の魔女 青春フロンティア 波多ヒロ/HISADAKE"
+    platform: "カドコミ"
+    date: 2026-12-25
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "君とは一緒に死ねない～警視庁怪異調査室～ 森"
+    platform: "マグコミ"
+    date: 2026-12-25
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "作りたい女と食べたい女 ゆざきさかおみ"
+    platform: "カドコミ"
+    date: 2026-12-25
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "魔女まじょS-WITCH 海老川ケイ"
     platform: "きららベース"
     date: 2026-12-24
@@ -32,13 +56,6 @@ updates:
     provenance: claimed
     url: "https://ichicomi.com/episode/2551460909961555949"
     listing_tags: ["百合", "サスペンス"]
-  - work: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
-    platform: "ヤンチャンWeb"
-    date: 2026-12-24
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://youngchampion.jp/series/e95df2815bad1"
-    listing_tags: ["百合", "女子高生", "コミカライズ"]
   - work: "私だって青春したいですよ、本当は。 尾野凛"
     platform: "一迅プラス"
     date: 2026-12-24
@@ -59,6 +76,13 @@ updates:
     provenance: claimed
     url: "https://g-comi.jp/series/7e3c698bca968"
     listing_tags: ["百合", "エロ"]
+  - work: "球詠"
+    platform: "COMIC FUZ"
+    date: 2026-12-24
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/441"
+    listing_tags: ["野球", "女子高生", "アニメ化", "百合"]
   - work: "気になってる人が男じゃなかった"
     platform: "カドコミ"
     date: 2026-12-24
@@ -86,13 +110,13 @@ updates:
     provenance: claimed
     url: "https://ichicomi.com/episode/2551460909807196609"
     listing_tags: ["百合", "女子高生"]
-  - work: "新米錬金術師の店舗経営"
-    platform: "キミコミ"
+  - work: "春雷卓球"
+    platform: "少年ジャンプ+"
     date: 2026-12-24
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://kimicomi.com/series/3e22b763a1c0f"
-    listing_tags: ["アニメ化", "スローライフ", "ファンタジー", "仕事", "錬金術師", "店舗経営", "百合"]
+    url: "https://shonenjumpplus.com/episode/17107094912913096422"
+    listing_tags: ["女子高生", "運動系部活", "百合", "スポーツ", "卓球"]
   - work: "拝啓、在りし日に咲く花たちへ"
     platform: "ニコニコ漫画"
     date: 2026-12-24
@@ -125,7 +149,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_004432_S"
-    listing_tags: ["百合", "ギャグ・コメディ", "エロ", "女子高生", "女性向け", "お色気・微エロ", "現代", "同性愛・LGBTQ+", "青春"]
+    listing_tags: ["最近のコメント数"]
   - work: "彼岸でランデヴー"
     platform: "カドコミ"
     date: 2026-12-24
@@ -159,6 +183,20 @@ updates:
     provenance: claimed
     url: "https://ichicomi.com/episode/2550912966077881821"
     listing_tags: ["百合", "ホラー"]
+  - work: "ファタールゲーム"
+    platform: "コミックDAYS"
+    date: 2026-12-24
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-days.com/episode/2550912965726740557"
+    listing_tags: ["百合", "漫画家・絵描き"]
+  - work: "バカ女26時"
+    platform: "ヤンジャン+"
+    date: 2026-12-24
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ynjn.jp/title/12102"
+    listing_tags: ["百合"]
   - work: "ステラ・ステップ"
     platform: "pixivコミック"
     date: 2026-12-24
@@ -166,6 +204,13 @@ updates:
     provenance: claimed
     url: "https://comic.pixiv.net/works/10790"
     listing_tags: ["百合"]
+  - work: "シャドウ・アサシンズ・ワールド ～影は薄いけど、最強忍者やってます～"
+    platform: "コミックDAYS"
+    date: 2026-12-24
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-days.com/episode/2550912964518073379"
+    listing_tags: ["暗殺者・殺し屋", "VR", "中二病", "先生と生徒・師弟", "女子高生", "忍者", "ブロ・シスマンス", "スキル制", "百合"]
   - work: "エイティエイトを2でわって"
     platform: "COMIC FUZ"
     date: 2026-12-24
@@ -173,6 +218,13 @@ updates:
     provenance: claimed
     url: "https://comic-fuz.com/manga/3423"
     listing_tags: ["百合", "ギャグ・コメディ", "音楽", "4コマ"]
+  - work: "はぐれアイドル地獄変"
+    platform: "ゴラクエッグ"
+    date: 2026-12-24
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://gorakuweb.com/episode/4632579990158199795"
+    listing_tags: ["アニメ化", "百合", "格闘技"]
   - work: "たゆたう恋の散り際に ゆあま"
     platform: "一迅プラス"
     date: 2026-12-24
@@ -193,6 +245,13 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/03349"
     listing_tags: ["お色気・微エロ", "百合", "カップル", "ギャグ・コメディ"]
+  - work: "かわいい同盟"
+    platform: "裏サンデー"
+    date: 2026-12-24
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://urasunday.com/title/26962"
+    listing_tags: ["百合", "学園", "女子高生", "女装", "社会派"]
   - work: "あくまじょグリモワール 仮死亡殺"
     platform: "きららベース"
     date: 2026-12-24
@@ -205,7 +264,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comicride.jp/series/7b86cbca64ebe"
-    listing_tags: ["ファンタジー", "追放", "コミカライズ", "魔王", "勇者", "バトル", "ホラー", "残酷・グロテスク", "百合", "アニメ化"]
+    listing_tags: ["最近のコメント数"]
   - work: "IDOL×IDOL STORY!"
     platform: "COMIC FUZ"
     date: 2026-12-24
@@ -213,6 +272,20 @@ updates:
     provenance: claimed
     url: "https://comic-fuz.com/manga/3140"
     listing_tags: ["最近のコメント数"]
+  - work: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
+    platform: "ヤンチャンWeb"
+    date: 2026-12-23
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://youngchampion.jp/series/e95df2815bad1"
+    listing_tags: ["百合", "女子高生", "コミカライズ"]
+  - work: "新米錬金術師の店舗経営"
+    platform: "キミコミ"
+    date: 2026-12-23
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://kimicomi.com/series/3e22b763a1c0f"
+    listing_tags: ["アニメ化", "スローライフ", "ファンタジー", "仕事", "錬金術師", "店舗経営", "百合"]
   - work: "フレンドガールフレンド"
     platform: "花とゆめ+"
     date: 2026-12-23
@@ -617,13 +690,6 @@ updates:
     provenance: claimed
     url: "https://bigcomics.jp/series/23dd7174ec764"
     listing_tags: ["百合", "読み切り"]
-  - work: "球詠"
-    platform: "COMIC FUZ"
-    date: 2026-12-18
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/441"
-    listing_tags: ["野球", "女子高生", "アニメ化", "百合"]
   - work: "王子はさけて通れない!"
     platform: "カドコミ"
     date: 2026-12-18
@@ -645,13 +711,6 @@ updates:
     provenance: claimed
     url: "https://g-comi.jp/series/5448ec9f6077b"
     listing_tags: ["百合", "異世界", "サキュバス", "お色気・微エロ"]
-  - work: "春雷卓球"
-    platform: "少年ジャンプ+"
-    date: 2026-12-18
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://shonenjumpplus.com/episode/17107094912913096422"
-    listing_tags: ["女子高生", "運動系部活", "百合", "スポーツ", "卓球"]
   - work: "平良深姉妹はどっちもヤんでる"
     platform: "マガポケ"
     date: 2026-12-18
@@ -712,13 +771,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_006978_S"
     listing_tags: ["百合", "教師", "女子高生", "人妻", "コミカライズ"]
-  - work: "バカ女26時"
-    platform: "ヤンジャン+"
-    date: 2026-12-18
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ynjn.jp/title/12102"
-    listing_tags: ["百合"]
   - work: "トロワ・フルールは嘘をつく"
     platform: "カドコミ"
     date: 2026-12-18
@@ -733,13 +785,6 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/83472"
     listing_tags: ["百合", "ラブコメ"]
-  - work: "はぐれアイドル地獄変"
-    platform: "ゴラクエッグ"
-    date: 2026-12-18
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://gorakuweb.com/episode/4632579990158199795"
-    listing_tags: ["アニメ化", "百合", "格闘技"]
   - work: "てくのぱにっくゆにばーす"
     platform: "サンデーうぇぶり"
     date: 2026-12-18
@@ -1408,13 +1453,6 @@ updates:
     provenance: claimed
     url: "https://comic-ogyaaa.com/episode/12207421983372421766"
     listing_tags: ["百合", "サスペンス", "姉妹", "犯罪"]
-  - work: "かわいい同盟"
-    platform: "裏サンデー"
-    date: 2026-12-11
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://urasunday.com/title/26962"
-    listing_tags: ["百合", "学園", "女子高生", "女装", "社会派"]
   - work: "お嬢様、懺悔する。"
     platform: "コミックトレイル"
     date: 2026-12-11
@@ -2214,13 +2252,6 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/75923"
     listing_tags: ["百合", "ホラー"]
-  - work: "シャドウ・アサシンズ・ワールド ～影は薄いけど、最強忍者やってます～"
-    platform: "コミックDAYS"
-    date: 2026-12-01
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-days.com/episode/2550912964518073379"
-    listing_tags: ["暗殺者・殺し屋", "VR", "中二病", "先生と生徒・師弟", "女子高生", "忍者", "ブロ・シスマンス", "スキル制", "百合"]
   - work: "アオバとカノン 若葉アオ"
     platform: "きららベース"
     date: 2026-12-01
@@ -2437,13 +2468,6 @@ updates:
     provenance: claimed
     url: "https://tonarinoyj.jp/episode/12207421984544056504"
     listing_tags: ["読み切り", "百合"]
-  - work: "ファタールゲーム"
-    platform: "コミックDAYS"
-    date: 2026-11-26
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-days.com/episode/2550912965726740557"
-    listing_tags: ["百合", "漫画家・絵描き"]
   - work: "ひなちゃんが生きてるなら"
     platform: "一迅プラス"
     date: 2026-11-26

@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-24
+retrieved: 2026-12-25
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -25,9 +25,9 @@ platforms_missing:
     works: 2
   - platform: "comicブースト"
     works: 2
-  - platform: "なみコミ"
-    works: 1
   - platform: "ゴラクエッグ"
+    works: 1
+  - platform: "なみコミ"
     works: 1
   - platform: "きら星ポータル"
     works: 1
@@ -36,6 +36,11 @@ platforms_missing:
   - platform: "COMIC ポルタ"
     works: 1
 works_missing:
+  - title: "球詠"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/441"
+    antenna_id: "88071"
+    tags: ["野球", "女子高生", "アニメ化", "百合"]
   - title: "エイティエイトを2でわって"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3423"
@@ -66,11 +71,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/3572"
     antenna_id: "173581"
     tags: ["現代ファンタジー", "バトル", "獣人", "百合"]
-  - title: "球詠"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/441"
-    antenna_id: "88071"
-    tags: ["野球", "女子高生", "アニメ化", "百合"]
   - title: "君が一等星に光るまで"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/4133"
@@ -280,7 +280,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_004432_S"
     antenna_id: "99613"
-    tags: ["百合", "ギャグ・コメディ", "エロ", "女子高生", "女性向け", "お色気・微エロ", "現代", "同性愛・LGBTQ+", "青春"]
+    tags: ["最近のコメント数"]
   - title: "拝啓、在りし日に咲く花たちへ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006092_S"
@@ -1045,7 +1045,7 @@ works_missing:
     platform: "ライコミ"
     url: "https://comicride.jp/series/7b86cbca64ebe"
     antenna_id: "84661"
-    tags: ["ファンタジー", "追放", "コミカライズ", "魔王", "勇者", "バトル", "ホラー", "残酷・グロテスク", "百合", "アニメ化"]
+    tags: ["最近のコメント数"]
   - title: "転性魔王さまは勇者に勝てない!"
     platform: "ライコミ"
     url: "https://comicride.jp/series/0ff97eb531021"

@@ -84,10 +84,16 @@ def main(s):
     # to. The captures the stages after the compile write are guarded, then compiled, then committed.
     order = [x.get("name") for x in all_steps]
     late = ["Keep what the compile left", "Ask the shops what the compile leaves open", "Weekly print intake",
-            "Set back any capture the later stages broke", "Mint the print works the shelves admitted",
+            "Set back any capture the later stages broke", "Compile what the print intake brought in",
+            "Mint the print works the shelves admitted", "Mint identifiers for new credits",
             "Compile again, if anything was named or captured since", "Commit the sources and the build"]
     s.eq(sorted(late, key=order.index), late, "each comes after what it is about")
-    second = next(x["run"] for x in all_steps if x.get("name") == late[5])
+    second = next(x["run"] for x in all_steps if x.get("name") == late[-2])
+    intake = next(x["run"] for x in all_steps if x.get("name") == late[4])
+    s.check("salvage.since" in intake and '"--since", kept' in intake and "guarded.keep(" in intake and "except OSError" in intake
+            and all(x.count("data/build/awaiting-identifier.json") == n for x, n in
+                    ((intake, 2), (all_steps[order.index(late[0])]["run"], 1))),
+            "a book the intake brought in is compiled before the identifiers are given out")
     s.check("salvage.since" in second and '"--since", kept' in second,
             "a capture written since the first compile is compiled, and set back if it breaks it")
     s.check(re.search(r"--restore [^\n]*data/source data/coverage data/queue", second)

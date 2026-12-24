@@ -5,12 +5,16 @@ Every string quoted below is a credit this corpus carries, and the pairs are the
 the 82 shared readings turned on. A pair invented for the test would prove the shape functions can
 answer, and not that they answer correctly about anything the pipeline emits (§14b).
 """
+import contextlib
+import io
+import json
 import pathlib
 import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
+import yaml
 import credit_identity as ci  # noqa: E402
 import testkit  # noqa: E402
 
@@ -238,6 +242,59 @@ def main(s):
     for refused in (dict(one, basis=None), dict(one, keep="葉月")):
         s.check(ci.unruled(three, {"rulings": [refused, apart]}),
                 "and a merge that is refused, for want of a basis or of its survivor, settles none")
+
+    s.check(ci.unruled(shipped, {"rulings": [{"surfaces": ["多㐂", "瀧"], "basis": "x"}]})[-1][0] == "タキ",
+            "nor does a row that decides nothing")
+
+    # ── A work minted since the compile has its people named with it ──────────────────────────
+    registry = [{"id": "w00001", "anchors": ["madb:bw-1"]}, {"id": "w00002", "anchors": ["web:https://a.jp/2"]},
+                {"id": "w00003", "anchors": ["madb:bw-3"]}]
+    waiting = [{"work": "甲", "author": "新人", "records": ["bw-1"], "addresses": [],
+                "credits": [{"name": "新人", "role": "漫画"}]},
+               {"work": "乙", "author": "別人", "records": [], "addresses": ["https://a.jp/2"]},
+               {"work": "丙", "author": "既出", "records": ["bw-3"]},
+               {"work": "丁", "author": "未定", "records": ["bw-4"], "addresses": ["https://a.jp/4"]}]
+    placed = ci.just_placed(waiting, registry, [{"id": "w00003"}])
+    s.eq([(r["work"], r["id"]) for r in placed], [("甲", "w00001"), ("乙", "w00002")],
+         "by its record or its address, and not one the store holds or nobody has placed")
+    twice = [{"work": t, "author": t, "url": "https://a.jp/2", "addresses": ["https://a.jp/2"]} for t in "甲乙"]
+    s.eq([ci.just_placed(twice, registry, []), ci.just_placed(twice[:1], registry, [{"url": "https://a.jp/2"}])],
+         [[], []], "nor where two rows give one address, which would credit one book's author with the other")
+    # ONE SERIES FEED UNDER TWO ONE-SHOTS, of which the registry can answer for only one.
+    feed = "https://comic-days.com/rss/series/1"
+    fed = [{"work": t, "author": t, "url": f"https://comic-days.com/episode/{n}", "series_url": feed}
+           for n, t in enumerate("甲乙")]
+    owned = [{"id": "w00009", "anchors": [ci.identity.web_anchor(feed)]}]
+    s.eq([[x["id"] for x in ci.just_placed(r, owned, held)] for r, held in (
+        (fed[:1], []), (fed, []), (fed[:1], [{"sources": [{"url": feed}]}]))], [["w00009"], [], []],
+         "a feed answers for one row and not for two, the store's own addresses counted")
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d)
+        (d / "works.yaml").write_text(yaml.safe_dump({"works": owned}))
+        s.eq(ci.to_name([{"id": "w1"}], d, d / "works.yaml"), [{"id": "w1"}], "no list, nothing to add")
+        (d / "awaiting-identifier.json").write_text(json.dumps({"works": fed[:1]}))
+        s.eq([x["id"] for x in ci.to_name([{"id": "w1"}], d, d / "works.yaml")], ["w1", "w00009"],
+             "and the pass reads the list the compile left")
+        # THE WHOLE PASS, on a book minted since the compile: its author is given an identifier and
+        # linked to it in the role the page states.
+        (d / "awaiting-identifier.json").write_text(json.dumps({"works": [dict(
+            fed[0], author="新人太郎", credits=[{"name": "新人太郎", "role": "漫画"}])]}))
+        was, said = (ci.rows_from, ci._population.names), io.StringIO()
+        ci.rows_from, ci._population.names = lambda build=None: ([], []), lambda: {}
+        try:
+            with contextlib.redirect_stdout(said):
+                ci.main(["--build", str(d), "--works", str(d / "works.yaml"), "--registry", str(d / "c.yaml"),
+                         "--edges", str(d / "e.yaml"), "--rulings", str(d / "none.yaml")])
+        finally:
+            ci.rows_from, ci._population.names = was
+        s.check(all(x in (d / "e.yaml").read_text() for x in ("w00009", "漫画"))
+                and "新人太郎" in (d / "c.yaml").read_text(), "a run names and links the people of a new book")
+    built = (pathlib.Path(__file__).resolve().parents[1] / "build.py").read_text(encoding="utf-8")
+    listed = built.split('(out / "awaiting-identifier.json").write_text(')[1].split("indent")[0][:900]
+    s.eq([k for k in ("work", "author", "url", "series_url", "credits", "addresses", "records")
+          if f'"{k}"' not in listed], [], "and the compile writes down every field this reads")
+    s.eq(ci.population(placed)[1][ci.anchor("新人")], [("w00001", "漫画")],
+         "and the credit is linked to the work in the role stated")
 
     # ── The measure that does not share the assigner's blind spot ─────────────────────────────
     surfaces = {"羽田遼亮", "中島零", "潮一葉", "赤衣丸歩郎"}

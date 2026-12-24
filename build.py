@@ -8936,7 +8936,7 @@ def main():
     (out / "awaiting-identifier.json").write_text(json.dumps(
         {"generated": str(_today),
          "works": [{k: r.get(k) for k in ("work", "author", "url", "series_url", "chapters",
-                                          "first", "latest", "oneshot", "state")}
+                                          "first", "latest", "oneshot", "state", "credits")}
                    | {"platforms": sorted({str(o.get("platform")) for o in r.get("sources") or []
                                            if o.get("platform")}),
                       "addresses": sorted({str(o.get("url")) for o in r.get("sources") or []
@@ -9162,7 +9162,14 @@ def main():
                                               str(_today))
             print(f"carried forward : {len(_carried_ids)} work(s) no source answered for "
                   f"{', '.join(_carried_ids[:8])}{' and more' if len(_carried_ids) > 8 else ''}"
-                  if _carried_ids else "carried forward : none; every work the last store held is answered for")
+                  if _carried_ids else "carried forward : none; every work the last store held is held here")
+            # HELD IS NOT SHOWN. A work the carry could not relist holds the publish, and one new to
+            # this run has no last store to be compared with.
+            _dark = _persistence.unlisted(_store_db)
+            if _dark:
+                print(f"::warning::on no list a reader sees: {len(_dark)} work(s) this store holds, "
+                      "their rows refused or never written: "
+                      + ", ".join(f"{i} {t}" for i, t in _dark[:8]))
         else:
             print(f"carried forward : nothing; no published store at {_persistence.BASELINE} to "
                   f"compare with (`adapters/relational/persistence.py --fetch`)")

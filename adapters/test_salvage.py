@@ -22,13 +22,14 @@ def main(s):
         def works(chosen):
             n[0] += 1
             return not set(chosen) & set(bad)
-        good, out = sv.admit(units, works, lambda: n[0] >= tries)
+        good, out = sv.admit(units, works, lambda _n: n[0] < tries)
         return good, out, n[0]
     U = list("abcdefgh")
     s.eq(admit(U, "f")[:2], (list("abcdegh"), ["f"]), "the one that breaks the compile is found")
     s.eq(admit(U, "bg")[:2], (list("acdefh"), ["b", "g"]), "and two of them are")
     s.eq(admit(["a"], "a"), ([], ["a"], 0), "one alone needs no trial")
-    s.check(admit([str(i) for i in range(64)], ["40"])[2] <= 14, "sixty-four take a dozen compiles or so")
+    s.check(admit([str(i) for i in range(64)], ["40"])[2] <= 7, "sixty-four take seven compiles")
+    s.eq(admit(U, "abcdefgh")[:2], ([], U), "and where every one breaks it none is kept")
     good, bad, _ = admit(U, "f", tries=2)
     s.check("f" in bad and sorted(good + bad) == U and not set(good) & {"f"},
             "out of time, what was not tried is set back with it")
@@ -98,6 +99,27 @@ def main(s):
             ok, bad, _ = sv.salvage(d, hangs, 30, clock=lambda: t[0])
         s.eq((ok, list(bad), t[0] <= 30 * 60), (True, ["data/source/b.yaml"], True),
              f"and the others are kept, inside the limit: {t[0]}s")
+
+        # AT THE LENGTHS THE UPDATE RUN'S COMPILES TAKE, 59 to 117 seconds: how many sources go back
+        # with the one that hangs, at worst, wherever it stands among them.
+        def worst(n, minutes, takes):
+            most = 0
+            for culprit in range(n):
+                now = [0]
+
+                def trial(chosen):
+                    hung = culprit in chosen
+                    now[0] += takes * (sv.HANG if hung else 1)
+                    return not hung
+                now[0] = minutes * 60 / 4 + takes          # the first compile, and one without any
+                _good, out = sv.admit(list(range(n)), trial,
+                                      lambda k: now[0] + k * takes <= minutes * 60)
+                now[0] += takes                             # and the one that is published
+                s.check(culprit in out and now[0] <= minutes * 60, f"{n}, {takes}s: in time")
+                most = max(most, len(out))
+            return most
+        s.eq([worst(30, 25, t) for t in (60, 98, 117)] + [worst(6, 14, t) for t in (60, 98)],
+             [1, 1, 3, 1, 3], "few go back with it")
 
         # SET BACK TO AN EARLIER COPY, for captures written after the first compile, and not to the
         # commit: what the first compile read is kept.

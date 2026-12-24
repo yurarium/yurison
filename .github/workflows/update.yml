@@ -123,6 +123,8 @@ jobs:
     # stopped at its limit publishes nothing. Every step below has its own limit, so one that hangs
     # costs itself, and the naming runs only where there is room for it. A usual run takes about an
     # hour, GitHub allows six, and the planned times are eleven apart at the nearest.
+    # Stages A and C gave up 17 minutes of their limits on 2026-12-24 to the compile after the weekly
+    # intake; the longest of the runs before it took 78 minutes in all.
     timeout-minutes: 358
     steps:
       # WHEN THIS RUN BEGAN, which the ledger records and `runslot.py` reads to decide whether the
@@ -304,10 +306,10 @@ jobs:
       # below fails the JOB after the data is published rather than instead of it.
       - name: Stage A — feeds and APIs
         id: stage_a
-        timeout-minutes: 50
+        timeout-minutes: 40
         continue-on-error: true
         run: |
-          python3 adapters/run_stage.py adapters/stage-a.yaml --minutes 45 \
+          python3 adapters/run_stage.py adapters/stage-a.yaml --minutes 36 \
             --retrieved "$R" --cache "$CACHE" --workers 6 --report "$REPORT"
 
       # WHERE THE FIXTURES GET CHECKED AGAINST REALITY. A committed fixture is a page as it stood
@@ -331,9 +333,9 @@ jobs:
       - name: Stage C — browser adapters
         if: ${{ steps.browser.outputs.present == 'yes' && !inputs.skip_browser }}
         continue-on-error: true
-        timeout-minutes: 40
+        timeout-minutes: 33
         run: |
-          python3 adapters/run_stage.py adapters/stage-c.yaml --minutes 36 \
+          python3 adapters/run_stage.py adapters/stage-c.yaml --minutes 30 \
             --retrieved "$R" --cache "$CACHE" --report "$REPORT"
 
       # A CAPTURE THIS RUN BROKE IS SET BACK BEFORE THE COMPILE READS IT: one that does not parse,
@@ -368,7 +370,7 @@ jobs:
       - name: Keep what the compile left
         timeout-minutes: 2
         run: python3 adapters/guarded.py keep "$RUNNER_TEMP/compiled" data/names data/identity data/relational.db
-          data/source data/coverage data/queue
+          data/source data/coverage data/queue data/build/awaiting-identifier.json
 
       # ── WHAT THE COMPILED DATABASE IS MISSING, which only a compile can say ────────────────
       #
@@ -389,7 +391,7 @@ jobs:
 
       # THE PRINT INTAKE, WEEKLY, docs/LAUNCH-PLAN.md section 2. Each command says `every_days: 7`
       # and the stage runner's ledger decides, so on six days in seven this step runs nothing. What
-      # it writes reaches the next run's compile.
+      # it writes is compiled below, in this run.
       - name: Weekly print intake
         timeout-minutes: 30
         continue-on-error: true
@@ -402,6 +404,44 @@ jobs:
         timeout-minutes: 3
         run: python3 adapters/guarded.py run --id capture-guard-late --report "$REPORT" --minutes 2 --
           python3 adapters/captureguard.py --report "$REPORT"
+
+      # A BOOK THE WEEKLY INTAKE BROUGHT IN IS COMPILED BEFORE THE IDENTIFIERS ARE GIVEN OUT, since the
+      # passes below name what the last compile left waiting. Without this the books of a shelf run
+      # stood unnamed until the next update, and a push in between was refused over them
+      # (2026-12-24). It becomes what a later failure goes back to, and the list of what is waiting
+      # goes back with the rest, so no identifier is given to a book that was put back. Only a source
+      # record that was not there before calls for it; one rewritten waits for the compile further on.
+      - name: Compile what the print intake brought in
+        timeout-minutes: 18
+        run: |
+          cat > "$RUNNER_TEMP/intake.py" <<'PY'
+          import os, subprocess, sys
+          sys.path.insert(0, "adapters")
+          import guarded, salvage
+          kept = os.path.join(os.environ["RUNNER_TEMP"], "compiled")
+          changed, base = salvage.since(".", kept)
+          wrote = [p for p in changed if p.startswith("data/source/") and base[p] is None]
+          if not wrote:
+              print("no new source record since the compile")
+              raise SystemExit(0)
+          print(f"{len(wrote)} source record(s) written; compiling them")
+          rc = subprocess.run(
+              [sys.executable, "adapters/salvage.py", "--report", os.environ["REPORT"], "--minutes", "14",
+               "--since", kept, "--", sys.executable, "build.py", "--unattended"]).returncode
+          if rc == 0:
+              # A COMPILE THAT WORKED STANDS, whether or not it could be copied. Undoing it would drop
+              # the books, and the weekly commands that found them would not ask again for a week.
+              try:
+                  guarded.keep(["data/names", "data/identity", "data/relational.db", "data/source",
+                                "data/coverage", "data/queue", "data/build/awaiting-identifier.json"], kept)
+              except OSError as e:
+                  print(f"::warning::the intake is compiled, and a later failure goes back past it: {e}")
+          raise SystemExit(rc)
+          PY
+          python3 adapters/guarded.py run --id intake-compile --report "$REPORT" --minutes 16 \
+            --restore data/names data/identity data/relational.db data/source data/coverage data/queue data/build/awaiting-identifier.json \
+            --back-to "$RUNNER_TEMP/compiled" \
+            -- python3 "$RUNNER_TEMP/intake.py"
 
       # ── Stage E — names. ──────────────────────────────────────────────────────────────────────
       #

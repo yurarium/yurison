@@ -4,6 +4,7 @@
 COVERS = ['adapters/yomonga/releases.py']
 """
 import datetime as dt
+import json
 import pathlib
 import sys
 
@@ -54,6 +55,49 @@ def main(s):
     s.eq(ym.withdrawn("<span>第3話の公開は終了しました。</span>"), ("第3話", "第3話"),
          "and a single ended chapter is its own last")
     s.eq(ym.withdrawn("<p>nothing</p>"), (None, None), "a page with no notice says nothing")
+    # REWORDED, IT IS SAID TO BE UNREAD, wherever it stands in the page, and nothing else is.
+    listed = (ep("第1話", 2026, 7, 1, "2026/08/18に公開終了")
+              + '<div class="publish-end-date disable">に公開終了</div>')      # 宝石を飼う, whose window is unstated
+    other = notice.replace("の公開は終了しました", "は配信を終了いたしました")
+    s.eq([bool(ym.unread_notice(x)) for x in (notice + listed, listed, listed + other, other + listed, "", None)],
+         [False, False, True, True, False, False], "a notice in other words is reported")
+    s.eq([bool(ym.unread_notice(f"<p>{x}</p>")) for x in (
+        "公開終了まであと3日", "無料公開は8月末で終了します", "配信停止作品について", "掲載は終了となりました",
+        "第1話〜第3話の配信は終わりました", "公開を停止しております", "公開を終了した話")], [False] * 3 + [True] * 4,
+         "one that has ended is reported, and not one that will or a link about it")
+    s.check("第12話-２は配信を終了" in ym.unread_notice(other + listed), "in the page's words")
+    kept = {"withdrawn": "Chapter.7〜Chapter.24", "withdrawn_through": "Chapter.24"}
+    s.eq([ym.with_last_notice(dict(now), last).get("withdrawn_through") for now, last in (
+        ({"withdrawn": None}, kept), ({"withdrawn": "第9話", "withdrawn_through": "第9話"}, kept),
+        ({"withdrawn": None}, None), ({"withdrawn": None}, {"url": "x"}))],
+         ["Chapter.24", "第9話", None, None], "the last notice read stands until the page gives another")
+    first = ym.with_last_notice({"withdrawn": None}, kept, "2026-12-24")
+    again = ym.with_last_notice({"withdrawn": None}, first, "2026-12-25")
+    s.eq(ym.with_last_notice({"withdrawn": None}, dict(kept, read="2026-12-20"), "2026-12-24")["withdrawn_read"],
+         "2026-12-20", "a work whose page was not reached that day was last read before it")
+    s.check([first["withdrawn_read"], again["withdrawn_read"]] == ["2026-12-24"] * 2
+            and any("withdrawn_read" in x for x in ym.work_lines(dict(again, work_title="x", url="u", episodes=[])))
+            and "withdrawn_read" not in ym.with_last_notice(dict(kept), kept, "2026-12-24"),
+            "and says the day it was last on the page")
+    # AND THE PASS DOES BOTH, over two reads of one work.
+    import contextlib, io, tempfile, yaml
+    real = ym.get, ym.MIN_WORKS, sys.argv
+    with tempfile.TemporaryDirectory() as d:
+        d = pathlib.Path(d)
+        (d / "w.yaml").write_text(json.dumps({"works": [{"work_title": "x", "url": "https://y.jp/1"}]}))
+        said = io.StringIO()
+        try:
+            ym.MIN_WORKS = 1
+            for day, page in (("2026-08-03", notice + listed), ("2026-08-04", other + listed)):
+                ym.get = lambda url, page=page: page
+                sys.argv = ["x", "--works", str(d / "w.yaml"), "--out", str(d), "--retrieved", day]
+                with contextlib.redirect_stdout(said):
+                    ym.main()
+        finally:
+            ym.get, ym.MIN_WORKS, sys.argv = real
+        w = yaml.safe_load((d / f"{ym.PLATFORM}.yaml").read_text())["works"][0]
+        s.eq((w["withdrawn_through"], str(w["withdrawn_read"]), said.getvalue().count("notice not read")),
+             ("Chapter.24　第12話-２", "2026-08-03", 1), "the pass keeps the notice and warns of the new wording")
     s.eq(ym.episodes(notice + ep("第1話", 2026, 7, 1), today)[0]["title"], "第1話",
          "and the notice is not an episode")
 

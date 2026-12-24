@@ -93,6 +93,8 @@ def admitted_by(shops, retrieved, quote=str, addresses=None):
     `quote` is the caller's own YAML string escaper, because the two routes carry different ones and
     which escaper is right is a property of the writer rather than of this rule.
 
+    `retrieved` is the day the shelf was read: one for all of them, or `{shop: day}`.
+
     `addresses` is `{shop: that shop's own page for THIS work}`, and it is here because the block
     was naming a source a reader had no way to reach. コミックシーモア admitted 256 works, holds a
     page for every one of them, and not one of those works carried a link to it: `madb/by_isbn`
@@ -111,9 +113,10 @@ def admitted_by(shops, retrieved, quote=str, addresses=None):
     addresses = addresses or {}
     lines = ["admitted_by:"]
     for shop in shops:
+        day = retrieved.get(shop) if isinstance(retrieved, dict) else retrieved
         lines += [f"  - comparator: {quote(shop)}",
                   f"    shelf: {quote(shelf_of(shop))}",
-                  f"    retrieved: {retrieved}"]
+                  f"    retrieved: {day}"]
         if addresses.get(shop):
             lines.append(f"    shop_url: {quote(addresses[shop])}")
         lines.append("    note: >-")

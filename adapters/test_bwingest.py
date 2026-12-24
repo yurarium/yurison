@@ -355,6 +355,12 @@ def main(s):
             s.eq(sorted(got), want, f"the book is written and the series waits, or as ruled ({ruling})")
             s.eq('gathers: ["bbb"]' in (d / "review.yaml").read_text(), want == ["bw-bbb"],
                  "and the row of a series that waits names the books held")
+        pair = [{"shop_id": "9", "_volumes": ["bbb", "ccc"]}, {"shop_id": "ccc", "_volumes": ["ccc"]},
+                {"shop_id": "ddd", "_volumes": ["ddd"]}]
+        s.eq([[r["shop_id"] for r in part] for part in bw.sold_as_works(pair, {"9"})],
+             [["9", "ddd"], ["ccc"]], "and one book of a series held as a work waits likewise")
+        s.eq(bw.sold_as_works(pair, set())[1], [], "but not one of a series nobody holds")
+        s.eq(bw.sold_as_works(pair, {"9"})[1][0]["gathers"], ["9"], "naming the series")
         s.check("distinct-titles.yaml" in (d / "out-ruled.yaml" / "bw-531757.yaml").read_text(),
                 "and the record says it is here by a ruling")
 

@@ -40,6 +40,7 @@ duplication in our data and it merges. Two credits a source filed differently on
 two objects, and `homophones` records that the question was asked and answered instead of leaving it
 to be re-derived. See `relation` for the test and `data/identity/credit-rulings.yaml` for the calls.
 """
+import collections
 import itertools
 import pathlib
 import re
@@ -482,6 +483,8 @@ def unruled(shipped, doc):
     # A MERGE `apply_rulings` REFUSES settles nothing: no basis, or a survivor it does not name.
     rulings = [r for r in (doc or {}).get("rulings") or [] if r.get("decision") != "merge"
                or (r.get("basis") and r.get("keep") in (r.get("surfaces") or []))]
+    # NOR DOES A ROW WITH NO DECISION ON IT, which `apply_rulings` refuses too.
+    rulings = [r for r in rulings if r.get("decision")]
     ruled = {frozenset(credit_key(s) for s in (r.get("surfaces") or [])) for r in rulings}
     # MORE THAN TWO SPELLINGS ARE SETTLED PAIR BY PAIR. はづき, ハヅキ and 葉月 share a reading: the
     # first two are one person and the third is another, which no single ruling can say. A merged
@@ -686,6 +689,46 @@ def retired(entries):
 # one that should decide what a forwarder says. `retired` above is what it needed from here and is
 # what stayed: which identifier became which is this repository's answer.
 
+def just_placed(awaiting, registry, stored):
+    """The rows the last compile could not key that the work registry answers for now, each with its id.
+
+    THE MINTING PASSES RUN BETWEEN THE COMPILE AND THIS ONE. The store this reads was made before
+    them, so a work minted a minute ago is not in it, and its people went without an identifier, or
+    without the link to it, until the next update. `stored` is the store's rows, which state
+    their own works better. A row nobody has placed yet is left out: it may be a work we hold. So is
+    one at an address another row gives too, since the address does not say which of them it is.
+    """
+    anchors = identity.index(registry)
+    held = {r.get("id") for r in stored}
+    at = collections.Counter(u for r in list(awaiting or ()) + list(stored)
+                             for u in {r.get("url"), r.get("series_url"), *(r.get("addresses") or ()),
+                                       *(x.get("url") for x in r.get("sources") or ())} if u)
+    out = []
+    for r in awaiting or ():
+        wid = next((anchors[a] for a in map(identity.print_anchor, r.get("records") or ())
+                    if a in anchors), None) or identity.for_row(
+            # A FEED TWO ROWS SHARE IS NEITHER'S, and `for_row` would take it for the first one's.
+            dict(r, sources=[{"url": u} for u in r.get("addresses") or ()],
+                 series_url=r.get("series_url") if at[r.get("series_url")] == 1 else None), anchors,
+            lambda u: at[u] > 1)
+        if wid and wid not in held:
+            out.append(dict(r, id=wid))
+    return out
+
+
+def to_name(works, build, registry):
+    """`works`, with the ones minted since `build` was written. `registry` is the work registry's file."""
+    waiting = pathlib.Path(build) / "awaiting-identifier.json"
+    if not waiting.exists():
+        return works
+    import json
+
+    import yaml
+    registered = yaml.load(pathlib.Path(registry).read_text(encoding="utf-8"), yaml.CSafeLoader) or {}
+    return works + just_placed(json.loads(waiting.read_text(encoding="utf-8")).get("works"),
+                               registered.get("works") or [], works)
+
+
 def rows_from(build=None):
     """(works rows, release rows), both from the store. Both carry a credit field and only the first
     mints one.
@@ -705,6 +748,8 @@ def main(argv=None):
     ap.add_argument("--build", default="data/build")
     ap.add_argument("--registry", default="data/identity/credits.yaml")
     ap.add_argument("--edges", default="data/identity/credit-works.yaml")
+    ap.add_argument("--works", default="data/identity/works.yaml",
+                    help="the work registry, for the works minted since the store was compiled")
     ap.add_argument("--rulings", default="data/identity/credit-rulings.yaml",
                     help="what was decided about each pair of credits sharing a reading. A merge "
                          "needs a basis, and the pair it does not settle is counted rather than "
@@ -718,6 +763,7 @@ def main(argv=None):
 
     today = datetime.date.today().isoformat()
     works, releases = rows_from(a.build)
+    works = to_name(works, a.build, a.works)
     shipped = _population.names().get("authors") or {}
     rdoc = {}
     rp = pathlib.Path(a.rulings)

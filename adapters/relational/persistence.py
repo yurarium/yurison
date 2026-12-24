@@ -140,6 +140,16 @@ def lost(prev, new, listed=True):
                   or not resolves(i, n_works, n_forwards, ruled) and ends(i) not in ruled)
 
 
+def unlisted(db):
+    """`[(id, title)]` for each work the store holds and no list shows.
+
+    A WORK NEW TO THE STORE HAS NOTHING TO COMPARE WITH. `lost` asks what the last published store
+    listed, so a work whose row was refused on its first run was held, shown nowhere, and named by
+    nothing for as long as the fault lasted.
+    """
+    return db.execute(f"SELECT id, title FROM work WHERE id NOT IN ({LISTED}) ORDER BY id").fetchall()
+
+
 def _fks(db):
     """`{child: [(parent, [(child_col, parent_col)])]}`, read from the schema itself."""
     out = collections.defaultdict(list)
@@ -386,6 +396,9 @@ def relist(prev, new, wid, today):
             new.execute("ROLLBACK TO relist_print")
             failed.append(f"{type(e).__name__}: {e}")
         new.execute("RELEASE relist_print")
+    # AND `work_publisher`, which the loader derives from the same seats before any of this runs. Once,
+    # over every row, since the imprint it states is chosen among them all.
+    relational.house_edges(new, relational._putter(new, [], quarantine=True, at=str(today)[:10]), wid)
     if not new.execute(LISTED + " AND s.work = ?", (wid,)).fetchone():
         raise LookupError("; ".join(failed) or "the last store holds nothing that would list it")
 
@@ -423,11 +436,26 @@ def _relist_print(prev, new, wid, block, today):
                                 (block["record"],))[0]
     copier.descend("print_row", block, memo)
     here = copier.placed[memo]["id"]
+    # A SEAT NAMES NO RECORD, so the folded record's is the one that says what the record's seat says
+    # where it is now: the same house and line from the same month. Left, a house's page counted the
+    # book under both works. NOT ITS LAST MONTH, which moves whenever the run gains a volume. In
+    # another work's run it is known only where nothing else is folded in, and is otherwise left: a
+    # book counted twice is better than one missing from its house.
+    said = "y.seat, y.publisher_raw, y.imprint_raw, y.first"
     for (record,) in new.execute("SELECT record FROM print_row_record WHERE print_row = ?",
                                  (here,)).fetchall():
         if _given_away(prev, new, wid, record):
             new.execute("DELETE FROM print_row_record WHERE print_row = ? AND record = ?",
                         (here, record))
+            seats = new.execute(
+                f"SELECT DISTINCT {said} FROM print_party y JOIN print_row w ON w.id = y.print_row"
+                " WHERE y.seq = 0 AND w.record = ?1 OR y.seq > 0 AND w.record <> ?1 AND w.id <> ?2 AND"
+                " (SELECT group_concat(r.record) FROM print_row_record r"
+                "  WHERE r.print_row = w.id AND r.record <> w.record) = ?1", (record, here)).fetchall()
+            for seat in seats:
+                new.execute("DELETE FROM print_party WHERE id = (SELECT min(id) FROM print_party y"
+                            f" WHERE print_row = ? AND seq > 0 AND ({said}) IS (?,?,?,?))",
+                            (here, *seat))
 
 
 def carry(prev, new, today):

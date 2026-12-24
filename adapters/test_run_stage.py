@@ -71,6 +71,16 @@ def outcomes(s):
         rc, _ = run(True)
         s.eq(rc, 1, "a required command failing fails the stage")
 
+        # WHAT A COMMAND WARNS OF REACHES THE RUN'S PAGE, which reads a warning only where a line begins.
+        (d / "warns.py").write_text("print('read 5'); print('::warning title=t::the notice changed')\n")
+        (d / "m.yaml").write_text(yaml.safe_dump({"commands": [
+            {"id": "warns", "optional": True, "argv": [str(d / "warns.py")]}]}))
+        out = subprocess.run([sys.executable, str(ROOT / "adapters" / "run_stage.py"), str(d / "m.yaml"),
+                              "--retrieved", "2026-10-15", "--cache", str(d)], capture_output=True, text=True).stdout
+        s.eq([l for l in out.splitlines() if "read 5" in l or "notice" in l],
+             ["       | read 5", "::warning title=t::the notice changed"],
+             "a command's warning stands at the start of its line, and the rest under its name")
+
         # A WEEKLY COMMAND RUNS WHEN ITS LAST SUCCESS IS A WEEK OLD, OR HAS NEVER HAPPENED.
         led = d / "ledger.yaml"
         led.write_text(yaml.safe_dump({"sources": {"recent": {"last_ok": "2026-10-13"},

@@ -168,6 +168,34 @@ def address_of(volumes, pages):
     return {shop: next(iter(urls)) for shop, urls in got.items() if len(urls) == 1}
 
 
+def read_days(captures):
+    """`{isbn: {shop: the day that shop's listing of it was read}}`, the latest where several state it.
+
+    NOT THE DAY THE BIBLIOGRAPHY WAS DOWNLOADED, which every record of this route gave as the day it
+    was on the shelf. The work's own date where its capture keeps one, and else the capture's.
+    """
+    import yaml
+
+    days = {}
+    for p in captures:
+        doc = yaml.safe_load(pathlib.Path(p).read_text()) or {}
+        shop = str(doc.get("source") or "")
+        for w in doc.get("works") or []:
+            day = str(w.get("listed_on") or w.get("retrieved") or doc.get("retrieved") or "")
+            for v in w.get("volumes") or []:
+                got = isbn13(v.get("isbn"))
+                if got and shop and day:
+                    slot = days.setdefault(got, {})
+                    slot[shop] = max(slot.get(shop, ""), day)
+    return days
+
+
+def shelved_on(volumes, shops, days, otherwise):
+    """`{shop: day}` for one work's shops, `otherwise` where a capture is undated."""
+    said = [days.get(isbn13(extract.flat(v.get("schema:isbn", ""))) or "") or {} for v in volumes]
+    return {shop: max((x[shop] for x in said if shop in x), default=otherwise) for shop in shops}
+
+
 def stated_by(volumes, shops, pages):
     """The shops whose capture stated an ISBN of this work, in the order they were read.
 
@@ -274,13 +302,15 @@ def main(argv=None):
     # Parsed once, not once per record. Read inside the loop it re-parsed a 1,833-work capture 296
     # times and turned a 17-second pass into one that had to be killed.
     shops, pages = read_captures(a.capture)
+    days = read_days(a.capture)
     addressed = 0
     for sid, vs in sorted(by_series.items()):
         where = address_of(vs, pages)
+        on = stated_by(vs, shops, pages)
         addressed += bool(where)
         (out / f"{extract.work_id(sid)}.yaml").write_text(
             extract.render(sid, vs, series, grouping[sid], a.tag, a.retrieved, ROUTE, labels[sid],
-                           admitted_by(stated_by(vs, shops, pages), a.retrieved, where)))
+                           admitted_by(on, shelved_on(vs, on, days, a.retrieved), where)))
     print(f"written          : {len(by_series)} -> {out}")
     # THE NUMBER THAT SAYS THE ADMISSION CAN BE FOLLOWED. A shop admitted these works and the
     # record now says which of its pages each one is on, so `_shop_address` in build.py has a

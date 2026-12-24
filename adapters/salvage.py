@@ -8,8 +8,8 @@ source and publish the rest (docs/LAUNCH-PLAN.md).
 
 HOW IT FINDS THE SOURCE. The compile is tried with none of today's captures. Where that fails too,
 the fault is in the code or the committed tree and this exits with the compile's own status: that
-is the one failure that should stop a run. Where it succeeds, the producers are added back by
-halves, and one that breaks the compile alone is set back to its last commit. A producer the time
+is the one failure that should stop a run. Where it succeeds, the producer that breaks it is found
+by halving, set back to its last commit, and the rest tried together without it. A producer the time
 did not allow a trial of is set back too, since an untried capture may be the one.
 
 A GOOD RUN COSTS NOTHING: the first compile succeeds and nothing else happens.
@@ -39,33 +39,42 @@ import run_stage  # noqa: E402
 WRITES = ("data/names", "data/identity", "data/ledger", "data/state", "data/relational.db")
 
 
-def admit(units, works, spent):
+#: How long a trial may take, in compiles that work: one that hangs is stopped here.
+HANG = 1.5
+#: The time to have in hand before a trial: for the search, one that hangs, the trial of all the rest
+#: hanging too, and the compile that is published; for that trial of the rest, itself and the last.
+SEARCH, REST = 2 * HANG + 1.25, HANG + 1.25
+
+
+def admit(units, works, room):
     """`(good, bad)`: the units that compile together, and those that do not or were not tried.
 
-    `works(units)` compiles with exactly those units; `spent()` is true when no more may be tried.
+    `works(units)` compiles with exactly those units; `room(n)` is true while there is time for `n`
+    compiles. All of them together are known to fail.
+
+    ONE CULPRIT AT A TIME, by halving the stretch it is in, and then EVERYTHING ELSE AT ONCE. Halving
+    each half on its own also tried the half that had nothing wrong in it, and a compile that hangs
+    takes its whole limit each time, so the time ran out with most of the sources untried and set
+    back. Out of time, the stretch still in doubt is what is set back.
     """
-    good, bad = [], []
-
-    def add(group):
-        if not group:
-            return
-        if spent():
-            bad.extend(group)
-            return
-        if works(good + group):
-            good.extend(group)
-        elif len(group) == 1:
-            bad.extend(group)
-        else:
-            add(group[:len(group) // 2])
-            add(group[len(group) // 2:])
-
-    half = len(units) // 2                      # the whole is known to fail
-    if half:
-        add(units[:half])
-        add(units[half:])
-    else:
-        bad.extend(units)
+    good, bad, rest = [], [], list(units)
+    while rest:
+        lo, hi = 0, len(rest)               # good + rest[:lo] works, and good + rest[:hi] does not
+        while hi - lo > 1 and room(SEARCH):
+            mid = (lo + hi) // 2
+            if works(good + rest[:mid]):
+                lo = mid
+            else:
+                hi = mid
+        good += rest[:lo]
+        bad += rest[lo:hi]
+        rest = rest[hi:]
+        if rest and not room(REST):
+            bad += rest
+            break
+        if rest and works(good + rest):
+            good += rest
+            break
     return good, bad
 
 
@@ -92,13 +101,13 @@ def salvage(root, compile_, minutes, clock=time.monotonic, changed=from_commit):
     """`(ok, {producer: [paths]} set back, output)` after compiling, by whatever it took.
 
     `compile_(seconds)` compiles within that long. The first may have a quarter of the whole. Once
-    the compile without these captures has worked, a trial may have twice what that took, so one
+    the compile without these captures has worked, a trial may have half as long again, so one
     that hangs is known for it soon enough to go on looking for what hangs it.
     """
     root = pathlib.Path(root)
     start, whole = clock(), minutes * 60
-    usual = [whole / 8]
-    left = lambda: max(min(2 * usual[0], whole - (clock() - start)), 1)         # noqa: E731
+    usual = [whole / 4 / HANG]
+    left = lambda: max(min(HANG * usual[0], whole - (clock() - start)), 1)      # noqa: E731
     with tempfile.TemporaryDirectory() as d:
         guarded.keep(WRITES, d, root)
         ok, first = compile_(left())
@@ -135,13 +144,13 @@ def salvage(root, compile_, minutes, clock=time.monotonic, changed=from_commit):
                   f"{'compiles' if got else 'does not compile'}", flush=True)
             return got
 
-        # ROOM FOR A TRIAL THAT HANGS AND ONE MORE THAT WORKS, because the last trial may be a failed
-        # one and what is published has to be compiled from what was admitted.
-        spent = lambda: clock() - start + 3.5 * usual[0] > whole                # noqa: E731
+        # THE LAST TRIAL MAY BE A FAILED ONE, and what is published has to be compiled from what was
+        # admitted, so `SEARCH` and `REST` each leave room for that.
+        room = lambda n: clock() - start + n * usual[0] <= whole                # noqa: E731
         if not units or not works([]):
             works(list(units))
             return False, {}, first
-        good, bad = admit(list(units), works, spent)
+        good, bad = admit(list(units), works, room)
         if last["chosen"] != good or not last["ok"]:
             if not works(good):
                 return False, {}, last["out"]

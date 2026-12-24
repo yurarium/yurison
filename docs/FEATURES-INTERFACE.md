@@ -490,7 +490,8 @@ could happen and stands at zero; where it is not zero the field is drawn as the 
 `every credit role has an English gloss` asks the interface about every role the splitter can
 produce and every role the corpus states, and it blocks at zero: a role is a closed vocabulary
 somebody wrote down, so a role with no gloss is a missing table entry and not a name nobody has
-researched.
+researched. A scheduled build publishes up to 25 credits and bylines stating such a role, each
+drawn as the floor spells it and marked as a guess, and opens an issue naming them.
 
 **What is still Japanese in English is a name and nothing else.** `no cataloguing notation in an
 English rendering` blocks on a role, on `ほか` and on a reading printed beside its own name.

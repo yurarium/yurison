@@ -96,6 +96,13 @@ def main(s):
         s.eq(corpusjson.workflow_findings(root=root), [],
              "and a workflow that only remembers the file in a comment is clean")
 
+        # THE LIST OF WHAT AWAITS AN IDENTIFIER IS WRITTEN BY EVERY RUN, and excuses nothing beside it.
+        (wf / "update.yml").write_text(
+            "      - run: keep data/build/awaiting-identifier.json\n"
+            "      - run: keep data/build/awaiting-identifier.json data/build/series.json\n", encoding="utf-8")
+        s.eq([(n, "series.json" in what) for _f, n, what in corpusjson.workflow_findings(root=root)],
+             [(2, True)], "a step may keep it, and is still refused for another file on the same line")
+
 
 if __name__ == "__main__":
     sys.exit(testkit.run(main, __file__))

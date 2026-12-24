@@ -182,12 +182,55 @@ def refused_row(s):
     s.eq((p.lost(run, taken), rows(taken)), ([], ([("w00007", "madb:1"), ("w00009", "madb:2")],
                                                  [("w00007", "madb:1")])),
          "a record folded into its run and given away is not listed under both")
+    # ITS SEAT GOES WITH IT, and the seats of the records that stay are kept.
+    seats = [(1, 0, "甲社", "2024-01"), (1, 1, "甲社", "2024-05"), (1, 2, "乙社", None), (1, 3, "丙社", "2024-07")]
+    run.executemany("INSERT INTO print_party (print_row, seq, seat, publisher_raw, first)"
+                    " VALUES (?, ?, 'publisher', ?, ?)", seats)
+    want = [("w00007", "甲社", "2024-01"), ("w00007", "乙社", None), ("w00007", "丙社", "2024-07")]
+
+    def seated(own, *folded, record="madb:3", holds=("madb:2",)):
+        """The seats `w00007` has back, with madb:2 given to `w00009`, whose run is of `record`, folds
+        in what `holds` names and has these seats."""
+        db = two(None)
+        db.execute("INSERT INTO print_row (id, work, record) VALUES (2, 'w00009', ?)", (record,))
+        db.executemany("INSERT INTO print_row_record (print_row, record) VALUES (2, ?)",
+                       [(r,) for r in (record, *holds) if r != "madb:4" or db.execute(
+                           "INSERT INTO record (id, work, title) VALUES ('madb:4', 'w00009', 'x')")])
+        db.executemany("INSERT INTO print_party (print_row, seq, seat, publisher_raw, first, last)"
+                       " VALUES (2, ?, 'publisher', ?, ?, '2026-12')",
+                       [(n, *x) for n, x in enumerate((own, *folded))])
+        p.carry(run, db, "2026-12-24")
+        return db.execute("SELECT r.work, y.publisher_raw, y.first FROM print_party y JOIN print_row r"
+                          " ON r.id = y.print_row WHERE r.work = 'w00007' ORDER BY y.seq").fetchall()
+    moved, kept = ("甲社", "2024-05"), ("丙社", "2024-07")
+    whole = [want[0], ("w00007", *moved), *want[1:]]
+    s.eq(seated(moved, record="madb:2", holds=()), want, "and the house counts that book once, its last volume moved")
+    s.eq(seated(kept, moved), want,
+         "nor twice where the other work folds it in, and that run's own seat is not taken for it")
+    s.eq([seated(("丁社", "2020-01"), *x, holds=("madb:2", "madb:4")) for x in ((moved, kept), (("甲社", "2024-06"), kept))],
+         [whole, whole], "nor is any taken where another record is folded in beside it, which may be a book that stays")
+    s.eq(seated(moved, kept, record="madb:2", holds=("madb:4",)), want,
+         "nor, in the record's own run, the seat of a record folded into that")
+    s.eq(seated(want[0][1:], record="madb:2", holds=()), whole, "and the seat of this work's own record is never the one taken")
+    # FOLDED INTO ONE WORK'S RUN AND SHOWN BY ANOTHER IN BOTH STORES, which nobody moved.
+    both = two("w00007")
+    both.execute("INSERT INTO print_row (id, work, record) VALUES (2, 'w00009', 'madb:2')")
+    both.execute("INSERT INTO print_row_record (print_row, record) VALUES (1, 'madb:2')")
+    still = two(None)
+    still.execute("INSERT INTO print_row (id, work, record) VALUES (2, 'w00009', 'madb:2')")
+    p.carry(both, still, "2026-12-24")
+    s.eq((p.lost(both, still), rows(still)[1]), ([], [("w00007", "madb:1"), ("w00007", "madb:2")]),
+         "a record both works had before is still both works'")
     inside = two(None)
     inside.execute("INSERT INTO print_row (id, work, record) VALUES (2, 'w00009', 'madb:2')")
     inside.execute("INSERT INTO print_row_record (print_row, record) VALUES (2, 'madb:1')")
     p.carry(two("w00007"), inside, "2026-12-24")
     s.eq(p.lost(two("w00007"), inside), [("w00007", "ある作品")],
          "nor is a record another work's run now folds in")
+
+    # HELD AND SHOWN NOWHERE, on its first run, with no last store to compare it with.
+    s.eq((p.unlisted(one([a])), p.unlisted(prev), p.unlisted(printed(["2024-03"]))),
+         ([("w00007", "ある作品")], [], []), "a new work no list shows is named")
 
     # A WORK WHOSE CHAPTERS FELL TO NONE keeps the chapters it was listed by.
     zero = one([b])
@@ -217,6 +260,22 @@ def refused_row(s):
         s.eq((p.lost(housed, bare), bare.execute("SELECT publisher FROM print_row").fetchall(),
               bare.execute("SELECT publisher FROM print_party").fetchall()),
              ([], [(want,)], [(want,)]), f"relisted with its publisher where the new store holds {here}")
+        s.eq(bare.execute("SELECT work, publisher, seat FROM work_publisher").fetchall(),
+             [("w00007", want, "publisher")], "and the store joins it to that publisher")
+
+    # TWO RUNS OF ONE HOUSE, each under a line of its own: the line stated is the one the loader states.
+    lined = printed([])
+    lined.execute("INSERT INTO publisher (id, name) VALUES ('h00001', '甲社')")
+    lined.executemany("INSERT INTO imprint (id, publisher, name) VALUES (?, 'h00001', ?)", [(1, "壱"), (2, "弐")])
+    lined.executemany("INSERT INTO print_row (id, work, record) VALUES (?, 'w00007', ?)", [(1, "madb:1"), (2, "madb:2")])
+    lined.executemany("INSERT INTO print_party (print_row, publisher, publisher_raw, seat, imprint)"
+                      " VALUES (?, 'h00001', '甲社', 'publisher', ?)", [(1, 1), (2, 2)])
+    relined = printed([])
+    relined.execute("INSERT INTO publisher (id, name) VALUES ('h00001', '甲社')")
+    relined.executemany("INSERT INTO imprint (id, publisher, name) VALUES (?, 'h00001', ?)", [(1, "壱"), (2, "弐")])
+    p.carry(lined, relined, "2026-12-24")
+    s.eq(relined.execute("SELECT imprint FROM work_publisher").fetchall(), [(2,)],
+         "and the line it is joined under is chosen over every run")
 
     # A PRINT ROW THIS SCHEMA NO LONGER ADMITS comes back without the value refused.
     book.execute("PRAGMA ignore_check_constraints = ON")
@@ -287,6 +346,17 @@ def bad_values(s):
               db.execute("SELECT latest, retrieved FROM offer").fetchall()),
              (True, [("2026-12-01", None)]) if unattended else (False, []),
              "only the value refused is left out")
+        # A VALUE THE TABLE REQUIRES falls to the table's default where it has one.
+        s.eq((put("INSERT INTO offer (work, platform, url, instalments, free, latest) VALUES (?,?,?,?,?,?)",
+                  ("w00007", "甲", "https://a.jp/2", 7, None, "soon"), "offer 2"),
+              put("INSERT INTO offer (work, platform, url, instalments, partial) VALUES (?,?,?,?,?)",
+                  ("w00007", "甲", "https://a.jp/3", -1, 5), "offer 3"),
+              db.execute("SELECT instalments, free, latest, partial FROM offer WHERE url > 'https://a.jp/1'"
+                         " ORDER BY url").fetchall()),
+             (True, True, [(7, 0, None, 0), (0, 0, None, 0)]) if unattended
+             else (False, False, []), "so the work keeps its link to the platform")
+        s.eq(put("INSERT INTO serialisation (work, chapters) VALUES (?,?)", ("w00008", -1), "ser 2"), False,
+             "and not on the row whose default is no chapters: the carry has the last good one")
         s.eq(put("INSERT INTO print_row (work, record, first) VALUES (?,?,?)",
                  ("w00007", "madb:1", "2024/3"), "print"), unattended, "a print row likewise")
         if unattended:

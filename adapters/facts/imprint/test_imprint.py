@@ -187,37 +187,27 @@ def main(s):
     s.check(all("HOWLコミックス" != v["name"] for v in shipped.values()),
             "and a line no row carries is not shipped, so the map states only what the corpus holds")
 
-    # ── THE CURATED HOUSES ARE COMPLETE, measured against the corpus rather than asserted ───────
+    # ── WHAT IS RULED TO NAME NO LINE ───────────────────────────────────────────────────────────
     #
-    # A curating round that drops a spelling would leave these houses partly unplaced, and the
-    # budget in check.py counts the whole corpus so a handful going missing hides inside it.
+    # EVERY STRING NAMED HERE IS A RULING, and it has to go on reaching no line. A company name in
+    # the imprint field is left alone (ガレットワークス, 一迅社, KADOKAWA, ナンバーナイン's two
+    # distribution partners) and so is a magazine name with nothing saying it means the book line
+    # (まんがタイムきらら, コミックハイ!, 楽園, 花とゆめ＋, ヤングキング, and 講談社's and 小学館's own).
+    # Those are the two shapes this file refuses, and one missing here means somebody folded it in.
     #
-    # THE RESIDUE PER HOUSE IS THE ASSERTION, and every non-zero number here is a ruling. A company
-    # name in the imprint field is left alone (ガレットワークス, 一迅社, KADOKAWA, ナンバーナイン's
-    # two distribution partners) and so is a magazine name with nothing saying it means the book
-    # line (まんがタイムきらら, コミックハイ!, 楽園, 花とゆめ＋, ヤングキング, and 講談社's and 小学館's own).
-    # Those are the two shapes this file refuses, and a number falling here means somebody folded
-    # one of them in.
-    # READ FROM THE STORE, where it is. This named adapters/data/build/series.json, one level short
-    # of the repository and a file the build stopped writing besides, so the census below had not
-    # run since STORE-PLAN §13 and nothing said so. A checkout with no store skips it, and says so.
-    store = pathlib.Path(__file__).resolve().parents[3] / "data" / "relational.db"
-    if not store.exists():
-        print("  (no store here; the imprint census needs one and was not run)")
-    else:
-        corpus = I.series_rows(None)
-        _held, left = I.census(corpus, lines)
-        for house, want in (("一迅社", 1), ("芳文社", 1), ("クロスフォリオ出版", 1), ("KADOKAWA", 1),
-                            ("ナンバーナイン", 3), ("新書館", 0), ("竹書房", 0), ("コンパス", 0),
-                            ("双葉社", 2), ("秋田書店", 0), ("徳間書店", 0), ("マイクロマガジン社", 0),
-                            ("ジーオーティー", 0), ("ヒーローズ", 0), ("実業之日本社", 0),
-                            ("マッグガーデン", 0), ("小学館", 4), ("講談社", 4), ("集英社", 0),
-                            ("スクウェア・エニックス", 0), ("白泉社", 2), ("少年画報社", 1),
-                            ("キルタイムコミュニケーション", 0), ("幻冬舎コミックス", 0),
-                            ("宙出版", 0), ("祥伝社", 0), ("光文社", 0), ("ホーム社", 0),
-                            ("パルソラ", 0)):
-            got = sorted(u["raw"] for u in left.values() if u["publisher"] == house)
-            s.eq(len(got), want, f"{house} has {want} imprint string(s) left to place: {got}")
+    # THE STRINGS AND NOT HOW MANY. This held a count per house until 2026-12-24, so a shop writing a
+    # new label on one book failed a test of the code and refused a push that had nothing to do with
+    # it. A new string is the corpus's, and `imprint strings that reach no line` counts those.
+    ruled = {"一迅社": ["一迅社"], "芳文社": ["まんがタイムきらら"], "クロスフォリオ出版": ["ガレットワークス"],
+             "KADOKAWA": ["KADOKAWA"], "双葉社": ["web ACTION", "コミックハイ!"],
+             "ナンバーナイン": ["ナンバーナイン", "東京ネームタンク", "Jコミックテラス×ナンバーナイン"],
+             "小学館": ["裏サンデー女子部", "やわらかスピリッツ", "マンガワン女子部", "スピリッツ女子部"],
+             "講談社": ["別冊フレンド", "月刊少年マガジン", "なかよし", "モーニング・ツー"],
+             "白泉社": ["楽園", "花とゆめ＋"], "少年画報社": ["ヤングキング"]}
+    idx = I.index(lines)
+    s.eq([(h, n) for h, names in ruled.items() for n in names if I.resolve(I.publisher_of(h), n, idx)], [],
+         "what is ruled to name no line reaches none")
+    s.check(I.resolve(I.publisher_of("白泉社"), "楽園コミックス", idx), "and a line's own name reaches it")
 
 
 if __name__ == "__main__":

@@ -158,6 +158,12 @@ def write_report(path, stage, outcomes):
     os.replace(tmp, p)
 
 
+def shown(line):
+    """One line of a command's output as the log carries it. A WARNING STANDS AT THE START OF ITS LINE,
+    the only place GitHub reads one, so what a command warns of is on the run's page."""
+    return line if line.startswith("::warning") else f"       | {line}"
+
+
 def run_turn(cmds, workers, subs, dry, ends, rows, outcomes, again):
     """Run `cmds`, adding each result to `rows` and `outcomes`. One worth another try goes on
     `again` instead, or, where `again` is None, is final."""
@@ -169,7 +175,7 @@ def run_turn(cmds, workers, subs, dry, ends, rows, outcomes, again):
             # Output is printed WHOLE and unfiltered. Piping build output through grep has swallowed
             # a traceback three times in this project (STANDING-INSTRUCTIONS §1).
             if out.strip():
-                print("\n".join(f"       | {l}" for l in out.strip().splitlines()), flush=True)
+                print("\n".join(shown(l) for l in out.strip().splitlines()), flush=True)
             # To STDOUT, not stderr. A CI log, a background capture or a pipe routinely keeps
             # one stream and drops the other, and the whole point of this driver is that a failing
             # adapter is visible rather than swallowed. Writing the reason somewhere it can be

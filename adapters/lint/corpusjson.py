@@ -107,6 +107,10 @@ def _docstrings(tree):
 #: readers and every one of them grepped `*.py`.
 WORKFLOWS = ".github/workflows"
 
+#: THE ONE A RUN WRITES EVERY TIME: the rows the store cannot key, which the minting passes read
+#: minutes later and which goes back with the rest when a compile is undone.
+ALWAYS = {"data/build/awaiting-identifier.json"}
+
 
 def workflow_findings(root=None):
     """`[(path, line, what)]` for every workflow step naming a file under `data/build`.
@@ -122,10 +126,9 @@ def workflow_findings(root=None):
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             if line.lstrip().startswith("#"):
                 continue
-            m = re.search(r"data/build/[\w./-]+\.json", line)
-            if m:
+            for name in sorted(set(re.findall(r"data/build/[\w./-]+\.json", line)) - ALWAYS):
                 out.append((str(f.relative_to(root)), n,
-                            f"names {m.group(0)}, which the run emits only for a person"))
+                            f"names {name}, which the run emits only for a person"))
     return out
 
 

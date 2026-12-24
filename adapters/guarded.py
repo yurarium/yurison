@@ -32,9 +32,30 @@ MISSING = ".missing"
 
 
 def keep(paths, into, root="."):
-    """Copy each path under `into`, noting one that is not there so `put_back` can remove it."""
-    into = pathlib.Path(into)
+    """Copy each path under `into`, noting one that is not there so `put_back` can remove it.
+
+    THE COPY THERE IS REPLACED ONLY BY A WHOLE ONE. It is what a failed step goes back to, and one
+    cut off by a full disk would have put back a tree with most of its files missing.
+    """
+    done = pathlib.Path(into)
+    into = pathlib.Path(f"{done}.partial")
     shutil.rmtree(into, ignore_errors=True)
+    try:
+        _copy(paths, into, root)
+    except BaseException:
+        shutil.rmtree(into, ignore_errors=True)
+        raise
+    # SET ASIDE AND NOT REMOVED FIRST, so there is a whole copy at every moment.
+    old = pathlib.Path(f"{done}.old")
+    shutil.rmtree(old, ignore_errors=True)
+    if done.exists():
+        done.rename(old)
+    into.rename(done)
+    shutil.rmtree(old, ignore_errors=True)
+
+
+def _copy(paths, into, root):
+    into.mkdir(parents=True, exist_ok=True)
     for p in paths:
         src, dst = pathlib.Path(root) / p, into / p
         dst.parent.mkdir(parents=True, exist_ok=True)

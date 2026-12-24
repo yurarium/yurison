@@ -406,11 +406,16 @@ def sold_as_works(records, ids, distinct=()):
     The two spell their titles differently, so nothing that compares titles saw one set of books
     entering twice. The volume's own id does, and which of the two is the work is a person's to say.
     A listing the registry already holds is not asked again.
+
+    AND THE OTHER WAY ROUND: one book of a series the registry holds, listed by itself.
     """
     rest, regrouped = [], []
+    inside = {v: str(r["shop_id"]) for r in records if str(r.get("shop_id")) in ids
+              for v in r.get("_volumes") or () if v != str(r["shop_id"])}
     for r in records:
         sid = str(r.get("shop_id"))
-        held = sorted((set(r.get("_volumes") or ()) - {sid}) & ids)
+        held = sorted((set(r.get("_volumes") or ()) - {sid}) & ids) or [
+            inside[x] for x in [sid] if x in inside]
         if sid in ids or sid in distinct or not held:
             rest.append(r)
         else:
@@ -604,7 +609,8 @@ def main(argv=None):
          "# the strongest lead available here and the weakest kind of identifier, and トワ・エ・モア",
          "# is one title over two unrelated works. Each of these needs a person to say whether the",
          "# two records are one work. One with `gathers` is a series whose listed books are works we",
-         "# hold already, each `bw-` and the id given, and whether it replaces them is the question.",
+         "# hold already, or one book of a series we hold: each is `bw-` and the id given, and which",
+         "# of the two is the work is the question.",
          f"retrieved: {retrieved}", f"pending: {len(review)}", "works:"]
     for r in sorted(review, key=lambda x: x["title"]):
         R.append(f"  - title: {js(r['title'])}")

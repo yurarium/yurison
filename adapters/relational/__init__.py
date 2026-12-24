@@ -386,10 +386,18 @@ def _without_the_bad_value(db, sql, args):
     names a constraint and not a column. A value is given up only where doing so clears the
     constraint that was failing, so a second bad value is found the same way after the first.
 
+    A VALUE THE TABLE REQUIRES GIVES WAY TO THE TABLE'S OWN DEFAULT, where it has one: a count of free
+    chapters below nothing is 0, and the offer still leads a reader to the platform. NOT ON
+    `serialisation`, whose default is no chapters at all. That row is refused, and the carry puts
+    back the one last published (`persistence.relist`), which holds the last good count.
+
     NEVER THE KEY. A row without the value that identifies it is another row, and SQLite takes NULL in
     a TEXT PRIMARY KEY, so a work with a malformed id went in as a work with none.
     """
-    keys = {r[1] for r in db.execute(f"PRAGMA table_info({_target_of(sql)})") if r[5]}
+    info = list(db.execute(f"PRAGMA table_info({_target_of(sql)})"))
+    keys = {r[1] for r in info if r[5]}
+    spare = {} if _target_of(sql) == "serialisation" else {
+        r[1]: db.execute(f"SELECT {r[4]}").fetchone()[0] for r in info if r[3] and r[4] is not None}
     cols = [c.strip() for c in sql[sql.index("(") + 1:sql.index(")")].split(",")]
     args, gone = list(args), []
 
@@ -400,16 +408,19 @@ def _without_the_bad_value(db, sql, args):
             return e.sqlite_errorname, str(e)
         return None
 
+    may = ("SQLITE_CONSTRAINT_CHECK", "SQLITE_CONSTRAINT_NOTNULL")
     failing = refusal(args)
     while failing:
-        if failing[0] != "SQLITE_CONSTRAINT_CHECK":
+        if failing[0] not in may:
             return None
         for i, value in enumerate(args):
-            if value is None or cols[i] in keys:
+            if cols[i] in keys or value == spare.get(cols[i]):
                 continue
-            tried = args[:i] + [None] + args[i + 1:]
+            tried = args[:i] + [spare.get(cols[i])] + args[i + 1:]
             after = refusal(tried)
-            if after is None or (after[0] == "SQLITE_CONSTRAINT_CHECK" and after != failing):
+            # NOT ONE THAT ONLY TURNS THE FAULT INTO A MISSING VALUE, which clears nothing.
+            if after is None or (after[0] in may and after != failing
+                                 and not after[1].endswith(f".{cols[i]}")):
                 args, failing = tried, after
                 gone.append(cols[i])
                 break
@@ -611,6 +622,18 @@ def save(db, path=None):
     finally:
         out.close()
     return path
+
+
+def house_edges(db, put, work=None):
+    """The `work_publisher` rows the print seats answer for, of every work or of one."""
+    for wid, pid, seat, imp in db.execute(
+            "SELECT r.work, p.publisher, p.seat, max(p.imprint) FROM print_party p"
+            " JOIN print_row r ON r.id = p.print_row"
+            " WHERE p.publisher IS NOT NULL AND (?1 IS NULL OR r.work = ?1)"
+            " GROUP BY r.work, p.publisher, p.seat ORDER BY r.work, p.publisher, p.seat",
+            (work,)).fetchall():
+        put("INSERT OR IGNORE INTO work_publisher (work, publisher, seat, imprint)"
+            " VALUES (?,?,?,?)", (wid, pid, seat, imp), f"work_publisher {wid}->{pid}")
 
 
 def renderings(db, doc, put=None, surface_id=None, counts=None, quarantine=False, at=None):
@@ -1463,13 +1486,7 @@ def _load_all(db, source, put, counts, refused):
     # publisher pass had already made. §6 emits that file, so reading it here would make it its own
     # input; and the reasoning no longer holds, because `print_party` already carries the join the
     # publisher pass made. The edge is the same edge, derived from the rows rather than from a file.
-    for wid, pid, seat, imp in db.execute(
-            "SELECT r.work, p.publisher, p.seat, max(p.imprint) FROM print_party p"
-            " JOIN print_row r ON r.id = p.print_row"
-            " WHERE p.publisher IS NOT NULL GROUP BY r.work, p.publisher, p.seat"
-            " ORDER BY r.work, p.publisher, p.seat"):
-        put("INSERT OR IGNORE INTO work_publisher (work, publisher, seat, imprint)"
-            " VALUES (?,?,?,?)", (wid, pid, seat, imp), f"work_publisher {wid}->{pid}")
+    house_edges(db, put)
     counts["work_publisher"] = db.execute("SELECT count(*) FROM work_publisher").fetchone()[0]
 
     # ── whether a work is running, and the byline it prints, §5e ────────────────────────────────

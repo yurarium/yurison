@@ -89,6 +89,43 @@ def withdrawn(html):
     return notice, re.split(r"\s*[〜～~]\s*", notice)[-1].strip() or None
 
 
+#: Words that say a run of chapters HAS ended, however the sentence is put together. One that says when
+#: something will end, or links to a page about it, is no such notice.
+ENDED = re.compile(r"(?:公開|掲載|配信|閲覧|無料)[^<>。]{0,12}"
+                   r"(?:(?:終了|停止)(?:し(?:まし)?た|いたしました|致しました|しております|して[いお]ります"
+                   r"|しています|[とに]なりました|済)|終わりました)")
+
+
+def unread_notice(html):
+    """A sentence saying something has ended that `WITHDRAWN` does not read, or None.
+
+    THE NOTICE REWORDED IS A RULE SWITCHED OFF, in silence: old chapters put back would be listed as
+    new ones again. Each episode's own closing day (に公開終了) is not such a sentence.
+    """
+    if WITHDRAWN.search(html or ""):
+        return None
+    text = re.sub(r"<(script|style|head)\b.*?</\1>|<!--.*?-->|class=\"publish-end-date[^>]*>[^<]*", "",
+                  html or "", flags=re.S)
+    m = ENDED.search(text)
+    if not m:
+        return None
+    around = re.sub(r"<[^>]*>?|^[^<>]*>", " ", text[max(0, m.start() - 60):m.end() + 12])
+    return re.sub(r"\s+", " ", _html.unescape(around)).strip()
+
+
+def with_last_notice(work, last, day=None):
+    """The work, with the notice its page last gave where today's gives none.
+
+    HOW FAR THE RUN HAD GONE STAYS TRUE. Chapter.24 ended whether or not the page still says so, and
+    it is what tells an old chapter put back from a new one. `day` is when the last capture was read,
+    and the notice keeps the day it was last seen on the page.
+    """
+    if work.get("withdrawn") or not (last or {}).get("withdrawn_through"):
+        return work
+    return dict(work, withdrawn=last["withdrawn"], withdrawn_through=last["withdrawn_through"],
+                withdrawn_read=last.get("withdrawn_read") or last.get("read") or day)
+
+
 def episodes(html, today):
     out = []
     for block in EPISODE.findall(html):
@@ -124,6 +161,8 @@ def work_lines(w):
     if w.get("withdrawn"):
         L.append(f"    withdrawn: {js(w['withdrawn'])}")
         L.append(f"    withdrawn_through: {js(w['withdrawn_through'])}")
+    if w.get("withdrawn_read"):
+        L.append(f"    withdrawn_read: {js(str(w['withdrawn_read']))}")
     L.append(f"    chapter_count: {len(w['episodes'])}")
     L.append("    chapters:")
     for e in w["episodes"]:
@@ -144,7 +183,10 @@ def main():
 
     today = dt.date.fromisoformat(a.retrieved)
     src = yaml.safe_load(open(a.works)) or {}
-    works, failed = [], []
+    held = pathlib.Path(a.out) / f"{PLATFORM}.yaml"
+    was = (yaml.safe_load(held.read_text(encoding="utf-8")) or {}) if held.exists() else {}
+    last = {w.get("url"): w for w in was.get("works") or []}
+    works, failed, reworded = [], [], []
     for w in src.get("works") or []:
         html = get(w.get("url"))
         if not html or "メンテナンス" in html[:4000]:
@@ -155,10 +197,15 @@ def main():
             failed.append((w.get("work_title"), "no episode-list blocks on the page"))
             continue
         notice, through = withdrawn(html)
-        works.append({"work_title": w.get("work_title"), "author": author(html),
+        if said := unread_notice(html):
+            reworded.append((w.get("work_title"), said))
+        works.append(with_last_notice({"work_title": w.get("work_title"), "author": author(html),
                       "url": w.get("url"), "episodes": eps,
-                      "withdrawn": notice, "withdrawn_through": through})
+                      "withdrawn": notice, "withdrawn_through": through}, last.get(w.get("url")),
+                                      was.get("retrieved")))
 
+    for title, said in reworded:
+        print(f"::warning title=ヨモンガ notice not read::{title}: {said}")
     if len(works) < MIN_WORKS:
         sys.exit(f"only {len(works)} works resolved (minimum {MIN_WORKS}); not writing")
     # THE WORKS THIS RUN DID NOT REACH KEEP THEIR LAST ANSWER, each marked with the day it was read.

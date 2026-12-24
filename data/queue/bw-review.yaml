@@ -2,7 +2,8 @@
 # the strongest lead available here and the weakest kind of identifier, and トワ・エ・モア
 # is one title over two unrelated works. Each of these needs a person to say whether the
 # two records are one work. One with `gathers` is a series whose listed books are works we
-# hold already, each `bw-` and the id given, and whether it replaces them is the question.
+# hold already, or one book of a series we hold: each is `bw-` and the id given, and which
+# of the two is the work is the question.
 retrieved: 2026-12-25
 pending: 581
 works:
@@ -54,6 +55,7 @@ works:
     creator: "田中こめ"
     publisher: "秋田書店"
     volume_count: 1
+    gathers: ["578432"]
   - title: "NTR　寝取られ百合アンソロジー"
     shop_id: "875bb423-3aee-44c0-9e87-17d2e3192ef9"
     url: "https://bookwalker.jp/de875bb423-3aee-44c0-9e87-17d2e3192ef9/"
@@ -1106,6 +1108,7 @@ works:
     creator: "八代涼"
     publisher: "芳文社"
     volume_count: 1
+    gathers: ["605342"]
   - title: "ウェイバーズ"
     shop_id: "615780"
     url: "https://bookwalker.jp/series/615780/"
@@ -3937,6 +3940,7 @@ works:
     publisher: "小学館"
     volume_count: 1
     first_published: "2026-10-14"
+    gathers: ["624982"]
   - title: "魔王と百合"
     shop_id: "342025"
     url: "https://bookwalker.jp/series/342025/"

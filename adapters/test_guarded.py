@@ -55,6 +55,32 @@ def main(s):
         s.eq((d / "names" / "a").read_text(), "new", "it can go back past the steps before it")
         s.eq((d / "db").read_text(), "good", "and a path that was never kept is left alone")
 
+        # A COPY CUT SHORT LEAVES THE LAST WHOLE ONE, which is what a failed step goes back to.
+        copy2, calls = guarded.shutil.copy2, []
+
+        def full(src, dst, **kw):
+            calls.append(src)
+            if len(calls) > 1:
+                raise OSError(28, "No space left on device")
+            return copy2(src, dst, **kw)
+        for n in "bc":
+            (d / "names" / n).write_text("later")
+        guarded.shutil.copy2 = full
+        try:
+            # `copytree` took its own copy of `copy2` as a default, so the files are named one by one.
+            guarded.keep(["names/a", "names/b", "names/c"], d / "kept", d)
+            whole = True
+        except OSError:
+            whole = False
+        finally:
+            guarded.shutil.copy2 = copy2
+        s.eq((whole, sorted(str(f.relative_to(d / "kept")) for f in (d / "kept").rglob("*") if f.is_file()),
+              sorted(f.name for f in d.glob("kept*"))), (False, ["names/a"], ["kept"]),
+             "with the disk full the earlier copy is still whole")
+        guarded.keep(["names"], f"{d / 'kept'}/", d)
+        s.eq((sorted(f.name for f in (d / "kept" / "names").iterdir()), sorted(f.name for f in d.glob("kept*"))),
+             (["a", "b", "c"], ["kept"]), "and a whole new one takes its place")
+
         _r, o = run("--minutes", "0.02", code="import time; time.sleep(30)")
         s.check(not o["ok"] and "did not finish" in o["error"], "a step that hangs is a failed step")
 

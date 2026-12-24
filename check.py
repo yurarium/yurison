@@ -627,7 +627,12 @@ def inv_no_work_leaves_without_a_ruling(ctx):
     """
     if ctx.get("persistence_error"):
         return [ctx["persistence_error"]]
-    return [f"{wid} {title} was in the last published store and nothing answers for it now: no "
+    here = ctx.get("persistence_held") or set()
+    return [f"{wid} {title} is held, and the row that listed it in the last published store is gone or "
+            f"refused, so no list shows it. If the published store is newer than this tree, pull "
+            f"first; otherwise look for its row in the store's `quarantine` and mend the source"
+            if wid in here else
+            f"{wid} {title} was in the last published store and nothing answers for it now: no "
             f"work, no merge, no scope ruling and no withholding. If the published store is newer than "
             f"this tree, pull first; otherwise merge it, rule on it, or restore what dropped it"
             for wid, title in ctx.get("persistence_lost") or []]
@@ -5437,14 +5442,18 @@ def context():
 
 
 def _persistence_ctx():
-    """`{"persistence_lost": [(id, title)], "persistence_error": str or None}`."""
+    """`{"persistence_lost": [(id, title)], "persistence_held": {id}, "persistence_error": str or
+    None}`. The held ones are lost to a reader and not to the store."""
     sys.path.insert(0, str(ROOT / "adapters" / "relational"))
     import persistence
     # ANY FAILURE TO READ IS A FAILED CHECK AND NOT A CRASHED GATE. A baseline in yesterday's schema
     # or a corrupt download raises a sqlite error, and letting it out of `context()` stopped every
     # other check and, in the update run, the commit and the publish after them.
     try:
-        return {"persistence_lost": persistence.check(), "persistence_error": None}
+        lost = persistence.check()
+        with persistence._open(persistence.STORE) as db:
+            held = {i for (i,) in db.execute("SELECT id FROM work")}
+        return {"persistence_lost": lost, "persistence_held": held, "persistence_error": None}
     except Exception as e:                                              # noqa: BLE001
         return {"persistence_lost": [],
                 "persistence_error": f"no comparison was made: {type(e).__name__}: {e}"}

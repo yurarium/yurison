@@ -157,6 +157,24 @@ def main(s):
         s.eq(by_isbn.stated_by([VOL1], both, where), ["cmoa.jp", "bookwalker.jp"],
              "and a work both stated names both, in the order they were read")
 
+        # ON THE SHELF THE DAY THE SHOP WAS READ, and not the day the bibliography was downloaded.
+        cap.write_text(CAPTURE.replace("source: cmoa.jp", "source: cmoa.jp\nretrieved: 2026-07-01")
+                       .replace('  - shop_id: "2"', '  - shop_id: "2"\n    listed_on: "2026-07-20"'))
+        days = by_isbn.read_days([cap, hand])
+        s.eq([by_isbn.shelved_on([v], ["cmoa.jp", "bookwalker.jp"], days, "2026-08-05") for v in (VOL1, VOL3)],
+             [{"cmoa.jp": "2026-07-01", "bookwalker.jp": "2026-08-05"},
+              {"cmoa.jp": "2026-07-20", "bookwalker.jp": "2026-08-05"}],
+             "the work's own day, else the capture's, else the pass's where the capture has none")
+        s.check("    retrieved: 2026-07-20" in by_isbn.admitted_by(["cmoa.jp"], {"cmoa.jp": "2026-07-20"}),
+                "and the record states it")
+        days = {"9784063807028": {"cmoa.jp": "2026-07-01"}, "9784758070027": {"cmoa.jp": "2026-07-20"}}
+        s.eq([by_isbn.shelved_on(v, ["cmoa.jp"], days, "x") for v in ([VOL1, VOL3], [VOL3, VOL1])],
+             [{"cmoa.jp": "2026-07-20"}] * 2, "the latest of its volumes' days")
+        later = pathlib.Path(d) / "later.yaml"
+        later.write_text(CAPTURE.replace("source: cmoa.jp", "source: cmoa.jp\nretrieved: 2026-07-09"))
+        s.eq([by_isbn.read_days(x)["9784063807028"]["cmoa.jp"] for x in ([cap, later], [later, cap])],
+             ["2026-07-09"] * 2, "and the latest of the captures that list one")
+
         # THE PASS ITSELF, over two captures and a small release.
         import json
         release = pathlib.Path(d) / "release"
@@ -165,7 +183,7 @@ def main(s):
                            ("metadata104.json", list(SERIES.values()))):
             (release / name).write_text(json.dumps({"@graph": rows}))
         first = pathlib.Path(d) / "first.yaml"
-        first.write_text(CAPTURE.split('  - shop_id: "2"')[0])
+        first.write_text("retrieved: 2026-07-01\n" + CAPTURE.split('  - shop_id: "2"')[0])
         hand.write_text("source: bookwalker.jp\nworks:" + CAPTURE.split("works:")[1].replace(
             '"978-4-06-380702-8"', "null"))
         made = pathlib.Path(d) / "made"
@@ -175,6 +193,8 @@ def main(s):
               for f in made.glob("*.yaml")},
              {"C900": ["cmoa.jp"], "C901": ["bookwalker.jp"]},
              "and each record written names the one shop that listed it")
+        s.eq([(made / f"{w}.yaml").read_text().split("admitted_by:")[1].split("retrieved: ")[1][:10]
+              for w in ("C900", "C901")], ["2026-07-01", "2026-08-05"], "on the day that shop was read")
         s.eq([f'shop_url: "https://www.cmoa.jp/title/{n}/"' in (made / f"C90{n - 1}.yaml").read_text()
               for n in (1, 2)], [True, True], "with that shop's page for it")
 

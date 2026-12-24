@@ -18,8 +18,8 @@ WHAT MAKES A CACHED ANSWER SAFE, which is the whole of the design:
     THE SET IS SUPPLIED BY THE CALLER on every run, so a file added is measured and a file deleted
     stops counting. Nothing is inferred from what the cache happens to hold.
 
-WHERE IT MAY NOT LIVE. Not under `data/build`: `adapters/greentree.py` hashes that, and a cache
-written during a gate would invalidate the token the same gate is about to write.
+WHERE IT MAY NOT LIVE. Not under `data/build`: remembered passes are keyed on that, and a cache
+written during a gate would invalidate what the same gate is about to remember.
 
 WHAT IT CANNOT SEE. A rule that reads something other than its own file. If a measure imports a
 vocabulary from a second module, hashing the first alone leaves the cache valid across a change to

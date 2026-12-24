@@ -7733,9 +7733,10 @@ def main():
     # identifier already holds gets a group of its own where the two share a platform. Seasons lists
     # 今夜、エーテルで待ちあわせ as a 読切 and as a serial, the registry holds them as w00391 and
     # w03271, and the title key put both in one group, so w00391 had no row at all. Two identifiers
-    # with one title on DIFFERENT sites are left to union as before: アイ・ヘイ・チュー is w03170 on
-    # マガポケ and w00149 on pixivコミック, one work registered once per site, and splitting those
-    # would list it twice. That is a registry merge to make, not a grouping to change.
+    # with one title on DIFFERENT sites are left to union as before: アイ・ヘイ・チュー was w03170 on
+    # マガポケ and w00149 on pixivコミック until 2026-12-24, one work registered once per site, and
+    # splitting those would have listed it twice. That was a registry merge to make, not a grouping
+    # to change.
     _gkeys, _plats_of = [], defaultdict(set)
     for _grow in series.values():
         _gkey = norm_work(_grow["work"])

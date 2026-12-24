@@ -136,7 +136,7 @@ MADB has run weekly since 2026-11-01. `adapters/madb/release.py` keeps the newes
 `$YURI_CACHE/madb-cache/current` (one request when it is already held, and a release smaller than
 the one it replaces is refused). It runs in Stage 0, ahead of the openBD pass in Stage A that reads
 the same release, and the routes in the print stage read it in order: the 百合姫
-imprints, the publisher texts in `data/publisher-text.yaml`, the ISBNs コミックシーモア and the
+imprints, the publisher texts in `data/publisher-text.yaml`, the ISBNs コミックシーモア, `data/shelf-isbns.yaml` and the
 platforms state, the shop query, and dates for undated BOOK☆WALKER rows. Each record states the
 release it was read from, so a re-pin is a diff once a month and nothing in between. The first run,
 from 1.2.18 to 1.2.21, added volumes to about fifty works, 39 work records and 9 date records.

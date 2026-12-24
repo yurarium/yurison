@@ -149,8 +149,8 @@ def collect():
     return runnables, covered
 
 
-#: What a suite passing is remembered against. `data/cache` is outside `data/build`, which the
-#: green-tree token hashes, so writing this during a run cannot invalidate that token.
+#: What a suite passing is remembered against. `data/cache` is outside `data/build`, which
+#: is in the key of a suite that reads it, so writing this during a run cannot re-run one.
 PASSED = ROOT / "data" / "cache" / "tests.json"
 
 
@@ -190,11 +190,11 @@ A FIXTURE IS PART OF THE SUBJECT. A parser test is a claim about a page somebody
         # what the canaries land in.
         if "data/build" in text or '"data" / "build"' in text:
             # A REPORT ABOUT A RUN IS NOT AN INPUT TO IT. `checks.json` carries per-check timings
-            # that differ every run and the token records the tree, so leaving them in meant every
+            # that differ every run, so leaving it in meant every
             # cycle rewrote the build and re-ran the ten suites that read it, `check.py --self-test`
             # among them. That is 16 s of a cycle spent proving nothing had changed by changing it.
             named += sorted(x for x in (ROOT / "data" / "build").rglob("*")
-                            if x.is_file() and x.name not in (".green-tree.json", "checks.json"))
+                            if x.is_file() and x.name != "checks.json")
         # `check.py --self-test` PROVES CHECKS IT IMPORTS FROM FORTY-SEVEN OTHER MODULES, the
         # facts' checks.py files among them, and keyed on check.py alone it was skipped after an
         # edit to any of them. The cycle then passed `--proved-by tests` to a gate that skipped its

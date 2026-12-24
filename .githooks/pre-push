@@ -31,32 +31,27 @@ printf '%s\n' "$INPUT" | "$DIR/review-push.sh" "$(git rev-parse --show-toplevel)
 # loosened; check.py self-tests first and refuses to pass anything if its own canaries are not
 # caught, on the same fail-closed principle as the leak guard above.
 #
-# Skipped when there is no build output — a docs-only commit should not require a full build — and
-# bypassable with --no-verify, exactly like the guard. CI is the backstop.
+# Without a compiled store the tests run alone, since a docs-only commit should not require a full
+# build. Bypassable with --no-verify, exactly like the guard. CI is the backstop.
 ROOT="$(git rev-parse --show-toplevel)"
 
-# A TREE ALREADY PROVED IS NOT PROVED AGAIN. The gate and the tests run here and again by hand a
-# minute earlier, about 127 seconds of re-answering. `greentree` records the tree the gate passed
-# on and refuses itself if anything moved, if it covers a different set, or if it records a
-# different run. It hashes every tracked file, all of data/build and the deployed site data, which
-# is an over-approximation on purpose: a token over the wrong set vouches for a stale answer.
+# EVERY PUSH RUNS THE CYCLE. A record of the last tree that passed used to stand in for it, and was
+# found to vouch for a tree the gate had not read (docs/REFACTOR-PLAN-2.md, Stage A).
 #
-# YURA_NO_TOKEN=1 forces the full path. CI sets it, so the boundary that matters never trusts a
-# token written on somebody's laptop.
-if python3 "$ROOT/adapters/greentree.py" --held gate >/dev/null 2>&1; then
-  echo "pre-push: gate and tests already passed on this exact tree; not repeating them."
+# TOGETHER, because the gate reads the store and the tests read source and their own fixtures, and
+# neither writes what the other reads. `cycle.py` also stops the pair proving the same thing twice:
+# ./test.py runs check.py --self-test and --gate runs it again, so the tests carry it and the driver
+# fails if that half fails.
+#
+# ASKED OF THE STORE, which is what the build writes. This asked for data/build/series.json after
+# the build stopped writing it, so every push ran the tests alone and the gate was not run.
+if [ -f "$ROOT/data/relational.db" ]; then
+  python3 "$ROOT/cycle.py" || {
+    echo "pre-push: the cycle said NO GO. Fix, or --no-verify if you know why." >&2
+    exit 1
+  }
 else
-  # TOGETHER, because the gate reads data/build and the tests read source and their own fixtures,
-  # and neither writes what the other reads. `cycle.py` also stops the pair proving the same thing
-  # twice: ./test.py runs check.py --self-test and --gate runs it again, so the tests carry it and
-  # the driver fails if that half fails. 82 s serial, 27 s together.
-  if [ -f "$ROOT/data/build/series.json" ]; then
-    python3 "$ROOT/cycle.py" || {
-      echo "pre-push: the cycle said NO GO. Fix, or --no-verify if you know why." >&2
-      exit 1
-    }
-  else
-    "$ROOT/test.py" || { echo "pre-push: tests fail. ./test.py to see why." >&2; exit 1; }
-  fi
-  "$ROOT/test.py" --canary >/dev/null || { echo "pre-push: a suite is vacuous. ./test.py --canary" >&2; exit 1; }
+  echo "pre-push: no compiled store here, so the gate is not run; ./build.py makes one." >&2
+  "$ROOT/test.py" || { echo "pre-push: tests fail. ./test.py to see why." >&2; exit 1; }
 fi
+"$ROOT/test.py" --canary >/dev/null || { echo "pre-push: a suite is vacuous. ./test.py --canary" >&2; exit 1; }

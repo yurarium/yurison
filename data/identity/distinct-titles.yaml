@@ -14,8 +14,21 @@
 # same platform. It is not a second work and not a syndication: both are the publisher's own, and a
 # reader choosing between them is choosing a format, not a source. Recorded as one work with two
 # editions so the chapter counts are not summed and neither is presented as the "real" one.
+#
+# listings — a shop's listing that shares its title with a work we hold and is another work.
+# `adapters/bwingest.py` sends a title already held to review and writes no record for it, which is
+# right for the same work met twice and lost this one: BOOK☆WALKER's 春夏秋冬 by 蒼樹めい was
+# published as w02361 on 2026-08-06 and left the same day, when its label came off its title.
+# Each names the work it is not, and what says so.
 source: overlay
 role: work-identity
 retrieved: 2026-08-02
 distinct: []
 editions: []
+listings:
+  - shop: "bookwalker.jp"
+    shop_id: "531757"
+    title: "春夏秋冬"
+    not: w00994
+    retrieved: 2026-12-24
+    basis: "BOOK☆WALKER credits its series 531757 to 蒼樹めい, from ナンバーナイン on 百合コレ, in volumes delivered from 2025-06-25, and コミックシーモア's title 327116 credits the same person, publisher and label. w00994 is 蔵王大志 and 影木栄貴's 春夏秋冬 from 一迅社, first published in 2007."

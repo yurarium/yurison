@@ -88,6 +88,15 @@ works:
 # rule matters because it is applied nineteen times below and an inconsistent one would put
 # 蔵王大志 beside eleven people whose manga is in the book and his is not.
 print_works:
+  - work_title: "百合 + カノジョ : こっそりキスして"
+    work_id: "C432121"
+    author: "Be編集部"
+    url: "https://bookwalker.jp/de2da6e116-1908-40c9-a18a-4a2c10ea829d/"
+    source: "https://bookwalker.jp/de2da6e116-1908-40c9-a18a-4a2c10ea829d/"
+    note: >-
+      コミックシーモア lists the line's other four books and not this one. BOOK☆WALKER credits it to
+      Be編集部, as コミックシーモア credits the other four. The record is MADB's and no join waits on
+      this credit.
   - work_title: "Yrhm百合姫20thアンソロジー"
     work_id: "madb-t-152d10214034"
     author: "青乃下 / 岩見樹代子 / 樫風 / コダマナオコ / サブロウタ / 竹嶋えく / 未幡 / まにお / ゆあま"

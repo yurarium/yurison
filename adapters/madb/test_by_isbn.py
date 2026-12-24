@@ -148,6 +148,36 @@ def main(s):
         s.eq(by_isbn.address_of([VOL1], two), {"cmoa.jp": "https://www.cmoa.jp/title/3/"},
              "though each of those titles is still an answer about the volume it states")
 
+        # TWO CAPTURES, AND EACH WORK NAMES ONLY THE SHOP THAT LISTED IT.
+        hand = pathlib.Path(d) / "hand.yaml"
+        hand.write_text(SPLIT.replace("cmoa.jp", "bookwalker.jp"))
+        both, where = by_isbn.read_captures([cap, hand])
+        s.eq(by_isbn.stated_by([VOL3], both, where), ["cmoa.jp"],
+             "a work one shop stated does not claim the other's shelf")
+        s.eq(by_isbn.stated_by([VOL1], both, where), ["cmoa.jp", "bookwalker.jp"],
+             "and a work both stated names both, in the order they were read")
+
+        # THE PASS ITSELF, over two captures and a small release.
+        import json
+        release = pathlib.Path(d) / "release"
+        release.mkdir()
+        for name, rows in (("metadata101.json", [VOL1, VOL2, VOL3]),
+                           ("metadata104.json", list(SERIES.values()))):
+            (release / name).write_text(json.dumps({"@graph": rows}))
+        first = pathlib.Path(d) / "first.yaml"
+        first.write_text(CAPTURE.split('  - shop_id: "2"')[0])
+        hand.write_text("source: bookwalker.jp\nworks:" + CAPTURE.split("works:")[1].replace(
+            '"978-4-06-380702-8"', "null"))
+        made = pathlib.Path(d) / "made"
+        by_isbn.main(["--cache", str(release), "--tag", "1", "--retrieved", "2026-08-05",
+                      "--capture", str(first), str(hand), "--out", str(made)])
+        s.eq({f.stem: [x for x in by_isbn.SHELVES if f'comparator: "{x}"' in f.read_text()]
+              for f in made.glob("*.yaml")},
+             {"C900": ["cmoa.jp"], "C901": ["bookwalker.jp"]},
+             "and each record written names the one shop that listed it")
+        s.eq([f'shop_url: "https://www.cmoa.jp/title/{n}/"' in (made / f"C90{n - 1}.yaml").read_text()
+              for n in (1, 2)], [True, True], "with that shop's page for it")
+
         # THE SHOPS COME FROM THE CAPTURE'S OWN `source`, so the record names the shop the ISBNs
         # came from rather than whichever one a caller passed.
         s.eq(shops, ["cmoa.jp"], "the capture says which shop it is")

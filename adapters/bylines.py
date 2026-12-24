@@ -569,7 +569,7 @@ def main(argv=None):
          f"# because the publisher registered no single author. The line-up is {a.shop}'s, and",
          "# deliberately not BOOK☆WALKER's: data/queue/bw-review.yaml holds joins waiting to be",
          "# judged against BOOK☆WALKER's credit, and a record settled from that same shop would",
-         "# agree with itself.",
+         "# agree with itself. A row read anywhere else names the page in its `source`.",
          "#",
          "# Nothing here attests a chapter, a date or a genre label. One fact per work.",
          # THE FILE'S OWN PLATFORM IS THE ADAPTER'S NAME AND EVERY ROW OVERRIDES IT, §12. This

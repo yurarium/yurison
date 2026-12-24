@@ -168,6 +168,17 @@ def address_of(volumes, pages):
     return {shop: next(iter(urls)) for shop, urls in got.items() if len(urls) == 1}
 
 
+def stated_by(volumes, shops, pages):
+    """The shops whose capture stated an ISBN of this work, in the order they were read.
+
+    A WORK NAMES THE SHOPS THAT LISTED IT AND NO OTHER. With one capture the pass's shops were
+    every work's shops; with two, a work would have claimed a shelf it never stood on.
+    """
+    got = {shop for v in volumes
+           for shop in pages.get(isbn13(extract.flat(v.get("schema:isbn", "")))) or {}}
+    return [shop for shop in shops if shop in got]
+
+
 def admitted_by(shops, retrieved, addresses=None):
     """The comparator lines for a record, naming the shop, the shelf, and where to reach it.
 
@@ -269,7 +280,7 @@ def main(argv=None):
         addressed += bool(where)
         (out / f"{extract.work_id(sid)}.yaml").write_text(
             extract.render(sid, vs, series, grouping[sid], a.tag, a.retrieved, ROUTE, labels[sid],
-                           admitted_by(shops, a.retrieved, where)))
+                           admitted_by(stated_by(vs, shops, pages), a.retrieved, where)))
     print(f"written          : {len(by_series)} -> {out}")
     # THE NUMBER THAT SAYS THE ADMISSION CAN BE FOLLOWED. A shop admitted these works and the
     # record now says which of its pages each one is on, so `_shop_address` in build.py has a

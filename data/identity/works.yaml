@@ -672,6 +672,7 @@ works:
     anchors:
       - "web:https://comic-walker.com/detail/KC_007014_S"
       - "madb:madb-t-42ede89b5da3"
+      - "madb:bw-568738"
   - id: w00079
     title: "あくまで!アットホームな職場です。"
     anchors:
@@ -1277,6 +1278,8 @@ works:
         retrieved: 2026-11-01
   - id: w00149
     title: "アイ・ヘイ・チュー"
+    merged_into: w03170
+    merge_basis: "the same work minted twice: this entry holds its pixivコミック page (https://comic.pixiv.net/works/13324) and w03170 its マガポケ page, and w03170 now lists both. Same title, credited to 長門知大 on both. The site served the two ids in turn between September and October 2026."
     anchors:
       - "web:https://comic.pixiv.net/works/13324"
   - id: w00150
@@ -4584,6 +4587,7 @@ works:
       - "madb:bw-188653"
       - "web:https://manga.nicovideo.jp/comic/42550"
       - "web:https://manga-one.com/title/603"
+      - "madb:bw-189924"
     attached:
       - anchor: "web:https://manga-one.com/title/603"
         basis: "https://manga-one.com/viewer/70173 states a canonical address of https://manga-one.com/manga/603/chapter/70173, so マンガワン places this chapter in work 603; https://manga-one.com/title/603 was fetched 2026-08-07, answered 200 and titles itself 付き合ってあげてもいいかな 重大発表！ | マンガワン"
@@ -6351,6 +6355,8 @@ works:
       - "web:https://bigcomics.jp/series/c0dcac7a0fd15"
   - id: w00712
     title: "すき焼き定食なんかキライだ"
+    merged_into: w03238
+    merge_basis: "the same work minted twice: this entry holds its カドコミ page (https://comic-walker.com/detail/KC_005499_S) and w03238 its ニコニコ漫画 page, and w03238 now lists both. Same title, credited to 会田小路ちょこぷでぃんぐ on both."
     anchors:
       - "web:https://comic-walker.com/detail/KC_005499_S"
   - id: w00713
@@ -6903,6 +6909,7 @@ works:
     anchors:
       - "web:https://comic-walker.com/detail/KC_002168_S"
       - "madb:madb-t-49a8fb8b013e"
+      - "madb:bw-a1dcae50-b087-4520-a938-b24a76f660a7"
   - id: w00766
     title: "しかばね少女と愛が重い聖騎士の討伐学園ライフ"
     anchors:
@@ -8699,6 +8706,7 @@ works:
       - "web:https://yanmaga.jp/comics/%E3%83%90%E3%83%8B%E3%83%BC%E3%82%BA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88/7644014acdf84457e8423fa0aca03dce"
       - "web:https://yanmaga.jp/comics/%E3%83%90%E3%83%8B%E3%83%BC%E3%82%BA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88"
       - "madb:madb-t-20de56b34516"
+      - "madb:bw-371340"
     attached:
       - anchor: "web:https://yanmaga.jp/comics/%E3%83%90%E3%83%8B%E3%83%BC%E3%82%BA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88"
         basis: "the work's own address inside the chapter address https://yanmaga.jp/comics/%E3%83%90%E3%83%8B%E3%83%BC%E3%82%BA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88/7644014acdf84457e8423fa0aca03dce, which ヤンマガWeb serves at https://yanmaga.jp/comics/%E3%83%90%E3%83%8B%E3%83%BC%E3%82%BA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88: fetched 2026-08-07, HTTP 200, and the page titles itself 『バニーズクエスト』 【無料公開中】 | ヤンマガWeb"
@@ -9225,6 +9233,7 @@ works:
     title: "クズ浪人生、人生が辛いので夜のお姉さんを呼んでみた"
     anchors:
       - "web:https://ganma.jp/yorunoonesan"
+      - "madb:bw-327019"
   - id: w00974
     title: "今日もひとつ屋根の下"
     anchors:
@@ -9302,6 +9311,7 @@ works:
       - "web:https://yanmaga.jp/comics/%E5%B9%B4%E4%B8%8B%E3%81%AE%E5%85%88%E8%BC%A9/1605cbd6d7befc9dbd9035dda2ef387b"
       - "madb:C449788"
       - "web:https://yanmaga.jp/comics/%E5%B9%B4%E4%B8%8B%E3%81%AE%E5%85%88%E8%BC%A9"
+      - "madb:bw-316896"
     attached:
       - anchor: "web:https://yanmaga.jp/comics/%E5%B9%B4%E4%B8%8B%E3%81%AE%E5%85%88%E8%BC%A9"
         basis: "the work's own address inside the chapter address https://yanmaga.jp/comics/%E5%B9%B4%E4%B8%8B%E3%81%AE%E5%85%88%E8%BC%A9/1605cbd6d7befc9dbd9035dda2ef387b, which ヤンマガWeb serves at https://yanmaga.jp/comics/%E5%B9%B4%E4%B8%8B%E3%81%AE%E5%85%88%E8%BC%A9: fetched 2026-08-07, HTTP 200, and the page titles itself 『年下の先輩』 【無料公開中】 | ヤンマガWeb"
@@ -9557,6 +9567,7 @@ works:
     title: "ときめき☆もののけ女学園"
     anchors:
       - "madb:C357122"
+      - "madb:bw-223780"
   - id: w01021
     title: "にじいろシークレット"
     anchors:
@@ -10680,6 +10691,7 @@ works:
     title: null
     anchors:
       - "madb:C334055"
+      - "madb:bw-125961"
   - id: w01248
     title: null
     anchors:
@@ -10894,6 +10906,7 @@ works:
     title: null
     anchors:
       - "madb:C354489"
+      - "madb:bw-16354"
   - id: w01295
     title: "ぷあーなんてもうしまい"
     anchors:
@@ -11003,6 +11016,7 @@ works:
     anchors:
       - "madb:C366716"
       - "web:https://manga.nicovideo.jp/comic/22191"
+      - "madb:bw-126082"
     attached:
       - anchor: "web:https://manga.nicovideo.jp/comic/22191"
         basis: "creator 江島絵理 is named on the platform page"
@@ -11017,6 +11031,7 @@ works:
       - "madb:C367193"
       - "web:https://manga.nicovideo.jp/comic/26412"
       - "web:https://comic-walker.com/detail/KC_004922_S"
+      - "madb:bw-104488"
     attached:
       - anchor: "web:https://manga.nicovideo.jp/comic/26412"
         basis: "creator 奥たまむし is named on the platform page"
@@ -11076,6 +11091,7 @@ works:
     title: "百合ドリル"
     anchors:
       - "madb:C416316"
+      - "madb:bw-154938"
   - id: w01333
     title: null
     anchors:
@@ -11113,6 +11129,7 @@ works:
     anchors:
       - "madb:C418602"
       - "web:https://manga.nicovideo.jp/comic/30905"
+      - "madb:bw-199996"
     attached:
       - anchor: "web:https://manga.nicovideo.jp/comic/30905"
         basis: "creator さつま揚げ is named on the platform page"
@@ -11143,6 +11160,7 @@ works:
     anchors:
       - "madb:C420051"
       - "web:https://feelweb.jp/episode/3269754496401056085"
+      - "madb:bw-200105"
     attached:
       - anchor: "web:https://feelweb.jp/episode/3269754496401056085"
         basis: "creator 犬井あゆ is named on the platform page"
@@ -11411,6 +11429,7 @@ works:
     title: null
     anchors:
       - "madb:C437921"
+      - "madb:bw-8f5fd2b9-1635-4cf4-8ab3-599b5e1ea04b"
   - id: w01399
     title: "終末世界百合アンソロジー"
     anchors:
@@ -11470,6 +11489,7 @@ works:
       - "madb:C448168"
       - "web:https://manga.nicovideo.jp/comic/50807"
       - "web:https://manga.nicovideo.jp/comic/81731"
+      - "madb:bw-a494c758-0dc2-4e1d-896a-534a065e3a92"
     attached:
       - anchor: "web:https://manga.nicovideo.jp/comic/50807"
         basis: "creator 伊さらこてん is named on the platform page"
@@ -11521,6 +11541,7 @@ works:
     anchors:
       - "madb:C449337"
       - "web:https://comic-walker.com/detail/KC_000746_S"
+      - "madb:bw-097b15b2-1b2d-4ab9-a026-ccafc3e842fb"
     attached:
       - anchor: "web:https://comic-walker.com/detail/KC_000746_S"
         basis: "creator ムロマキ is named on the platform page"
@@ -11582,6 +11603,7 @@ works:
     title: null
     anchors:
       - "madb:C451299"
+      - "madb:bw-520900"
   - id: w01428
     title: null
     anchors:
@@ -11630,6 +11652,7 @@ works:
     title: null
     anchors:
       - "madb:madb-t-16997a24605a"
+      - "madb:bw-3f9de6bf-25cf-4685-9d4f-c27d69d077e8"
   - id: w01436
     title: "ラブかライクか分からない！"
     anchors:
@@ -11771,10 +11794,12 @@ works:
     title: null
     anchors:
       - "madb:madb-t-82f29f74e861"
+      - "madb:bw-487678"
   - id: w01457
     title: null
     anchors:
       - "madb:madb-t-879df1c497b9"
+      - "madb:bw-ea446b0b-ec8a-4a24-bda9-799c4aaab766"
   - id: w01458
     title: null
     anchors:
@@ -11809,6 +11834,7 @@ works:
     anchors:
       - "madb:madb-t-b7c9efe5f73d"
       - "web:https://manga.nicovideo.jp/comic/71923"
+      - "madb:bw-450410"
     attached:
       - anchor: "web:https://manga.nicovideo.jp/comic/71923"
         basis: "creator ラリアット is named on the platform page"
@@ -12254,6 +12280,8 @@ works:
       - "madb:bw-091d0385-ec35-4085-ac94-048785783ce5"
   - id: w01546
     title: null
+    merged_into: w01417
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 097b15b2-1b2d-4ab9-a026-ccafc3e842fb, whose title carried the shop's label in brackets, 「JKとともだちのオカン（コミックエッセイ）」. Credited to ムロマキ from KADOKAWA, and w01417 holds record C449337 from KADOKAWA, credited to ムロマキ."
     anchors:
       - "madb:bw-097b15b2-1b2d-4ab9-a026-ccafc3e842fb"
   - id: w01547
@@ -12424,6 +12452,8 @@ works:
         retrieved: 2026-08-07
   - id: w01583
     title: null
+    merged_into: w01319
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 104488, whose title carried the shop's label in brackets, 「明るい記憶喪失（MFC　キューンシリーズ）」. Credited to 奥たまむし from KADOKAWA, and w01319 holds record C367193 from KADOKAWA, credited to 奥たまむし."
     anchors:
       - "madb:bw-104488"
   - id: w01584
@@ -12583,10 +12613,14 @@ works:
       - "madb:bw-125046"
   - id: w01605
     title: null
+    merged_into: w01247
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 125961, whose title carried the shop's label in brackets, 「ストレッチ（やわらかスピリッツ）」. Credited to アキリ from 小学館, and w01247 holds record C334055 from 小学館, credited to アキリ."
     anchors:
       - "madb:bw-125961"
   - id: w01606
     title: null
+    merged_into: w01317
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 126082, whose title carried the shop's label in brackets, 「柚子森さん（やわらかスピリッツ）」. Credited to 江島絵理 from 小学館, and w01317 holds record C366716 from 小学館, credited to 江島絵理."
     anchors:
       - "madb:bw-126082"
   - id: w01607
@@ -12898,6 +12932,8 @@ works:
         retrieved: 2026-08-07
   - id: w01648
     title: null
+    merged_into: w01332
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 154938, whose title carried the shop's label in brackets, 「百合ドリル（MFC　キューンシリーズ）」. Credited to 奥たまむし from KADOKAWA, and w01332 holds record C416316 from KADOKAWA, credited to 奥たまむし."
     anchors:
       - "madb:bw-154938"
   - id: w01649
@@ -12996,6 +13032,8 @@ works:
       - "madb:bw-163477"
   - id: w01669
     title: null
+    merged_into: w01294
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 16354, whose title carried the shop's label in brackets, 「GIRL FRIENDS（コミックハイ!）」. Credited to 森永みるく from 双葉社, and w01294 holds record C354489 from 双葉社, credited to 森永みるく."
     anchors:
       - "madb:bw-16354"
   - id: w01670
@@ -13243,8 +13281,13 @@ works:
         retrieved: 2026-08-07
   - id: w01710
     title: null
-    anchors:
-      - "madb:bw-182287"
+    merged_into: w01328
+    merge_basis: "BOOK☆WALKER's series 182287, 「百合＋カノジョ（ふゅーじょんぷろだくと）」, credited to Be編集部 and served as this entry on 2026-08-06, sells several books of ふゅーじょんぷろだくと's 百合＋カノジョ line that the registry holds as works of their own, w01328 to w01331 and w03594. w01328 is the first and carries the line's name, so a reader of the old address lands there. The series address is not lent to it, since it stands for all of them."
+    anchors: []
+    detached:
+      - anchor: "madb:bw-182287"
+        basis: "BOOK☆WALKER's series 182287, 「百合＋カノジョ（ふゅーじょんぷろだくと）」, credited to Be編集部 and served as this entry on 2026-08-06, sells several books of ふゅーじょんぷろだくと's 百合＋カノジョ line that the registry holds as works of their own, w01328 to w01331 and w03594. w01328 is the first and carries the line's name, so a reader of the old address lands there. The series address is not lent to it, since it stands for all of them."
+        retrieved: 2026-12-24
   - id: w01711
     title: null
     anchors:
@@ -13334,6 +13377,8 @@ works:
       - "madb:bw-189217"
   - id: w01725
     title: null
+    merged_into: w00522
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 189924, whose title carried the shop's label in brackets, 「付き合ってあげてもいいかな（裏サンデー女子部）」. Credited to たみふる from 小学館, and w00522 holds record C418294 from 小学館, credited to たみふる."
     anchors:
       - "madb:bw-189924"
   - id: w01726
@@ -13470,6 +13515,8 @@ works:
         retrieved: 2026-08-07
   - id: w01743
     title: null
+    merged_into: w01341
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 199996, whose title carried the shop's label in brackets, 「同棲生活（MFC）」. Credited to さつま揚げ from KADOKAWA, and w01341 holds record C418602 from KADOKAWA, credited to さつま揚げ."
     anchors:
       - "madb:bw-199996"
   - id: w01744
@@ -13536,6 +13583,8 @@ works:
       - "madb:bw-1f8a160d-0407-48c4-83b5-c1715927a5c7"
   - id: w01759
     title: null
+    merged_into: w01347
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 200105, whose title carried the shop's label in brackets, 「定時にあがれたら（FC Jam）」. Credited to 犬井あゆ from 祥伝社, and w01347 holds record C420051 from 祥伝社, credited to 犬井あゆ."
     anchors:
       - "madb:bw-200105"
   - id: w01760
@@ -13789,6 +13838,8 @@ works:
       - "madb:bw-223665"
   - id: w01794
     title: null
+    merged_into: w01020
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 223780, whose title carried the shop's label in brackets, 「ときめき☆もののけ女学園（ナンバーナイン）」. Credited to 南国ばなな from ナンバーナイン, and w01020 holds record C357122 from 一迅社, credited to 南国ばなな."
     anchors:
       - "madb:bw-223780"
   - id: w01795
@@ -14968,6 +15019,8 @@ works:
       - "madb:bw-314c045d-2723-4710-bd7c-2b38d23a89ad"
   - id: w01971
     title: null
+    merged_into: w00979
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 316896, whose title carried the shop's label in brackets, 「年下の先輩（講談社）」. Credited to 檜原フキ from 講談社, and w00979 holds record C449788 from 講談社, credited to 檜原フキ."
     anchors:
       - "madb:bw-316896"
   - id: w01972
@@ -15097,6 +15150,8 @@ works:
       - "madb:bw-32413703-63ae-4a83-83cb-e4f8c2d39887"
   - id: w01992
     title: null
+    merged_into: w00973
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 327019, whose title carried the shop's label in brackets, 「クズ浪人生、人生が辛いので夜のお姉さんを呼んでみた（GANMA！）」. Credited to こすずめ from GANMA!, and w00973 holds https://ganma.jp/yorunoonesan, credited to こすずめ."
     anchors:
       - "madb:bw-327019"
   - id: w01993
@@ -15423,6 +15478,8 @@ works:
       - "madb:bw-3710ffb3-1c39-4103-8f66-db36a98f9552"
   - id: w02045
     title: null
+    merged_into: w00930
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 371340, whose title carried the shop's label in brackets, 「バニーズクエスト（講談社）」. Credited to 戸崎映 from 講談社, and w00930 holds record madb-t-20de56b34516 from 講談社, credited to 戸崎映."
     anchors:
       - "madb:bw-371340"
   - id: w02046
@@ -15722,6 +15779,8 @@ works:
       - "madb:bw-3f7d1d6d-d9c5-4d78-81a5-ed1aa307033f"
   - id: w02097
     title: null
+    merged_into: w01435
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 3f9de6bf-25cf-4685-9d4f-c27d69d077e8, whose title carried the shop's label in brackets, 「仕事の後はぬくもりを（イースト・プレス）」. Credited to 岩下継 from イースト・プレス, and w01435 holds record madb-t-16997a24605a from イースト・プレス, credited to 岩下継."
     anchors:
       - "madb:bw-3f9de6bf-25cf-4685-9d4f-c27d69d077e8"
   - id: w02098
@@ -16306,6 +16365,8 @@ works:
       - "madb:bw-44c8fd19-0e85-4bce-b963-8503475ce8ba"
   - id: w02182
     title: null
+    merged_into: w01464
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 450410, whose title carried the shop's label in brackets, 「ノス＆ザクロ（イースト・プレス）」. Credited to ラリアット from イースト・プレス, and w01464 holds record madb-t-b7c9efe5f73d from イースト・プレス, credited to ラリアット."
     anchors:
       - "madb:bw-450410"
   - id: w02183
@@ -16752,6 +16813,8 @@ works:
       - "madb:bw-487479"
   - id: w02252
     title: null
+    merged_into: w01456
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 487678, whose title carried the shop's label in brackets, 「Roaming（TWO VIRGINS）」. Credited to マリコ・タマキ / ジリアンタマキ(画) / 金原瑞人(訳) from トゥーヴァージンズ, and w01456 holds record madb-t-82f29f74e861 from トゥーヴァージンズ, credited to TamakiJillian / TamakiMariko / 金原瑞人."
     anchors:
       - "madb:bw-487678"
   - id: w02253
@@ -17185,6 +17248,8 @@ works:
         retrieved: 2026-08-07
   - id: w02335
     title: null
+    merged_into: w01427
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 520900, whose title carried the shop's label in brackets, 「同級生の推し作家に百合妄想がバレた結果（ナンバーナイン）」. Credited to 紺色３号 from ナンバーナイン, and w01427 holds record C451299 from 星海社, credited to 紺色3号."
     anchors:
       - "madb:bw-520900"
   - id: w02336
@@ -17708,6 +17773,8 @@ works:
       - "madb:bw-56714"
   - id: w02426
     title: null
+    merged_into: w00078
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 568738, whose title carried the shop's label in brackets, 「或いは、私の名探偵（MFC　キューンシリーズ）」. Credited to 毒田ペパ子 from KADOKAWA, and w00078 holds record madb-t-42ede89b5da3 from KADOKAWA, credited to 毒田ぺパ子."
     anchors:
       - "madb:bw-568738"
   - id: w02427
@@ -19008,6 +19075,8 @@ works:
       - "madb:bw-8f07f1ca-d751-4101-a9a1-570b60be6305"
   - id: w02698
     title: null
+    merged_into: w01398
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing 8f5fd2b9-1635-4cf4-8ab3-599b5e1ea04b, whose title carried the shop's label in brackets, 「フォーゲット・ミー・ノット（FC Jam）」. Credited to 岡藤真依 from 祥伝社, and w01398 holds record C437921 from 祥伝社, credited to 岡藤真依."
     anchors:
       - "madb:bw-8f5fd2b9-1635-4cf4-8ab3-599b5e1ea04b"
   - id: w02699
@@ -19416,6 +19485,8 @@ works:
       - "madb:bw-a1324ef4-30b8-4a51-b473-3ec226b8d0e0"
   - id: w02780
     title: null
+    merged_into: w00765
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing a1dcae50-b087-4520-a938-b24a76f660a7, whose title carried the shop's label in brackets, 「蝶と帝国（MFC）」. Credited to 箕田　海道 / 南木義隆 / shirone from KADOKAWA, and w00765 holds record madb-t-49a8fb8b013e from KADOKAWA, credited to 箕田海道 / 南木義隆 / shirone."
     anchors:
       - "madb:bw-a1dcae50-b087-4520-a938-b24a76f660a7"
   - id: w02781
@@ -19445,6 +19516,8 @@ works:
       - "madb:madb-t-251e3e5e8c18"
   - id: w02787
     title: null
+    merged_into: w01409
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing a494c758-0dc2-4e1d-896a-534a065e3a92, whose title carried the shop's label in brackets, 「元ヤンちゃんとゆるふわ彼女（コスモ）」. Credited to 伊さらこてん from 宙出版, and w01409 holds record C448168 from 宙出版, credited to 伊さらこてん."
     anchors:
       - "madb:bw-a494c758-0dc2-4e1d-896a-534a065e3a92"
   - id: w02788
@@ -20726,6 +20799,8 @@ works:
       - "madb:bw-e9f9e5f8-37f0-4e10-8459-a7a095ebf714"
   - id: w03068
     title: null
+    merged_into: w01457
+    merge_basis: "the same work listed twice from 2026-08-06: this entry was BOOK☆WALKER's listing ea446b0b-ec8a-4a24-bda9-799c4aaab766, whose title carried the shop's label in brackets, 「仕事の後は抱きしめて（イースト・プレス）」. Credited to 岩下継 from イースト・プレス, and w01457 holds record madb-t-879df1c497b9 from イースト・プレス, credited to 岩下継."
     anchors:
       - "madb:bw-ea446b0b-ec8a-4a24-bda9-799c4aaab766"
   - id: w03069
@@ -21230,6 +21305,7 @@ works:
       - "web:https://comic-days.com/atom/series/12207421984289459473"
       - "web:https://comic-days.com/series/12207421984289459473/first_episode"
       - "madb:madb-t-f409fb95b993"
+      - "web:https://comic.pixiv.net/works/13324"
     attached:
       - anchor: "web:https://comic-days.com/atom/series/12207421984289459473"
         basis: "the chapter page at https://comic-days.com/episode/12207421984289595237 links its own series feed at https://comic-days.com/atom/series/12207421984289459473, so the platform places this chapter in series 12207421984289459473, and the og:title there names the work: アイ・ヘイ・チュー - 長門知大 / 第１話　垂涎に反吐 | コミックDAYS"
@@ -21669,6 +21745,7 @@ works:
     title: "すき焼き定食なんかキライだ"
     anchors:
       - "web:https://manga.nicovideo.jp/comic/68328"
+      - "web:https://comic-walker.com/detail/KC_005499_S"
   - id: w03239
     title: "犬窪ノアとなかよしするまで"
     anchors:
@@ -23444,6 +23521,8 @@ works:
         retrieved: 2026-11-21
   - id: w03570
     title: "高嶺の花たれ 秘河白蓮"
+    merged_into: w03571
+    merge_basis: "the same work minted twice on 2026-11-30: this entry was anchored at its ヤンジャン+ page, and w03571 at its となりのヤングジャンプ page, which this entry also listed. Same title, credited to せうゆプリン on both."
     anchors:
       - "web:https://ynjn.jp/title/41457"
   - id: w03571
@@ -23452,6 +23531,7 @@ works:
       - "web:https://tonarinoyj.jp/episode/12207421984454510603"
       - "web:https://tonarinoyj.jp/atom/series/12207421984454507527"
       - "web:https://tonarinoyj.jp/series/12207421984454507527/first_episode"
+      - "web:https://ynjn.jp/title/41457"
     attached:
       - anchor: "web:https://tonarinoyj.jp/atom/series/12207421984454507527"
         basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984454510603 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984454507527, so the platform places this chapter in series 12207421984454507527"
@@ -23599,6 +23679,10 @@ works:
     title: "私の彼女はボディビルダー"
     anchors:
       - "web:https://comic-walker.com/detail/KC_021669_S"
+  - id: w03594
+    title: null
+    anchors:
+      - "madb:C432121"
 
 # Related works. A relation and not a merge: whether a one-shot beside a
 # serialisation is a distinct work, an instalment the run absorbed, or a story a

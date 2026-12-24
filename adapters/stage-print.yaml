@@ -84,7 +84,7 @@ commands:
     optional: true
     every_days: 7
     argv: [adapters/madb/by_isbn.py, --cache, "{CACHE}/madb-cache/current",
-           --capture, data/queue/cmoa-volumes.yaml]
+           --capture, data/queue/cmoa-volumes.yaml, data/shelf-isbns.yaml]
 
   # THE SHOPS EACH WEB WORK'S OWN PLATFORM PAGE LINKS, and the ISBNs on them, which the route
   # below takes to the bibliography. Written by hand on 2026-08-07 and never again: its default

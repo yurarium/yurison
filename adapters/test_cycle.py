@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """cycle: the two halves run together, and the proof is carried by one of them.
 
-COVERS = ['cycle.py']
+COVERS = ['cycle.py', '.githooks/pre-push', 'adapters/relational/__init__.py']
 
 THE ONE THAT MATTERS is `--proved-by`. It tells the gate that another process is proving the checks
 can fail, which is only sound while this driver reports failure when that process fails. A driver
@@ -56,6 +56,42 @@ def main(s):
              "the published store stays where the check reads it")
         s.check((moved / "published-store.sqlite").exists(), "and a copy stays with the rest")
         s.eq(cycle.set_aside(pathlib.Path(d, "absent")), None, "no cache, nothing to set aside")
+
+
+    # THE PUSH HOOK RUNS THE CYCLE WHERE THE STORE IS. It asked for data/build/series.json after the
+    # build stopped writing that, so pushes ran the tests and never the gate. The hook's own lines
+    # are run here, over stand-ins that say they were called and fail when told to.
+    import os
+    import subprocess
+    import relational
+    hook = (relational.ROOT / ".githooks" / "pre-push").read_text(encoding="utf-8")
+    gate = hook[hook.index("# ── Data gate"):]
+    stub = ('#!/usr/bin/env python3\nimport os, sys\n'
+            'me = " ".join([os.path.basename(sys.argv[0]), *sys.argv[1:]])\n'
+            'open("called", "a").write(me + "\\n")\n'
+            'sys.exit(me == os.environ["FAILS"])\n')
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        subprocess.run(["git", "init", "-q", d], check=True)
+        for name in ("cycle.py", "test.py"):
+            (root / name).write_text(stub)
+            (root / name).chmod(0o755)
+        store = root / relational.DB.relative_to(relational.ROOT)
+
+        def push(fails=""):
+            (root / "called").write_text("")
+            rc = subprocess.run(["bash", "-c", gate], cwd=d, capture_output=True,
+                                env=dict(os.environ, FAILS=fails)).returncode
+            return rc, (root / "called").read_text().split("\n")[:-1]
+
+        s.eq(push(), (0, ["test.py", "test.py --canary"]), "with no store the tests run alone")
+        s.eq(push("test.py")[0], 1, "and a failing test refuses the push")
+        store.parent.mkdir()
+        store.write_bytes(b"")
+        s.eq(push(), (0, ["cycle.py", "test.py --canary"]), "with one the cycle runs")
+        s.eq(push(), (0, ["cycle.py", "test.py --canary"]), "and runs again on the next push")
+        s.eq(push("cycle.py")[0], 1, "a cycle saying no refuses the push")
+        s.eq(push("test.py --canary")[0], 1, "and so does a suite that cannot fail")
 
 
 if __name__ == "__main__":

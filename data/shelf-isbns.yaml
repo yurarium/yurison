@@ -1,0 +1,17 @@
+# Books a shop's yuri shelf lists and states no ISBN for, with the ISBN found by hand. Read by
+# adapters/madb/by_isbn.py beside the shop captures, whose shape this follows.
+#
+# WHAT GOES HERE. BOOK☆WALKER states no ISBN, and a series it shelves as 百合 can hold books the
+# national bibliography records as separate works. The shelf admits the book (DEFINITIONS §2) and the
+# ISBN selects its record, so the title and dates stored are the bibliography's. Each entry says how
+# the shop's listing and the ISBN were matched.
+source: "bookwalker.jp"
+record_type: shelf-isbns
+works:
+  - shop_id: "2da6e116-1908-40c9-a18a-4a2c10ea829d"
+    url: "https://bookwalker.jp/de2da6e116-1908-40c9-a18a-4a2c10ea829d/"
+    title: "百合＋カノジョ -こっそりキスして-"
+    retrieved: 2026-12-24
+    basis: "The last of the five books in BOOK☆WALKER's series 182287, from ふゅーじょんぷろだくと with a print edition the shop dates 2018-12-10. MADB C432121 is 百合 + カノジョ : こっそりキスして from the same publisher, 2018-12, ISBN 9784865895193. It is held as w03594, and the other four as w01328 to w01331."
+    volumes:
+      - isbn: "9784865895193"

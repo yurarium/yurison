@@ -83297,6 +83297,29 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  '百合 + カノジョ : こっそりキスして':
+    basis: translated
+    en: 'Yuri + Girlfriend: Kiss Me in Secret'
+    en_at: '2026-12-24'
+    en_reviewed: '2026-12-24'
+    en_source: yurarium
+    en_source_kind: derived
+    furigana_spans:
+    - - 百合
+      - ゆり
+    - - ' + カノジョ : こっそりキスして'
+      - null
+    note: The て form with nothing after it is a request, so the kiss is asked for and not described. こっそり
+      is keeping it from being noticed.
+    reading: 'ユリ   +   カノジョ  :   コッソリ キス シテ'
+    reading_at: '2026-12-24'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   '百合 + カノジョ : ヒロイン同士のハッピーエンド':
     basis: translated
     en: 'Yuri + Girlfriend: A Happy Ending Between Heroines'

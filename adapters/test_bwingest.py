@@ -8,7 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import bwingest as bw  # noqa: E402
 import testkit  # noqa: E402
 
-COVERS = ["adapters/bwingest.py"]
+COVERS = ["adapters/bwingest.py", "data/identity/distinct-titles.yaml"]
 
 
 def work(**kw):
@@ -280,6 +280,44 @@ def main(s):
     new, review = bw.split(recs, {"b"})
     s.eq([x["title"] for x in new], ["A"], "a title we do not hold is a new work")
     s.eq([x["title"] for x in review], ["B"], "and one we do hold waits for a person")
+    # 春夏秋冬 IS TWO WORKS, and 蒼樹めい's left the corpus into the one 蔵王大志 and 影木栄貴 drew.
+    two = [{"_key": "春夏秋冬", "shop_id": "531757"}, {"_key": "春夏秋冬", "shop_id": "e593ce8b"}]
+    ruled = bw.distinct_listings()
+    s.check("531757" in ruled, "the ruling is read from the overlay")
+    new, review = bw.split(two, {"春夏秋冬"}, ruled)
+    s.eq(([x["shop_id"] for x in new], [x["shop_id"] for x in review]), (["531757"], ["e593ce8b"]),
+         "a listing ruled a work of its own enters, and another under that title still waits")
+    s.eq(bw.distinct_listings("/nonexistent.yaml"), set(), "with no overlay nothing is ruled")
+    # AND THE PASS ITSELF ASKS FOR THE RULING, before the fold that keeps one listing per title: a
+    # fuller listing under the same title is not kept in its place.
+    import tempfile as _tmp
+    import pathlib as _pl
+    with _tmp.TemporaryDirectory() as d:
+        d = _pl.Path(d)
+
+        def listing(sid, who, n):
+            return {"shop_id": sid, "id_kind": "series", "url": f"https://bookwalker.jp/series/{sid}/",
+                    "authors": [who], "publisher": "社", "volumes": [
+                        {"uuid": f"{sid}-{i}", "series_id": sid, "series_title": "春夏秋冬",
+                         "title": f"春夏秋冬 {i}"} for i in range(1, n + 1)]}
+        (d / "cap.yaml").write_text(__import__("json").dumps({"retrieved": "2026-12-24", "works": [
+            listing("531757", "蒼樹めい", 2), listing("900001", "別の人", 5)]}), encoding="utf-8")
+        (d / "titles.json").write_text(__import__("json").dumps({"titles": ["春夏秋冬"]}), encoding="utf-8")
+        (d / "ruled.yaml").write_text(__import__("json").dumps({"listings": [
+            {"shop": "bookwalker.jp", "shop_id": "531757"},
+            {"shop": "cmoa.jp", "shop_id": "900001"}]}), encoding="utf-8")
+
+        def run(ruling):
+            out = d / f"out-{ruling}"
+            bw.main(["--capture", str(d / "cap.yaml"), "--build", str(d), "--out", str(out),
+                     "--review", str(d / "review.yaml"), "--chapters", str(d / "tanwa.yaml"),
+                     "--admitted", str(d / "none.yaml"), "--distinct", str(d / ruling)])
+            return sorted(f.stem for f in out.glob("*.yaml"))
+        s.eq((run("absent.yaml"), run("ruled.yaml")), ([], ["bw-531757"]),
+             "without the ruling both wait for a person, and with it the ruled listing is a record "
+             "while one whose number another shop's ruling names still waits")
+        s.check("distinct-titles.yaml" in (d / "out-ruled.yaml" / "bw-531757.yaml").read_text(),
+                "and the record says it is here by a ruling")
 
 
     # ONE RECORD PER TITLE WITHIN A BATCH: the one already written, else the fuller listing.

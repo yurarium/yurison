@@ -11,8 +11,8 @@
 # the check that does not share its subject's blind spot (STANDING-INSTRUCTIONS §14b). It costs a
 # couple of minutes of a 2,000-minute allowance, weekly, and stays out of the loop entirely.
 #
-# IT ALSO RUNS THE CACHE-FREE CYCLE. `./cycle.py --full` refuses the green-tree token, refuses every
-# remembered pass, and moves the per-file cache aside rather than deleting it, so a disagreement
+# IT ALSO RUNS THE CACHE-FREE CYCLE. `./cycle.py --full` refuses every
+# remembered pass and moves the per-file cache aside rather than deleting it, so a disagreement
 # leaves both answers on disk. A cycle that only ever runs the fast path has never checked that the
 # fast path agrees with anything.
 #
@@ -92,5 +92,5 @@ jobs:
         run: python3 adapters/relational/persistence.py --fetch
 
       - name: The cache-free cycle
-        # Every half proves itself: no token, no remembered pass, no per-file cache.
+        # Every half proves itself: no remembered pass, no per-file cache.
         run: ./cycle.py --full

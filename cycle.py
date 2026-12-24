@@ -2,7 +2,7 @@
 """Run the gate and the tests at once, because neither reads what the other writes.
 
 WHY THIS EXISTS. A cycle ran `./check.py --gate` and then `./test.py`, 52 s and then 30 s, on two
-cores of a machine with more. They are independent: the gate reads `data/build` and the tests read
+cores of a machine with more. They are independent: the gate reads the store and the tests read
 source and their own fixtures, offline. Nothing in either writes what the other reads.
 
 AND THEY WERE BOTH PROVING THE SAME THING. `./test.py` runs `check.py --self-test` as one of its
@@ -12,13 +12,12 @@ only sound because THIS driver fails if the test half fails: `--proved-by` is no
 proof, it is a statement that the proof is running in the other process and its verdict counts.
 
     ./cycle.py              gate and tests together
-    ./cycle.py --full       both halves prove themselves, nothing is assumed, no token is honoured
+    ./cycle.py --full       both halves prove themselves, nothing is assumed or remembered
 
 `--full` is the path the scheduled CI run takes. It is slower on purpose: a cycle that only ever
 runs the fast path has never checked that the fast path agrees with anything.
 """
 import argparse
-import os
 import pathlib
 import shutil
 import subprocess
@@ -34,9 +33,9 @@ ROOT = pathlib.Path(__file__).resolve().parent
 CACHE = ROOT / "data" / "cache"
 
 
-def _run(name, cmd, out, env=None):
+def _run(name, cmd, out):
     t0 = time.perf_counter()
-    p = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, env=env)
+    p = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
     out[name] = (p.returncode, p.stdout, p.stderr, time.perf_counter() - t0)
 
 
@@ -58,7 +57,7 @@ def plan(full=False):
         # AND THEY RUN ONLY WHAT MOVED. `check.py --self-test` is keyed on check.py, on the harness
         # AND on data/build, because it plants its canaries in the real context; skipping it means
         # every one of those is byte for byte what it was when the canaries were last all caught.
-        # That is the same claim the green-tree token makes, and `--full` refuses both.
+        # `--full` refuses that claim.
         tests += ["--changed"]
     return {"gate": gate, "tests": tests}
 
@@ -93,21 +92,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--full", action="store_true",
-                    help="each half proves itself; no token, no assumption")
+                    help="each half proves itself; nothing remembered, no assumption")
     a = ap.parse_args()
 
     cmds = plan(a.full)
-    env = dict(os.environ)
     stashed = None
     if a.full:
-        # NOTHING WORKED OUT EARLIER COUNTS. The token is refused, and the per-file cache is moved
-        # aside rather than deleted so a disagreement between this run and the incremental one has
-        # both answers still on disk to compare.
-        env["YURA_NO_TOKEN"] = "1"
+        # NOTHING WORKED OUT EARLIER COUNTS. The per-file cache is moved aside rather than
+        # deleted so a disagreement between this run and the incremental one has both answers
+        # still on disk to compare.
         stashed = set_aside(CACHE)
 
     out = {}
-    threads = [threading.Thread(target=_run, args=(n, c, out, env)) for n, c in cmds.items()]
+    threads = [threading.Thread(target=_run, args=(n, c, out)) for n, c in cmds.items()]
     t0 = time.perf_counter()
     for t in threads:
         t.start()

@@ -55,7 +55,7 @@ a digest of what the check read, a failure never is, and `test_incremental.py` p
 a violation and asking whether the next run still measures that check. §1 changes which path is
 default and nothing about what the path may remember.
 
-**HOW IT IS PROVED.** `cycle.py --full` already refuses the green-tree token and every remembered
+**HOW IT IS PROVED.** `cycle.py --full` already refuses every remembered
 pass, and `equivalence.yml` runs it weekly. A default that is wrong shows up there rather than in a
 reviewer's memory.
 

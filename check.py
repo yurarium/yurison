@@ -6453,7 +6453,7 @@ def self_test():
 
 
 #: A remembered pass, keyed on everything the check could have read. Outside `data/build`, which
-#: the green-tree token hashes.
+#: the checks read.
 VERIFIED = ROOT / "data" / "cache" / "checks.json"
 
 #: The name the self-test is remembered under. Reserved: no invariant or budget may take
@@ -6505,7 +6505,7 @@ def _input_keys():
             continue
         (data if f.startswith("data/") else code).append(at)
     build = [x for x in (BUILD.rglob("*") if BUILD.is_dir() else [])
-             if x.is_file() and x.name not in (".green-tree.json", "checks.json")]
+             if x.is_file() and x.name != "checks.json"]
     # AND THE STORE, which every collection a check reads is built from (`_store`, `_emitted`). It
     # is gitignored and outside data/build, so it was in no class: a gate run before `./build.py`
     # was remembered, the build rewrote the store, and the next gate skipped every check as having
@@ -6566,8 +6566,7 @@ def main():
                     help="another process now running is proving the checks can fail; only "
                          "cycle.py passes this, and it fails if that process fails")
     # NO `--deploy-window`. It patched the window before `deploy.sh`, which went in Store 11, and
-    # main() had stopped reading it: accepted and ignored, it ran an unnamed gate with no proof and
-    # wrote a green-tree token the pre-push hook honours.
+    # main() had stopped reading it: accepted and ignored, it ran an unnamed gate with no proof.
     g.add_argument("--self-test", action="store_true", help="prove the checks can fail")
     ap.add_argument("--no-tighten", action="store_true", help="do not record improved budgets")
     ap.add_argument("--data-advisory", action="store_true",
@@ -6906,18 +6905,7 @@ def main():
             print(f"  {name} rose {was} -> {now}; to accept it, edit docs/budgets.json and say why")
         return 1
     print("\nall right")
-    # THE TREE THIS PASSED ON, recorded so the pre-push hook need not prove it again. The token
-    # over-approximates what the checks read, and refuses itself if the tree moved, if it covers a
-    # different set, or if it records a different run. See adapters/greentree.py.
-    _t0 = time.perf_counter()
-    try:
-        sys.path.insert(0, str(ROOT / "adapters"))
-        import greentree
-        greentree.write("gate")
-    except Exception:                                                   # noqa: BLE001
-        pass
-    _phase["the green-tree token"] = time.perf_counter() - _t0
-    # AND THE TRACKER IS REGENERATED, so the page cannot be stale while the work moves on. The last
+    # THE TRACKER IS REGENERATED, so the page cannot be stale while the work moves on. The last
     # round's tracker went out of date because updating it was something to remember; the timings
     # are skipped here because measuring them costs a full cycle.
     _t0 = time.perf_counter()

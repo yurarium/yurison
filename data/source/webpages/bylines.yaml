@@ -7,7 +7,7 @@
 # because the publisher registered no single author. The line-up is cmoa.jp's, and
 # deliberately not BOOK☆WALKER's: data/queue/bw-review.yaml holds joins waiting to be
 # judged against BOOK☆WALKER's credit, and a record settled from that same shop would
-# agree with itself.
+# agree with itself. A row read anywhere else names the page in its `source`.
 #
 # Nothing here attests a chapter, a date or a genre label. One fact per work.
 source: webpages
@@ -429,6 +429,11 @@ print_works:
     work_id: "C416311"
     author: "Be編集部"
     source: "cmoa.jp"
+  - work_title: "百合 + カノジョ : こっそりキスして"
+    work_id: "C432121"
+    author: "Be編集部"
+    source: "https://bookwalker.jp/de2da6e116-1908-40c9-a18a-4a2c10ea829d/"
+    note: "コミックシーモア lists the line's other four books and not this one. BOOK☆WALKER credits it to Be編集部, as コミックシーモア credits the other four. The record is MADB's and no join waits on this credit."
   - work_title: "百合 + カノジョ : ヒロイン同士のハッピーエンド"
     work_id: "C416312"
     author: "Be編集部"
@@ -475,6 +480,8 @@ print_works:
 # shop states, and listed here so no pass settles a reading for it as a pen name.
 not_a_person:
   - work_title: "百合 + カノジョ"
+    credit: "Be編集部"
+  - work_title: "百合 + カノジョ : こっそりキスして"
     credit: "Be編集部"
   - work_title: "百合 + カノジョ : ヒロイン同士のハッピーエンド"
     credit: "Be編集部"

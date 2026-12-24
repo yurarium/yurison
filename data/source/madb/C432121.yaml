@@ -1,0 +1,42 @@
+# Source-layer record. Stored as fetched; never hand-edited (REQUIREMENTS §5).
+# Curation and content classification belong in the overlay layer.
+source: madb
+source_version: "1.2.21"
+retrieved: 2026-11-01
+work_id: C432121
+route: isbn-from-capture
+grouping: series-link
+madb_id: C432121
+madb_url: https://mediaarts-db.artmuseums.go.jp/id/C432121
+record_type: manga_book_series
+title:
+  ja: "百合 + カノジョ : こっそりキスして"
+  yomi: "ユリ + カノジョ : コッソリ キスシテ"
+creator: ""
+publisher: "ふゅーじょんぷろだくと"
+imprint: "Be comics"
+imprint_stated: "Be comics / Kanojo series / Poe backs"
+volume_count: 1
+first_published: 2018-12
+last_published: 2018-12
+volumes:
+  - madb_id: M806577
+    isbn: "9784865895193"
+    published: 2018-12
+admitted_by:
+  - comparator: "bookwalker.jp"
+    shelf: "tag 14 (百合)"
+    retrieved: 2026-11-01
+    shop_url: "https://bookwalker.jp/de2da6e116-1908-40c9-a18a-4a2c10ea829d/"
+    note: >-
+      A licensed retailer's yuri shelf is a comparator (DEFINITIONS §2). Presumptive and
+      rebuttable, and never a marketing_label (§4).
+marketing_label: none
+marketing_label_basis:
+  source: madb
+  url: https://mediaarts-db.artmuseums.go.jp/id/C432121
+  retrieved: 2026-11-01
+  note: >-
+    Admitted under DEFINITIONS §2 on a licensed retailer's yuri shelf and identified
+    by ISBN. A shop's genre shelf is never publisher-side labelling (§4), so this
+    axis stays `none`, which says nothing about content.

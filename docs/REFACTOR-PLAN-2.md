@@ -50,6 +50,11 @@ Ordered by payoff against risk, with the cheapest guarantees first.
    answer, which is worse than the 127 seconds it saves. It records what it hashed, and a token
    that cannot say what it covered is not honoured.
 
+   **Withdrawn 2026-12-24.** Review found the hazard three ways: it did not cover the store, it was
+   left by a gate that passed beside failing tests, and it could be taken over a tree edited after
+   the gate had read it. The remembered passes already make a repeated cycle short, so every push
+   now runs one.
+
 2. **`deploy.sh` stops running the checks.** The fourth run buys nothing the gate has not said.
 
 3. **`build.py --no-checks` becomes the default for a build, with `--checks` to opt in.** The

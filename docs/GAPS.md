@@ -4189,7 +4189,10 @@ from slow to active, and アイ・ヘイ・チュー and 怪獣ロマンティ�
 migration and its straggler are still caught, and so is ichicomi's catch-up of three chapters at
 once on 2026-04-09.
 
-## Four works are registered once per site. Found 2026-10-11
+## Four works were registered once per site. Found 2026-10-11, closed 2026-12-24
+
+All four pairs are merged and the retired identifiers forward: w00149, w00111, w00712 and w03191.
+What follows is how it stood.
 
 アイ・ヘイ・チュー is w03170 on マガポケ and w00149 on pixivコミック; かいじゅう色の島 is w01490 on カドコミ
 and w00111 on pixivコミック; すき焼き定食なんかキライだ is w03238 on ニコニコ漫画 and w00712 on カドコミ;

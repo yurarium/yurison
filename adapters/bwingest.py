@@ -11,7 +11,8 @@ for edge cases, because being wrong later about a small number of works does not
 two thousand more. So a title that matches nothing enters as a new work on the shop's own listing,
 and a title that matches something we already hold does NOT merge: it goes to a review queue.
 Titles are spellings, ids are identifiers, and トワ・エ・モア is what happens when the two are
-confused.
+confused. A listing a person has since ruled to be another work, under `listings:` in
+data/identity/distinct-titles.yaml, enters as a new one.
 
 WHAT A RECORD FROM HERE CLAIMS, AND WHAT IT DOES NOT. It claims the work exists, that this shop
 sells it, who the shop credits, and the print date where the shop states one. It claims no
@@ -376,16 +377,30 @@ def one_per_title(records, kept_ids=(), key="_key"):
     return [r for r in records if id(r) in keep], [r for r in records if id(r) not in keep]
 
 
-def split(records, held):
+#: Rulings that a listing is not the work whose title it shares.
+DISTINCT = "data/identity/distinct-titles.yaml"
+
+
+def distinct_listings(path=DISTINCT):
+    """The ids of this shop's listings a person has ruled to be works of their own."""
+    import yaml
+    p = pathlib.Path(path)
+    doc = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}) if p.exists() else {}
+    return {str(x["shop_id"]) for x in doc.get("listings") or [] if x.get("shop") == SHOP}
+
+
+def split(records, held, distinct=()):
     """`(new, review)`: works whose title we do not hold, and works whose title we already do.
 
     A MATCHING TITLE IS THE STRONGEST LEAD HERE AND THE WEAKEST KIND OF EVIDENCE, so it decides
     which pile a work lands in and never decides a merge. The review
     pile is small by construction and is where a person settles whether two records are one work.
+    `distinct` holds the listings already settled as works of their own, which enter as new.
     """
     new, review = [], []
     for r in records:
-        (review if r["_key"] in held else new).append(r)
+        ours = r["_key"] not in held or str(r.get("shop_id")) in distinct
+        (new if ours else review).append(r)
     return new, review
 
 
@@ -438,6 +453,8 @@ def main(argv=None):
     ap.add_argument("--review", default="data/queue/bw-review.yaml")
     ap.add_argument("--chapters", default=CHAPTERS_OUT,
                     help="where the 単話 go, as chapters (see chapter_rows)")
+    ap.add_argument("--distinct", default=DISTINCT,
+                    help="rulings that a listing is not the work whose title it shares")
     ap.add_argument("--admitted", default="data/queue/admitted.yaml",
                     help="the admitted rows, read for the publisher labels some of them carry")
     a = ap.parse_args(argv)
@@ -476,10 +493,14 @@ def main(argv=None):
             mine.add(norm_work(_cat.without_edition_apparatus(got)))
     held -= mine
     written = {f.stem[3:] for f in pathlib.Path(a.out).glob("bw-*.yaml")}
+    # A LISTING RULED A WORK OF ITS OWN IS KEPT THROUGH THE FOLD TOO, or a fuller listing under its
+    # title would send it to review before the ruling was asked.
+    ruled = distinct_listings(a.distinct)
+    written |= ruled
     records, doubles = one_per_title(records, written, key="series_id")
     records, more = one_per_title(records, written)
     doubles += more
-    new, review = split(records, held)
+    new, review = split(records, held, ruled)
     review += doubles
 
     js = lambda v: json.dumps(v, ensure_ascii=False)                          # noqa: E731
@@ -493,8 +514,11 @@ def main(argv=None):
         L = ["# Source-layer record. Stored as fetched; never hand-edited (REQUIREMENTS §5).",
              "#",
              "# BOOK☆WALKER states no ISBN, so no catalogue record stands behind this one: what the",
-             "# shop says is all there is. Joined presumptively on its title, and a title that",
-             "# already names a work we hold went to data/queue/bw-review.yaml instead of here.",
+             *(["# shop says is all there is. Another work we hold has this title, and",
+                "# data/identity/distinct-titles.yaml says why this listing is a different one."]
+               if str(r["shop_id"]) in ruled else
+               ["# shop says is all there is. Joined presumptively on its title, and a title that",
+                "# already names a work we hold went to data/queue/bw-review.yaml instead of here."]),
              "source: bookwalker", f"retrieved: {r.get('retrieved') or retrieved}",
              f"work_id: {js(wid)}", "record_type: retailer_work_record",
              f"shop_id: {js(r['shop_id'])}", f"shop_url: {js(r['url'])}",

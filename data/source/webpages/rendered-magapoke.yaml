@@ -116,55 +116,6 @@ works:
         updated: 2025-07-16
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "ぎるてぃらいぶらり"
-    author: "閉伊川広輔"
-    url: "https://pocket.shonenmagazine.com/title/03349"
-    stated_schedule:
-      cadence: "毎週木曜"
-      next_update: "2027-01-07"
-    chapter_count: 10
-    chapters:
-      - title: "【第13話】体験入店"
-        updated: 2026-12-24
-        access_modes: ["purchase"]
-        access_note: "point price 70"
-        date_basis: rendered
-      - title: "【第12話】ぐちゃぐちゃ"
-        updated: 2026-12-17
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第11話】耳をすませば"
-        updated: 2026-12-10
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第10話】誘い方"
-        updated: 2026-12-03
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第9話】エロい目で"
-        updated: 2026-11-26
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第5話】漫画じゃないんだから"
-        updated: 2026-10-29
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第4話】言いなり"
-        updated: 2026-10-22
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第3話】一緒に入ろっか"
-        updated: 2026-10-15
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話】キスマークってなんですか？／君のナカ"
-        updated: 2026-10-08
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話】フィニッシュの定義／パンツの色／窒息するなら"
-        updated: 2026-10-08
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "将来的に死んでくれ"
     author: "長門知大"
     url: "https://pocket.shonenmagazine.com/title/00195"
@@ -1360,7 +1311,7 @@ works:
     author: "やとさきはる"
     url: "https://pocket.shonenmagazine.com/title/02709"
     stated_schedule:
-      cadence: "毎週金曜"
+      cadence: "毎週水曜"
     chapter_count: 10
     chapters:
       - title: "【最終回(2)】聖夜の天使たち"
@@ -1482,6 +1433,16 @@ works:
       next_update: "2026-12-27"
     chapter_count: 10
     chapters:
+      - title: "【19話(2)】私は誰のことも愛したりしない"
+        updated: 2026-12-24
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【19話(1)】私は誰のことも愛したりしない"
+        updated: 2026-12-24
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
       - title: "【18話(2)】あたしが恋に落ちるには充分な時間だった"
         updated: 2026-11-25
         access_modes: ["purchase"]
@@ -1489,20 +1450,10 @@ works:
         date_basis: rendered
       - title: "【18話(1)】あたしが恋に落ちるには充分な時間だった"
         updated: 2026-11-25
-        access_modes: ["purchase"]
-        access_note: "point price 90"
+        access_modes: ["free-timed"]
         date_basis: rendered
       - title: "【17話(2)】やっぱり叩き潰します!! 漫画で"
         updated: 2026-10-23
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【17話(1)】やっぱり叩き潰します!! 漫画で"
-        updated: 2026-10-23
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【16話(2)】世界はどうでもいい人と双海さんしかいない"
-        updated: 2026-09-25
         access_modes: ["free-timed"]
         date_basis: rendered
       - title: "【4話(2)】あたし以外の全部が灰色になっちゃうくらい"
@@ -1743,6 +1694,55 @@ works:
         date_basis: rendered
       - title: "【第1話】ハザマ学園怪奇新聞部"
         updated: 2026-06-30
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "ぎるてぃらいぶらり"
+    author: "閉伊川広輔"
+    url: "https://pocket.shonenmagazine.com/title/03349"
+    stated_schedule:
+      cadence: "毎週木曜"
+      next_update: "2027-01-07"
+    chapter_count: 10
+    chapters:
+      - title: "【第13話】体験入店"
+        updated: 2026-12-24
+        access_modes: ["purchase"]
+        access_note: "point price 70"
+        date_basis: rendered
+      - title: "【第12話】ぐちゃぐちゃ"
+        updated: 2026-12-17
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第11話】耳をすませば"
+        updated: 2026-12-10
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第10話】誘い方"
+        updated: 2026-12-03
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第9話】エロい目で"
+        updated: 2026-11-26
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第5話】漫画じゃないんだから"
+        updated: 2026-10-29
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第4話】言いなり"
+        updated: 2026-10-22
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第3話】一緒に入ろっか"
+        updated: 2026-10-15
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第2話】キスマークってなんですか？／君のナカ"
+        updated: 2026-10-08
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話】フィニッシュの定義／パンツの色／窒息するなら"
+        updated: 2026-10-08
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "姫野姫子の奴隷みてえな彼氏"

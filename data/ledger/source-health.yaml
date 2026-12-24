@@ -29,6 +29,18 @@ sources:
     stage: stage-0
     last_ok: '2026-12-24'
     consecutive: 0
+  capture-guard:
+    stage: update
+    last_ok: '2026-12-24'
+    consecutive: 0
+  capture-guard-late:
+    stage: update
+    last_ok: '2026-12-24'
+    consecutive: 0
+  checks:
+    stage: update
+    last_ok: '2026-12-24'
+    consecutive: 0
   cited-pages:
     stage: stage-a
     last_ok: '2026-12-21'
@@ -63,8 +75,16 @@ sources:
     stage: stage-0
     last_ok: '2026-12-24'
     consecutive: 0
+  credit-identity:
+    stage: update
+    last_ok: '2026-12-24'
+    consecutive: 0
   fieldaudit:
     stage: checks
+    last_ok: '2026-12-24'
+    consecutive: 0
+  fieldaudit-step:
+    stage: update
     last_ok: '2026-12-24'
     consecutive: 0
   fieldaudit:BOOK☆WALKER:
@@ -273,6 +293,10 @@ sources:
     stage: checks
     last_ok: '2026-12-24'
     consecutive: 0
+  freshness:
+    stage: update
+    last_ok: '2026-12-24'
+    consecutive: 0
   ganganonline:
     stage: stage-a
     last_ok: '2026-12-24'
@@ -381,6 +405,10 @@ sources:
     stage: stage-post
     last_ok: '2026-12-18'
     consecutive: 0
+  induct:
+    stage: update
+    last_ok: '2026-12-24'
+    consecutive: 0
   kadokomi:
     stage: stage-a
     last_ok: '2026-12-24'
@@ -398,6 +426,14 @@ sources:
   kadokomi-label:
     stage: stage-print
     last_ok: '2026-12-20'
+    consecutive: 0
+  ledger:
+    stage: update
+    last_ok: '2026-12-24'
+    consecutive: 0
+  ledger-slot:
+    stage: update
+    last_ok: '2026-12-24'
     consecutive: 0
   madb-imprint:
     stage: stage-print
@@ -435,6 +471,10 @@ sources:
     stage: stage-post
     last_ok: '2026-12-18'
     consecutive: 0
+  mint:
+    stage: update
+    last_ok: '2026-12-24'
+    consecutive: 0
   names:
     stage: checks
     consecutive: 0
@@ -457,6 +497,10 @@ sources:
     stage: stage-print
     last_ok: '2026-12-03'
     consecutive: 0
+  recompile:
+    stage: update
+    last_ok: '2026-12-24'
+    consecutive: 0
   remaining-releases:
     stage: stage-c
     last_ok: '2026-12-24'
@@ -471,6 +515,14 @@ sources:
     consecutive: 0
   render-targets:
     stage: stage-c
+    last_ok: '2026-12-24'
+    consecutive: 0
+  report:run-report:
+    stage: report
+    last_ok: '2026-12-24'
+    consecutive: 0
+  route:
+    stage: checks
     last_ok: '2026-12-24'
     consecutive: 0
   self-test:
@@ -677,11 +729,15 @@ sources:
     last_ok: '2026-12-24'
   stale:stage-print:cmoa-volumes:
     stage: freshness
-    consecutive: 147
+    consecutive: 148
     last_failed: '2026-12-24'
     failing_since: '2026-10-16'
     error: 1 file(s) past their age, e.g. data/queue/cmoa-volumes.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/51385130135
+    last_run: https://github.com/yurarium/yurison/actions/runs/51470114750
+  stale:stage-print:kadokomi-label:
+    stage: freshness
+    last_ok: '2026-12-24'
+    consecutive: 0
   stale:stage-print:madb-*:
     stage: freshness
     last_ok: '2026-12-24'
@@ -698,17 +754,25 @@ sources:
     stage: freshness
     last_ok: '2026-12-01'
     consecutive: 0
+  stale:stage-print:platform-editions:
+    stage: freshness
+    last_ok: '2026-12-24'
+    consecutive: 0
   stale:stage-print:shelfingest:
     stage: freshness
     last_ok: '2026-12-24'
     consecutive: 0
   stale:stage-print:shop-volume-names:
     stage: freshness
-    consecutive: 95
+    consecutive: 96
     last_failed: '2026-12-24'
     failing_since: '2026-11-09'
     error: 1 file(s) past their age, e.g. data/source/comparators/shop-volume-names.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/51385130135
+    last_run: https://github.com/yurarium/yurison/actions/runs/51470114750
+  status-page:
+    stage: update
+    last_ok: '2026-12-24'
+    consecutive: 0
   webcomics-coverage:
     stage: stage-0
     last_ok: '2026-12-24'

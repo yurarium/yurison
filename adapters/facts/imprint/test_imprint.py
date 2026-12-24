@@ -195,7 +195,7 @@ def main(s):
     # THE RESIDUE PER HOUSE IS THE ASSERTION, and every non-zero number here is a ruling. A company
     # name in the imprint field is left alone (ガレットワークス, 一迅社, KADOKAWA, ナンバーナイン's
     # two distribution partners) and so is a magazine name with nothing saying it means the book
-    # line (まんがタイムきらら, コミックハイ!, 楽園, ヤングキング, and 講談社's and 小学館's own).
+    # line (まんがタイムきらら, コミックハイ!, 楽園, 花とゆめ＋, ヤングキング, and 講談社's and 小学館's own).
     # Those are the two shapes this file refuses, and a number falling here means somebody folded
     # one of them in.
     # READ FROM THE STORE, where it is. This named adapters/data/build/series.json, one level short
@@ -212,7 +212,7 @@ def main(s):
                             ("双葉社", 2), ("秋田書店", 0), ("徳間書店", 0), ("マイクロマガジン社", 0),
                             ("ジーオーティー", 0), ("ヒーローズ", 0), ("実業之日本社", 0),
                             ("マッグガーデン", 0), ("小学館", 4), ("講談社", 4), ("集英社", 0),
-                            ("スクウェア・エニックス", 0), ("白泉社", 1), ("少年画報社", 1),
+                            ("スクウェア・エニックス", 0), ("白泉社", 2), ("少年画報社", 1),
                             ("キルタイムコミュニケーション", 0), ("幻冬舎コミックス", 0),
                             ("宙出版", 0), ("祥伝社", 0), ("光文社", 0), ("ホーム社", 0),
                             ("パルソラ", 0)):

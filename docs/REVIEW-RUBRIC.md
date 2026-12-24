@@ -311,6 +311,21 @@ command's failure?
 hit the step limit and nothing was published.
 *Check:* every network call in a loop has its own guard; every stage command has a limit.
 
+**R57. A work the store holds is also on every list a reader sees.** Can a refused, partial or
+malformed row leave a published work in the store and off a page? The site lists a work through its
+`serialisation` row, and leaves out one with neither a chapter nor a print row.
+*Found in review:* a date in the wrong shape refused a work's only print row; the work was held, the
+loss check passed, and the Works tab no longer listed it.
+*Check:* refuse the row the work is listed through, then ask what the site would list and not what
+the store holds.
+
+**R58. Repairing one work costs no other, and never touches a key.** Where code repairs rows one by
+one, does a row it cannot repair fail alone? Where a repair leaves a bad value out, can that value be
+the one that identifies the row?
+*Found in review:* one work that could not be relisted rolled back every other work's carry, and a
+work with a malformed id was stored with none, since SQLite takes NULL in a TEXT primary key.
+*Check:* put one row beyond repair beside one that can be repaired, and give the repair a bad key.
+
 ## Gates and their records
 
 **R18. A gate judges what the command will do, not the state before it runs.** Does a guard read

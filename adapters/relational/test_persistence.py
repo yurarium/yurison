@@ -22,7 +22,9 @@ def store(works, forwards=(), ruled=()):
                      " publisher TEXT);"
                      "CREATE TABLE scope_ruling (work TEXT PRIMARY KEY, disposition TEXT);"
                      "CREATE TABLE content_flag (title TEXT PRIMARY KEY, withhold INTEGER);"
-                     "CREATE TABLE withheld (title TEXT PRIMARY KEY, reason TEXT);")
+                     "CREATE TABLE withheld (title TEXT PRIMARY KEY, reason TEXT);"
+                     "CREATE TABLE serialisation (work TEXT PRIMARY KEY, chapters INTEGER);"
+                     "CREATE TABLE print_row (work TEXT);")
     db.executemany("INSERT INTO work VALUES (?, ?)", works)
     db.executemany("INSERT INTO superseded (id, work) VALUES (?, ?)", forwards)
     db.executemany("INSERT INTO scope_ruling VALUES (?, ?)", ruled)
@@ -56,8 +58,246 @@ def issues(s):
          "and the carried works are read from the store")
 
 
+def refused_row(s):
+    """A work whose `serialisation` row the schema refused stays on the site."""
+    import emit
+    import relational
+
+    def one(offers, ruled=False):
+        db = relational.create(":memory:")
+        db.execute("INSERT INTO work (id, title) VALUES ('w00007', 'ある作品')")
+        for platform, url in offers:
+            db.execute("INSERT OR IGNORE INTO platform (name) VALUES (?)", (platform,))
+            db.execute("INSERT INTO offer (work, platform, url) VALUES ('w00007', ?, ?)",
+                       (platform, url))
+        if ruled:
+            db.execute("INSERT INTO withheld (title, reason) VALUES ('ある作品', 'ruled')")
+        return db
+
+    def served(db):
+        return [(r["id"], r["latest"], [x["url"] for x in r["sources"]])
+                for r in emit.series(db, "2026-12-24")["series"]]
+
+    a, b = ("甲", "https://a.jp/1"), ("乙", "https://b.jp/1")
+    prev = one([a, b])
+    prev.execute("INSERT INTO serialisation (work, offer, chapters, latest) SELECT 'w00007', id, 3,"
+                 " '2026-12-20' FROM offer WHERE platform = '乙'")
+    new = one([("丙", "https://c.jp/1"), a, b])
+    # THE LOADER'S OWN INSERT SITE, handed a count the table requires and will not take, so there is
+    # no going in without it.
+    refused = []
+    relational._putter(new, refused, quarantine=True, at="2026-12-24")(
+        "INSERT INTO serialisation (work, chapters, latest) VALUES (?,?,?)",
+        ("w00007", -1, "2026-12-24"), "serialisation w00007")
+    s.eq((len(refused), served(new)), (1, []), "the refused row takes the work off every list")
+    s.eq(p.lost(prev, new), [("w00007", "ある作品")], "which the loss check reports")
+    s.eq(p.carry(prev, new, "2026-12-24"), [], "its sources answered, so it is not marked carried")
+    s.eq(new.execute("SELECT count(*) FROM work_carried").fetchone()[0], 0, "nor recorded as such")
+    s.eq(served(new), [("w00007", "2026-12-20", ["https://b.jp/1", "https://c.jp/1",
+                                                 "https://a.jp/1"])],
+         "it is served with the row last published, drawn from the same offer, beside every offer "
+         "this run read")
+    s.eq((p.lost(prev, new), new.execute("SELECT count(*) FROM quarantine").fetchone()[0]), ([], 1),
+         "nothing is lost, and the refused row is still there to be found")
+    moved = one([a])
+    p.carry(prev, moved, "2026-12-24")
+    s.eq(served(moved), [("w00007", "2026-12-20", ["https://a.jp/1"])],
+         "with that offer gone the row is drawn from the first the work has")
+    out = one([a], ruled=True)
+    s.eq((p.lost(prev, out), p.carry(prev, out, "2026-12-24"), served(out)), ([], [], []),
+         "and a work a person withheld is not brought back")
+    s.eq(p.lost(new, one([a])), [("w00007", "ある作品")], "the restored row protects it next time too")
+
+    # A WORK KNOWN ONLY IN PRINT is listed by its print row, and has no chapter to be listed by.
+    def printed(rows):
+        db = one([])
+        db.execute("INSERT INTO record (id, work, title) VALUES ('madb:1', 'w00007', 'ある作品')")
+        db.execute("INSERT INTO serialisation (work) VALUES ('w00007')")
+        for first in rows:
+            db.execute("INSERT INTO print_row (work, record, first) VALUES ('w00007', 'madb:1', ?)",
+                       (first,))
+            db.execute("INSERT INTO print_row_record (print_row, record) VALUES (1, 'madb:1')")
+        return db
+
+    book, bare = printed(["2024-03"]), printed([])
+    s.eq(p.lost(book, bare), [("w00007", "ある作品")],
+         "a work left with no chapter and no print row is on no list, and the check says so")
+    s.eq((p.carry(book, bare, "2026-12-24"), p.lost(book, bare)), ([], []), "it is relisted")
+    s.eq([(b["first"], b["work_id"]) for r in emit.series(bare, "2026-12-24")["series"]
+          for b in r["print"]], [("2024-03", "madb:1")], "by the print row last published")
+
+    # ITS ONLY RECORD GIVEN TO ANOTHER WORK, beside a work missing altogether.
+    book.execute("INSERT INTO work (id, title) VALUES ('w00008', '隣')")
+    book.execute("INSERT INTO serialisation (work, chapters) VALUES ('w00008', 2)")
+    given = printed(["2024-03"])
+    given.execute("INSERT INTO work (id, title) VALUES ('w00009', '別の作品')")
+    given.execute("INSERT INTO serialisation (work) VALUES ('w00009')")
+    given.execute("UPDATE print_row SET work = 'w00009'")
+    s.eq((p.carry(book, given, "2026-12-24"), p.lost(book, given),
+          given.execute("SELECT work FROM print_row").fetchall()),
+         (["w00008"], [("w00007", "ある作品")], [("w00009",)]),
+         "whose record it is is left to a person: the loss is named, and the missing work is carried")
+    # THE SAME, WITH THE WORK ITSELF GONE: minted again under another id.
+    again = one([])
+    again.execute("UPDATE work SET id = 'w00009'")
+    again.execute("INSERT INTO record (id, work, title) VALUES ('madb:1', 'w00009', 'ある作品')")
+    again.execute("INSERT INTO serialisation (work) VALUES ('w00009')")
+    again.execute("INSERT INTO print_row (work, record) VALUES ('w00009', 'madb:1')")
+    s.eq((p.carry(book, again, "2026-12-24"), p.lost(book, again)),
+         (["w00007", "w00008"], [("w00007", "ある作品")]), "both are carried and the first is named")
+
+    # TWO PRINT ROWS, one of them given away; and a folded record given away.
+    def two(first_work, folded=False):
+        db = printed([])
+        db.execute("INSERT INTO work (id, title) VALUES ('w00009', '別の作品')")
+        db.execute("INSERT INTO serialisation (work, chapters) VALUES ('w00009', 5)")
+        db.execute("INSERT INTO record (id, work, title) VALUES ('madb:2', 'w00007', 'ある作品')")
+        if first_work:
+            db.execute("INSERT INTO print_row (id, work, record) VALUES (1, ?, 'madb:1')",
+                       (first_work,))
+            db.execute("INSERT INTO print_row_record (print_row, record) VALUES (1, 'madb:1')")
+        return db
+
+    def rows(db):
+        return (db.execute("SELECT work, record FROM print_row ORDER BY record").fetchall(),
+                db.execute("SELECT p.work, r.record FROM print_row p JOIN print_row_record r"
+                           " ON r.print_row = p.id ORDER BY 1, 2").fetchall())
+
+    had = two("w00007")
+    had.execute("INSERT INTO print_row (id, work, record) VALUES (2, 'w00007', 'madb:2')")
+    left = two("w00009")
+    p.carry(had, left, "2026-12-24")
+    s.eq((p.lost(had, left), rows(left)[0]), ([], [("w00009", "madb:1"), ("w00007", "madb:2")]),
+         "the row nobody else claims lists the work, and the other stays where it was given")
+    torn = two(None)
+    torn.execute("CREATE TRIGGER no BEFORE INSERT ON print_row_record WHEN NEW.record = 'madb:1'"
+                 " BEGIN SELECT RAISE(ABORT, 'no'); END")
+    p.carry(had, torn, "2026-12-24")
+    s.eq(rows(torn)[0], [("w00007", "madb:2")], "and a row that fails partway leaves nothing of itself")
+    run = two("w00007")
+    run.execute("INSERT INTO print_row_record (print_row, record) VALUES (1, 'madb:2')")
+    taken = two(None)
+    taken.execute("INSERT INTO print_row (id, work, record) VALUES (2, 'w00009', 'madb:2')")
+    p.carry(run, taken, "2026-12-24")
+    s.eq((p.lost(run, taken), rows(taken)), ([], ([("w00007", "madb:1"), ("w00009", "madb:2")],
+                                                 [("w00007", "madb:1")])),
+         "a record folded into its run and given away is not listed under both")
+    inside = two(None)
+    inside.execute("INSERT INTO print_row (id, work, record) VALUES (2, 'w00009', 'madb:2')")
+    inside.execute("INSERT INTO print_row_record (print_row, record) VALUES (2, 'madb:1')")
+    p.carry(two("w00007"), inside, "2026-12-24")
+    s.eq(p.lost(two("w00007"), inside), [("w00007", "ある作品")],
+         "nor is a record another work's run now folds in")
+
+    # A WORK WHOSE CHAPTERS FELL TO NONE keeps the chapters it was listed by.
+    zero = one([b])
+    zero.execute("INSERT INTO serialisation (work, chapters) VALUES ('w00007', 0)")
+    p.carry(prev, zero, "2026-12-24")
+    s.eq(served(zero), [("w00007", "2026-12-20", ["https://b.jp/1"])], "with the row last published")
+    # A FAILURE HALFWAY LEAVES THE WORK AS THIS COMPILE HAD IT.
+    half = one([b])
+    half.execute("INSERT INTO serialisation (work, chapters, latest_ep) VALUES ('w00007', 0, '今')")
+    half.execute("CREATE TRIGGER no BEFORE INSERT ON serialisation BEGIN"
+                 " SELECT RAISE(ABORT, 'no'); END")
+    p.carry(prev, half, "2026-12-24")
+    s.eq(half.execute("SELECT chapters, latest_ep FROM serialisation").fetchall(), [(0, "今")],
+         "its own row is not deleted for one that could not go in")
+
+    # THE HOUSE ON THE PRINT ROW, by the id it has in the new store or under a corrected name.
+    housed = printed(["2024-03"])
+    housed.execute("INSERT INTO publisher (id, name) VALUES ('h00001', '甲社')")
+    housed.execute("UPDATE print_row SET publisher = 'h00001', publisher_raw = '甲社'")
+    housed.execute("INSERT INTO print_party (print_row, publisher, publisher_raw, seat)"
+                   " VALUES (1, 'h00001', '甲社', 'publisher')")
+    for here, want in (("('h00001', '甲社')", "h00001"), ("('h00001', '甲社改')", "h00001"),
+                       ("('h00002', '甲社')", "h00002"), ("('h00003', '乙社')", "h00001")):
+        bare = printed([])
+        bare.execute(f"INSERT INTO publisher (id, name) VALUES {here}")
+        p.carry(housed, bare, "2026-12-24")
+        s.eq((p.lost(housed, bare), bare.execute("SELECT publisher FROM print_row").fetchall(),
+              bare.execute("SELECT publisher FROM print_party").fetchall()),
+             ([], [(want,)], [(want,)]), f"relisted with its publisher where the new store holds {here}")
+
+    # A PRINT ROW THIS SCHEMA NO LONGER ADMITS comes back without the value refused.
+    book.execute("PRAGMA ignore_check_constraints = ON")
+    book.execute("UPDATE print_row SET first = '2024/3'")
+    again = printed([])
+    s.eq((p.carry(book, again, "2026-12-24"), p.lost(book, again),
+          again.execute("SELECT record, first FROM print_row").fetchall(),
+          again.execute("SELECT count(*) FROM print_row_record").fetchone()[0]),
+         (["w00008"], [], [("madb:1", None)], 1), "with the records that hang from it")
+
+    # A WORK THAT CANNOT BE RELISTED IS STILL REPORTED, and costs no other its carry.
+    stuck = printed([])
+    stuck.execute("CREATE TRIGGER no BEFORE INSERT ON print_row BEGIN SELECT RAISE(ABORT, 'no'); END")
+    s.eq((p.carry(book, stuck, "2026-12-24"), p.lost(book, stuck)),
+         (["w00008"], [("w00007", "ある作品")]), "the loss stands, so the publish is held")
+
+    # THE RENDERING ITS OLD CHAPTER NAME IS SHOWN THROUGH comes back with the row.
+    spoken, silent = one([]), one([])
+    spoken.execute("INSERT INTO serialisation (work, chapters, latest_ep) VALUES ('w00007', 1,"
+                   " '最終話')")
+    spoken.execute("INSERT INTO surface (kind, folded) VALUES ('floor', ?)",
+                   (p.fold("最終話"),))
+    p.carry(spoken, silent, "2026-12-24")
+    s.eq(silent.execute("SELECT count(*) FROM surface WHERE kind = 'floor'").fetchone()[0], 1,
+         "so an English page does not fall back to Japanese")
+
+    # A ROW THIS SCHEMA NO LONGER ADMITS, published before a check was tightened.
+    old = one([b])
+    old.execute("PRAGMA ignore_check_constraints = ON")
+    old.execute("INSERT INTO serialisation (work, chapters, latest) VALUES ('w00007', 3, 'December')")
+    old.execute("INSERT INTO work (id, title) VALUES ('w00008', '隣')")
+    old.execute("INSERT INTO serialisation (work, chapters) VALUES ('w00008', 2)")
+    now = one([b])
+    s.eq((p.carry(old, now, "2026-12-24"), sorted(served(now)), p.lost(old, now)),
+         (["w00008"], [("w00007", None, ["https://b.jp/1"]), ("w00008", None, [])], []),
+         "comes back without the value refused, and the work missing beside it is carried")
+
+
+def bad_values(s):
+    """A value the schema refuses costs that value, in the rows a work is listed through."""
+    import relational
+    sql = "INSERT INTO serialisation (work, chapters, latest, first) VALUES (?,?,?,?)"
+    row = ("w00007", 4, "2026/12/24", "last year")
+    for unattended in (False, True):
+        db, refused = relational.create(":memory:"), []
+        put = relational._putter(db, refused, quarantine=unattended, at="2026-12-24")
+        db.execute("INSERT INTO platform (name) VALUES ('甲')")
+        work = "INSERT OR IGNORE INTO work (id, title, first_publication) VALUES (?,?,?)"
+        s.eq((put(work, ("w00007", "ある作品", "2026-12"), "work"),
+              put(work, ("w00007", "ある作品", "2026-12"), "work"), refused), (True, True, []),
+             "a work and the same work again are both taken, and nothing is refused")
+        s.eq((put(sql, row, "ser"),
+              db.execute("SELECT chapters, latest, first FROM serialisation").fetchall()),
+             (True, [(4, None, None)]) if unattended else (False, []),
+             "unattended the row goes in without its two bad dates; attended it is refused whole")
+        s.eq(put(work, ("w00008", "隣", "soon"), "work w00008"), unattended,
+             "a work's own bad date is a refusal, though the insert ignores duplicates")
+        s.eq(put(work, ("w00009", "", None), "work w00009"), False, "a title is required")
+        s.eq([w for w, _e in refused], ["ser", "work w00008", "work w00009"], "each counted once")
+        s.eq((put(work, ("w12", "短い", None), "work w12"),
+              db.execute("SELECT count(*) FROM work WHERE id IS NULL").fetchone()[0]), (False, 0),
+             "a malformed id is refused, and never stored as no id at all")
+        s.eq(db.execute("SELECT count(*) FROM quarantine").fetchone()[0], 4 if unattended else 0,
+             "and quarantined as it arrived, on the unattended run")
+        # A BAD VALUE AFTER A GOOD ONE: the good one is kept, though leaving it out was tried first.
+        s.eq((put("INSERT INTO offer (work, platform, url, latest, retrieved) VALUES (?,?,?,?,?)",
+                  ("w00007", "甲", "https://a.jp/1", "2026-12-01", "today"), "offer"),
+              db.execute("SELECT latest, retrieved FROM offer").fetchall()),
+             (True, [("2026-12-01", None)]) if unattended else (False, []),
+             "only the value refused is left out")
+        s.eq(put("INSERT INTO print_row (work, record, first) VALUES (?,?,?)",
+                 ("w00007", "madb:1", "2024/3"), "print"), unattended, "a print row likewise")
+        if unattended:
+            s.eq(db.execute("SELECT record FROM print_row WHERE id = last_insert_rowid()").fetchall(),
+                 [("madb:1",)], "and the row id the caller reads is the print row's")
+
+
 def main(s):
     issues(s)
+    refused_row(s)
+    bad_values(s)
     carrying(s)
     carrying_by_identity(s)
     prev = store([("w00001", "残る"), ("w00002", "合わさる"), ("w03443", "きっと、彼女が好きだから"),
@@ -134,6 +374,8 @@ def main(s):
 
 
 SCHEMA = """
+    CREATE TABLE serialisation (work TEXT PRIMARY KEY REFERENCES work(id), chapters INTEGER);
+    CREATE TABLE print_row (id INTEGER PRIMARY KEY, work TEXT REFERENCES work(id));
 PRAGMA foreign_keys = ON;
 CREATE TABLE work (id TEXT PRIMARY KEY, title TEXT);
 CREATE TABLE superseded (id TEXT PRIMARY KEY, work TEXT REFERENCES work(id) ON DELETE CASCADE,
@@ -304,7 +546,10 @@ CREATE TABLE work_carried (work TEXT PRIMARY KEY REFERENCES work(id) ON DELETE C
 -- A SIBLING BY NUMBER: `serialisation` names an `offer` of the same work by its rowid, and sorts
 -- before it, so the descent reaches the serialisation first.
 CREATE TABLE serialisation (work TEXT REFERENCES work(id) ON DELETE CASCADE,
-                            offer INTEGER REFERENCES offer(id), PRIMARY KEY (work, offer));
+                            offer INTEGER REFERENCES offer(id),
+                            chapters INTEGER GENERATED ALWAYS AS (0) VIRTUAL,
+                            PRIMARY KEY (work, offer));
+CREATE TABLE print_row (id INTEGER PRIMARY KEY, work TEXT REFERENCES work(id) ON DELETE CASCADE);
 CREATE TABLE offer (id INTEGER PRIMARY KEY, work TEXT REFERENCES work(id) ON DELETE CASCADE,
                     url TEXT, UNIQUE (work, url));
 -- A SHARED ROW BY A TWO-COLUMN KEY: a name's surface, numbered by insertion and found by

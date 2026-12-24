@@ -372,22 +372,87 @@ def _target_of(sql):
     return "?"
 
 
+#: THE ROWS A WORK IS LISTED AND REACHED THROUGH. One of these refused over a single value used to go
+#: whole, and a work whose only print row went that way left the Works tab (REQUIREMENTS §4: a work
+#: in the database does not disappear, and malformed data is no exception).
+LISTED_THROUGH = {"work", "offer", "serialisation", "print_row"}
+
+
+def _without_the_bad_value(db, sql, args):
+    """Insert the row with the values its table's checks refuse left out. The columns left out, or
+    None where the row cannot go in that way: a value the table requires, or another kind of refusal.
+
+    THE DATABASE IS ASKED WHICH VALUE IT IS, by leaving each one out in turn, since the message
+    names a constraint and not a column. A value is given up only where doing so clears the
+    constraint that was failing, so a second bad value is found the same way after the first.
+
+    NEVER THE KEY. A row without the value that identifies it is another row, and SQLite takes NULL in
+    a TEXT PRIMARY KEY, so a work with a malformed id went in as a work with none.
+    """
+    keys = {r[1] for r in db.execute(f"PRAGMA table_info({_target_of(sql)})") if r[5]}
+    cols = [c.strip() for c in sql[sql.index("(") + 1:sql.index(")")].split(",")]
+    args, gone = list(args), []
+
+    def refusal(row):
+        try:
+            db.execute(sql, row)
+        except sqlite3.IntegrityError as e:
+            return e.sqlite_errorname, str(e)
+        return None
+
+    failing = refusal(args)
+    while failing:
+        if failing[0] != "SQLITE_CONSTRAINT_CHECK":
+            return None
+        for i, value in enumerate(args):
+            if value is None or cols[i] in keys:
+                continue
+            tried = args[:i] + [None] + args[i + 1:]
+            after = refusal(tried)
+            if after is None or (after[0] == "SQLITE_CONSTRAINT_CHECK" and after != failing):
+                args, failing = tried, after
+                gone.append(cols[i])
+                break
+        else:
+            return None
+    return gone
+
+
 def _putter(db, refused, quarantine=False, at=None):
     """The one insert site, which records what the schema refused rather than relaxing it.
 
     A FACTORY BECAUSE TWO LOADERS NEED IT. `build` fills the store and `renderings` fills the part of
     it the compiler cannot hand over until later, and a second copy of this is how one of them would
     come to swallow a refusal the other counts.
+
+    UNATTENDED, A BAD VALUE COSTS THAT VALUE AND NOT THE ROW, for the tables in `LISTED_THROUGH`,
+    where the column may be empty. A row whose key or required value is bad is still refused. The
+    row as it arrived is quarantined and counted either way, so the fault is as visible as before.
+
+    `INSERT OR IGNORE` IGNORES A FAILED CHECK as readily as a duplicate, which is what those inserts
+    are written for. On these tables a row it ignored is offered again without the clause, so a
+    refusal is told from a duplicate and recorded with its own cause.
     """
     def put(sql, args, what):
+        was, listed = sql, _target_of(sql) in LISTED_THROUGH
         try:
+            ignored = db.execute(sql, args).rowcount == 0
+            if not (listed and ignored and "INSERT OR IGNORE" in sql):
+                return True
+            sql = sql.replace("INSERT OR IGNORE", "INSERT")
             db.execute(sql, args)
             return True
         except sqlite3.IntegrityError as e:                              # noqa: PERF203
+            if listed and e.sqlite_errorname in ("SQLITE_CONSTRAINT_PRIMARYKEY",
+                                                 "SQLITE_CONSTRAINT_UNIQUE") and "OR IGNORE" in was:
+                return True
             refused.append((what, str(e)))
-            if quarantine:
-                quarantine_row(db, sql, args, what, e, at)
-            return False
+            if not quarantine:
+                return False
+            quarantine_row(db, sql, args, what, e, at)
+            # AFTER THE QUARANTINE'S OWN INSERT, because a caller reads `last_insert_rowid` for the
+            # row it handed in.
+            return listed and _without_the_bad_value(db, sql, args) is not None
     return put
 
 

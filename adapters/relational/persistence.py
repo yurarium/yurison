@@ -23,6 +23,7 @@ import os
 import pathlib
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -82,8 +83,29 @@ def resolves(wid, works, forwards, ruled):
     return False
 
 
-def lost(prev, new):
+#: WHAT THE SITE LISTS. `emit.series` walks `serialisation`, one row for every work, and the Works tab
+#: leaves out a row with neither a chapter nor a print row (`renderSeries` in the site's 20-app.js).
+LISTED = ("SELECT s.work FROM serialisation s JOIN work w ON w.id = s.work WHERE (s.chapters > 0"
+          " OR EXISTS (SELECT 1 FROM print_row p WHERE p.work = s.work))")
+
+
+def unserved(prev, new):
+    """The works both stores hold that the previous one listed and the new one would not.
+
+    HOLDING A WORK IS NOT SHOWING IT. A row the schema refuses is set aside on an unattended run while
+    the rest of the work goes in. With its `serialisation` row or its only print row refused, a work
+    was still held, so it was not lost, and no page listed it.
+    """
+    listed = {i for (i,) in new.execute(LISTED)}
+    held_now = {i for (i,) in new.execute("SELECT id FROM work")}
+    return {i for (i,) in prev.execute(LISTED)} & held_now - listed
+
+
+def lost(prev, new, listed=True):
     """`[(id, title)]` for each identifier the previous store answered for and the new one does not.
+
+    A WORK HELD AND NOT LISTED IS LOST TO A READER, so `unserved` counts here too, except where
+    `listed` is False and the question is only whether each identifier resolves.
 
     THE PREVIOUS STORE'S FORWARDS COUNT TOO. An id it already forwarded was published once, as
     a page that sends a reader on, and has to keep doing so.
@@ -113,8 +135,9 @@ def lost(prev, new):
     # AN ID FORWARDED TO A WORK THAT LEFT BY A RULING LEFT WITH IT. The new store cannot forward to
     # a work it no longer holds, so the retired id would read as lost, and the carry, which is all
     # or nothing, would fail on it and carry nothing else.
-    return sorted((i, t) for i, t in asked.items()
-                  if not resolves(i, n_works, n_forwards, ruled) and ends(i) not in ruled)
+    unseen = unserved(prev, new) - ruled if listed else set()
+    return sorted((i, t) for i, t in asked.items() if i in unseen
+                  or not resolves(i, n_works, n_forwards, ruled) and ends(i) not in ruled)
 
 
 def _fks(db):
@@ -238,6 +261,12 @@ class _Copier:
             hit = _rows(self.new, f"SELECT * FROM {table} WHERE {_where(key)}",
                         [row.get(c) for c in key])
             here = hit[0] if hit else None
+        if here is None and table not in self.owned and row.get("id") and ipk != "id" \
+                and "id" in cols:
+            # THE SAME ID UNDER A CORRECTED NAME. A publisher is found by its name, and one renamed
+            # since the last store is the same house: inserted again it is refused by its own id.
+            hit = _rows(self.new, f"SELECT * FROM {table} WHERE id = ?", (row["id"],))
+            here = hit[0] if hit else None
         if here is None:
             # ONLY THE COLUMNS AN INSERT MAY NAME. A composite key can run through a GENERATED
             # column (`surface.wants`), which the rewrite above fills and an INSERT refuses.
@@ -320,12 +349,97 @@ class _Copier:
                 self.place(child, crow, descend=not about_itself)
 
 
+def relist(prev, new, wid, today):
+    """Give `wid`, which `new` holds and would not list, back what `prev` listed it by.
+
+    ONLY THAT. Everything else this compile read of the work stands. The `serialisation` row comes back
+    where it is missing or has lost the chapters it had, drawn from the same offer where the work
+    still has it and otherwise from the first it has now, which is the one the loader would have
+    chosen. Where that does not list the work, its print rows come back with what hangs from them.
+    """
+    row = _rows(prev, "SELECT * FROM serialisation WHERE work = ?", (wid,))[0]
+    here = new.execute("SELECT 1 FROM serialisation WHERE work = ?", (wid,)).fetchone()
+    if row["chapters"] or not here:
+        was = _rows(prev, "SELECT platform, url FROM offer WHERE id = ?", (row["offer"],))
+        now = _rows(new, "SELECT id, platform, url FROM offer WHERE work = ? ORDER BY id", (wid,))
+        same = [o for o in now
+                if was and (o["platform"], o["url"]) == (was[0]["platform"], was[0]["url"])]
+        row["offer"] = next((o["id"] for o in same + now), None)
+        cols = {r[1] for r in new.execute("PRAGMA table_info(serialisation)")}
+        names = [c for c in row if c in cols]
+        new.execute("DELETE FROM serialisation WHERE work = ?", (wid,))
+        # A VALUE THIS SCHEMA NO LONGER ADMITS IS LEFT OUT, as the loader leaves one out, so a check
+        # tightened since the last store does not cost every other work its carry.
+        if not relational._putter(new, [], quarantine=True, at=str(today)[:10])(
+            f"INSERT INTO serialisation ({','.join(names)}) VALUES ({','.join('?' * len(names))})",
+            [row[c] for c in names], f"serialisation {wid}, as last published"):
+            raise LookupError("its serialisation row was refused")
+    if new.execute(LISTED + " AND s.work = ?", (wid,)).fetchone():
+        return
+    # EACH PRINT ROW ON ITS OWN, since one is enough to list the work.
+    failed = []
+    for block in _rows(prev, "SELECT * FROM print_row WHERE work = ? ORDER BY id", (wid,)):
+        new.execute("SAVEPOINT relist_print")
+        try:
+            _relist_print(prev, new, wid, block, today)
+        except (sqlite3.Error, LookupError) as e:
+            new.execute("ROLLBACK TO relist_print")
+            failed.append(f"{type(e).__name__}: {e}")
+        new.execute("RELEASE relist_print")
+    if not new.execute(LISTED + " AND s.work = ?", (wid,)).fetchone():
+        raise LookupError("; ".join(failed) or "the last store holds nothing that would list it")
+
+
+def _given_away(prev, new, wid, record):
+    """Whether `new` lists `record` under another work that did not list it in `prev`. A record can be
+    folded into one work's run and shown by another, which both stores say and nobody moved."""
+    sql = ("SELECT work FROM print_row WHERE record = ? UNION SELECT p.work FROM print_row p"
+           " JOIN print_row_record r ON r.print_row = p.id WHERE r.record = ?")
+    now, was = ({w for (w,) in db.execute(sql, (record, record))} for db in (new, prev))
+    return bool(now - was - {wid})
+
+
+def _relist_print(prev, new, wid, block, today):
+    """Give `wid` back one print row `prev` listed it by, with what hangs from it.
+
+    A RECORD THIS COMPILE GAVE TO ANOTHER WORK STAYS THERE. Which of the two it belongs to, or whether
+    they are one work, is a person's to say, so this work stays unlisted, `lost` names it, and the
+    publish is held until a merge or a ruling answers.
+    """
+    if _given_away(prev, new, wid, block["record"]):
+        raise LookupError(f"its record {block['record']} is listed under another work")
+    copier = _Copier(prev, new, [wid])
+    # THE HOUSE BY THE ID IT HAS HERE.
+    row = dict(block)
+    for house in _rows(prev, "SELECT * FROM publisher WHERE id = ?", (row["publisher"],)):
+        row["publisher"] = copier.place("publisher", house, descend=False)["id"]
+    names = [c for c in block if c != "id" and c in copier.meta("print_row")[0]]
+    if not relational._putter(new, [], quarantine=True, at=str(today)[:10])(
+            f"INSERT INTO print_row ({','.join(names)}) VALUES ({','.join('?' * len(names))})",
+            [row[c] for c in names], f"print_row {block['record']}, as last published"):
+        raise LookupError(f"its print row {block['record']} was refused")
+    memo = ("print_row", tuple(sorted(block.items())))
+    copier.placed[memo] = _rows(new, "SELECT * FROM print_row WHERE record = ?",
+                                (block["record"],))[0]
+    copier.descend("print_row", block, memo)
+    here = copier.placed[memo]["id"]
+    for (record,) in new.execute("SELECT record FROM print_row_record WHERE print_row = ?",
+                                 (here,)).fetchall():
+        if _given_away(prev, new, wid, record):
+            new.execute("DELETE FROM print_row_record WHERE print_row = ? AND record = ?",
+                        (here, record))
+
+
 def carry(prev, new, today):
     """Carry into `new` every work and forward `prev` answered for and `new` does not.
 
     Returns the ids carried. Each carried work gains a `work_carried` row unless it brought its own
     from `prev`, which it does when it was already being carried: `last_confirmed` is then the day
     a source last answered for it, kept however many runs carry it.
+
+    A WORK HELD AND NOT LISTED IS GIVEN BACK WHAT LISTED IT (`relist`) and is not among the ids
+    returned: its sources did answer, so it is not marked as carried. Where a refused row was the
+    cause it stays in the store's quarantine, which is where somebody finds the fault.
 
     ALL OR NOTHING. A failure partway left a half-copied work behind in review: its `work` row
     answered the loss check, nothing counted it as carried, and the publish went out with it. The
@@ -335,11 +449,23 @@ def carry(prev, new, today):
     if not gone:
         return []
     p_works = {i for (i,) in prev.execute("SELECT id FROM work")}
+    partial = sorted(unserved(prev, new) & set(gone))
+    gone = [i for i in gone if i not in partial]
     as_work = [i for i in gone if i in p_works]
     stamp = dict(prev.execute("SELECT key, value FROM store_stamp"))
     confirmed = str(stamp.get("generated") or today)[:10]
     new.execute("SAVEPOINT carry_forward")
     try:
+        for wid in partial:
+            # ON ITS OWN, so a work that cannot be relisted costs no other work its carry. It stays
+            # unlisted, `lost` goes on naming it, and the check that follows holds the publish.
+            new.execute("SAVEPOINT relist_one")
+            try:
+                relist(prev, new, wid, today)
+            except (sqlite3.Error, LookupError) as e:
+                new.execute("ROLLBACK TO relist_one")
+                print(f"could not relist {wid}: {type(e).__name__}: {e}")
+            new.execute("RELEASE relist_one")
         copier = _Copier(prev, new, as_work)
         for wid in as_work:
             for row in _rows(prev, "SELECT * FROM work WHERE id = ?", (wid,)):
@@ -352,14 +478,16 @@ def carry(prev, new, today):
         # it holds, so a string only a carried work used has none, and the site would draw its
         # Japanese. Every such surface the new store lacks whose key occurs in the carried works'
         # own text is brought, with its romanisations.
-        if as_work:
-            copier.bring_renderings(as_work)
+        if as_work + partial:
+            copier.bring_renderings(as_work + partial)
         # A FORWARD THE NEW STORE DROPPED, to a work it still holds or has just carried: the
         # address was published and has to keep sending a reader on.
         for fid in [i for i in gone if i not in p_works]:
             for row in _rows(prev, "SELECT * FROM superseded WHERE id = ?", (fid,)):
                 copier.place("superseded", row, descend=False)
-        still = [i for i, _t in lost(prev, new)]
+        # ONLY AN ID THAT DOES NOT RESOLVE FAILS THE CARRY. A work left unlisted is one nothing here could
+        # repair; it holds the publish through `lost`, and undoing the others would not help it.
+        still = [i for i, _t in lost(prev, new, listed=False)]
         if still:
             raise RuntimeError(f"carried {len(gone)} and {len(still)} still do not resolve: "
                                f"{still[:5]}")
@@ -368,6 +496,12 @@ def carry(prev, new, today):
         new.execute("RELEASE carry_forward")
         raise
     new.execute("RELEASE carry_forward")
+    unlisted = unserved(prev, new)
+    back = [i for i in partial if i not in unlisted]
+    if back:
+        print(f"::warning::kept on the site: {len(back)} work(s) this compile would not have listed, "
+              f"by the rows last published: {', '.join(back[:8])}"
+              f"{' and more' if len(back) > 8 else ''}")
     return gone
 
 

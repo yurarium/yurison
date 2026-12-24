@@ -273,6 +273,10 @@ forbidden outright. A refresh may add, may supersede with evidence, and may mark
 not remove. This is the single most important invariant in the pipeline and is enforced in
 validation (§6).
 
+**Nor is a partial or malformed one.** The owner restated it on 2026-12-24: a work already in the
+database does not disappear unless the owner says so. A value that cannot be read costs at
+most the row it sits in, and the work stays listed either way.
+
 ### This does not override a takedown
 
 The persistence principle governs **source-database churn**. It does not override a rightsholder's

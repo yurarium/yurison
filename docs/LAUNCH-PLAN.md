@@ -157,9 +157,13 @@ that source's last good capture.
 
 #### Quarantine and publish
 
-A hard check that fails on rows sets those rows aside (the store's
-quarantine already exists for this) and publishes the rest, with the reason recorded where the
-status page and the issues can read it.
+A row the schema refuses is recorded in the store's quarantine and the rest is published, with the
+reason where the status page and the issues can read it. In the rows a work is listed through, a
+value the schema refuses costs that value and the row goes in without it, unless the row cannot stand
+without it. A published work the new
+store would still not list gets back the rows that listed it (`adapters/relational/persistence.py`,
+REQUIREMENTS §4), and where that fails the publish is held and an issue says so. The site's own checks set nothing aside. A
+few misspelled names are published as they stand and an issue lists them.
 
 #### Surfacing
 

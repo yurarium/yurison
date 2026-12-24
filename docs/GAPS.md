@@ -4278,3 +4278,11 @@ Japanese side states, on 2026-10-31:
 So the other six stay out until a comparator lists them or a publisher-side page is found. Nothing here
 says they are not yuri: §4's `none` describes marketing, and a seinen venue like ヤングコミック or a
 general one like ガンガンONLINE withholds the label as a matter of course.
+
+## The 1996 トワ・エ・モア anthology stays out. Ruled by the owner 2026-12-24
+
+w01244 is the コンパス anthology of 1996-11 (MADB C328528), with no creator stated. It was in the
+corpus only because a title match filed the volumes of 仲藤ぬい's 2024 series under it, and it left
+on 2026-08-05 when that join was undone. No source lists it as yuri. Works do not leave without the
+owner's word, so the owner was asked, and ruled that it stays out. Its old address is not forwarded,
+because w00455, the 2024 series, is a different work.

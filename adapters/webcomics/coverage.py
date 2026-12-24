@@ -24,6 +24,10 @@ import textnorm
 from facts.worktitle import bare_title
 
 import yaml
+# THE GIGAVIEWER CAPTURES AND THE QUEUES ARE READ HERE, about 22 MB of YAML, and the platform registers
+# over and over. With the reader written in Python this pass took 81 seconds on the runner, in a
+# stage that runs one pass at a time.
+import yamlfast  # noqa: F401,E402   for its effect: yaml.safe_load reads through libyaml
 
 UA = "yurarium/0.1 (bibliographic database; +https://yurarium.github.io/)"
 TAG_URL = "https://webcomics.jp/tag/%E7%99%BE%E5%90%88?p={n}"

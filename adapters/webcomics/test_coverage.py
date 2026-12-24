@@ -16,6 +16,13 @@ import coverage as wc
 
 
 def main(s):
+    # READ THROUGH libyaml. The import has no use the code shows, and without it this pass takes eight
+    # times as long, which on a busy machine is past the limit the cases below run it under.
+    import yamlfast
+    import yaml
+    s.check(getattr(wc, "yamlfast", None) is yamlfast
+            and (not yamlfast.available() or yaml.safe_load.__module__ == "yamlfast"),
+            "the pass reads its YAML through the fast reader, where there is one")
     s.eq(wc.norm("ＹＵＲＩ"), wc.norm("yuri"), "width and case fold")
     s.eq(wc.norm("百合 の 花"), wc.norm("百合の花"), "spacing is not identity")
     s.ne(wc.norm("百合"), wc.norm("薔薇"), "different titles stay different")

@@ -1002,6 +1002,24 @@ def series_addresses(s):
     s.eq(b._person_shown("王月 よう", {"王月よう": {"romaji": {"macron": "Ōzuki Yō"}}}, {}),
          "Ōzuki Yō", "the store is asked with the key credit_parts is keyed on")
 
+    # A JOB THE WORK STATES AND THE BYLINE DOES NOT, given to the byline's people and to nobody's name.
+    def given(*rows, byline="甲 / 乙"):
+        div = {"甲/乙": {"p": [{"n": "甲"}, {"n": "乙"}]}, "雪子": {"p": [{"n": "雪子"}]},
+               "丙/丁(絵)": {"p": [{"n": "丙"}, {"n": "丁", "r": "絵"}]}, "戊/ほか": {"p": [{"n": "戊"}, {"etc": 1}]}}
+        n = b.roles_from_works(div, [{"author": byline, "credits": [{"name": k, "role": v} for k, v in r.items()]}
+                                     for r in rows])
+        return n, [p.get("r") for p in div[b._namekey.fold(byline)]["p"]]
+    s.eq([given({"甲": "原作", "乙": "作画"}), given({"甲": "原作", "乙": "作画"}, {}, {"甲": "原作", "乙": None}),
+          given({"甲": "原作"}, {"甲": "作画"})],
+         [(1, ["原作", "作画"]), (1, ["原作", None]), (0, [None, None])],
+         "a byline several works share says a job all those with credits state")
+    s.eq([given({"戊": "漫画"}, {}, byline="戊 / ほか"), given({"戊": "漫画"}, byline="戊 / ほか")],
+         [(0, [None, None]), (1, ["漫画", None])], "the words for people not named are nobody, and hold no job")
+    s.eq([given({"雪子": "他著"}, {}, byline="雪子"), given({"雪子": "編"}, {"雪子": "編"}, byline="雪子"),
+          given({"丙": "原作"}, byline="丙 / 丁(絵)")],
+         [(0, [None]), (1, ["編"]), (0, [None, "絵"])],
+         "one name alone says one only where every work states it, and a byline stating a job is left as it is")
+
     edition_names(s)
     print_runs(s)
     volume_designations(s)

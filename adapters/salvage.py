@@ -14,10 +14,11 @@ did not allow a trial of is set back too, since an untried capture may be the on
 
 A GOOD RUN COSTS NOTHING: the first compile succeeds and nothing else happens.
 
-TWICE A RUN. The stages after the first compile write captures too, and the commit carries them to
-the next run, whose baseline is the commit. One that broke the compile would then be blamed on the
-committed tree, by every run, until a person removed it. So the second compile is asked the same
-way, `--since` the copy `guarded.py keep` made of what the first one read.
+MORE THAN ONCE A RUN. The stages after the first compile write captures too, and the commit
+carries them to the next run, whose baseline is the commit. One that broke the compile would then
+be blamed on the committed tree, by every run, until a person removed it. So the compile after the
+print intake and the one after the names are asked the same way, `--since` the copy `guarded.py
+keep` made of what the last good one read.
 
     salvage.py --report R.json --minutes 25 -- python3 build.py --unattended
     salvage.py --report R.json --minutes 15 --since DIR -- python3 build.py --unattended

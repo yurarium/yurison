@@ -1074,6 +1074,33 @@ def _interpunct_rulings(fields):
         return {}
 
 
+def roles_from_works(divided, rows):
+    """Give the people of each byline in `divided` the job `rows` state for them, where the byline has
+    none. Returns how many bylines gained one.
+
+    A BYLINE IS SHARED BY EVERY WORK THAT READS THE SAME, so a job is given only where all of them
+    state it. 雪子 is `[他著]` on one anthology, and every page naming 雪子 alone read `(and others)`.
+    A work with no credits on record does not count against a byline of several people, since the
+    same people together again is the same byline; one name alone says nothing of the kind.
+    """
+    said = {}
+    for row in rows:
+        field = _namekey.fold(row.get("author") or "")
+        rec = divided.get(field)
+        if (rec and not any(x.get("r") for x in rec["p"])
+                and (row.get("credits") or sum(1 for x in rec["p"] if x.get("n")) == 1)):
+            said.setdefault(field, []).append({c.get("name"): c.get("role") for c in row.get("credits") or []})
+    gave = 0
+    for field, works in said.items():
+        hit = False
+        for part in divided[field]["p"]:
+            jobs = {w.get(part["n"]) for w in works} if part.get("n") else set()
+            if len(jobs) == 1 and None not in jobs:
+                part["r"], hit = jobs.pop(), True
+        gave += hit
+    return gave
+
+
 def credit_parts(ja, store=None, ruled=None):
     """How one credit field divides, in the shape kari/app.js renders it from, or None.
 
@@ -9004,19 +9031,7 @@ def main():
     # JOINED FROM `credits`, WHICH IS THE SAME DIVISION ALREADY SHIPPED, so this carries an answer
     # across rather than deriving a second one. Matched by name: position would agree until a
     # source lists the same people in another order, and the names are what both sides are keyed on.
-    _gave_roles = 0
-    for _sr in series_rows:
-        _cs = [c for c in (_sr.get("credits") or []) if c.get("role")]
-        _rec = _credit_div.get(_fold(_sr.get("author") or ""))
-        if not _cs or not _rec or any(x.get("r") for x in _rec["p"]):
-            continue
-        _byname = {c["name"]: c["role"] for c in _cs if c.get("name")}
-        _hit = False
-        for _part in _rec["p"]:
-            _role = _byname.get(_part.get("n"))
-            if _role:
-                _part["r"], _hit = _role, True
-        _gave_roles += 1 if _hit else 0
+    _gave_roles = roles_from_works(_credit_div, series_rows)
     print(f"credits         : {len(_credit_div)} field(s) divided for the interface, "
           f"{_credit_unaccounted} not fully accounted for, "
           f"{_gave_roles} given the roles their work record states")

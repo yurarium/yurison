@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 279
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 226
-  works_asked: 1026
+  works_asked: 1027
   works_with_a_hit: 300
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -6986,6 +6986,16 @@ works:
     hits: []
     notes:
       - "author query answered nothing"
+      - "title query answered nothing"
+  - work_url: "https://magcomi.com/episode/12207421984576526822"
+    id: "w03451"
+    work: "君とは一緒に死ねない～警視庁怪異調査室～"
+    author: "森"
+    platform: "MAGCOMI"
+    retrieved: "2026-12-25"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
       - "title query answered nothing"
   - work_url: "https://magcomi.com/episode/12207421984603042365"
     id: "w03579"

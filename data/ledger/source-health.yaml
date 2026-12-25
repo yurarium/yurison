@@ -51,20 +51,20 @@ sources:
     consecutive: 0
   cmoa-shelf:
     stage: stage-print
-    consecutive: 1
+    consecutive: 2
     last_failed: '2026-12-25'
-    last_run: https://github.com/yurarium/yurison/actions/runs/51626354844
+    last_run: https://github.com/yurarium/yurison/actions/runs/51738335579
     last_ok: '2026-12-18'
     failing_since: '2026-12-25'
-    error: 'not started: the stage''s time had run out'
+    error: 'net.Refused: www.cmoa.jp refused https://www.cmoa.jp/search/result/?genre_id=0000037&sort=14&page=1: HTTP 503 after 5 attempt(s)'
   cmoa-volumes:
     stage: stage-print
     last_ok: '2026-12-18'
-    consecutive: 1
+    consecutive: 2
     last_failed: '2026-12-25'
     failing_since: '2026-12-25'
     error: 'HEALTH: the shop served none of the pages read again. The file''s date stands.'
-    last_run: https://github.com/yurarium/yurison/actions/runs/51626354844
+    last_run: https://github.com/yurarium/yurison/actions/runs/51738335579
   comicboost:
     stage: stage-a
     last_ok: '2026-12-25'
@@ -409,13 +409,15 @@ sources:
     consecutive: 0
   gigaviewer-workaddress:
     stage: stage-post
-    last_ok: '2026-12-18'
-    consecutive: 1
+    last_ok: '2026-12-25'
+    consecutive: 0
     last_failed: '2026-12-25'
-    failing_since: '2026-12-25'
-    error: 'stopped after 17 minute(s): the command did not finish'
     last_run: https://github.com/yurarium/yurison/actions/runs/51626354844
   induct:
+    stage: update
+    last_ok: '2026-12-25'
+    consecutive: 0
+  intake-compile:
     stage: update
     last_ok: '2026-12-25'
     consecutive: 0
@@ -739,11 +741,11 @@ sources:
     last_ok: '2026-12-25'
   stale:stage-print:cmoa-volumes:
     stage: freshness
-    consecutive: 150
+    consecutive: 151
     last_failed: '2026-12-25'
     failing_since: '2026-10-16'
     error: 1 file(s) past their age, e.g. data/queue/cmoa-volumes.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/51626354844
+    last_run: https://github.com/yurarium/yurison/actions/runs/51738335579
   stale:stage-print:kadokomi-label:
     stage: freshness
     last_ok: '2026-12-25'
@@ -751,7 +753,11 @@ sources:
   stale:stage-print:madb-*:
     stage: freshness
     last_ok: '2026-12-25'
-    consecutive: 0
+    consecutive: 1
+    last_failed: '2026-12-25'
+    failing_since: '2026-12-25'
+    error: 1 file(s) past their age, e.g. data/source/madb/C432121.yaml dated 2026-11-01
+    last_run: https://github.com/yurarium/yurison/actions/runs/51738335579
   stale:stage-print:madb-platform-isbn:
     stage: freshness
     last_ok: '2026-12-01'
@@ -774,11 +780,11 @@ sources:
     consecutive: 0
   stale:stage-print:shop-volume-names:
     stage: freshness
-    consecutive: 98
+    consecutive: 99
     last_failed: '2026-12-25'
     failing_since: '2026-11-09'
     error: 1 file(s) past their age, e.g. data/source/comparators/shop-volume-names.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/51626354844
+    last_run: https://github.com/yurarium/yurison/actions/runs/51738335579
   status-page:
     stage: update
     last_ok: '2026-12-25'

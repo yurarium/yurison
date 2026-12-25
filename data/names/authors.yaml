@@ -1,4 +1,4 @@
-generated: '2026-12-24'
+generated: '2026-12-25'
 names:
   '*sow*':
     basis: stated
@@ -904,6 +904,16 @@ names:
     note: already Latin on the platform's own page; no romanisation involved
     script: latin
     verified: true
+  Sumi:
+    basis: stated
+    en: Sumi
+    en_at: '2026-12-25'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
   Syousa.:
     basis: stated
     en: Syousa.
@@ -927,6 +937,16 @@ names:
     basis: stated
     en: TETRA
     en_at: '2026-08-12'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
+  TNSK:
+    basis: stated
+    en: TNSK
+    en_at: '2026-12-25'
     en_pass: 0
     en_source: surface
     en_source_kind: platform
@@ -1405,6 +1425,16 @@ names:
     note: already Latin on the platform's own page; no romanisation involved
     script: latin
     verified: true
+  kobuta:
+    basis: stated
+    en: kobuta
+    en_at: '2026-12-25'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
   koko:
     basis: stated
     en: koko
@@ -1439,6 +1469,16 @@ names:
     basis: stated
     en: lino
     en_at: '2026-08-12'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
+  maru:
+    basis: stated
+    en: maru
+    en_at: '2026-12-25'
     en_pass: 0
     en_source: surface
     en_source_kind: platform
@@ -1634,6 +1674,16 @@ names:
     reading_url: http://www.wikidata.org/entity/Q90885203
     script: latin
     verified: false
+  sasasa:
+    basis: stated
+    en: sasasa
+    en_at: '2026-12-25'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
   sasa熊:
     basis: romaji
     reading: ササクマ
@@ -1650,6 +1700,16 @@ names:
     reading_source: openBD
     reading_source_kind: publisher-jp
     reading_url: https://api.openbd.jp/v1/get?isbn=9784832296893
+    verified: true
+  satsuki:
+    basis: stated
+    en: satsuki
+    en_at: '2026-12-25'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
     verified: true
   schwinn:
     basis: stated
@@ -1805,6 +1865,16 @@ names:
     note: already Latin on the platform's own page; no romanisation involved
     script: latin
     verified: true
+  vice:
+    basis: stated
+    en: vice
+    en_at: '2026-12-25'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
   warabi餅:
     basis: romaji
     furigana_spans:
@@ -1855,6 +1925,16 @@ names:
     basis: stated
     en: zinbei
     en_at: '2026-08-02'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
+  zｉｎｂｅｉ:
+    basis: stated
+    en: zｉｎｂｅｉ
+    en_at: '2026-12-25'
     en_pass: 0
     en_source: surface
     en_source_kind: platform
@@ -2504,6 +2584,17 @@ names:
     en_source: surface
     reading: アンスコ
     reading_at: '2026-08-02'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
+  あんどろめだ:
+    basis: romaji
+    en_at: '2026-12-25'
+    en_pass: 1
+    en_source: surface
+    reading: アンドロメダ
+    reading_at: '2026-12-25'
     reading_basis: surface
     reading_pass: 1
     reading_source: surface
@@ -6999,6 +7090,14 @@ names:
     reading_pass: 1
     reading_source: surface
     verified: true
+  ひなたきな:
+    basis: romaji
+    reading: ヒナタキナ
+    reading_at: '2026-12-25'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   ひな姫:
     basis: romaji
     furigana_spans:
@@ -7789,6 +7888,17 @@ names:
     reading_source_kind: derived
     reading_url: https://comic.k-manga.jp/search/author/44267
     verified: false
+  まお:
+    basis: romaji
+    en_at: '2026-12-25'
+    en_pass: 1
+    en_source: surface
+    reading: マオ
+    reading_at: '2026-12-25'
+    reading_basis: surface
+    reading_pass: 1
+    reading_source: surface
+    verified: true
   まお・あんどろめだ:
     basis: romaji
     reading: マオ・アンドロメダ
@@ -40088,6 +40198,22 @@ names:
     reading_source_kind: analyser
     reading_uncertain: true
     verified: false
+  藍藤唯:
+    basis: romaji
+    furigana_spans:
+    - - 藍
+      - らん
+    - - 藤唯
+      - ふじただ
+    reading: ランフジタダ
+    reading_at: '2026-12-25'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   藤たまき:
     basis: romaji
     en: Tamaki Fuji
@@ -45603,6 +45729,24 @@ names:
     reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
+  麦畑茶々子:
+    basis: romaji
+    furigana_spans:
+    - - 麦畑
+      - むぎばたけ
+    - - 茶々
+      - ちゃちゃ
+    - - 子
+      - し
+    reading: ムギバタケチャチャシ
+    reading_at: '2026-12-25'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   麻貴早人:
     basis: romaji
     en: Hayato Asaki
@@ -46517,6 +46661,16 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  ｈｉｔｕｊｉ:
+    basis: stated
+    en: ｈｉｔｕｊｉ
+    en_at: '2026-12-25'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
   ｋｉｒｅｒｏ:
     basis: stated
     en: ｋｉｒｅｒｏ
@@ -46537,10 +46691,30 @@ names:
     note: already Latin on the platform's own page; no romanisation involved
     script: latin
     verified: true
+  ｍｏｒｉｎｏ:
+    basis: stated
+    en: ｍｏｒｉｎｏ
+    en_at: '2026-12-25'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
   ｎｏｎｃｏ:
     basis: stated
     en: ｎｏｎｃｏ
     en_at: '2026-08-12'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
+  ｎｕｉ:
+    basis: stated
+    en: ｎｕｉ
+    en_at: '2026-12-25'
     en_pass: 0
     en_source: surface
     en_source_kind: platform
@@ -46597,6 +46771,16 @@ names:
     note: already Latin on the platform's own page; no romanisation involved
     script: latin
     verified: true
+  ｓｈｉｒｙｕ:
+    basis: stated
+    en: ｓｈｉｒｙｕ
+    en_at: '2026-12-25'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
   ｓｏｎｏ．Ｎ:
     basis: romaji
     en: sono.N
@@ -46621,6 +46805,16 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  ｓｕｉ:
+    basis: stated
+    en: ｓｕｉ
+    en_at: '2026-12-25'
+    en_pass: 0
+    en_source: surface
+    en_source_kind: platform
+    note: already Latin on the platform's own page; no romanisation involved
+    script: latin
+    verified: true
   ｔｏｎｉｔｏ:
     basis: stated
     en: ｔｏｎｉｔｏ

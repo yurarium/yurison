@@ -1,4 +1,4 @@
-generated: '2026-12-24'
+generated: '2026-12-25'
 names:
   '#うちらが最強 ～陰キャ除霊師とギャルJK～':
     basis: translated
@@ -24425,18 +24425,15 @@ names:
     verified: false
   まどろみバーメイド:
     basis: romaji
-    furigana_spans:
-    - - まどろみバーメイド
-      - null
-    reading: マドロミ バーメイド
-    reading_at: '2026-12-24'
-    reading_basis: analyser
+    reading: マドロミバーメイド
+    reading_at: '2026-12-25'
+    reading_basis: surface
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   まぶしさの向こう側:
     basis: translated
     en: The Far Side of the Glare
@@ -26068,19 +26065,15 @@ names:
     verified: true
   ゆゆのゆ！:
     basis: romaji
-    furigana_spans:
-    - - ゆゆのゆ！
-      - null
-    reading: ユ ユ ノ ユ！
-    reading_at: '2026-12-24'
-    reading_basis: analyser
+    reading: ユユノユ！
+    reading_at: '2026-12-25'
+    reading_basis: surface
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   ゆゆ式:
     basis: translated
     en: The Yuyu Style
@@ -38362,14 +38355,14 @@ names:
   ツナガール!!:
     basis: romaji
     reading: ツナガール!!
-    reading_at: '2026-12-24'
-    reading_basis: analyser
+    reading_at: '2026-12-25'
+    reading_basis: surface
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   ツンアリチビマリ全編:
     basis: translated
     en: 'Tsun-Ari and Chibi-Mari: Complete'
@@ -43568,16 +43561,15 @@ names:
     verified: true
   マジック・パニック！:
     basis: romaji
-    reading: マジック・ パニック！
-    reading_at: '2026-12-24'
-    reading_basis: analyser
+    reading: マジック・パニック！
+    reading_at: '2026-12-25'
+    reading_basis: surface
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages
-    reading_ordinary: true
-    reading_pass: 4
-    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_pass: 1
+    reading_source: surface
     reading_source_kind: analyser
-    verified: false
+    verified: true
   'マッチングアプリ : 百合アンソロジー':
     basis: translated
     en: 'Dating App: A Yuri Anthology'
@@ -72134,6 +72126,28 @@ names:
       "Thrill" keeps the suggestive sense of 刺激 in natural English.
     reading: ホウカゴ シゲキ クラブ
     reading_at: '2026-12-08'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
+  放課後死体クラブ(仮題):
+    basis: romaji
+    furigana_spans:
+    - - 放課後
+      - ほうかご
+    - - 死体
+      - したい
+    - - クラブ(
+      - null
+    - - 仮題
+      - かだい
+    - - )
+      - null
+    reading: ホウカゴ シタイ クラブ (カダイ)
+    reading_at: '2026-12-25'
     reading_basis: analyser
     reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
       weakest on pen names and coinages

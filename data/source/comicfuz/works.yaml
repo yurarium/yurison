@@ -9,7 +9,7 @@ works:
   - work_title: "球詠"
     yomi: "たまよみ"
     url: "https://comic-fuz.com/manga/441"
-    latest_updated: "2026-12-18"
+    latest_updated: "2026-12-25"
     authors: ["マウンテンプクイチ"]
     tags: ["金曜日", "男性向け", "学園", "メディア化", "まんがタイムきららフォワード", "まんがタイムKRコミックス", "スポーツ"]
     chapter_count: 240
@@ -262,10 +262,9 @@ works:
         access_note: "pointConsumption type=1 amount=60 badge=2 — 先行, free from its stated date"
       - chapter_id: 53780
         title: "１５巻 第９０球 「示すしかなかろ」（１）"
-        advance_paid: true   # published and paid; free from free_from
-        free_from: 2026-12-25
+        updated: 2026-12-25
         access_modes: ["purchase"]
-        access_note: "pointConsumption type=1 amount=60 badge=2 — 先行, free from its stated date"
+        access_note: "pointConsumption type=None amount=30 badge=1 — coin"
       - chapter_id: 53777
         title: "１５巻 第８９球 「言うことが聞けんと？」（２）"
         updated: 2026-12-18
@@ -1179,8 +1178,11 @@ works:
       - chapter_id: 82285
         title: "第４７話"
         updated: 2026-12-24
-        access_modes: ["purchase"]
-        access_note: "pointConsumption type=None amount=30 badge=1 — coin"
+        access_modes: ["free-timed"]
+        access_changed: "purchase -> free-timed"
+        access_changed_on: "2026-12-25"
+        became_free: true
+        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
       - chapter_id: 81718
         title: "第４６話"
         updated: 2026-11-26
@@ -3926,19 +3928,19 @@ works:
       - chapter_id: 82445
         title: "第39話(1)"
         advance_paid: true   # published and paid; free from free_from
-        free_from: 
+        free_from: 2027-02-07
         access_modes: ["purchase"]
         access_note: "pointConsumption type=1 amount=60 badge=2 — 先行, free from its stated date"
       - chapter_id: 81667
         title: "おまけ"
         advance_paid: true   # published and paid; free from free_from
-        free_from: 2027-01-10
+        free_from: 2027-01-24
         access_modes: ["purchase"]
         access_note: "pointConsumption type=1 amount=60 badge=2 — 先行, free from its stated date"
       - chapter_id: 80704
         title: "第38話(2)"
         advance_paid: true   # published and paid; free from free_from
-        free_from: 2026-12-27
+        free_from: 2027-01-10
         access_modes: ["purchase"]
         access_note: "pointConsumption type=1 amount=60 badge=2 — 先行, free from its stated date"
       - chapter_id: 80701
@@ -9105,7 +9107,7 @@ works:
   - work_title: "スローループ"
     yomi: "すろーるーぷ"
     url: "https://comic-fuz.com/manga/1541"
-    latest_updated: "2026-12-11"
+    latest_updated: "2026-12-25"
     is_original: true
     authors: ["うちのまいこ"]
     tags: ["金曜日", "オリジナル", "男性向け", "ヒューマンドラマ", "まんがタイムきららフォワード", "まんがタイムKRコミックス", "オリジナル作品の最新話が無料化！", "スポーツ", "日常"]
@@ -9125,17 +9127,18 @@ works:
         access_note: "pointConsumption type=1 amount=60 badge=2 — 先行, free from its stated date"
       - chapter_id: 81967
         title: "第88話(2)"
-        advance_paid: true   # published and paid; free from free_from
-        free_from: 2026-12-25
-        access_modes: ["purchase"]
-        access_note: "pointConsumption type=1 amount=60 badge=2 — 先行, free from its stated date"
+        updated: 2026-12-25
+        access_modes: ["free"]
+        access_changed: "purchase -> free"
+        access_changed_on: "2026-12-25"
+        became_free: true
       - chapter_id: 81964
         title: "第88話(1)"
         updated: 2026-12-11
-        access_modes: ["free"]
-        access_changed: "purchase -> free"
-        access_changed_on: "2026-12-11"
-        became_free: true
+        access_modes: ["free-timed"]
+        access_changed: "free -> free-timed"
+        access_changed_on: "2026-12-25"
+        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
       - chapter_id: 80794
         title: "第87話(2)"
         updated: 2026-11-27
@@ -12821,8 +12824,11 @@ works:
       - chapter_id: 59820
         title: "１５巻 第１９８話"
         updated: 2026-12-24
-        access_modes: ["purchase"]
-        access_note: "pointConsumption type=None amount=30 badge=1 — coin"
+        access_modes: ["free-timed"]
+        access_changed: "purchase -> free-timed"
+        access_changed_on: "2026-12-25"
+        became_free: true
+        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
       - chapter_id: 59817
         title: "１５巻 第１９７話"
         updated: 2026-12-17

@@ -9,8 +9,8 @@ retrieved: 2026-12-25
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
-distinct_works: 314
-works_on_watched_platform: 290
+distinct_works: 315
+works_on_watched_platform: 291
 platforms_total: 51
 platforms_watched: 39
 # ranked by works reachable on NO watched platform
@@ -50,7 +50,7 @@ works_missing:
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3140"
     antenna_id: "138856"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "アイドル"]
   - title: "しゅがー・みーつ・がーる!"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3108"
@@ -146,16 +146,16 @@ works_missing:
     url: "https://g-comi.jp/series/3f172ce77f966"
     antenna_id: "216310"
     tags: ["百合"]
-  - title: "死に戻り王女は生き延びるために百合ハーレムを作ることにした"
-    platform: "HERO'S Web"
-    url: "https://heros-web.com/series/ec09a10dc9490"
-    antenna_id: "174744"
-    tags: ["ギャグ・コメディ", "やり直し", "百合", "お色気・微エロ", "ハーレム", "タイムリープ"]
   - title: "魔女とくゅらす"
     platform: "HERO'S Web"
     url: "https://heros-web.com/series/2b64bc0622a2a"
     antenna_id: "186534"
     tags: ["百合", "魔女", "現代ファンタジー", "お色気・微エロ", "ギャグ・コメディ", "日常", "群像劇"]
+  - title: "死に戻り王女は生き延びるために百合ハーレムを作ることにした"
+    platform: "HERO'S Web"
+    url: "https://heros-web.com/series/ec09a10dc9490"
+    antenna_id: "174744"
+    tags: ["ギャグ・コメディ", "やり直し", "百合", "お色気・微エロ", "ハーレム", "タイムリープ"]
   - title: "聖騎士様のお気に入り"
     platform: "comicブースト"
     url: "https://comic-boost.com/content/01840001"
@@ -166,6 +166,11 @@ works_missing:
     url: "https://comic-boost.com/content/01780001"
     antenna_id: "216014"
     tags: ["百合", "読み切り"]
+  - title: "ロリースイートロリー"
+    platform: "pixivコミック"
+    url: "https://comic.pixiv.net/works/13522"
+    antenna_id: "213547"
+    tags: ["百合"]
   - title: "ステラ・ステップ"
     platform: "pixivコミック"
     url: "https://comic.pixiv.net/works/10790"
@@ -181,11 +186,6 @@ works_missing:
     url: "https://comic.pixiv.net/works/5364"
     antenna_id: "89009"
     tags: ["日常", "百合", "4コマ"]
-  - title: "ロリースイートロリー"
-    platform: "pixivコミック"
-    url: "https://comic.pixiv.net/works/13522"
-    antenna_id: "213547"
-    tags: ["百合"]
   - title: "新米姉妹のふたりごはん"
     platform: "pixivコミック"
     url: "https://comic.pixiv.net/works/3287"
@@ -276,6 +276,41 @@ works_missing:
     url: "https://namicomic.jp/series/548c0ea1765bd"
     antenna_id: "219672"
     tags: ["百合"]
+  - title: "作りたい女と食べたい女"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_002798_S"
+    antenna_id: "113349"
+    tags: ["料理・グルメ", "百合", "実写化", "ぽっちゃり"]
+  - title: "ニニンがシノブ伝ぷらす"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_003297_S"
+    antenna_id: "108614"
+    tags: ["ギャグ・コメディ", "忍者", "百合", "お色気・微エロ"]
+  - title: "さざめとりお"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_019937_S"
+    antenna_id: "213832"
+    tags: ["百合"]
+  - title: "ぷれいめ～と"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_008613_S"
+    antenna_id: "210824"
+    tags: ["百合", "ギャグ・コメディ", "お色気・微エロ"]
+  - title: "超かぐや姫!"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_008281_S"
+    antenna_id: "201505"
+    tags: ["百合", "コミカライズ"]
+  - title: "猫に白鳥、蛍に小判"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_006798_S"
+    antenna_id: "192330"
+    tags: ["百合", "女子高生"]
+  - title: "気になってる人が男じゃなかった"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_003581_S"
+    antenna_id: "150060"
+    tags: ["百合", "女子高生"]
   - title: "悪いが私は百合じゃない"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_004432_S"
@@ -286,11 +321,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_006092_S"
     antenna_id: "178772"
     tags: ["百合", "オムニバス・短編集", "女子高生"]
-  - title: "気になってる人が男じゃなかった"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_003581_S"
-    antenna_id: "150060"
-    tags: ["百合", "女子高生"]
   - title: "アウトサイダーパラダイス"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021488_S"
@@ -346,11 +376,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_020142_S"
     antenna_id: "217061"
     tags: ["百合"]
-  - title: "さざめとりお"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_019937_S"
-    antenna_id: "213832"
-    tags: ["百合"]
   - title: "令嬢VTuberはメイドの夜食に蹂躙される～禁断ご飯で食レポ生配信～"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_008429_S"
@@ -396,16 +421,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_009488_S"
     antenna_id: "208982"
     tags: ["百合"]
-  - title: "超かぐや姫!"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_008281_S"
-    antenna_id: "201505"
-    tags: ["百合", "コミカライズ"]
-  - title: "猫に白鳥、蛍に小判"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_006798_S"
-    antenna_id: "192330"
-    tags: ["百合", "女子高生"]
   - title: "ときときチャンネル"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_007121_S"
@@ -441,16 +456,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_021632_S"
     antenna_id: "219038"
     tags: ["百合", "ガンダム", "ゲーム・eスポーツ"]
-  - title: "作りたい女と食べたい女"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_002798_S"
-    antenna_id: "113349"
-    tags: ["料理・グルメ", "百合", "実写化", "ぽっちゃり"]
-  - title: "ニニンがシノブ伝ぷらす"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_003297_S"
-    antenna_id: "108614"
-    tags: ["ギャグ・コメディ", "忍者", "百合", "お色気・微エロ"]
   - title: "SRG!! My sister is a reincarnated elf from a game!..."
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021620_S"
@@ -461,11 +466,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_021516_S"
     antenna_id: "217221"
     tags: ["百合"]
-  - title: "ぷれいめ～と"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_008613_S"
-    antenna_id: "210824"
-    tags: ["百合", "ギャグ・コメディ", "お色気・微エロ"]
   - title: "あたし達って付き合ってるよね!?"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_011928_S"
@@ -666,6 +666,11 @@ works_missing:
     url: "https://kimicomi.com/series/617d2958d4953"
     antenna_id: "193762"
     tags: ["百合"]
+  - title: "放課後死体クラブ(仮題)"
+    platform: "コミックDAYS"
+    url: "https://comic-days.com/episode/12207421984027110800"
+    antenna_id: "220241"
+    tags: ["百合"]
   - title: "病弱少女、転生して健康な肉体(最強)を手に入れる ～友達が欲しくて魔境から旅立ったのですが、どうやら..."
     platform: "コミックガルド"
     url: "https://comic-gardo.com/episode/2550912966011803878"
@@ -706,6 +711,11 @@ works_missing:
     url: "https://championcross.jp/series/ae4257e66bab5"
     antenna_id: "87443"
     tags: ["百合", "大学生", "アニメ化"]
+  - title: "ニニンがシノブ伝ぷらす"
+    platform: "ニコニコ漫画"
+    url: "https://manga.nicovideo.jp/comic/49574"
+    antenna_id: "108870"
+    tags: ["ギャグ・コメディ", "忍者", "百合", "お色気・微エロ"]
   - title: "拝啓、在りし日に咲く花たちへ"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/70738"
@@ -821,11 +831,6 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/77287"
     antenna_id: "204961"
     tags: ["百合"]
-  - title: "ニニンがシノブ伝ぷらす"
-    platform: "ニコニコ漫画"
-    url: "https://manga.nicovideo.jp/comic/49574"
-    antenna_id: "108870"
-    tags: ["ギャグ・コメディ", "忍者", "百合", "お色気・微エロ"]
   - title: "モブヘブン"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/73164"
@@ -881,11 +886,6 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/71625"
     antenna_id: "183055"
     tags: ["百合", "女子高生", "コミカライズ"]
-  - title: "妄執女と芥川"
-    platform: "ニコニコ漫画"
-    url: "https://manga.nicovideo.jp/comic/74964"
-    antenna_id: "197798"
-    tags: ["作家", "百合"]
   - title: "隣の花は固い"
     platform: "ビッコミ"
     url: "https://bigcomics.jp/series/23dd7174ec764"

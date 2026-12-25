@@ -4946,7 +4946,12 @@ names:
     reading_source_kind: analyser
     verified: false
   TVアニメ きみが死ぬまで恋をしたい 公式設定資料集:
-    basis: romaji
+    basis: translated
+    en: 'TV Anime I Want to Love You Till Your Dying Day: Official Setting Materials Collection'
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - TVアニメ きみが
       - null
@@ -4964,6 +4969,9 @@ names:
       - せってい
     - - 資料集
       - しりょうしゅう
+    note: The series name follows its English edition, I Want to Love You Till Your Dying Day, and 公式設定資料集
+      is an official collection of production design material. The BOOK☆WALKER page says the book gathers
+      background art and character designs from the anime, with staff interviews.
     reading: TV アニメ   キミ ガ シヌ マデ コイ ヲ シタイ   コウシキ セッテイ シリョウシュウ
     reading_at: '2026-12-24'
     reading_basis: analyser
@@ -19819,7 +19827,12 @@ names:
       the plaintive tone without dialect.'
     verified: false
   だめユニ！～だめだめなユニコーン娘を召喚してしまいました～:
-    basis: romaji
+    basis: translated
+    en: Useless Uni! I Ended Up Summoning a Hopeless Unicorn Girl
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - だめユニ！～だめだめなユニコーン
       - null
@@ -19831,6 +19844,8 @@ names:
       - しょうかん
     - - してしまいました～
       - null
+    note: だめユニ is a clipping of "useless unicorn", and the subtitle spells it out as having summoned a
+      thoroughly hopeless unicorn girl. The BOOK☆WALKER series page gives no English title.
     reading: ダメ ユニ！ ～ ダメ ダメナ ユニコーン ムスメ ヲ ショウカン シテ シマイマシタ ～
     reading_at: '2026-12-24'
     reading_basis: analyser
@@ -24424,15 +24439,24 @@ names:
     reading_source_kind: analyser
     verified: false
   まどろみバーメイド:
-    basis: romaji
-    reading: マドロミバーメイド
+    basis: translated
+    en: The Dozing Barmaid
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
+    note: まどろみ is a light doze and バーメイド is the English "barmaid". The English Wikipedia article glosses
+      the series as "Sleepy Barmaid" and describes bartenders including one who runs a stall bar that
+      appears at random at night.
+    reading: マドロミ バーメイド
     reading_at: '2026-12-25'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The title is the Japanese noun まどろみ followed by the borrowed word バーメイド, so the break
+      falls between them.
+    reading_reviewed: '2026-12-25'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   まぶしさの向こう側:
     basis: translated
@@ -26064,7 +26088,14 @@ names:
     reading_source_kind: analyser
     verified: true
   ゆゆのゆ！:
-    basis: romaji
+    basis: translated
+    en: Yuyu's Bath!
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
+    note: ゆゆ is taken as the name of the heroine 星名柚結, and the final ゆ is 湯, the hot water of a public
+      bath. KADOKAWA's page for volume 1 says she returns home to revive her grandmother's bathhouse.
     reading: ユユノユ！
     reading_at: '2026-12-25'
     reading_basis: surface
@@ -27609,7 +27640,12 @@ names:
       it into one word, and the correction is the joke the title is built on.
     verified: false
   わたしたち、付き合いませんか？:
-    basis: romaji
+    basis: translated
+    en: Shall We Go Out?
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - わたしたち、
       - null
@@ -27621,6 +27657,9 @@ names:
       - あ
     - - いませんか？
       - null
+    note: The title is a polite invitation for the two of "us" to start dating. The BOOK☆WALKER page describes
+      a meeting through a matching app between one woman looking for a friend and another looking for
+      a girlfriend.
     reading: ワタシタチ、 ツキアイマセン カ？
     reading_at: '2026-12-24'
     reading_basis: analyser
@@ -31861,7 +31900,13 @@ names:
     note: 新・ marks a new series in a line whose base title is licensed in English.
     verified: false
   キコ先生のあるむな異世界観光旅行～仕事を休んで成長した生徒に会いに行きます～:
-    basis: romaji
+    basis: translated
+    en: 'Kiko-sensei''s Alumna Otherworld Sightseeing Trip: Taking Leave from Work to See My Grown-Up
+      Student'
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - キコ
       - null
@@ -31901,6 +31946,9 @@ names:
       - い
     - - きます～
       - null
+    note: The BOOK☆WALKER volume page says Kiko, a teacher on leave, is carried to another world and finds
+      a former pupil who is now an adult. あるむな is read here as a hiragana spelling of "alumna", which
+      fits that reunion, though the page does not explain the word.
     reading: キコ センセイ ノ アルムナ イセカイ カンコウ リョコウ ～ シゴト ヲ ヤスンデ セイチョウ シタ セイト ニ アイ ニ イキマス ～
     reading_at: '2026-12-24'
     reading_basis: analyser
@@ -38200,7 +38248,12 @@ names:
     reading_source_kind: analyser
     verified: false
   チルするふたり【連載版】:
-    basis: romaji
+    basis: translated
+    en: Two Girls Chilling (Serialized Edition)
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - チルするふたり【
       - null
@@ -38210,6 +38263,9 @@ names:
       - ばん
     - - 】
       - null
+    note: チルする is slang taken from English "chill", and ふたり is the pair at the centre of the story. The
+      BOOK☆WALKER page calls it a girls' chill story about a video streamer and the listener who helps
+      her film. 【連載版】 marks the serialized release.
     reading: チル スル フタリ 【レンサイ バン】
     reading_at: '2026-12-24'
     reading_basis: analyser
@@ -38353,7 +38409,15 @@ names:
       is kept after a hyphen, and the BOOK☆WALKER series page gives no English title.
     verified: false
   ツナガール!!:
-    basis: romaji
+    basis: translated
+    en: Tuna Girl!!
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
+    note: ツナガール joins ツナ (tuna) and ガール (girl), while also sounding like つながる, to be connected. The BOOK☆WALKER
+      page describes a young woman who volunteers to work on a tuna fishing boat, so the English keeps
+      the tuna side of the pun.
     reading: ツナガール!!
     reading_at: '2026-12-25'
     reading_basis: surface
@@ -43560,7 +43624,14 @@ names:
       re- typesets the attributed name.
     verified: true
   マジック・パニック！:
-    basis: romaji
+    basis: translated
+    en: Magic Panic!
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
+    note: The title is katakana English and is spelled as the words it borrows. コミックナタリー's coverage describes
+      a comedy about struggling students at a magic school, where spells go wrong.
     reading: マジック・パニック！
     reading_at: '2026-12-25'
     reading_basis: surface
@@ -56810,7 +56881,12 @@ names:
     reading_source_kind: analyser
     verified: false
   名前のない天使:
-    basis: romaji
+    basis: translated
+    en: Nameless Angel
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - 名前
       - なまえ
@@ -56818,6 +56894,8 @@ names:
       - null
     - - 天使
       - てんし
+    note: 名前のない means having no name and 天使 is an angel. The BOOK☆WALKER page shows this is the title
+      piece of a collection of nui's self-published works.
     reading: ナマエ ノ ナイ テンシ
     reading_at: '2026-12-24'
     reading_basis: analyser
@@ -72134,7 +72212,12 @@ names:
     reading_source_kind: analyser
     verified: false
   放課後死体クラブ(仮題):
-    basis: romaji
+    basis: translated
+    en: After-School Corpse Club (Working Title)
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - 放課後
       - ほうかご
@@ -72146,6 +72229,9 @@ names:
       - かだい
     - - )
       - null
+    note: 放課後 means after school and 死体 is a corpse; (仮題) marks the title as provisional, so the English
+      keeps that tag. The Comic DAYS episode page says two girls who love horror films form the club after
+      one asks the other to coach her in playing a dead body.
     reading: ホウカゴ シタイ クラブ (カダイ)
     reading_at: '2026-12-25'
     reading_basis: analyser
@@ -90321,7 +90407,12 @@ names:
       directly, keeping the Battle Royale allusion. No official English title is listed.'
     verified: false
   紅葉と紅葉:
-    basis: romaji
+    basis: translated
+    en: Momiji and Kōyō
+    en_at: '2026-12-25'
+    en_reviewed: '2026-12-25'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - 紅葉
       - こうよう
@@ -90329,6 +90420,9 @@ names:
       - null
     - - 紅葉
       - こうよう
+    note: 'The two words are written the same way but read differently: もみじ and こうよう, a reading given
+      in author 帯屋ミドリ''s serialization announcement on X. The BOOK☆WALKER page shows that the boy 橙山紅葉
+      appears as a girl called もみじ, so both readings are kept as names.'
     reading: コウヨウ ト コウヨウ
     reading_at: '2026-12-24'
     reading_basis: analyser

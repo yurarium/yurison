@@ -23740,6 +23740,22 @@ works:
       - anchor: "web:https://comic-days.com/atom/series/12207421984027109837"
         basis: "the chapter page at https://comic-days.com/episode/12207421984027110800 links its own series feed at https://comic-days.com/atom/series/12207421984027109837, so the platform places this chapter in series 12207421984027109837"
         retrieved: 2026-12-25
+  - id: w03607
+    title: "だって、可愛い"
+    anchors:
+      - "web:https://comic-walker.com/detail/KC_021854_S"
+  - id: w03608
+    title: "フェイクロア-FAKELORE-"
+    anchors:
+      - "web:https://comic-walker.com/detail/KC_021882_S"
+  - id: w03609
+    title: "犬と虎と香水と"
+    anchors:
+      - "web:https://comic-walker.com/detail/KC_021886_S"
+  - id: w03610
+    title: "旧友と不倫してみた"
+    anchors:
+      - "web:https://g-comi.jp/series/33937152e5a14"
 
 # Related works. A relation and not a merge: whether a one-shot beside a
 # serialisation is a distinct work, an instalment the run absorbed, or a story a

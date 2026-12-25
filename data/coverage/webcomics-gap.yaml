@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-25
+retrieved: 2026-12-26
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -146,11 +146,16 @@ works_missing:
     url: "https://g-comi.jp/series/3f172ce77f966"
     antenna_id: "216310"
     tags: ["百合"]
+  - title: "旧友と不倫してみた"
+    platform: "Gコミ"
+    url: "https://g-comi.jp/series/33937152e5a14"
+    antenna_id: "211007"
+    tags: ["エロ", "浮気・不倫", "人妻", "百合"]
   - title: "魔女とくゅらす"
     platform: "HERO'S Web"
     url: "https://heros-web.com/series/2b64bc0622a2a"
     antenna_id: "186534"
-    tags: ["百合", "魔女", "現代ファンタジー", "お色気・微エロ", "ギャグ・コメディ", "日常", "群像劇"]
+    tags: ["最近のコメント数"]
   - title: "死に戻り王女は生き延びるために百合ハーレムを作ることにした"
     platform: "HERO'S Web"
     url: "https://heros-web.com/series/ec09a10dc9490"
@@ -276,6 +281,11 @@ works_missing:
     url: "https://namicomic.jp/series/548c0ea1765bd"
     antenna_id: "219672"
     tags: ["百合"]
+  - title: "だって、可愛い"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_021854_S"
+    antenna_id: "220252"
+    tags: ["百合", "読み切り"]
   - title: "作りたい女と食べたい女"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_002798_S"
@@ -286,6 +296,11 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_003297_S"
     antenna_id: "108614"
     tags: ["ギャグ・コメディ", "忍者", "百合", "お色気・微エロ"]
+  - title: "犬と虎と香水と"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_021886_S"
+    antenna_id: "220235"
+    tags: ["百合", "読み切り"]
   - title: "さざめとりお"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_019937_S"
@@ -310,12 +325,12 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_003581_S"
     antenna_id: "150060"
-    tags: ["百合", "女子高生"]
+    tags: ["最近のコメント数"]
   - title: "悪いが私は百合じゃない"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_004432_S"
     antenna_id: "99613"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "ギャグ・コメディ", "エロ", "女子高生", "女性向け", "お色気・微エロ", "現代", "同性愛・LGBTQ+", "青春"]
   - title: "拝啓、在りし日に咲く花たちへ"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006092_S"
@@ -365,7 +380,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_002994_S"
     antenna_id: "102702"
-    tags: ["最近のコメント数"]
+    tags: ["学園", "ゲーム・eスポーツ", "令嬢", "女子高生", "百合", "アニメ化", "ギャグ・コメディ", "青春", "動画配信者", "メスガキ"]
   - title: "トロワ・フルールは嘘をつく"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021828_S"
@@ -665,11 +680,6 @@ works_missing:
     platform: "キミコミ"
     url: "https://kimicomi.com/series/617d2958d4953"
     antenna_id: "193762"
-    tags: ["百合"]
-  - title: "放課後死体クラブ(仮題)"
-    platform: "コミックDAYS"
-    url: "https://comic-days.com/episode/12207421984027110800"
-    antenna_id: "220241"
     tags: ["百合"]
   - title: "病弱少女、転生して健康な肉体(最強)を手に入れる ～友達が欲しくて魔境から旅立ったのですが、どうやら..."
     platform: "コミックガルド"
@@ -1045,7 +1055,7 @@ works_missing:
     platform: "ライコミ"
     url: "https://comicride.jp/series/7b86cbca64ebe"
     antenna_id: "84661"
-    tags: ["最近のコメント数"]
+    tags: ["ファンタジー", "追放", "コミカライズ", "魔王", "勇者", "バトル", "ホラー", "残酷・グロテスク", "百合", "アニメ化"]
   - title: "転性魔王さまは勇者に勝てない!"
     platform: "ライコミ"
     url: "https://comicride.jp/series/0ff97eb531021"

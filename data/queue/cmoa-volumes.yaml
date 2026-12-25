@@ -94,7 +94,7 @@ role: volume-histories
 record_type: retailer_volume_capture
 from_queue: data/queue/admitted.yaml
 key: shop_id
-retrieved: 2026-08-05
+retrieved: 2026-12-26
 admitted_rows: 1994
 works_captured: 1980
 counts:

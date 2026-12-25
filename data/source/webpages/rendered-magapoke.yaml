@@ -10,59 +10,114 @@ source: webpages
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-25
+retrieved: 2026-12-26
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
 date_confidence: reported
 works:
-  - work_title: "アイドラトリィ"
-    author: "原作/大鷹シン 漫画/ホマレ"
-    url: "https://pocket.shonenmagazine.com/title/02901"
+  - work_title: "ぜんぶ壊して地獄で愛して"
+    author: "くわばらたもつ"
+    url: "https://pocket.shonenmagazine.com/title/02367"
     stated_schedule:
-      cadence: "毎週水曜"
-      next_update: "2026-12-30"
+      cadence: "毎週土曜"
+      next_update: "2027-01-23"
     chapter_count: 10
     chapters:
-      - title: "【#64】Melody"
-        updated: 2026-12-16
+      - title: "【第35話】錆びた檻の中で(3)"
+        updated: 2026-12-18
         access_modes: ["purchase"]
         access_note: "point price 90"
         date_basis: rendered
-      - title: "【#63】Piano"
+      - title: "【第35話】錆びた檻の中で(2)"
+        updated: 2026-12-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第35話】錆びた檻の中で(1)"
+        updated: 2026-12-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第34話】嘘(3)"
+        updated: 2026-10-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第34話】嘘(2)"
+        updated: 2026-10-18
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第2話(1)】逃げ場なんてない"
+        updated: 2023-10-06
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第1話(4)】悪い子だね"
+        updated: 2023-10-06
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(3)】悪い子だね"
+        updated: 2023-10-06
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(2)】悪い子だね"
+        updated: 2023-10-06
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話(1)】悪い子だね"
+        updated: 2023-10-06
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "オカルトタイムズ"
+    author: "いどんち"
+    url: "https://pocket.shonenmagazine.com/title/03282"
+    stated_schedule:
+      cadence: "毎週土曜"
+      next_update: "2027-01-02"
+    chapter_count: 10
+    chapters:
+      - title: "【第29話】変な風呂（リミナルスパ）"
+        updated: 2026-12-23
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第28話】かるた死合い"
         updated: 2026-12-09
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【第27話】百人一首がおにあいどす"
+        updated: 2026-11-11
+        access_modes: ["purchase"]
+        access_note: "point price 65"
+        date_basis: rendered
+      - title: "【第26.5話】キョンシー・アンド・トリート"
+        updated: 2026-10-14
         access_modes: ["free"]
         date_basis: rendered
-      - title: "【#62】Confliction"
-        updated: 2026-12-02
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【#61】ワカレミチ"
-        updated: 2026-11-25
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【#60】Blossom"
-        updated: 2026-11-18
+      - title: "【第26話】化けの皮切り"
+        updated: 2026-09-30
         access_modes: ["free-timed"]
         date_basis: rendered
-      - title: "【#5】Pinkie swan"
-        updated: 2025-08-20
+      - title: "【第5話】UMAい話にご用心"
+        updated: 2026-06-30
         access_modes: ["free-timed"]
         date_basis: rendered
-      - title: "【#4】シンデレラ"
-        updated: 2025-08-06
+      - title: "【第4話】山に潜む獣"
+        updated: 2026-06-30
         access_modes: ["free-timed"]
         date_basis: rendered
-      - title: "【#3】set sail"
-        updated: 2025-07-30
+      - title: "【第3話】空からの侵略者"
+        updated: 2026-06-30
         access_modes: ["free"]
         date_basis: rendered
-      - title: "【#2】アクマ ノ ケイヤク"
-        updated: 2025-07-23
+      - title: "【第2話】暗闇に響く声"
+        updated: 2026-06-30
         access_modes: ["free"]
         date_basis: rendered
-      - title: "【#1】ハルミ ジュンナ"
-        updated: 2025-07-16
+      - title: "【第1話】ハザマ学園怪奇新聞部"
+        updated: 2026-06-30
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "将来的に死んでくれ"
@@ -1104,59 +1159,6 @@ works:
         updated: 2023-10-20
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "ぜんぶ壊して地獄で愛して"
-    author: "くわばらたもつ"
-    url: "https://pocket.shonenmagazine.com/title/02367"
-    stated_schedule:
-      cadence: "毎週土曜"
-      next_update: "2026-12-26"
-    chapter_count: 10
-    chapters:
-      - title: "【第35話】錆びた檻の中で(3)"
-        updated: 2026-12-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第35話】錆びた檻の中で(2)"
-        updated: 2026-12-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第35話】錆びた檻の中で(1)"
-        updated: 2026-12-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第34話】嘘(3)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第34話】嘘(2)"
-        updated: 2026-10-18
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第2話(1)】逃げ場なんてない"
-        updated: 2023-10-06
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第1話(4)】悪い子だね"
-        updated: 2023-10-06
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(3)】悪い子だね"
-        updated: 2023-10-06
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(2)】悪い子だね"
-        updated: 2023-10-06
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話(1)】悪い子だね"
-        updated: 2023-10-06
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "最果てのセレナード"
     author: "ひの宙子"
     url: "https://pocket.shonenmagazine.com/title/02390"
@@ -1416,6 +1418,55 @@ works:
         updated: 2025-05-09
         access_modes: ["free"]
         date_basis: rendered
+  - work_title: "アイドラトリィ"
+    author: "原作/大鷹シン 漫画/ホマレ"
+    url: "https://pocket.shonenmagazine.com/title/02901"
+    stated_schedule:
+      cadence: "毎週水曜"
+      next_update: "2026-12-30"
+    chapter_count: 10
+    chapters:
+      - title: "【#64】Melody"
+        updated: 2026-12-16
+        access_modes: ["purchase"]
+        access_note: "point price 90"
+        date_basis: rendered
+      - title: "【#63】Piano"
+        updated: 2026-12-09
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【#62】Confliction"
+        updated: 2026-12-02
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【#61】ワカレミチ"
+        updated: 2026-11-25
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【#60】Blossom"
+        updated: 2026-11-18
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【#5】Pinkie swan"
+        updated: 2025-08-20
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【#4】シンデレラ"
+        updated: 2025-08-06
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【#3】set sail"
+        updated: 2025-07-30
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【#2】アクマ ノ ケイヤク"
+        updated: 2025-07-23
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【#1】ハルミ ジュンナ"
+        updated: 2025-07-16
+        access_modes: ["free"]
+        date_basis: rendered
   - work_title: "雪が溶けたらおんなじ制服"
     author: "とくら"
     url: "https://pocket.shonenmagazine.com/title/02913"
@@ -1643,57 +1694,6 @@ works:
         date_basis: rendered
       - title: "【第1話】垂涎に反吐"
         updated: 2026-06-09
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "オカルトタイムズ"
-    author: "いどんち"
-    url: "https://pocket.shonenmagazine.com/title/03282"
-    stated_schedule:
-      cadence: "毎週土曜"
-      next_update: "2027-01-02"
-    chapter_count: 10
-    chapters:
-      - title: "【第28話】かるた死合い"
-        updated: 2026-12-09
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第27話】百人一首がおにあいどす"
-        updated: 2026-11-11
-        access_modes: ["purchase"]
-        access_note: "point price 90"
-        date_basis: rendered
-      - title: "【第26.5話】キョンシー・アンド・トリート"
-        updated: 2026-10-14
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第26話】化けの皮切り"
-        updated: 2026-09-30
-        access_modes: ["purchase"]
-        access_note: "point price 65"
-        date_basis: rendered
-      - title: "【第25話】厄立たずの新聞 後編"
-        updated: 2026-09-02
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第5話】UMAい話にご用心"
-        updated: 2026-06-30
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第4話】山に潜む獣"
-        updated: 2026-06-30
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第3話】空からの侵略者"
-        updated: 2026-06-30
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話】暗闇に響く声"
-        updated: 2026-06-30
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話】ハザマ学園怪奇新聞部"
-        updated: 2026-06-30
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "ぎるてぃらいぶらり"

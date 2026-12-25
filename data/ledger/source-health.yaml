@@ -1,13 +1,13 @@
 # Written by adapters/runhealth.py each run; see its docstring.
-updated: '2026-12-25'
+updated: '2026-12-26'
 sources:
   backfill:
     stage: stage-post
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   bookwalker-completion:
     stage: stage-post
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   bookwalker-shelf:
     stage: stage-print
@@ -27,19 +27,19 @@ sources:
     consecutive: 0
   candidates:
     stage: stage-0
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   capture-guard:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   capture-guard-late:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   checks:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   cited-pages:
     stage: stage-a
@@ -47,51 +47,47 @@ sources:
     consecutive: 0
   claims-trace:
     stage: stage-post
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   cmoa-shelf:
     stage: stage-print
-    consecutive: 2
+    consecutive: 0
     last_failed: '2026-12-25'
     last_run: https://github.com/yurarium/yurison/actions/runs/51738335579
-    last_ok: '2026-12-18'
-    failing_since: '2026-12-25'
-    error: 'net.Refused: www.cmoa.jp refused https://www.cmoa.jp/search/result/?genre_id=0000037&sort=14&page=1: HTTP 503 after 5 attempt(s)'
+    last_ok: '2026-12-26'
   cmoa-volumes:
     stage: stage-print
-    last_ok: '2026-12-18'
-    consecutive: 2
+    last_ok: '2026-12-26'
+    consecutive: 0
     last_failed: '2026-12-25'
-    failing_since: '2026-12-25'
-    error: 'HEALTH: the shop served none of the pages read again. The file''s date stands.'
     last_run: https://github.com/yurarium/yurison/actions/runs/51738335579
   comicboost:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   comicfuz:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   comparator-claims:
     stage: stage-0
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   comparator-completion:
     stage: stage-0
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   credit-identity:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit-step:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:BOOK☆WALKER:
     stage: checks
@@ -99,35 +95,35 @@ sources:
     consecutive: 0
   fieldaudit:COMIC FUZ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:COMIC OGYAAA!!:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:COMICリュウ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:FEEL web:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:Gコミ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:HERO'S Web:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:MAGCOMI:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:Seasons:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:comicグラスト:
     stage: checks
@@ -135,19 +131,19 @@ sources:
     consecutive: 0
   fieldaudit:comicブースト:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:pixivコミック:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:webアクション:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:くらげバンチ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:ちゃおプラス:
     stage: checks
@@ -155,11 +151,11 @@ sources:
     consecutive: 0
   fieldaudit:となりのヤングジャンプ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:まんがタイムSquare:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:アルファポリス:
     stage: checks
@@ -167,71 +163,71 @@ sources:
     consecutive: 0
   fieldaudit:カドコミ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:ガンガンONLINE:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:キミコミ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:コミック アース・スター:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:コミックDAYS:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:コミックガルド:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:コミックグロウル:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:コミックゼノン:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:コミックトレイル:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:コミックボーダー:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:コロコロオンライン:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:サンデーうぇぶり:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:チャンピオンクロス:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:ニコニコ漫画:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:ビッコミ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:ビビビコミック:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:フラコミlike!:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:マイナビニュース:
     stage: checks
@@ -239,89 +235,89 @@ sources:
     consecutive: 0
   fieldaudit:マガポケ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:マンガPark:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:マンガよもんが:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:マンガゼグラ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:マンガワン:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:ヤングアニマルWeb:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:ヤングチャンピオン:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:ヤンジャン+:
     stage: checks
     consecutive: 0
     last_failed: '2026-10-16'
     last_run: https://github.com/yurarium/yurison/actions/runs/38805987219
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
   fieldaudit:ヤンマガWeb:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:ライコミ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:一迅プラス:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:少年ジャンプ+:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:竹コミ:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:花とゆめ+:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   fieldaudit:裏サンデー:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   freshness:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   ganganonline:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   generic:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   generic-rendered:
     stage: stage-c
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-confirm:
     stage: stage-0
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-episode-lists:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-id-conventions:
     stage: stage-post
@@ -329,83 +325,83 @@ sources:
     consecutive: 0
   gigaviewer-platform-feeds:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-comic-action:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-comic-days:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-comic-earthstar:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-comic-gardo:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-comic-ogyaaa:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-comic-seasons:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-comic-trail:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-comic-y-ours:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-comic-zenon:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-comicborder:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-feelweb:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-kuragebunch:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-magcomi:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-mangatime-square:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-ourfeel:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-shonenjumpplus:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-sundaywebry:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-series-feeds-tonarinoyj:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   gigaviewer-workaddress:
     stage: stage-post
@@ -415,25 +411,25 @@ sources:
     last_run: https://github.com/yurarium/yurison/actions/runs/51626354844
   induct:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   intake-compile:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   kadokomi:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
     last_failed: '2026-10-16'
     last_run: https://github.com/yurarium/yurison/actions/runs/38789928874
   kadokomi-catalogue:
     stage: stage-0
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   kadokomi-confirm:
     stage: stage-0
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   kadokomi-label:
     stage: stage-print
@@ -441,11 +437,11 @@ sources:
     consecutive: 0
   ledger:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   ledger-slot:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   madb-imprint:
     stage: stage-print
@@ -477,7 +473,7 @@ sources:
     consecutive: 0
   magapoke-feeds:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   magapoke-lengths:
     stage: stage-post
@@ -485,25 +481,25 @@ sources:
     consecutive: 0
   mint:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   names:
     stage: checks
     consecutive: 0
     last_failed: '2026-12-01'
     last_run: https://github.com/yurarium/yurison/actions/runs/46567223624
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
   nicovideo:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   nicovideo-works:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   openbd:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   platform-editions:
     stage: stage-print
@@ -511,35 +507,35 @@ sources:
     consecutive: 0
   recompile:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   remaining-releases:
     stage: stage-c
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   remaining-targets:
     stage: stage-c
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   render-releases:
     stage: stage-c
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   render-targets:
     stage: stage-c
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   report:run-report:
     stage: report
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   route:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   self-test:
     stage: checks
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   shelfingest:
     stage: stage-print
@@ -547,7 +543,7 @@ sources:
     consecutive: 0
   shogakukan:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   shop-volume-names:
     stage: stage-print
@@ -558,10 +554,10 @@ sources:
     consecutive: 0
     last_failed: '2026-11-27'
     last_run: https://github.com/yurarium/yurison/actions/runs/45866919175
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
   sitemap:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-0:candidates:
     stage: freshness
@@ -569,27 +565,27 @@ sources:
     consecutive: 0
   stale:stage-0:comparator-claims:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-0:comparator-completion:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-0:gigaviewer-confirm:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-0:kadokomi-catalogue:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-0:kadokomi-confirm:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-0:webcomics-coverage:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
     last_failed: '2026-11-26'
     last_run: https://github.com/yurarium/yurison/actions/runs/45751008247
@@ -599,89 +595,89 @@ sources:
     consecutive: 0
   stale:stage-0:yurinavi-webyuri:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:comicboost:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:comicfuz:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:ganganonline:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:generic:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
     last_failed: '2026-11-10'
     last_run: https://github.com/yurarium/yurison/actions/runs/42804093754
   stale:stage-a:gigaviewer-episode-lists:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:gigaviewer-platform-feeds:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
     last_failed: '2026-12-17'
     last_run: https://github.com/yurarium/yurison/actions/runs/49861431340
   stale:stage-a:gigaviewer-series-feeds*:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:kadokomi:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:magapoke-feeds:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:nicovideo:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:nicovideo-works:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:openbd:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:shogakukan:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:sitemap:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-a:webpages:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
     last_failed: '2026-11-10'
     last_run: https://github.com/yurarium/yurison/actions/runs/42804093754
   stale:stage-a:yomonga:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-c:remaining-releases:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-c:remaining-targets:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-c:render-releases:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-c:render-targets:
     stage: freshness
@@ -689,7 +685,7 @@ sources:
     consecutive: 0
   stale:stage-post:backfill:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-post:bookwalker-completion:
     stage: freshness
@@ -697,25 +693,25 @@ sources:
     consecutive: 0
   stale:stage-post:bylines:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-post:claims-trace:
     stage: freshness
     consecutive: 0
     last_failed: '2026-10-16'
     last_run: https://github.com/yurarium/yurison/actions/runs/38779148001
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
   stale:stage-post:gigaviewer-id-conventions:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-post:gigaviewer-workaddress:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-post:magapoke-lengths:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-post:shopquery:
     stage: freshness
@@ -723,41 +719,40 @@ sources:
     consecutive: 0
   stale:stage-print:bookwalker-shelf:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-print:bookwalker-volumes:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-print:bwingest:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-print:cmoa-shelf:
     stage: freshness
     consecutive: 0
     last_failed: '2026-12-17'
     last_run: https://github.com/yurarium/yurison/actions/runs/49988366221
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
   stale:stage-print:cmoa-volumes:
     stage: freshness
-    consecutive: 151
+    consecutive: 0
     last_failed: '2026-12-25'
-    failing_since: '2026-10-16'
-    error: 1 file(s) past their age, e.g. data/queue/cmoa-volumes.yaml dated 2026-08-05
     last_run: https://github.com/yurarium/yurison/actions/runs/51738335579
+    last_ok: '2026-12-26'
   stale:stage-print:kadokomi-label:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-print:madb-*:
     stage: freshness
     last_ok: '2026-12-25'
-    consecutive: 1
-    last_failed: '2026-12-25'
+    consecutive: 2
+    last_failed: '2026-12-26'
     failing_since: '2026-12-25'
     error: 1 file(s) past their age, e.g. data/source/madb/C432121.yaml dated 2026-11-01
-    last_run: https://github.com/yurarium/yurison/actions/runs/51738335579
+    last_run: https://github.com/yurarium/yurison/actions/runs/51816095270
   stale:stage-print:madb-platform-isbn:
     stage: freshness
     last_ok: '2026-12-01'
@@ -772,46 +767,46 @@ sources:
     consecutive: 0
   stale:stage-print:platform-editions:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-print:shelfingest:
     stage: freshness
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   stale:stage-print:shop-volume-names:
     stage: freshness
-    consecutive: 99
-    last_failed: '2026-12-25'
+    consecutive: 100
+    last_failed: '2026-12-26'
     failing_since: '2026-11-09'
     error: 1 file(s) past their age, e.g. data/source/comparators/shop-volume-names.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/51738335579
+    last_run: https://github.com/yurarium/yurison/actions/runs/51816095270
   status-page:
     stage: update
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   webcomics-coverage:
     stage: stage-0
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
     last_failed: '2026-12-23'
     last_run: https://github.com/yurarium/yurison/actions/runs/51263160311
   webpages:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   yomonga:
     stage: stage-a
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
   yurinavi-discover:
     stage: stage-0
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
     last_failed: '2026-12-11'
     last_run: https://github.com/yurarium/yurison/actions/runs/48610719208
   yurinavi-webyuri:
     stage: stage-0
-    last_ok: '2026-12-25'
+    last_ok: '2026-12-26'
     consecutive: 0
     last_failed: '2026-12-11'
     last_run: https://github.com/yurarium/yurison/actions/runs/48610719208

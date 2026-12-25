@@ -37,13 +37,13 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-25
+retrieved: 2026-12-26
 key: work_url
 counts:
   hits_agreeing_on_a_creator: 279
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 226
-  works_asked: 1027
+  works_asked: 1029
   works_with_a_hit: 300
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -1034,6 +1034,16 @@ works:
         agreement: "creator"
         volumes_stated: 6
         completed_marker: false
+  - work_url: "https://comic-days.com/episode/12207421984027110805"
+    id: "w03606"
+    work: "放課後死体クラブ(仮題)"
+    author: "ひなたきな / 麦畑茶々子 / satsuki"
+    platform: "コミックDAYS"
+    retrieved: "2026-12-26"
+    hits: []
+    notes:
+      - "author query answered nothing"
+      - "title query answered nothing"
   - work_url: "https://comic-days.com/episode/12207421984094554382"
     id: "w03286"
     work: "ゆあとさき"
@@ -8890,6 +8900,16 @@ works:
     author: "清水幸"
     platform: "マガポケ"
     retrieved: "2026-12-19"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query answered nothing"
+  - work_url: "https://pocket.shonenmagazine.com/title/03368/episode/448615"
+    id: "w03550"
+    work: "瑠夏と杏珠の逃避行"
+    author: "清水幸"
+    platform: "マガポケ"
+    retrieved: "2026-12-26"
     hits: []
     notes:
       - "author query returned no title this database recognises"

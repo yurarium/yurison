@@ -19791,6 +19791,25 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  だって、可愛い:
+    basis: romaji
+    furigana_spans:
+    - - だって、
+      - null
+    - - 可愛
+      - かわい
+    - - い
+      - null
+    reading: ダッテ、 カワイイ
+    reading_at: '2026-12-25'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_ordinary: true
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   だって恋は月夜に灯るから:
     basis: translated
     en: Because Love Glows on Moonlit Nights
@@ -42132,6 +42151,17 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     translation_note: Our own rendering, which stood here until the series art was read.
+    verified: false
+  フェイクロア-FAKELORE-:
+    basis: romaji
+    reading: フェイクロア - FAKELORE -
+    reading_at: '2026-12-25'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
     verified: false
   フォーゲット・ミー・ノット:
     basis: translated
@@ -72886,6 +72916,27 @@ names:
     reading_source: sudachi
     reading_source_kind: analyser
     verified: false
+  旧友と不倫してみた:
+    basis: romaji
+    furigana_spans:
+    - - 旧友
+      - きゅうゆう
+    - - と
+      - null
+    - - 不倫
+      - ふりん
+    - - してみた
+      - null
+    reading: キュウユウ ト フリン シテ ミタ
+    reading_at: '2026-12-25'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_ordinary: true
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   旧約マザーグール:
     basis: translated
     en: 'Mother Ghoul: The Old Testament'
@@ -80289,6 +80340,31 @@ names:
     reading_ordinary: true
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  犬と虎と香水と:
+    basis: romaji
+    furigana_spans:
+    - - 犬
+      - いぬ
+    - - と
+      - null
+    - - 虎
+      - とら
+    - - と
+      - null
+    - - 香水
+      - こうすい
+    - - と
+      - null
+    reading: イヌ ト トラ ト コウスイ ト
+    reading_at: '2026-12-25'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_ordinary: true
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   犬も歩けば姫に当たる:

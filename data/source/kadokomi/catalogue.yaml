@@ -7,13 +7,13 @@
 # this is neither. Results are embedded in the page, so the disallowed API is not called.
 source: kadokomi
 role: attesting
-retrieved: 2026-12-25
+retrieved: 2026-12-26
 record_type: platform_yuri_catalogue
 tags_enumerated:
-  - { name: 百合, uuid: 018b8a02-f3d9-7a59-969d-288cb905f0fc, listed: 379 }
+  - { name: 百合, uuid: 018b8a02-f3d9-7a59-969d-288cb905f0fc, listed: 382 }
   - { name: GL, uuid: 018b8a02-f448-7b77-b194-cafcc706ed85, listed: 8 }
-total_reported: 387
-works_enumerated: 381
+total_reported: 390
+works_enumerated: 384
 works:
   - code: "KC_000031_S"
     title: "もし、恋が見えたなら"
@@ -1918,5 +1918,20 @@ works:
   - code: "KC_021828_S"
     title: "トロワ・フルールは嘘をつく"
     status: "ongoing"
+    tag: "百合"
+    marketing_label: yuri
+  - code: "KC_021854_S"
+    title: "だって、可愛い"
+    status: "unknown"
+    tag: "百合"
+    marketing_label: yuri
+  - code: "KC_021882_S"
+    title: "フェイクロア-FAKELORE-"
+    status: "ongoing"
+    tag: "百合"
+    marketing_label: yuri
+  - code: "KC_021886_S"
+    title: "犬と虎と香水と"
+    status: "unknown"
     tag: "百合"
     marketing_label: yuri

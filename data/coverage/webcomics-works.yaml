@@ -7,7 +7,7 @@
 # Distinct from webcomics-gap.yaml, which lists only what is NOT yet reachable.
 source: webcomics.jp
 role: discovery-only
-retrieved: 2026-12-25
+retrieved: 2026-12-26
 record_type: candidate_works
 works: 315
 candidates:
@@ -721,6 +721,10 @@ candidates:
     platforms: ["pixivコミック", "ニコニコ漫画", "一迅プラス"]
     urls: ["https://comic.pixiv.net/works/13224", "https://ichicomi.com/episode/2551460909671541131", "https://manga.nicovideo.jp/comic/77731"]
     tags: ["学園", "百合"]
+  - title: "だって、可愛い"
+    platforms: ["カドコミ"]
+    urls: ["https://comic-walker.com/detail/KC_021854_S"]
+    tags: ["百合", "読み切り"]
   - title: "だって恋は月夜に灯るから"
     platforms: ["一迅プラス"]
     urls: ["https://ichicomi.com/episode/12207421984336824147"]
@@ -3233,6 +3237,10 @@ candidates:
   - title: "日陰のふたり"
     platforms: ["となりのヤングジャンプ"]
     urls: ["https://tonarinoyj.jp/episode/2551460910019404852"]
+  - title: "旧友と不倫してみた"
+    platforms: ["Gコミ"]
+    urls: ["https://g-comi.jp/series/33937152e5a14"]
+    tags: ["エロ", "人妻", "浮気・不倫", "百合"]
   - title: "明日の空を見る人よ"
     platforms: ["OUR FEEL"]
     urls: ["https://ourfeel.jp/episode/2550912966077179576"]
@@ -3479,7 +3487,7 @@ candidates:
   - title: "気になってる人が男じゃなかった"
     platforms: ["カドコミ"]
     urls: ["https://comic-walker.com/detail/KC_003581_S"]
-    tags: ["女子高生", "百合"]
+    tags: ["女子高生", "最近のコメント数", "百合"]
   - title: "気をつけなよ、お姉さん。"
     platforms: ["コミックDAYS", "ニコニコ漫画", "マガポケ"]
     urls: ["https://comic-days.com/episode/3269754496444679582", "https://manga.nicovideo.jp/comic/58232", "https://pocket.shonenmagazine.com/title/01509"]
@@ -3595,6 +3603,10 @@ candidates:
   - title: "【特別読切】人魚姫"
     platforms: ["HERO'S Web"]
     urls: ["https://viewer.heros-web.com/episode/3269754496898191059"]
+  - title: "犬と虎と香水と"
+    platforms: ["カドコミ"]
+    urls: ["https://comic-walker.com/detail/KC_021886_S"]
+    tags: ["百合", "読み切り"]
   - title: "犬も歩けば姫に当たる"
     platforms: ["pixivコミック"]
     urls: ["https://comic.pixiv.net/works/13322"]

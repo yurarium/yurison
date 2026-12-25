@@ -9,7 +9,7 @@
 # 3,076 of its 3,077 rows name nobody's job. The labels come from the release rows, which
 # keep the field as the platform wrote it. See docs/GAPS.md.
 generated: 2026-12-25
-count: 2647
+count: 2648
 credits:
   - id: c00001
     works:
@@ -2026,6 +2026,7 @@ credits:
   - id: c00402
     works:
       - id: w00288
+      - id: w03609
   - id: c00403
     works:
       - id: w00289
@@ -2530,6 +2531,7 @@ credits:
       - id: w00392
       - id: w01129
       - id: w01683
+      - id: w03610
   - id: c00522
     works:
       - id: w00393
@@ -5426,6 +5428,7 @@ credits:
   - id: c01224
     works:
       - id: w01448
+      - id: w03607
   - id: c01225
     works:
       - id: w02304
@@ -11092,3 +11095,6 @@ credits:
   - id: c02682
     works:
       - id: w03606
+  - id: c02683
+    works:
+      - id: w03608

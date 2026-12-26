@@ -6,7 +6,7 @@ source: gigaviewer
 platform: shonenjumpplus
 platform_name: "少年ジャンプ+"
 publisher: "集英社"
-retrieved: 2026-12-26
+retrieved: 2026-12-27
 record_type: web_releases
 identification_mode: known-works
 yuri_series_count: 0
@@ -29,6 +29,7 @@ releases:
     raw_title: "[第31打]春雷卓球"
     advances_narrative: false
   - release_id: "jump_plus:episode:9253191258425837529"
+    in_current_window: false
     work_title: "時を止めるギャル"
     web_status: "serialised"
     identified_via: "discovery-candidate"

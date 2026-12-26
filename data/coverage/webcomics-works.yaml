@@ -7,9 +7,9 @@
 # Distinct from webcomics-gap.yaml, which lists only what is NOT yet reachable.
 source: webcomics.jp
 role: discovery-only
-retrieved: 2026-12-26
+retrieved: 2026-12-27
 record_type: candidate_works
-works: 315
+works: 314
 candidates:
   - title: "0088/2022年10月期JUMP新世界漫画賞"
     platforms: ["少年ジャンプ+"]
@@ -1694,8 +1694,8 @@ candidates:
     platforms: ["コミックボーダー"]
     urls: ["https://comicborder.com/episode/3270375685434605726"]
   - title: "ハラカラ"
-    platforms: ["マガポケ"]
-    urls: ["https://pocket.shonenmagazine.com/title/03387"]
+    platforms: ["pixivコミック", "マガポケ"]
+    urls: ["https://comic.pixiv.net/works/14156", "https://pocket.shonenmagazine.com/title/03387"]
     tags: ["サスペンス", "姉妹", "最近のコメント数", "犯罪", "百合"]
   - title: "ハラスメントが怖いマキ先輩!"
     platforms: ["pixivコミック"]

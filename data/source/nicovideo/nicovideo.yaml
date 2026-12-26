@@ -9,13 +9,61 @@
 source: webpages
 platform: nicovideo
 platform_name: ニコニコ漫画
-retrieved: 2026-12-26
+retrieved: 2026-12-27
 record_type: work_update_dates
 identification_mode: discovery-candidate
 granularity: work
 works_resolved: 501
 works_carried: 2
 works:
+  - work_title: "ぬるめた"
+    author: "こかむも"
+    url: "https://manga.nicovideo.jp/comic/54003"
+    comic_id: "54003"
+    updated: "2026-12-26"
+    started: "2021-07-17"
+    episode_count: 4
+    free_episodes: 4
+    channel: "きららベース"
+    channel_slug: "kirara"
+    latest_episode: "第78話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182028"
+  - work_title: "しあわせ鳥見んぐ"
+    author: "わらびもちきなこ"
+    url: "https://manga.nicovideo.jp/comic/54000"
+    comic_id: "54000"
+    updated: "2026-12-26"
+    started: "2021-07-24"
+    episode_count: 4
+    free_episodes: 4
+    channel: "きららベース"
+    channel_slug: "kirara"
+    latest_episode: "第59話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182023"
+  - work_title: "のだ"
+    author: "沢田かに(漫画) 真野真央(ストーリー) Oda Kogane(キャラクター原案)"
+    url: "https://manga.nicovideo.jp/comic/83809"
+    comic_id: "83809"
+    updated: "2026-12-26"
+    started: "2026-07-23"
+    episode_count: 2
+    free_episodes: 2
+    channel: "コンプエース"
+    channel_slug: "compace"
+    latest_episode: "#02-1"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1184454"
+  - work_title: "アクアリウムは踊らない"
+    author: "冬眠結(漫画) 橙々(原作)"
+    url: "https://manga.nicovideo.jp/comic/71182"
+    comic_id: "71182"
+    updated: "2026-12-26"
+    started: "2024-12-28"
+    episode_count: 10
+    free_episodes: 10
+    channel: "電撃マオウ"
+    channel_slug: "maoh"
+    latest_episode: "第１８話④"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182257"
   - work_title: "イジめてイジられて"
     author: "千田大輔(著者)"
     url: "https://manga.nicovideo.jp/comic/83472"
@@ -64,6 +112,16 @@ works:
     channel_slug: "comicwalker"
     latest_episode: "第5話①"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1190456"
+  - work_title: "不器用ビンボーダンス　３"
+    author: "なをををををを"
+    url: "https://manga.nicovideo.jp/comic/70296"
+    comic_id: "70296"
+    updated: "2026-12-25"
+    started: "2024-10-05"
+    episode_count: 81
+    free_episodes: 81
+    latest_episode: "第281話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1191649"
   - work_title: "押しかけ女房、コドモ付き！"
     author: "とめきち"
     url: "https://manga.nicovideo.jp/comic/67280"
@@ -385,18 +443,6 @@ works:
     channel_slug: "dradrasharp"
     latest_episode: "第32話前編"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1187405"
-  - work_title: "アクアリウムは踊らない"
-    author: "冬眠結(漫画) 橙々(原作)"
-    url: "https://manga.nicovideo.jp/comic/71182"
-    comic_id: "71182"
-    updated: "2026-12-19"
-    started: "2024-12-28"
-    episode_count: 9
-    free_episodes: 9
-    channel: "電撃マオウ"
-    channel_slug: "maoh"
-    latest_episode: "第１８話③"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182254"
   - work_title: "人妻教師が教え子の女子高生にドはまりする話"
     author: "川上しをん(作画) 入間人間(原作) 猫屋敷ぷしお(キャラクターデザイン)"
     url: "https://manga.nicovideo.jp/comic/74091"
@@ -565,16 +611,6 @@ works:
     channel_slug: "kirara"
     latest_episode: "第68話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181955"
-  - work_title: "不器用ビンボーダンス　３"
-    author: "なをををををを"
-    url: "https://manga.nicovideo.jp/comic/70296"
-    comic_id: "70296"
-    updated: "2026-12-15"
-    started: "2024-10-05"
-    episode_count: 80
-    free_episodes: 80
-    latest_episode: "第280話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1187611"
   - work_title: "わたしのために脱ぎなさいっ！"
     author: "九郎(著者)"
     url: "https://manga.nicovideo.jp/comic/34328"
@@ -938,18 +974,6 @@ works:
     free_episodes: 33
     latest_episode: "第33話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181935"
-  - work_title: "しあわせ鳥見んぐ"
-    author: "わらびもちきなこ"
-    url: "https://manga.nicovideo.jp/comic/54000"
-    comic_id: "54000"
-    updated: "2026-11-28"
-    started: "2021-07-24"
-    episode_count: 4
-    free_episodes: 4
-    channel: "きららベース"
-    channel_slug: "kirara"
-    latest_episode: "第58話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1171646"
   - work_title: "モブヘブン"
     author: "徳永パン(著者)"
     url: "https://manga.nicovideo.jp/comic/73164"
@@ -1168,18 +1192,6 @@ works:
     free_episodes: 59
     latest_episode: "第59話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1169775"
-  - work_title: "ぬるめた"
-    author: "こかむも"
-    url: "https://manga.nicovideo.jp/comic/54003"
-    comic_id: "54003"
-    updated: "2026-10-24"
-    started: "2021-07-17"
-    episode_count: 4
-    free_episodes: 4
-    channel: "きららベース"
-    channel_slug: "kirara"
-    latest_episode: "第77話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1160275"
   - work_title: "ほのぼの呪詛ライフ"
     author: "ふぁゆ瀬"
     url: "https://manga.nicovideo.jp/comic/82942"
@@ -1308,18 +1320,6 @@ works:
     channel_slug: "sunday"
     latest_episode: "3かめ：初耳だぞ!?"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1095958"
-  - work_title: "のだ"
-    author: "沢田かに(漫画) 真野真央(ストーリー) Oda Kogane(キャラクター原案)"
-    url: "https://manga.nicovideo.jp/comic/83809"
-    comic_id: "83809"
-    updated: "2026-07-23"
-    started: "2026-07-23"
-    episode_count: 1
-    free_episodes: 1
-    channel: "コンプエース"
-    channel_slug: "compace"
-    latest_episode: "#01"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1114420"
   - work_title: "アイドル総選挙4位だった私が魔王を倒すんですか？（Lilie comics）"
     author: "高坂 はしやん(著) 伊予嶺つく(著)"
     url: "https://manga.nicovideo.jp/comic/83356"

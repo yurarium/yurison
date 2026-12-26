@@ -8,18 +8,59 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-26
+retrieved: 2026-12-27
 record_type: update_claims
 window_days: 60
-claims: 447
+claims: 453
 updates:
-  - work: "魔女とくゅらす"
-    platform: "HERO'S Web"
-    date: 2026-12-26
-    source: "webcomics.jp"
+  - work: "紫蘭さまにはなびきません！ くも子"
+    platform: "カドコミ"
+    date: 2026-12-27
+    source: "yurinavi"
     provenance: claimed
-    url: "https://heros-web.com/series/2b64bc0622a2a"
-    listing_tags: ["最近のコメント数"]
+    raw_cell: true   # title and author unsplit
+  - work: "真夜中に愛してよ 甘崎水菓"
+    platform: "カドコミ"
+    date: 2026-12-27
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "残光再撮 若鶏にこみ"
+    platform: "カドコミ"
+    date: 2026-12-27
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "月はタピオカみたいに 小畠泪/今安"
+    platform: "カドコミ"
+    date: 2026-12-27
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "或いは、私の名探偵 毒田ぺパ子"
+    platform: "カドコミ"
+    date: 2026-12-27
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "保健室とふたり 織田樹"
+    platform: "カドコミ"
+    date: 2026-12-27
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "モブヘブン 徳永パン"
+    platform: "カドコミ"
+    date: 2026-12-27
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "あたし達って付き合ってるよね!? 涼風そら"
+    platform: "カドコミ"
+    date: 2026-12-27
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "魔女とJK"
     platform: "ヤンマガWeb"
     date: 2026-12-26
@@ -47,6 +88,13 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021669_S"
     listing_tags: ["百合", "ギャグ・コメディ", "筋肉", "運動・筋トレ"]
+  - work: "百合SMでふたりの気持ちはつながりますか?"
+    platform: "COMIC FUZ"
+    date: 2026-12-26
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/2391"
+    listing_tags: ["百合", "フェチ・性癖"]
   - work: "瑠夏と杏珠の逃避行"
     platform: "マガポケ"
     date: 2026-12-26
@@ -61,6 +109,13 @@ updates:
     provenance: claimed
     url: "https://takecomic.jp/series/edb5080d3a3a1"
     listing_tags: ["百合", "糖度高め"]
+  - work: "江口さんちの純情サキュバス"
+    platform: "COMIC FUZ"
+    date: 2026-12-26
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/3776"
+    listing_tags: ["百合", "サキュバス", "お色気・微エロ", "ギャグ・コメディ"]
   - work: "怪獣ロマンティクス"
     platform: "pixivコミック"
     date: 2026-12-26
@@ -82,6 +137,20 @@ updates:
     provenance: claimed
     url: "https://takecomic.jp/series/8e32550d65684"
     listing_tags: ["最近のコメント数"]
+  - work: "君が一等星に光るまで"
+    platform: "COMIC FUZ"
+    date: 2026-12-26
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/4133"
+    listing_tags: ["百合"]
+  - work: "ロックは淑女の嗜みでして"
+    platform: "マンガPark"
+    date: 2026-12-26
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga-park.com/title/67724"
+    listing_tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
   - work: "メイド&ロイドはお嬢様のお役に立ちたい!"
     platform: "マンガワン"
     date: 2026-12-26
@@ -89,19 +158,19 @@ updates:
     provenance: claimed
     url: "https://manga-one.com/manga/28129/chapter/355684"
     listing_tags: ["百合"]
-  - work: "ニニンがシノブ伝ぷらす"
-    platform: "ニコニコ漫画"
-    date: 2026-12-26
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga.nicovideo.jp/comic/49574"
-    listing_tags: ["ギャグ・コメディ", "忍者", "百合", "お色気・微エロ"]
-  - work: "ステラ・ステップ"
+  - work: "ハラカラ"
     platform: "pixivコミック"
     date: 2026-12-26
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://comic.pixiv.net/works/10790"
+    url: "https://comic.pixiv.net/works/14156"
+    listing_tags: ["百合"]
+  - work: "ステラ・ステップ"
+    platform: "キミコミ"
+    date: 2026-12-26
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://kimicomi.com/series/8acb58b98ca8f"
     listing_tags: ["百合"]
   - work: "ココロメイクコスメティカ"
     platform: "カドコミ"
@@ -117,6 +186,12 @@ updates:
     provenance: claimed
     url: "https://comic.pixiv.net/works/11565"
     listing_tags: ["百合", "妖怪", "現代", "女子高生"]
+  - work: "エイティエイトを２でわって 有馬"
+    platform: "きららベース"
+    date: 2026-12-26
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "アイ・ヘイ・チュー"
     platform: "pixivコミック"
     date: 2026-12-26
@@ -130,13 +205,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "だって、可愛い"
-    platform: "カドコミ"
-    date: 2026-12-26
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_021854_S"
-    listing_tags: ["百合", "読み切り"]
   - work: "ぜんぶ壊して地獄で愛して"
     platform: "マガポケ"
     date: 2026-12-26
@@ -144,6 +212,19 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/02367"
     listing_tags: ["百合", "女子高生"]
+  - work: "しあわせ鳥見んぐ わらびもちきなこ"
+    platform: "きららベース"
+    date: 2026-12-26
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "魔女とくゅらす"
+    platform: "HERO'S Web"
+    date: 2026-12-25
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://heros-web.com/series/2b64bc0622a2a"
+    listing_tags: ["最近のコメント数"]
   - work: "超かぐや姫!"
     platform: "カドコミ"
     date: 2026-12-25
@@ -191,7 +272,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_003581_S"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "女子高生"]
   - work: "機動戦士ガンダム 水星の魔女 青春フロンティア 波多ヒロ/HISADAKE"
     platform: "カドコミ"
     date: 2026-12-25
@@ -266,11 +347,11 @@ updates:
     url: "https://comic.pixiv.net/works/13522"
     listing_tags: ["百合"]
   - work: "ニニンがシノブ伝ぷらす"
-    platform: "カドコミ"
+    platform: "ニコニコ漫画"
     date: 2026-12-25
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://comic-walker.com/detail/KC_003297_S"
+    url: "https://manga.nicovideo.jp/comic/49574"
     listing_tags: ["ギャグ・コメディ", "忍者", "百合", "お色気・微エロ"]
   - work: "ニセアイホンアイ"
     platform: "まんがタイムSquare"
@@ -307,6 +388,13 @@ updates:
     provenance: claimed
     url: "https://gorakuweb.com/episode/4632579990158199795"
     listing_tags: ["アニメ化", "百合", "格闘技"]
+  - work: "だって、可愛い"
+    platform: "カドコミ"
+    date: 2026-12-25
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_021854_S"
+    listing_tags: ["百合", "読み切り"]
   - work: "さざめとりお"
     platform: "カドコミ"
     date: 2026-12-25
@@ -755,13 +843,6 @@ updates:
     provenance: claimed
     url: "https://comic.pixiv.net/works/13537"
     listing_tags: ["百合"]
-  - work: "江口さんちの純情サキュバス"
-    platform: "COMIC FUZ"
-    date: 2026-12-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3776"
-    listing_tags: ["百合", "サキュバス", "お色気・微エロ", "ギャグ・コメディ"]
   - work: "時を止めるギャル"
     platform: "少年ジャンプ+"
     date: 2026-12-20
@@ -776,13 +857,6 @@ updates:
     provenance: claimed
     url: "https://kimicomi.com/series/f42014b3e7df6"
     listing_tags: ["百合", "擬人化"]
-  - work: "ロックは淑女の嗜みでして"
-    platform: "マンガPark"
-    date: 2026-12-20
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga-park.com/title/67724"
-    listing_tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
   - work: "ゆりゆりぱにっく～尊すぎる事案が発生しています!～"
     platform: "がうがうモンスター"
     date: 2026-12-20
@@ -1225,13 +1299,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "ステラ・ステップ"
-    platform: "キミコミ"
-    date: 2026-12-16
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://kimicomi.com/series/8acb58b98ca8f"
-    listing_tags: ["百合"]
   - work: "サタノファニ"
     platform: "ヤンマガWeb"
     date: 2026-12-16
@@ -1461,20 +1528,6 @@ updates:
     provenance: claimed
     url: "https://www.ganganonline.com/title/38"
     listing_tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
-  - work: "百合SMでふたりの気持ちはつながりますか?"
-    platform: "COMIC FUZ"
-    date: 2026-12-13
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/2391"
-    listing_tags: ["百合", "フェチ・性癖"]
-  - work: "君が一等星に光るまで"
-    platform: "COMIC FUZ"
-    date: 2026-12-13
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/4133"
-    listing_tags: ["百合"]
   - work: "ファタールゲーム"
     platform: "マガポケ"
     date: 2026-12-13
@@ -2996,25 +3049,4 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic.pixiv.net/works/9628"
-    listing_tags: ["百合", "女子高生"]
-  - work: "残光再撮"
-    platform: "カドコミ"
-    date: 2026-10-27
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_011927_S"
-    listing_tags: ["百合", "写真", "大学生"]
-  - work: "或いは、私の名探偵"
-    platform: "カドコミ"
-    date: 2026-10-27
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_007014_S"
-    listing_tags: ["百合"]
-  - work: "ぜんぶ壊して地獄で愛して"
-    platform: "ニコニコ漫画"
-    date: 2026-10-27
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga.nicovideo.jp/comic/65189"
     listing_tags: ["百合", "女子高生"]

@@ -5,25 +5,25 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-26
+retrieved: 2026-12-27
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
-distinct_works: 315
+distinct_works: 314
 works_on_watched_platform: 290
 platforms_total: 51
 platforms_watched: 39
 # ranked by works reachable on NO watched platform
 platforms_missing:
   - platform: "マガポケ"
-    works: 9
+    works: 8
   - platform: "ヤンジャン+"
     works: 3
   - platform: "COMICリュウライブ"
     works: 3
-  - platform: "きら星ポータル"
-    works: 2
   - platform: "マンガPark"
+    works: 2
+  - platform: "きら星ポータル"
     works: 2
   - platform: "comicブースト"
     works: 2
@@ -36,6 +36,21 @@ platforms_missing:
   - platform: "COMIC ポルタ"
     works: 1
 works_missing:
+  - title: "君が一等星に光るまで"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/4133"
+    antenna_id: "212772"
+    tags: ["百合"]
+  - title: "江口さんちの純情サキュバス"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3776"
+    antenna_id: "209939"
+    tags: ["百合", "サキュバス", "お色気・微エロ", "ギャグ・コメディ"]
+  - title: "百合SMでふたりの気持ちはつながりますか?"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/2391"
+    antenna_id: "102691"
+    tags: ["百合", "フェチ・性癖"]
   - title: "球詠"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/441"
@@ -56,11 +71,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/3108"
     antenna_id: "166358"
     tags: ["百合", "学園", "料理・グルメ", "女子高生"]
-  - title: "江口さんちの純情サキュバス"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3776"
-    antenna_id: "209939"
-    tags: ["百合", "サキュバス", "お色気・微エロ", "ギャグ・コメディ"]
   - title: "6億年の博物旅"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3818"
@@ -71,16 +81,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/3572"
     antenna_id: "173581"
     tags: ["現代ファンタジー", "バトル", "獣人", "百合"]
-  - title: "君が一等星に光るまで"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/4133"
-    antenna_id: "212772"
-    tags: ["百合"]
-  - title: "百合SMでふたりの気持ちはつながりますか?"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/2391"
-    antenna_id: "102691"
-    tags: ["百合", "フェチ・性癖"]
   - title: "好都合セミフレンド"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3397"
@@ -175,6 +175,11 @@ works_missing:
     platform: "pixivコミック"
     url: "https://comic.pixiv.net/works/10790"
     antenna_id: "173689"
+    tags: ["百合"]
+  - title: "ハラカラ"
+    platform: "pixivコミック"
+    url: "https://comic.pixiv.net/works/14156"
+    antenna_id: "220294"
     tags: ["百合"]
   - title: "ロリースイートロリー"
     platform: "pixivコミック"
@@ -340,7 +345,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_003581_S"
     antenna_id: "150060"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "女子高生"]
   - title: "悪いが私は百合じゃない"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_004432_S"
@@ -641,6 +646,11 @@ works_missing:
     url: "https://www.ganganonline.com/title/29"
     antenna_id: "745"
     tags: ["アニメ化", "女子高生", "日常", "学園", "百合", "ギャグ・コメディ", "現代", "ボーイミーツガール", "同性愛・LGBTQ+"]
+  - title: "ステラ・ステップ"
+    platform: "キミコミ"
+    url: "https://kimicomi.com/series/8acb58b98ca8f"
+    antenna_id: "193724"
+    tags: ["百合"]
   - title: "新米錬金術師の店舗経営"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/3e22b763a1c0f"
@@ -651,11 +661,6 @@ works_missing:
     url: "https://kimicomi.com/series/f42014b3e7df6"
     antenna_id: "205919"
     tags: ["百合", "擬人化"]
-  - title: "ステラ・ステップ"
-    platform: "キミコミ"
-    url: "https://kimicomi.com/series/8acb58b98ca8f"
-    antenna_id: "193724"
-    tags: ["百合"]
   - title: "見えてますよ! 愛沢さん"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/330f3ad1270c8"
@@ -961,16 +966,16 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/01147"
     antenna_id: "105649"
     tags: ["お色気・微エロ", "百合", "異種族・人外", "ギャグ・コメディ", "吸血鬼・ヴァンパイア", "完結"]
-  - title: "私のブルーガーネット"
-    platform: "マンガPark"
-    url: "https://manga-park.com/title/98459"
-    antenna_id: "197977"
-    tags: ["百合", "エロ"]
   - title: "ロックは淑女の嗜みでして"
     platform: "マンガPark"
     url: "https://manga-park.com/title/67724"
     antenna_id: "148272"
     tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
+  - title: "私のブルーガーネット"
+    platform: "マンガPark"
+    url: "https://manga-park.com/title/98459"
+    antenna_id: "197977"
+    tags: ["百合", "エロ"]
   - title: "鬼売れアイドルが今日も私を推してくる"
     platform: "マンガよもんが"
     url: "https://www.yomonga.com/titles/2514/"

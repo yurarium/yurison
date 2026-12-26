@@ -4,9 +4,9 @@
 # one of them. The commonest cause here is the bibliography naming nobody on an older
 # import, and the second is an anthology, which has no single author to agree on.
 source: madb-title
-retrieved: 2026-12-19
+retrieved: 2026-12-26
 role: title-matches-refused
-refused: 30
+refused: 31
 works:
   - {"work_id": "bw-11342823-83e7-4310-b499-1da743f19709", "title": "Day In, Day Out", "creator": "Rion Nomiya", "publisher": "クロスフォリオ出版", "titles_matched": 2, "people_agreed": 0, "bibliography_names": ["[著]内田美奈子"], "why": "no person agreed"}
   - {"work_id": "bw-125046", "title": "ちゃおデラックスホラー", "creator": "ちゃお編集部", "publisher": "小学館", "titles_matched": 7, "people_agreed": 0, "bibliography_names": [""], "why": "no person agreed"}
@@ -21,6 +21,7 @@ works:
   - {"work_id": "bw-403717", "title": "三姉妹", "creator": "あまか", "publisher": "空色の音", "titles_matched": 1, "people_agreed": 0, "bibliography_names": ["[著]岡田まり子"], "why": "no person agreed"}
   - {"work_id": "bw-4ca96381-b26f-496a-990e-2d01efea3a3a", "title": "ANSWER", "creator": "井上とさず", "publisher": "ライトリーズン", "titles_matched": 2, "people_agreed": 0, "bibliography_names": ["[著]鎌田洋次"], "why": "no person agreed"}
   - {"work_id": "bw-510617", "title": "秘すれば華なり", "creator": "ふぁゆ瀬", "publisher": "ナンバーナイン", "titles_matched": 3, "people_agreed": 0, "bibliography_names": ["[作画]葛原昏"], "why": "no person agreed"}
+  - {"work_id": "bw-531757", "title": "春夏秋冬", "creator": "蒼樹めい", "publisher": "ナンバーナイン", "titles_matched": 6, "people_agreed": 0, "bibliography_names": ["[カバーデザイン]大槻幸子", "[作画]蔵王大志", "[編]ホーム社", "[著]神坂智子"], "why": "no person agreed"}
   - {"work_id": "bw-54691", "title": "従姉ヴァレリア", "creator": "福原ヒロ子", "publisher": "ぶんか社", "titles_matched": 2, "people_agreed": 2, "bibliography_names": ["[著]福原ヒロ子"], "why": "agreed, and no agreeing volume states both a date and an ISBN"}
   - {"work_id": "bw-54706", "title": "真紅に燃ゆ", "creator": "福原ヒロ子", "publisher": "ぶんか社", "titles_matched": 2, "people_agreed": 2, "bibliography_names": ["[著]福原ヒロ子"], "why": "agreed, and no agreeing volume states both a date and an ISBN"}
   - {"work_id": "bw-5fa86d4a-ad10-4a18-8cbf-c6dbebc872a3", "title": "セフレ沼から抜け出せないっ！百合えっちアンソロジー", "creator": "", "publisher": "一迅社", "titles_matched": 1, "people_agreed": 0, "bibliography_names": [""], "why": "no person agreed"}

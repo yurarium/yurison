@@ -4,9 +4,9 @@
 # criterion. `raw` holds title+author unsplit; separating them needs the platform page.
 source: yurinavi-webyuri
 role: coverage-yardstick
-retrieved: 2026-12-26
+retrieved: 2026-12-27
 record_type: coverage_gap
-works_listed: 149
+works_listed: 151
 platforms_total: 24
 platforms_watched: 14
 works_on_watched_platforms: 108
@@ -15,7 +15,7 @@ platforms:
     works: 60
     watched: true
   - platform: "きららベース"
-    works: 24
+    works: 26
     watched: false
   - platform: "一迅プラス"
     works: 20
@@ -126,6 +126,12 @@ works:
     watched_platform: false
     title: "ごきげんよう、一局いかが?"
     url: "https://manga.nicovideo.jp/comic/59722"
+  - raw: "しあわせ鳥見んぐ わらびもちきなこ"
+    platform: "きららベース"
+    last_update_seen: 12-26
+    watched_platform: false
+    title: "しあわせ鳥見んぐ"
+    url: "https://manga.nicovideo.jp/comic/54000"
   - raw: "なーんもうまくいかん！ ミナミト"
     platform: "きららベース"
     last_update_seen: 12-15
@@ -156,6 +162,12 @@ works:
     watched_platform: false
     title: "アオバとカノン"
     url: "https://manga.nicovideo.jp/comic/85148"
+  - raw: "エイティエイトを２でわって 有馬"
+    platform: "きららベース"
+    last_update_seen: 12-26
+    watched_platform: false
+    title: "エイティエイトを２でわって"
+    url: "https://manga.nicovideo.jp/comic/62785"
   - raw: "スチームドリーム 絵茶漬け"
     platform: "きららベース"
     last_update_seen: 12-03

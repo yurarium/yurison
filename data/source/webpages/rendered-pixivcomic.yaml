@@ -38,8 +38,8 @@ works:
     url: "https://comic.pixiv.net/works/11565"
     chapter_count: 3
     chapters:
-      - title: "第12話① E・E・S①"
-        updated: 2026-11-28
+      - title: "第12話② E・E・S②"
+        updated: 2026-12-26
         access_modes: ["free"]
         date_basis: rendered
       - title: "第2話 運命のきつねうどん　後編"
@@ -70,8 +70,12 @@ works:
   - work_title: "アイ・ヘイ・チュー"
     author: "長門知大"
     url: "https://comic.pixiv.net/works/13324"
-    chapter_count: 4
+    chapter_count: 5
     chapters:
+      - title: "第8話 これより無法"
+        updated: 2026-12-26
+        access_modes: ["free"]
+        date_basis: rendered
       - title: "第7話 餅の焼く先"
         updated: 2026-11-14
         access_modes: ["free"]
@@ -93,12 +97,12 @@ works:
     url: "https://comic.pixiv.net/works/13457"
     chapter_count: 5
     chapters:
-      - title: "第5-2話 ふれっしゅ初陣！これが私のステージデビュー⁉"
-        updated: 2026-11-28
+      - title: "第6-1話 嗚呼…あこがれの共同作業！たえ、参ります！"
+        updated: 2026-12-26
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第5-1話 ふれっしゅ初陣！これが私のステージデビュー⁉"
-        updated: 2026-11-14
+      - title: "第5-2話 ふれっしゅ初陣！これが私のステージデビュー⁉"
+        updated: 2026-11-28
         access_modes: ["free"]
         date_basis: rendered
       - title: "第2-2話 Totsuzenタンデム!? ドギマギ山頂でぇと"
@@ -703,12 +707,8 @@ works:
         date_basis: rendered
   - work_title: "彼なんかより、私のほうがいいでしょ?"
     url: "https://comic.pixiv.net/works/11817"
-    chapter_count: 4
+    chapter_count: 3
     chapters:
-      - title: "Lesson:11"
-        updated: 2026-10-16
-        access_modes: ["free"]
-        date_basis: rendered
       - title: "Lesson:03"
         updated: 2025-07-18
         access_modes: ["free"]

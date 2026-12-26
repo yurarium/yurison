@@ -5,13 +5,13 @@ checks:
     note: fetched, but no reader here can parse this site
     result: error
   COMIC ポルタ|誰が駒鳥逃がしたの?:
-    fails: 88
+    fails: 89
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
     route: trace
   COMICリュウ|ひなゆり冒険記:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -22,7 +22,7 @@ checks:
     run_of: missing
     since: '2026-12-03'
   COMICリュウ|もふかのポプリ:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -33,7 +33,7 @@ checks:
     run_of: missing
     since: '2026-12-03'
   COMICリュウ|ゆりでなる♡えすぽわーる:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -44,7 +44,7 @@ checks:
     run_of: missing
     since: '2026-12-03'
   COMICリュウ|私の魂を食べて下さい!:
-    fails: 115
+    fails: 116
     last_checked: '2026-12-26'
     last_reached: '2026-11-02'
     nights: 24
@@ -115,7 +115,7 @@ checks:
     last_reached: '2026-08-03'
     result: ok
   pixivコミック|1×1/2-イチトニブンノイチ-:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -336,7 +336,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   pixivコミック|ひとりみです:
-    fails: 155
+    fails: 156
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
@@ -392,7 +392,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   pixivコミック|ふらちな倫理ちゃん:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -449,7 +449,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   pixivコミック|ゆるおやこ:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -660,7 +660,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   pixivコミック|マユノウタ:
-    fails: 155
+    fails: 156
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
@@ -676,13 +676,13 @@ checks:
     run_of: ok
     since: '2026-12-03'
   pixivコミック|ライバルアライバル:
-    fails: 155
+    fails: 156
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
     route: trace
   pixivコミック|リリー&アイビー ～ケンカップル百合×性愛アンソロジー～:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -693,7 +693,7 @@ checks:
     run_of: missing
     since: '2026-12-03'
   pixivコミック|ロリースイートロリー:
-    fails: 121
+    fails: 122
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
@@ -719,7 +719,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   pixivコミック|今日から未来:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -960,7 +960,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   pixivコミック|姫のためなら死ねる:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -1071,7 +1071,7 @@ checks:
     run_of: empty
     since: '2026-12-03'
   pixivコミック|怨霊日和:
-    fails: 105
+    fails: 106
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
@@ -1242,7 +1242,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   pixivコミック|百合のはじまりは奴隷から:
-    fails: 155
+    fails: 156
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
@@ -1258,7 +1258,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   pixivコミック|神絵師JKとOL腐女子:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -1519,7 +1519,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   webアクション|アウトサイダーパラダイス:
-    fails: 48
+    fails: 49
     last_checked: '2026-12-26'
     nights: 24
     note: the host answered 404 or 410
@@ -1634,6 +1634,16 @@ checks:
     run_last: '2026-12-26'
     run_of: empty
     since: '2026-12-03'
+  きら星ポータル|誰もあなたのことなんて:
+    fails: 0
+    last_checked: '2026-12-26'
+    last_reached: '2026-12-26'
+    nights: 1
+    result: empty
+    route: render
+    run_last: '2026-12-26'
+    run_of: empty
+    since: '2026-12-26'
   きら星ポータル|賭けっ娘:
     fails: 0
     last_checked: '2026-12-26'
@@ -1715,7 +1725,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   カドコミ|SRG!! My sister is a reincarnated elf from a game!...:
-    fails: 59
+    fails: 60
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
@@ -1822,7 +1832,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   コミックエッセイ劇場|リリー先生は仲良くなりたい:
-    fails: 48
+    fails: 49
     last_checked: '2026-12-26'
     note: the page named the work and no dated chapter list was read
     result: error
@@ -1923,7 +1933,7 @@ checks:
     note: fetched, but no reader here can parse this site
     result: error
   ニコニコ漫画|きみが死ぬまで恋をしたい:
-    fails: 9
+    fails: 10
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
@@ -2062,7 +2072,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   フラコミlike!|私の焦がれる彼女:
-    fails: 117
+    fails: 118
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
@@ -2568,13 +2578,13 @@ checks:
     run_of: ok
     since: '2026-12-03'
   マンガよもんが|女にはそれぞれ裏がある:
-    fails: 155
+    fails: 156
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
     route: trace
   マンガボックス|世界で一番おっぱいが好き!:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -2585,7 +2595,7 @@ checks:
     run_of: missing
     since: '2026-12-03'
   マンガボックス|趣味のラブホテル:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -2656,7 +2666,7 @@ checks:
     run_of: ok
     since: '2026-12-03'
   マンガワン|ラスボス姫は男装勇者にリア恋営業をかけられる!?:
-    fails: 114
+    fails: 115
     last_checked: '2026-12-26'
     last_reached: '2026-11-03'
     nights: 24
@@ -2752,7 +2762,7 @@ checks:
     run_of: empty
     since: '2026-12-03'
   ヤンジャン+|春はめぐる:
-    fails: 44
+    fails: 45
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
@@ -2768,7 +2778,7 @@ checks:
     run_of: empty
     since: '2026-12-03'
   ヤンジャン+|英雄少女と呪われの銀姫:
-    fails: 154
+    fails: 155
     last_checked: '2026-12-26'
     note: fetched, but no reader here can parse this site
     result: error
@@ -2844,19 +2854,19 @@ checks:
     run_of: ok
     since: '2026-12-03'
   新都社|いじめっこ♡いじめられっこ:
-    fails: 48
+    fails: 49
     last_checked: '2026-12-26'
     note: the render returned nothing
     result: error
     route: generic
   新都社|バトル・ウィッチーズ:
-    fails: 101
+    fails: 102
     last_checked: '2026-12-26'
     note: the render returned nothing
     result: error
     route: generic
   新都社|ユリコアメイト:
-    fails: 48
+    fails: 49
     last_checked: '2026-12-26'
     note: the render returned nothing
     result: error

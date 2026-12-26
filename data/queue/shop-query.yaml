@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 279
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 226
-  works_asked: 1029
+  works_asked: 1033
   works_with_a_hit: 300
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -4514,6 +4514,36 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query returned no title this database recognises"
+  - work_url: "https://comic-walker.com/detail/KC_021854_S"
+    id: "w03607"
+    work: "だって、可愛い"
+    author: "蕗屋文字"
+    platform: "カドコミ"
+    retrieved: "2026-12-26"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://comic-walker.com/detail/KC_021882_S"
+    id: "w03608"
+    work: "フェイクロア-FAKELORE-"
+    author: "やた郎"
+    platform: "カドコミ"
+    retrieved: "2026-12-26"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query answered nothing"
+  - work_url: "https://comic-walker.com/detail/KC_021886_S"
+    id: "w03609"
+    work: "犬と虎と香水と"
+    author: "黒瀬夕"
+    platform: "カドコミ"
+    retrieved: "2026-12-26"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://comic-y-ours.com/episode/12207421983394553051"
     id: "w03296"
     work: "アンラッキースケベ"
@@ -5077,6 +5107,16 @@ works:
     author: "あまね"
     platform: "Gコミ"
     retrieved: "2026-08-07"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
+  - work_url: "https://g-comi.jp/series/33937152e5a14"
+    id: "w03610"
+    work: "旧友と不倫してみた"
+    author: "岸虎次郎"
+    platform: "Gコミ"
+    retrieved: "2026-12-26"
     hits: []
     notes:
       - "author query returned no title this database recognises"

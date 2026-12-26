@@ -748,11 +748,11 @@ sources:
   stale:stage-print:madb-*:
     stage: freshness
     last_ok: '2026-12-25'
-    consecutive: 2
+    consecutive: 3
     last_failed: '2026-12-26'
     failing_since: '2026-12-25'
     error: 1 file(s) past their age, e.g. data/source/madb/C432121.yaml dated 2026-11-01
-    last_run: https://github.com/yurarium/yurison/actions/runs/51816095270
+    last_run: https://github.com/yurarium/yurison/actions/runs/51906901591
   stale:stage-print:madb-platform-isbn:
     stage: freshness
     last_ok: '2026-12-01'
@@ -775,11 +775,11 @@ sources:
     consecutive: 0
   stale:stage-print:shop-volume-names:
     stage: freshness
-    consecutive: 100
+    consecutive: 101
     last_failed: '2026-12-26'
     failing_since: '2026-11-09'
     error: 1 file(s) past their age, e.g. data/source/comparators/shop-volume-names.yaml dated 2026-08-05
-    last_run: https://github.com/yurarium/yurison/actions/runs/51816095270
+    last_run: https://github.com/yurarium/yurison/actions/runs/51906901591
   status-page:
     stage: update
     last_ok: '2026-12-26'

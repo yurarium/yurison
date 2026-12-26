@@ -10,7 +10,7 @@ pages_sampled: 8
 record_type: coverage_gap
 listings: 400
 distinct_works: 315
-works_on_watched_platform: 291
+works_on_watched_platform: 290
 platforms_total: 51
 platforms_watched: 39
 # ranked by works reachable on NO watched platform
@@ -21,6 +21,8 @@ platforms_missing:
     works: 3
   - platform: "COMICリュウライブ"
     works: 3
+  - platform: "きら星ポータル"
+    works: 2
   - platform: "マンガPark"
     works: 2
   - platform: "comicブースト"
@@ -28,8 +30,6 @@ platforms_missing:
   - platform: "ゴラクエッグ"
     works: 1
   - platform: "なみコミ"
-    works: 1
-  - platform: "きら星ポータル"
     works: 1
   - platform: "pixivコミックマガジン"
     works: 1
@@ -171,15 +171,15 @@ works_missing:
     url: "https://comic-boost.com/content/01780001"
     antenna_id: "216014"
     tags: ["百合", "読み切り"]
-  - title: "ロリースイートロリー"
-    platform: "pixivコミック"
-    url: "https://comic.pixiv.net/works/13522"
-    antenna_id: "213547"
-    tags: ["百合"]
   - title: "ステラ・ステップ"
     platform: "pixivコミック"
     url: "https://comic.pixiv.net/works/10790"
     antenna_id: "173689"
+    tags: ["百合"]
+  - title: "ロリースイートロリー"
+    platform: "pixivコミック"
+    url: "https://comic.pixiv.net/works/13522"
+    antenna_id: "213547"
     tags: ["百合"]
   - title: "百合のはじまりは奴隷から"
     platform: "pixivコミック"
@@ -256,6 +256,11 @@ works_missing:
     url: "https://comic.pixiv.net/magazines/206"
     antenna_id: "67308"
     tags: ["百合"]
+  - title: "誰もあなたのことなんて"
+    platform: "きら星ポータル"
+    url: "https://kirapo.jp/etoile/titles/daremo"
+    antenna_id: "201824"
+    tags: ["百合"]
   - title: "君めく夜に焦がれて"
     platform: "きら星ポータル"
     url: "https://kirapo.jp/ambre/titles/kimimeku"
@@ -280,6 +285,16 @@ works_missing:
     platform: "なみコミ"
     url: "https://namicomic.jp/series/548c0ea1765bd"
     antenna_id: "219672"
+    tags: ["百合"]
+  - title: "私の彼女はボディビルダー"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_021669_S"
+    antenna_id: "214234"
+    tags: ["百合", "ギャグ・コメディ", "筋肉", "運動・筋トレ"]
+  - title: "ココロメイクコスメティカ"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_009488_S"
+    antenna_id: "208982"
     tags: ["百合"]
   - title: "だって、可愛い"
     platform: "カドコミ"
@@ -360,7 +375,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_020389_S"
     antenna_id: "215767"
-    tags: ["ゲーム世界", "転生", "ファンタジー", "百合", "チート"]
+    tags: ["最近のコメント数"]
   - title: "ぐがぐもぐるてん"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_008419_S"
@@ -426,16 +441,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_000188_S"
     antenna_id: "76553"
     tags: ["百合", "エロ", "漫画家・絵描き", "女子高生"]
-  - title: "私の彼女はボディビルダー"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_021669_S"
-    antenna_id: "214234"
-    tags: ["百合", "ギャグ・コメディ", "筋肉", "運動・筋トレ"]
-  - title: "ココロメイクコスメティカ"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_009488_S"
-    antenna_id: "208982"
-    tags: ["百合"]
   - title: "ときときチャンネル"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_007121_S"
@@ -616,11 +621,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_014277_S"
     antenna_id: "210131"
     tags: ["百合"]
-  - title: "創る庭"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_007254_S"
-    antenna_id: "198357"
-    tags: ["百合", "不動産", "同人活動"]
   - title: "香り屋さんの纏さん"
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/2286"
@@ -926,16 +926,16 @@ works_missing:
     url: "https://flowercomics.jp/title/2780"
     antenna_id: "193062"
     tags: ["百合"]
-  - title: "ぎるてぃらいぶらり"
-    platform: "マガポケ"
-    url: "https://pocket.shonenmagazine.com/title/03349"
-    antenna_id: "216326"
-    tags: ["お色気・微エロ", "百合", "カップル", "ギャグ・コメディ"]
   - title: "瑠夏と杏珠の逃避行"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/03368"
     antenna_id: "218095"
     tags: ["百合", "女子中学生", "障害者"]
+  - title: "ぎるてぃらいぶらり"
+    platform: "マガポケ"
+    url: "https://pocket.shonenmagazine.com/title/03349"
+    antenna_id: "216326"
+    tags: ["お色気・微エロ", "百合", "カップル", "ギャグ・コメディ"]
   - title: "踊り場にスカートが鳴る"
     platform: "マガポケ"
     url: "https://pocket.shonenmagazine.com/title/01646"
@@ -1050,17 +1050,17 @@ works_missing:
     platform: "ヤンマガWeb"
     url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
     antenna_id: "219254"
-    tags: ["エロ", "ギャグ・コメディ", "女子高生", "魔女", "百合"]
-  - title: "「お前ごときが魔王に勝てると思うな」と勇者パーティを追放されたので、王都で気ままに暮らしたい"
-    platform: "ライコミ"
-    url: "https://comicride.jp/series/7b86cbca64ebe"
-    antenna_id: "84661"
-    tags: ["ファンタジー", "追放", "コミカライズ", "魔王", "勇者", "バトル", "ホラー", "残酷・グロテスク", "百合", "アニメ化"]
+    tags: ["最近のコメント数"]
   - title: "転性魔王さまは勇者に勝てない!"
     platform: "ライコミ"
     url: "https://comicride.jp/series/0ff97eb531021"
     antenna_id: "215346"
     tags: ["TS", "お色気・微エロ", "百合"]
+  - title: "「お前ごときが魔王に勝てると思うな」と勇者パーティを追放されたので、王都で気ままに暮らしたい"
+    platform: "ライコミ"
+    url: "https://comicride.jp/series/7b86cbca64ebe"
+    antenna_id: "84661"
+    tags: ["ファンタジー", "追放", "コミカライズ", "魔王", "勇者", "バトル", "ホラー", "残酷・グロテスク", "百合", "アニメ化"]
   - title: "『人斬り』少女、公爵令嬢の護衛になる"
     platform: "ライコミ"
     url: "https://comicride.jp/series/b95a6b1493469"
@@ -1076,6 +1076,16 @@ works_missing:
     url: "http://neetsha.jp/inside/comic.php?id=24919"
     antenna_id: "161864"
     tags: ["魔法少女", "エロ", "百合"]
+  - title: "狼の皮をかぶった羊姫"
+    platform: "竹コミ‎‏‎"
+    url: "https://takecomic.jp/series/edb5080d3a3a1"
+    antenna_id: "201879"
+    tags: ["百合", "糖度高め"]
+  - title: "夢でフラれてはじまる百合"
+    platform: "竹コミ‎‏‎"
+    url: "https://takecomic.jp/series/8e32550d65684"
+    antenna_id: "133566"
+    tags: ["最近のコメント数"]
   - title: "百合神さまの言うとおり!"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/5b8e11d2274cc"
@@ -1121,16 +1131,6 @@ works_missing:
     url: "https://takecomic.jp/series/86a4f1e41d627"
     antenna_id: "185512"
     tags: ["百合", "レース", "青春", "架空の部活", "女子高生", "学園", "スポーツ"]
-  - title: "狼の皮をかぶった羊姫"
-    platform: "竹コミ‎‏‎"
-    url: "https://takecomic.jp/series/edb5080d3a3a1"
-    antenna_id: "201879"
-    tags: ["百合", "糖度高め"]
-  - title: "夢でフラれてはじまる百合"
-    platform: "竹コミ‎‏‎"
-    url: "https://takecomic.jp/series/8e32550d65684"
-    antenna_id: "133566"
-    tags: ["百合", "恋愛", "ラブコメ", "うぶ恋・ピュア恋", "カップル", "片思い"]
   - title: "銀輪ボイス"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/de0a74a9b5715"

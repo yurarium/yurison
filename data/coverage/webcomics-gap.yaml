@@ -9,8 +9,8 @@ retrieved: 2026-12-27
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
-distinct_works: 314
-works_on_watched_platform: 290
+distinct_works: 315
+works_on_watched_platform: 291
 platforms_total: 51
 platforms_watched: 39
 # ranked by works reachable on NO watched platform
@@ -291,6 +291,26 @@ works_missing:
     url: "https://namicomic.jp/series/548c0ea1765bd"
     antenna_id: "219672"
     tags: ["百合"]
+  - title: "紫蘭さまにはなびきません!"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_021516_S"
+    antenna_id: "217221"
+    tags: ["百合"]
+  - title: "あたし達って付き合ってるよね!?"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_011928_S"
+    antenna_id: "210688"
+    tags: ["百合", "ラブコメ", "女子高生"]
+  - title: "或いは、私の名探偵"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_007014_S"
+    antenna_id: "195108"
+    tags: ["百合"]
+  - title: "モブヘブン"
+    platform: "カドコミ"
+    url: "https://comic-walker.com/detail/KC_006725_S"
+    antenna_id: "190110"
+    tags: ["女子高生", "青春", "転生", "百合"]
   - title: "私の彼女はボディビルダー"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021669_S"
@@ -380,7 +400,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_020389_S"
     antenna_id: "215767"
-    tags: ["最近のコメント数"]
+    tags: ["ゲーム世界", "転生", "ファンタジー", "百合", "チート"]
   - title: "ぐがぐもぐるてん"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_008419_S"
@@ -486,26 +506,11 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_021620_S"
     antenna_id: "218895"
     tags: ["百合", "読み切り"]
-  - title: "紫蘭さまにはなびきません!"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_021516_S"
-    antenna_id: "217221"
-    tags: ["百合"]
-  - title: "あたし達って付き合ってるよね!?"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_011928_S"
-    antenna_id: "210688"
-    tags: ["百合", "ラブコメ", "女子高生"]
   - title: "この恋、一旦持ち帰らせていただきます!"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_008367_S"
     antenna_id: "203364"
     tags: ["百合", "社会人"]
-  - title: "モブヘブン"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_006725_S"
-    antenna_id: "190110"
-    tags: ["女子高生", "青春", "転生", "百合"]
   - title: "夜にひまわり～お姉ちゃんとヤンキーちゃん～"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021657_S"
@@ -551,11 +556,6 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_006608_S"
     antenna_id: "192654"
     tags: ["百合", "アイドル"]
-  - title: "或いは、私の名探偵"
-    platform: "カドコミ"
-    url: "https://comic-walker.com/detail/KC_007014_S"
-    antenna_id: "195108"
-    tags: ["百合"]
   - title: "紅魔館の女たち"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_002973_S"
@@ -726,6 +726,11 @@ works_missing:
     url: "https://championcross.jp/series/ae4257e66bab5"
     antenna_id: "87443"
     tags: ["百合", "大学生", "アニメ化"]
+  - title: "モブヘブン"
+    platform: "ニコニコ漫画"
+    url: "https://manga.nicovideo.jp/comic/73164"
+    antenna_id: "190076"
+    tags: ["女子高生", "青春", "転生", "百合"]
   - title: "ニニンがシノブ伝ぷらす"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/49574"
@@ -846,11 +851,6 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/77287"
     antenna_id: "204961"
     tags: ["百合"]
-  - title: "モブヘブン"
-    platform: "ニコニコ漫画"
-    url: "https://manga.nicovideo.jp/comic/73164"
-    antenna_id: "190076"
-    tags: ["女子高生", "青春", "転生", "百合"]
   - title: "好都合セミフレンド"
     platform: "ニコニコ漫画"
     url: "https://manga.nicovideo.jp/comic/63674"
@@ -901,6 +901,11 @@ works_missing:
     url: "https://manga.nicovideo.jp/comic/71625"
     antenna_id: "183055"
     tags: ["百合", "女子高生", "コミカライズ"]
+  - title: "オニ★ダチ"
+    platform: "ビッコミ"
+    url: "https://bigcomics.jp/series/b46e587e87ec6"
+    antenna_id: "220318"
+    tags: ["百合", "読み切り"]
   - title: "隣の花は固い"
     platform: "ビッコミ"
     url: "https://bigcomics.jp/series/23dd7174ec764"

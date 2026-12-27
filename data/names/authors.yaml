@@ -1,4 +1,4 @@
-generated: '2026-12-26'
+generated: '2026-12-27'
 names:
   '*sow*':
     basis: stated
@@ -36964,6 +36964,22 @@ names:
     reading_source_kind: national-library
     reading_url: https://ndlsearch.ndl.go.jp/api/opensearch?creator=%E7%AB%B9%E5%B6%8B%E3%81%88%E3%81%8F
     verified: true
+  笛木鹿:
+    basis: romaji
+    furigana_spans:
+    - - 笛木
+      - ふえき
+    - - 鹿
+      - しか
+    reading: フエキシカ
+    reading_at: '2026-12-27'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
+    reading_source_kind: analyser
+    verified: false
   笹塔五郎:
     basis: romaji
     reading: ササ トウゴロウ

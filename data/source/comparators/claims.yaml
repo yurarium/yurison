@@ -8,11 +8,29 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-27
+retrieved: 2026-12-28
 record_type: update_claims
 window_days: 60
-claims: 457
+claims: 456
 updates:
+  - work: "紅魔館の女たち risui"
+    platform: "カドコミ"
+    date: 2026-12-28
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "忍者と殺し屋のふたりぐらし ハンバーガー"
+    platform: "カドコミ"
+    date: 2026-12-28
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "きょうはなにしよう？ サスケ"
+    platform: "カドコミ"
+    date: 2026-12-28
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
   - work: "紫蘭さまにはなびきません！ くも子"
     platform: "カドコミ"
     date: 2026-12-27
@@ -26,6 +44,13 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021516_S"
     listing_tags: ["百合"]
+  - work: "私のブルーガーネット"
+    platform: "マンガPark"
+    date: 2026-12-27
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://manga-park.com/title/98459"
+    listing_tags: ["百合", "エロ"]
   - work: "真夜中に愛してよ 甘崎水菓"
     platform: "カドコミ"
     date: 2026-12-27
@@ -125,13 +150,6 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/03056"
     listing_tags: ["百合", "漫画家・絵描き"]
-  - work: "ステラ・ステップ"
-    platform: "キミコミ"
-    date: 2026-12-27
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://kimicomi.com/series/8acb58b98ca8f"
-    listing_tags: ["百合"]
   - work: "オニ★ダチ"
     platform: "ビッコミ"
     date: 2026-12-27
@@ -139,6 +157,13 @@ updates:
     provenance: claimed
     url: "https://bigcomics.jp/series/b46e587e87ec6"
     listing_tags: ["百合", "読み切り"]
+  - work: "おつかれ☆魔法少女"
+    platform: "花とゆめ+"
+    date: 2026-12-27
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://hanayume.com/series/991142318f415"
+    listing_tags: ["魔法少女", "百合"]
   - work: "あたし達って付き合ってるよね!? 涼風そら"
     platform: "カドコミ"
     date: 2026-12-27
@@ -158,7 +183,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["エロ", "ギャグ・コメディ", "女子高生", "魔女", "百合"]
   - work: "転性魔王さまは勇者に勝てない!"
     platform: "ライコミ"
     date: 2026-12-26
@@ -229,11 +254,11 @@ updates:
     url: "https://comic.pixiv.net/works/14156"
     listing_tags: ["百合"]
   - work: "ステラ・ステップ"
-    platform: "pixivコミック"
+    platform: "キミコミ"
     date: 2026-12-26
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://comic.pixiv.net/works/10790"
+    url: "https://kimicomi.com/series/8acb58b98ca8f"
     listing_tags: ["百合"]
   - work: "ココロメイクコスメティカ"
     platform: "カドコミ"
@@ -287,7 +312,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://heros-web.com/series/2b64bc0622a2a"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "魔女", "現代ファンタジー", "お色気・微エロ", "ギャグ・コメディ", "日常", "群像劇"]
   - work: "超かぐや姫!"
     platform: "カドコミ"
     date: 2026-12-25
@@ -436,7 +461,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_019052_S"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["ラブコメ", "百合", "お色気・微エロ", "フェチ・性癖", "変態"]
   - work: "ぷれいめ～と"
     platform: "カドコミ"
     date: 2026-12-25
@@ -831,13 +856,6 @@ updates:
     provenance: claimed
     url: "https://flowercomics.jp/title/6162"
     listing_tags: ["百合"]
-  - work: "私のブルーガーネット"
-    platform: "マンガPark"
-    date: 2026-12-21
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga-park.com/title/98459"
-    listing_tags: ["百合", "エロ"]
   - work: "百合神さまの言うとおり!"
     platform: "竹コミ‎‏‎"
     date: 2026-12-21
@@ -1591,13 +1609,6 @@ updates:
     provenance: claimed
     url: "https://www.ganganonline.com/title/38"
     listing_tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
-  - work: "おつかれ☆魔法少女"
-    platform: "花とゆめ+"
-    date: 2026-12-13
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://hanayume.com/series/991142318f415"
-    listing_tags: ["魔法少女", "百合"]
   - work: "英雄少女と呪われの銀姫"
     platform: "ヤンジャン+"
     date: 2026-12-12
@@ -1899,7 +1910,7 @@ updates:
     date: 2026-12-09
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/03125"
+    url: "https://pocket.shonenmagazine.com/title/03338"
     listing_tags: ["ホラー", "幽霊", "百合", "女子高生"]
   - work: "好都合セミフレンド"
     platform: "COMIC FUZ"
@@ -3057,24 +3068,3 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_006608_S"
     listing_tags: ["百合", "アイドル"]
-  - work: "骨に願いを、星に呪いを"
-    platform: "pixivコミック"
-    date: 2026-10-28
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic.pixiv.net/works/13345"
-    listing_tags: ["百合", "サスペンス"]
-  - work: "マユノウタ"
-    platform: "pixivコミック"
-    date: 2026-10-28
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic.pixiv.net/works/12673"
-    listing_tags: ["百合", "ホラー"]
-  - work: "ぜんぶ壊して地獄で愛して"
-    platform: "pixivコミック"
-    date: 2026-10-28
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic.pixiv.net/works/9628"
-    listing_tags: ["百合", "女子高生"]

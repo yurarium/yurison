@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-27
+retrieved: 2026-12-28
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -155,7 +155,7 @@ works_missing:
     platform: "HERO'S Web"
     url: "https://heros-web.com/series/2b64bc0622a2a"
     antenna_id: "186534"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "魔女", "現代ファンタジー", "お色気・微エロ", "ギャグ・コメディ", "日常", "群像劇"]
   - title: "死に戻り王女は生き延びるために百合ハーレムを作ることにした"
     platform: "HERO'S Web"
     url: "https://heros-web.com/series/ec09a10dc9490"
@@ -971,16 +971,16 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/01147"
     antenna_id: "105649"
     tags: ["お色気・微エロ", "百合", "異種族・人外", "ギャグ・コメディ", "吸血鬼・ヴァンパイア", "完結"]
-  - title: "ロックは淑女の嗜みでして"
-    platform: "マンガPark"
-    url: "https://manga-park.com/title/67724"
-    antenna_id: "148272"
-    tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
   - title: "私のブルーガーネット"
     platform: "マンガPark"
     url: "https://manga-park.com/title/98459"
     antenna_id: "197977"
     tags: ["百合", "エロ"]
+  - title: "ロックは淑女の嗜みでして"
+    platform: "マンガPark"
+    url: "https://manga-park.com/title/67724"
+    antenna_id: "148272"
+    tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
   - title: "鬼売れアイドルが今日も私を推してくる"
     platform: "マンガよもんが"
     url: "https://www.yomonga.com/titles/2514/"
@@ -1060,7 +1060,7 @@ works_missing:
     platform: "ヤンマガWeb"
     url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK"
     antenna_id: "219254"
-    tags: ["最近のコメント数"]
+    tags: ["エロ", "ギャグ・コメディ", "女子高生", "魔女", "百合"]
   - title: "転性魔王さまは勇者に勝てない!"
     platform: "ライコミ"
     url: "https://comicride.jp/series/0ff97eb531021"
@@ -1171,6 +1171,11 @@ works_missing:
     url: "https://takecomic.jp/series/ae1cf555c8b01"
     antenna_id: "189230"
     tags: ["百合", "エロ", "女子高生", "教師", "先生と生徒・師弟", "完結"]
+  - title: "おつかれ☆魔法少女"
+    platform: "花とゆめ+"
+    url: "https://hanayume.com/series/991142318f415"
+    antenna_id: "219666"
+    tags: ["魔法少女", "百合"]
   - title: "フレンドガールフレンド"
     platform: "花とゆめ+"
     url: "https://hanayume.com/series/f3ce082d639de"
@@ -1181,11 +1186,6 @@ works_missing:
     url: "https://hanayume.com/series/ca4ef0eb47ea3"
     antenna_id: "206126"
     tags: ["百合"]
-  - title: "おつかれ☆魔法少女"
-    platform: "花とゆめ+"
-    url: "https://hanayume.com/series/991142318f415"
-    antenna_id: "219666"
-    tags: ["魔法少女", "百合"]
   - title: "りのちゃんの好きなこと"
     platform: "花とゆめ+"
     url: "https://hanayume.com/series/e8423800e9e02"

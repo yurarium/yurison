@@ -9,13 +9,37 @@
 source: webpages
 platform: nicovideo
 platform_name: ニコニコ漫画
-retrieved: 2026-12-27
+retrieved: 2026-12-28
 record_type: work_update_dates
 identification_mode: discovery-candidate
 granularity: work
 works_resolved: 501
 works_carried: 2
 works:
+  - work_title: "モブヘブン"
+    author: "徳永パン(著者)"
+    url: "https://manga.nicovideo.jp/comic/73164"
+    comic_id: "73164"
+    updated: "2026-12-27"
+    started: "2025-06-27"
+    episode_count: 3
+    free_episodes: 3
+    channel: "ニコニコキューン"
+    channel_slug: "comiccune"
+    latest_episode: "第17話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1179620"
+  - work_title: "きみは終末"
+    author: "仲谷鳰(著者)"
+    url: "https://manga.nicovideo.jp/comic/74657"
+    comic_id: "74657"
+    updated: "2026-12-27"
+    started: "2025-10-26"
+    episode_count: 3
+    free_episodes: 3
+    channel: "電撃大王"
+    channel_slug: "daioh"
+    latest_episode: "第12話 ひび割れ②"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181989"
   - work_title: "ぬるめた"
     author: "こかむも"
     url: "https://manga.nicovideo.jp/comic/54003"
@@ -623,18 +647,6 @@ works:
     channel_slug: "comiccune"
     latest_episode: "第100話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1177021"
-  - work_title: "きみは終末"
-    author: "仲谷鳰(著者)"
-    url: "https://manga.nicovideo.jp/comic/74657"
-    comic_id: "74657"
-    updated: "2026-12-13"
-    started: "2025-10-26"
-    episode_count: 2
-    free_episodes: 2
-    channel: "電撃大王"
-    channel_slug: "daioh"
-    latest_episode: "第12話 ひび割れ①"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181990"
   - work_title: "おやすみシェヘラザード"
     author: "篠房六郎"
     url: "https://manga.nicovideo.jp/comic/34558"
@@ -974,26 +986,14 @@ works:
     free_episodes: 33
     latest_episode: "第33話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181935"
-  - work_title: "モブヘブン"
-    author: "徳永パン(著者)"
-    url: "https://manga.nicovideo.jp/comic/73164"
-    comic_id: "73164"
-    updated: "2026-11-27"
-    started: "2025-06-27"
-    episode_count: 3
-    free_episodes: 3
-    channel: "ニコニコキューン"
-    channel_slug: "comiccune"
-    latest_episode: "第16話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1163429"
   - work_title: "可愛原先輩はかわいいがすき！"
     author: "せらみっく(著者)"
     url: "https://manga.nicovideo.jp/comic/71255"
     comic_id: "71255"
     updated: "2026-11-27"
     started: "2024-12-18"
-    episode_count: 4
-    free_episodes: 4
+    episode_count: 3
+    free_episodes: 3
     channel: "ニコニコキューン"
     channel_slug: "comiccune"
     latest_episode: "第18話"

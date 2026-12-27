@@ -10,7 +10,7 @@ source: webpages
 platform: pixivcomic
 platform_name: "pixivコミック"
 publisher: "ピクシブ"
-retrieved: 2026-12-27
+retrieved: 2026-12-28
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -33,45 +33,114 @@ works:
         updated: 2024-11-02
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "この関西人がウザすぎる!!〜なにわギャルとイケズ京男に振り回されています〜"
-    author: "ささみりせ"
-    url: "https://comic.pixiv.net/works/13903"
-    chapter_count: 9
+  - work_title: "冷たくて 柔らか"
+    author: "ウオズミアミ"
+    url: "https://comic.pixiv.net/works/11800"
+    chapter_count: 5
     chapters:
-      - title: "第4話（2）"
-        updated: 2026-12-27
+      - title: "19-②"
+        updated: 2026-11-28
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第4話（1）"
-        updated: 2026-12-20
+      - title: "19-①"
+        updated: 2026-11-28
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第3話（2）"
-        updated: 2026-12-13
+      - title: "1-③"
+        updated: 2025-05-28
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第3話（1）"
-        updated: 2026-12-06
+      - title: "1-②"
+        updated: 2025-05-28
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第2話（2）"
-        updated: 2026-11-29
+      - title: "1-①"
+        updated: 2025-05-28
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第2話（1）"
-        updated: 2026-11-22
+  - work_title: "君のせいなんだから、責任とってよね。"
+    author: "当麻"
+    url: "https://comic.pixiv.net/works/13225"
+    chapter_count: 3
+    chapters:
+      - title: "第6話"
+        updated: 2026-11-28
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第1話（3）"
-        updated: 2026-11-15
+      - title: "第2話"
+        updated: 2026-06-28
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第1話（2）"
-        updated: 2026-11-08
+      - title: "第1話"
+        updated: 2026-05-28
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第1話（1）"
-        updated: 2026-11-01
+  - work_title: "ひなちゃんが生きてるなら"
+    author: "紬めめ"
+    url: "https://comic.pixiv.net/works/13226"
+    chapter_count: 4
+    chapters:
+      - title: "第6話"
+        updated: 2026-11-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第5話"
+        updated: 2026-10-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第2話"
+        updated: 2026-06-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1話"
+        updated: 2026-05-28
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "骨に願いを、星に呪いを"
+    author: "いくたはな"
+    url: "https://comic.pixiv.net/works/13345"
+    chapter_count: 3
+    chapters:
+      - title: "第5片"
+        updated: 2026-10-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第2片"
+        updated: 2026-07-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1片"
+        updated: 2026-06-28
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "今日はカノジョがいないから"
+    author: "岩見樹代子"
+    url: "https://comic.pixiv.net/works/9018"
+    chapter_count: 2
+    chapters:
+      - title: "第2話 「懐柔」"
+        updated: 2023-02-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1話 「接触」"
+        updated: 2023-01-28
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "ぜんぶ壊して地獄で愛して"
+    author: "くわばらたもつ"
+    url: "https://comic.pixiv.net/works/9628"
+    chapter_count: 3
+    chapters:
+      - title: "第30話 薄日の下で"
+        updated: 2026-10-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第2話 逃げ場なんてない"
+        updated: 2023-09-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1話 悪い子だね"
+        updated: 2023-08-28
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "酒と鬼は二合まで"
@@ -671,31 +740,6 @@ works:
         updated: 2025-04-24
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "冷たくて 柔らか"
-    author: "ウオズミアミ"
-    url: "https://comic.pixiv.net/works/11800"
-    chapter_count: 5
-    chapters:
-      - title: "19-②"
-        updated: 2026-11-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "19-①"
-        updated: 2026-11-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "1-③"
-        updated: 2025-05-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "1-②"
-        updated: 2025-05-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "1-①"
-        updated: 2025-05-28
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "彼なんかより、私のほうがいいでしょ?"
     url: "https://comic.pixiv.net/works/11817"
     chapter_count: 3
@@ -815,44 +859,6 @@ works:
         updated: 2026-05-28
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "君のせいなんだから、責任とってよね。"
-    author: "当麻"
-    url: "https://comic.pixiv.net/works/13225"
-    chapter_count: 3
-    chapters:
-      - title: "第6話"
-        updated: 2026-11-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第2話"
-        updated: 2026-06-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第1話"
-        updated: 2026-05-28
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "ひなちゃんが生きてるなら"
-    author: "紬めめ"
-    url: "https://comic.pixiv.net/works/13226"
-    chapter_count: 4
-    chapters:
-      - title: "第6話"
-        updated: 2026-11-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第5話"
-        updated: 2026-10-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第2話"
-        updated: 2026-06-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第1話"
-        updated: 2026-05-28
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "犬も歩けば姫に当たる"
     author: "観乃ふみ"
     url: "https://comic.pixiv.net/works/13322"
@@ -893,23 +899,6 @@ works:
         date_basis: rendered
       - title: "第1話 垂涎に反吐"
         updated: 2026-06-13
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "骨に願いを、星に呪いを"
-    author: "いくたはな"
-    url: "https://comic.pixiv.net/works/13345"
-    chapter_count: 3
-    chapters:
-      - title: "第5片"
-        updated: 2026-10-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第2片"
-        updated: 2026-07-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第1片"
-        updated: 2026-06-28
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "晴れた日のドレスコード"
@@ -1986,19 +1975,6 @@ works:
         updated: 2023-02-15
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "今日はカノジョがいないから"
-    author: "岩見樹代子"
-    url: "https://comic.pixiv.net/works/9018"
-    chapter_count: 2
-    chapters:
-      - title: "第2話 「懐柔」"
-        updated: 2023-02-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第1話 「接触」"
-        updated: 2023-01-28
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "君としらない夏になる"
     author: "きぃやん"
     url: "https://comic.pixiv.net/works/9019"
@@ -2133,23 +2109,6 @@ works:
         updated: 2023-08-02
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "ぜんぶ壊して地獄で愛して"
-    author: "くわばらたもつ"
-    url: "https://comic.pixiv.net/works/9628"
-    chapter_count: 3
-    chapters:
-      - title: "第30話 薄日の下で"
-        updated: 2026-10-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第2話 逃げ場なんてない"
-        updated: 2023-09-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第1話 悪い子だね"
-        updated: 2023-08-28
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "フツーと化け物"
     author: "羽流木はない（原作） 篠月しのぶ（漫画）"
     url: "https://comic.pixiv.net/works/9665"
@@ -2274,6 +2233,47 @@ works:
         date_basis: rendered
       - title: "第1話"
         updated: 2026-08-25
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "この関西人がウザすぎる!!〜なにわギャルとイケズ京男に振り回されています〜"
+    author: "ささみりせ"
+    url: "https://comic.pixiv.net/works/13903"
+    chapter_count: 9
+    chapters:
+      - title: "第4話（2）"
+        updated: 2026-12-27
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第4話（1）"
+        updated: 2026-12-20
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第3話（2）"
+        updated: 2026-12-13
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第3話（1）"
+        updated: 2026-12-06
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第2話（2）"
+        updated: 2026-11-29
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第2話（1）"
+        updated: 2026-11-22
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1話（3）"
+        updated: 2026-11-15
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1話（2）"
+        updated: 2026-11-08
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1話（1）"
+        updated: 2026-11-01
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "彼氏の女友達がぐいぐい来る(私に)"

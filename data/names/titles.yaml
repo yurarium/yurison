@@ -75208,7 +75208,12 @@ names:
     reading_source_kind: analyser
     verified: false
   月のほどける雨の日に:
-    basis: romaji
+    basis: translated
+    en: On a Rainy Day When the Moon Comes Undone
+    en_at: '2026-12-28'
+    en_reviewed: '2026-12-28'
+    en_source: yurarium
+    en_source_kind: derived
     furigana_spans:
     - - 月
       - つき
@@ -75222,6 +75227,9 @@ names:
       - ひ
     - - に
       - null
+    note: ほどける means to come untied or unravel, and it can also describe something softening, so the moon
+      is rendered as coming undone. The page at https://tonarinoyj.jp/episode/12207421984693449844 credits
+      the work as a runner-up in a speed manga award at COMITIA157 and shows no English title of its own.
     reading: ツキ ノ ホドケル アメ ノ ヒ ニ
     reading_at: '2026-12-28'
     reading_basis: analyser

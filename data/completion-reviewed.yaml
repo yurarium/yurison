@@ -830,10 +830,6 @@ works:
     source_kind: "platform"
     source_url: "https://tonarinoyj.jp/episode/12207421984537962117"
     reviewed: '2026-11-21'
-  "鈴木りつ短編集":
-    verdict: "unsettled"
-    basis: "ニコニコ漫画とカドコミの作品ページを確認した。「青騎士で掲載した珠玉の短編が１冊に。」という短編集の紹介はあるが、読切や連載のバッジ・表記はなく、公開話も「全てが劣化する」1話のみで、読切とも連載とも明記されていない。"
-    reviewed: '2026-11-28'
   "ふたりの距離の測りかた":
     verdict: "serialised"
     basis: "カドコミの作品ページに「連載2026/12/01」と表示され、「次回更新予定日：2026/12/15」と記載されている。"
@@ -954,3 +950,11 @@ works:
     source_kind: "platform"
     source_url: "https://comic-walker.com/detail/KC_021882_S"
     reviewed: '2026-12-25'
+  "鈴木りつ短編集":
+    verdict: "oneshot"
+    basis: "KADOKAWAの青騎士公式noteは、掲載されている「全てが劣化する」を「鈴木りつ先生のデビュー読み切りです！」と紹介している。作品ページは本書を「青騎士で掲載した珠玉の短編が１冊に。」とする短編集で、連載との記載はない。"
+    basis_en: "The official 青騎士 note from KADOKAWA calls the posted story 全てが劣化する Suzuki Ritsu's debut one-shot (「デビュー読み切りです！」). The work page describes the book as a collection of short stories printed in 青騎士 and does not call it a serialisation."
+    source: "note.com"
+    source_kind: "publisher-jp"
+    source_url: "https://note.com/aokishi/n/n4891096dc2bd"
+    reviewed: '2026-12-28'

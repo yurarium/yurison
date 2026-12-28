@@ -622,9 +622,9 @@ sources:
   stale:stage-a:gigaviewer-platform-feeds:
     stage: freshness
     last_ok: '2026-12-26'
-    consecutive: 3
+    consecutive: 4
     last_failed: '2026-12-28'
-    last_run: https://github.com/yurarium/yurison/actions/runs/52136792231
+    last_run: https://github.com/yurarium/yurison/actions/runs/52242714861
     failing_since: '2026-12-27'
     error: 2 file(s) past their age, e.g. data/source/gigaviewer/ourfeel-series.yaml dated 2026-12-23
   stale:stage-a:gigaviewer-series-feeds*:

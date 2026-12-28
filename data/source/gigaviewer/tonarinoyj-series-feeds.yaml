@@ -13,8 +13,8 @@ publisher: "集英社"
 retrieved: 2026-12-28
 record_type: web_work_chapters
 identification_mode: platform-genre
-series_resolved: 97
-series_held: 97
+series_resolved: 98
+series_held: 98
 works:
   - work_title: "17歳"
     series_id: "12207421984147412782"
@@ -956,6 +956,19 @@ works:
         author: "たいぼく"
         url: "https://tonarinoyj.jp/episode/2551460909893088075"
         free_from: 2025-12-08
+        access_modes: ["free"]
+  - work_title: "月のほどける雨の日に"
+    series_id: "12207421984693445650"
+    url: "https://tonarinoyj.jp/atom/series/12207421984693445650"
+    chapter_count: 1
+    chapters:
+      - title: "月のほどける雨の日に"
+        updated: 2026-12-28
+        citation: "COMITIA157「4時間スピード漫画賞」準大賞"
+        content_id: "comitia158_2_0001"
+        author: "あいおいあおい"
+        url: "https://tonarinoyj.jp/episode/12207421984693449844"
+        free_from: 2026-12-28
         access_modes: ["free"]
   - work_title: "未完成なふたり"
     series_id: "12207421983525254138"

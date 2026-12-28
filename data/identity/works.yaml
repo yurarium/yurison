@@ -23760,6 +23760,15 @@ works:
     title: "オニ★ダチ"
     anchors:
       - "web:https://bigcomics.jp/series/b46e587e87ec6"
+  - id: w03612
+    title: "月のほどける雨の日に"
+    anchors:
+      - "web:https://tonarinoyj.jp/episode/12207421984693449844"
+      - "web:https://tonarinoyj.jp/atom/series/12207421984693445650"
+    attached:
+      - anchor: "web:https://tonarinoyj.jp/atom/series/12207421984693445650"
+        basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984693449844 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984693445650, so the platform places this chapter in series 12207421984693445650"
+        retrieved: 2026-12-28
 
 # Related works. A relation and not a merge: whether a one-shot beside a
 # serialisation is a distinct work, an instalment the run absorbed, or a story a

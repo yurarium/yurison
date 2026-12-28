@@ -38,12 +38,12 @@ works:
     url: "https://comic.pixiv.net/works/11800"
     chapter_count: 5
     chapters:
-      - title: "19-②"
-        updated: 2026-11-28
+      - title: "20-②"
+        updated: 2026-12-28
         access_modes: ["free"]
         date_basis: rendered
-      - title: "19-①"
-        updated: 2026-11-28
+      - title: "20-①"
+        updated: 2026-12-28
         access_modes: ["free"]
         date_basis: rendered
       - title: "1-③"
@@ -61,8 +61,12 @@ works:
   - work_title: "君のせいなんだから、責任とってよね。"
     author: "当麻"
     url: "https://comic.pixiv.net/works/13225"
-    chapter_count: 3
+    chapter_count: 4
     chapters:
+      - title: "第7話"
+        updated: 2026-12-28
+        access_modes: ["free"]
+        date_basis: rendered
       - title: "第6話"
         updated: 2026-11-28
         access_modes: ["free"]
@@ -80,12 +84,12 @@ works:
     url: "https://comic.pixiv.net/works/13226"
     chapter_count: 4
     chapters:
-      - title: "第6話"
-        updated: 2026-11-28
+      - title: "第7話"
+        updated: 2026-12-28
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第5話"
-        updated: 2026-10-28
+      - title: "第6話"
+        updated: 2026-11-28
         access_modes: ["free"]
         date_basis: rendered
       - title: "第2話"
@@ -99,12 +103,8 @@ works:
   - work_title: "骨に願いを、星に呪いを"
     author: "いくたはな"
     url: "https://comic.pixiv.net/works/13345"
-    chapter_count: 3
+    chapter_count: 2
     chapters:
-      - title: "第5片"
-        updated: 2026-10-28
-        access_modes: ["free"]
-        date_basis: rendered
       - title: "第2片"
         updated: 2026-07-28
         access_modes: ["free"]
@@ -129,12 +129,8 @@ works:
   - work_title: "ぜんぶ壊して地獄で愛して"
     author: "くわばらたもつ"
     url: "https://comic.pixiv.net/works/9628"
-    chapter_count: 3
+    chapter_count: 2
     chapters:
-      - title: "第30話 薄日の下で"
-        updated: 2026-10-28
-        access_modes: ["free"]
-        date_basis: rendered
       - title: "第2話 逃げ場なんてない"
         updated: 2023-09-28
         access_modes: ["free"]

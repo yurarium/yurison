@@ -1,4 +1,4 @@
-generated: '2026-12-27'
+generated: '2026-12-28'
 names:
   '#うちらが最強 ～陰キャ除霊師とギャルJK～':
     basis: translated
@@ -75205,6 +75205,31 @@ names:
     reading_ordinary: true
     reading_pass: 4
     reading_source: sudachi
+    reading_source_kind: analyser
+    verified: false
+  月のほどける雨の日に:
+    basis: romaji
+    furigana_spans:
+    - - 月
+      - つき
+    - - のほどける
+      - null
+    - - 雨
+      - あめ
+    - - の
+      - null
+    - - 日
+      - ひ
+    - - に
+      - null
+    reading: ツキ ノ ホドケル アメ ノ ヒ ニ
+    reading_at: '2026-12-28'
+    reading_basis: analyser
+    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
+      weakest on pen names and coinages
+    reading_ordinary: true
+    reading_pass: 4
+    reading_source: SudachiPy 0.7.0, SudachiDict-core 20260723.1
     reading_source_kind: analyser
     verified: false
   月の光を背に:

@@ -10,11 +10,28 @@ source: gigaviewer
 platform: comic-days
 platform_name: "コミックDAYS"
 publisher: "講談社"
-retrieved: 2026-12-28
+retrieved: 2026-12-29
 record_type: web_work_chapters
 identification_mode: discovery-candidate
-works_confirmed: 4
+works_confirmed: 5
 works:
+  - work_title: "放課後死体クラブ（仮題）"
+    author: "ひなたきな"
+    url: "https://comic-days.com/episode/12207421984027110800"
+    series_id: "12207421984027109837"
+    is_oneshot: false
+    discovered_via:
+      signal: "new-serial"
+      article: "https://yurinavi.com/2026/12/28/houkago-shitaikurabu-start/"
+      headline: "本音を隠す少女と孤高の少女がホラー映画でつながるアオハルストーリー「放課後死体クラブ（仮題）」WEBで連載開始"
+    chapter_count: 2
+    chapters:
+      - title: "第２話"
+        updated: 2026-12-25
+        url: "https://comic-days.com/episode/12207421984027110805"
+      - title: "第１話"
+        updated: 2026-12-25
+        url: "https://comic-days.com/episode/12207421984027110800"
   - work_title: "是騒騒"
     author: "羅川真里茂"
     url: "https://comic-days.com/episode/12207421984407366672"

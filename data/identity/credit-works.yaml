@@ -9,7 +9,7 @@
 # 3,076 of its 3,077 rows name nobody's job. The labels come from the release rows, which
 # keep the field as the platform wrote it. See docs/GAPS.md.
 generated: 2026-12-28
-count: 2650
+count: 2648
 credits:
   - id: c00001
     works:
@@ -257,15 +257,18 @@ credits:
   - id: c00055
     works:
       - id: w00008
+        roles: ["漫画"]
       - id: w02076
         roles: ["表紙 ・ 漫画"]
   - id: c00056
     works:
       - id: w00008
+        roles: ["原作"]
       - id: w02076
   - id: c00057
     works:
       - id: w00008
+        roles: ["キャラクター原案"]
       - id: w02076
   - id: c00058
     works:
@@ -11087,12 +11090,6 @@ credits:
     works:
       - id: w03605
   - id: c02680
-    works:
-      - id: w03606
-  - id: c02681
-    works:
-      - id: w03606
-  - id: c02682
     works:
       - id: w03606
   - id: c02683

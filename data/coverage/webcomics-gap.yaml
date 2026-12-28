@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-28
+retrieved: 2026-12-29
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -27,11 +27,11 @@ platforms_missing:
     works: 2
   - platform: "comicブースト"
     works: 2
+  - platform: "pixivコミックマガジン"
+    works: 1
   - platform: "ゴラクエッグ"
     works: 1
   - platform: "なみコミ"
-    works: 1
-  - platform: "pixivコミックマガジン"
     works: 1
   - platform: "COMIC ポルタ"
     works: 1
@@ -276,11 +276,6 @@ works_missing:
     url: "https://televikun-super-hero-comics.com/rensai/gokumonnadeshiko/"
     antenna_id: "181056"
     tags: ["百合", "妖怪", "女子高生", "コミカライズ", "ざまぁ", "頭脳戦・心理戦", "現代", "チート"]
-  - title: "月のほどける雨の日に"
-    platform: "となりのヤングジャンプ"
-    url: "https://tonarinoyj.jp/episode/12207421984693449844"
-    antenna_id: "220404"
-    tags: ["百合", "読み切り"]
   - title: "百音と四季"
     platform: "となりのヤングジャンプ"
     url: "https://tonarinoyj.jp/episode/12207421984537962117"
@@ -305,7 +300,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_020389_S"
     antenna_id: "215767"
-    tags: ["ゲーム世界", "転生", "ファンタジー", "百合", "チート"]
+    tags: ["最近のコメント数"]
   - title: "人妻教師が教え子の女子高生にドはまりする話"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006978_S"
@@ -400,7 +395,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006092_S"
     antenna_id: "178772"
-    tags: ["百合", "オムニバス・短編集", "女子高生"]
+    tags: ["最近のコメント数"]
   - title: "アウトサイダーパラダイス"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021488_S"
@@ -626,16 +621,16 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_006299_S"
     antenna_id: "183083"
     tags: ["百合", "女子高生", "コミカライズ", "エロ"]
-  - title: "香り屋さんの纏さん"
-    platform: "ガンガンONLINE"
-    url: "https://www.ganganonline.com/title/2286"
-    antenna_id: "189564"
-    tags: ["百合", "読み切り", "サトリ"]
   - title: "限界社会人さんを救えるのはクソデカ感情ストーカーちゃんだけでした"
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/2349"
     antenna_id: "194497"
     tags: ["百合", "ヤンデレ"]
+  - title: "香り屋さんの纏さん"
+    platform: "ガンガンONLINE"
+    url: "https://www.ganganonline.com/title/2286"
+    antenna_id: "189564"
+    tags: ["百合", "読み切り", "サトリ"]
   - title: "裏世界ピクニック"
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/38"

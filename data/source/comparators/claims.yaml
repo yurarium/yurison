@@ -8,11 +8,24 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-28
+retrieved: 2026-12-29
 record_type: update_claims
 window_days: 60
 claims: 456
 updates:
+  - work: "ファーストペンギン・レクイエム タダノなつ"
+    platform: "くらげバンチ"
+    date: 2026-12-29
+    source: "yurinavi"
+    provenance: claimed
+    raw_cell: true   # title and author unsplit
+  - work: "限界社会人さんを救えるのはクソデカ感情ストーカーちゃんだけでした"
+    platform: "ガンガンONLINE"
+    date: 2026-12-28
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.ganganonline.com/title/2349"
+    listing_tags: ["百合", "ヤンデレ"]
   - work: "私のブルーガーネット"
     platform: "マンガPark"
     date: 2026-12-28
@@ -26,7 +39,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_020389_S"
-    listing_tags: ["ゲーム世界", "転生", "ファンタジー", "百合", "チート"]
+    listing_tags: ["最近のコメント数"]
   - work: "機動戦士ガンダム EXVS. ガールズonエクストリーム"
     platform: "カドコミ"
     date: 2026-12-28
@@ -89,6 +102,13 @@ updates:
     provenance: claimed
     url: "https://hanayume.com/series/f3ce082d639de"
     listing_tags: ["最近のコメント数"]
+  - work: "ゆりひめ@ピクシブ"
+    platform: "pixivコミックマガジン"
+    date: 2026-12-28
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic.pixiv.net/magazines/206"
+    listing_tags: ["百合"]
   - work: "ひなちゃんが生きてるなら"
     platform: "pixivコミック"
     date: 2026-12-28
@@ -109,13 +129,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "おつかれ☆魔法少女"
-    platform: "花とゆめ+"
-    date: 2026-12-28
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://hanayume.com/series/991142318f415"
-    listing_tags: ["魔法少女", "百合"]
   - work: "紫蘭さまにはなびきません！ くも子"
     platform: "カドコミ"
     date: 2026-12-27
@@ -235,6 +248,13 @@ updates:
     provenance: claimed
     url: "https://bigcomics.jp/series/b46e587e87ec6"
     listing_tags: ["百合", "読み切り"]
+  - work: "おつかれ☆魔法少女"
+    platform: "花とゆめ+"
+    date: 2026-12-27
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://hanayume.com/series/991142318f415"
+    listing_tags: ["魔法少女", "百合"]
   - work: "あたし達って付き合ってるよね!? 涼風そら"
     platform: "カドコミ"
     date: 2026-12-27
@@ -1464,13 +1484,6 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/02202"
     listing_tags: ["障害者", "女子高生", "百合"]
-  - work: "限界社会人さんを救えるのはクソデカ感情ストーカーちゃんだけでした"
-    platform: "ガンガンONLINE"
-    date: 2026-12-15
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://www.ganganonline.com/title/2349"
-    listing_tags: ["百合", "ヤンデレ"]
   - work: "運命は役に立たない"
     platform: "花とゆめ+"
     date: 2026-12-15
@@ -2056,13 +2069,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "ゆりひめ@ピクシブ"
-    platform: "pixivコミックマガジン"
-    date: 2026-12-08
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic.pixiv.net/magazines/206"
-    listing_tags: ["百合"]
   - work: "ばっどがーる 肉丸"
     platform: "きららベース"
     date: 2026-12-08
@@ -3062,10 +3068,3 @@ updates:
     provenance: claimed
     url: "https://ichicomi.com/episode/12207421984387218979"
     listing_tags: ["読み切り", "百合"]
-  - work: "オンニって呼んでもいいですか?"
-    platform: "カドコミ"
-    date: 2026-10-29
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_006608_S"
-    listing_tags: ["百合", "アイドル"]

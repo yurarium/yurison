@@ -13,19 +13,47 @@ record_type: update_claims
 window_days: 60
 claims: 456
 updates:
+  - work: "雨夜の月"
+    platform: "マガポケ"
+    date: 2026-12-29
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://pocket.shonenmagazine.com/title/02202"
+    listing_tags: ["障害者", "女子高生", "百合"]
+  - work: "限界社会人さんを救えるのはクソデカ感情ストーカーちゃんだけでした"
+    platform: "ガンガンONLINE"
+    date: 2026-12-29
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.ganganonline.com/title/2349"
+    listing_tags: ["百合", "ヤンデレ"]
   - work: "ファーストペンギン・レクイエム タダノなつ"
     platform: "くらげバンチ"
     date: 2026-12-29
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "限界社会人さんを救えるのはクソデカ感情ストーカーちゃんだけでした"
-    platform: "ガンガンONLINE"
-    date: 2026-12-28
+  - work: "ファーストペンギン・レクイエム"
+    platform: "くらげバンチ"
+    date: 2026-12-29
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://www.ganganonline.com/title/2349"
-    listing_tags: ["百合", "ヤンデレ"]
+    url: "https://kuragebunch.com/episode/12207421983893652478"
+    listing_tags: ["最近のコメント数"]
+  - work: "ゆりひめ@ピクシブ"
+    platform: "pixivコミックマガジン"
+    date: 2026-12-29
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic.pixiv.net/magazines/206"
+    listing_tags: ["百合"]
+  - work: "ふたりの距離の測りかた"
+    platform: "カドコミ"
+    date: 2026-12-29
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-walker.com/detail/KC_021734_S"
+    listing_tags: ["百合"]
   - work: "私のブルーガーネット"
     platform: "マンガPark"
     date: 2026-12-28
@@ -101,14 +129,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://hanayume.com/series/f3ce082d639de"
-    listing_tags: ["最近のコメント数"]
-  - work: "ゆりひめ@ピクシブ"
-    platform: "pixivコミックマガジン"
-    date: 2026-12-28
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic.pixiv.net/magazines/206"
-    listing_tags: ["百合"]
+    listing_tags: ["百合", "女子高生", "うぶ恋・ピュア恋"]
   - work: "ひなちゃんが生きてるなら"
     platform: "pixivコミック"
     date: 2026-12-28
@@ -1477,13 +1498,6 @@ updates:
     provenance: claimed
     url: "https://www.yomonga.com/titles/2558/"
     listing_tags: ["百合"]
-  - work: "雨夜の月"
-    platform: "マガポケ"
-    date: 2026-12-15
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://pocket.shonenmagazine.com/title/02202"
-    listing_tags: ["障害者", "女子高生", "百合"]
   - work: "運命は役に立たない"
     platform: "花とゆめ+"
     date: 2026-12-15
@@ -1592,13 +1606,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "ふたりの距離の測りかた"
-    platform: "カドコミ"
-    date: 2026-12-15
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_021734_S"
-    listing_tags: ["百合"]
   - work: "なーんもうまくいかん！ ミナミト"
     platform: "きららベース"
     date: 2026-12-15
@@ -1960,7 +1967,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/03338"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["ホラー", "幽霊", "百合", "女子高生"]
   - work: "好都合セミフレンド"
     platform: "COMIC FUZ"
     date: 2026-12-09
@@ -2697,13 +2704,6 @@ updates:
     provenance: claimed
     url: "https://comic.pixiv.net/works/13605"
     listing_tags: ["百合"]
-  - work: "ファーストペンギン・レクイエム"
-    platform: "くらげバンチ"
-    date: 2026-11-24
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://kuragebunch.com/episode/12207421983893652478"
-    listing_tags: ["ホラー", "異能・超能力", "現代ファンタジー", "百合", "残酷・グロテスク", "バディ"]
   - work: "バクガタリzzZ"
     platform: "pixivコミック"
     date: 2026-11-24

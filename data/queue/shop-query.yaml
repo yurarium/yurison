@@ -37,14 +37,14 @@
 source: bookwalker.jp
 role: print-edition-discovery
 record_type: shop_work_query
-retrieved: 2026-12-29
+retrieved: 2026-12-30
 key: work_url
 counts:
-  hits_agreeing_on_a_creator: 279
+  hits_agreeing_on_a_creator: 280
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 226
-  works_asked: 1038
-  works_with_a_hit: 300
+  works_asked: 1039
+  works_with_a_hit: 301
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
     id: "w03552"
@@ -6782,6 +6782,21 @@ works:
     notes:
       - "author query returned no title this database recognises"
       - "title query answered nothing"
+  - work_url: "https://kuragebunch.com/episode/12207421984241210602"
+    id: "w00073"
+    work: "ファーストペンギン・レクイエム"
+    author: "タダノなつ"
+    platform: "くらげバンチ"
+    query: "author"
+    retrieved: "2026-12-30"
+    hits:
+      - series_url: null
+        title_listed: "ファーストペンギン・レクイエム　1巻"
+        shop_author: "タダノなつ(著)"
+        imprint: "バンチコミックス"
+        publisher: "新潮社"
+        agreement: "creator"
+        completed_marker: false
   - work_url: "https://kuragebunch.com/episode/12207421984447442950"
     id: "w00073"
     work: "ファーストペンギン・レクイエム"

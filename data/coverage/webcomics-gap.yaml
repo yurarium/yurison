@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2026-12-29
+retrieved: 2026-12-30
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -300,7 +300,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_020389_S"
     antenna_id: "215767"
-    tags: ["最近のコメント数"]
+    tags: ["ゲーム世界", "転生", "ファンタジー", "百合", "チート", "スキル制"]
   - title: "人妻教師が教え子の女子高生にドはまりする話"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006978_S"
@@ -310,7 +310,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006778_S"
     antenna_id: "190226"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "女子高生", "学園"]
   - title: "紫蘭さまにはなびきません!"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021516_S"
@@ -395,7 +395,7 @@ works_missing:
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_006092_S"
     antenna_id: "178772"
-    tags: ["最近のコメント数"]
+    tags: ["百合", "オムニバス・短編集", "女子高生"]
   - title: "アウトサイダーパラダイス"
     platform: "カドコミ"
     url: "https://comic-walker.com/detail/KC_021488_S"
@@ -925,7 +925,7 @@ works_missing:
     platform: "フラコミlike!"
     url: "https://flowercomics.jp/title/6162"
     antenna_id: "217483"
-    tags: ["百合"]
+    tags: ["最近のコメント数"]
   - title: "銀の河に星の城"
     platform: "フラコミlike!"
     url: "https://flowercomics.jp/title/2780"

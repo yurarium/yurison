@@ -9,13 +9,25 @@
 source: webpages
 platform: nicovideo
 platform_name: ニコニコ漫画
-retrieved: 2026-12-29
+retrieved: 2026-12-30
 record_type: work_update_dates
 identification_mode: discovery-candidate
 granularity: work
 works_resolved: 501
 works_carried: 2
 works:
+  - work_title: "とある魔術の禁書目録外伝　とある科学の心理掌握"
+    author: "乃木康仁(漫画) 鎌池和馬(原作) はいむらきよたか(キャラクターデザイン)"
+    url: "https://manga.nicovideo.jp/comic/54478"
+    comic_id: "54478"
+    updated: "2026-12-29"
+    started: "2021-08-04"
+    episode_count: 6
+    free_episodes: 6
+    channel: "コミックNewtype"
+    channel_slug: "comicnewtype"
+    latest_episode: "第39話後編"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1190709"
   - work_title: "人妻教師が教え子の女子高生にドはまりする話"
     author: "川上しをん(作画) 入間人間(原作) 猫屋敷ぷしお(キャラクターデザイン)"
     url: "https://manga.nicovideo.jp/comic/74091"
@@ -1020,18 +1032,6 @@ works:
     channel_slug: "asuka"
     latest_episode: "ANOTHER SCENE 5②"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1168924"
-  - work_title: "とある魔術の禁書目録外伝　とある科学の心理掌握"
-    author: "乃木康仁(漫画) 鎌池和馬(原作) はいむらきよたか(キャラクターデザイン)"
-    url: "https://manga.nicovideo.jp/comic/54478"
-    comic_id: "54478"
-    updated: "2026-11-24"
-    started: "2021-08-04"
-    episode_count: 5
-    free_episodes: 5
-    channel: "コミックNewtype"
-    channel_slug: "comicnewtype"
-    latest_episode: "第39話前編"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1178452"
   - work_title: "ハッピーシュート！"
     author: "とりから"
     url: "https://manga.nicovideo.jp/comic/60084"

@@ -8,10 +8,10 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-29
+retrieved: 2026-12-30
 record_type: update_claims
 window_days: 60
-claims: 456
+claims: 451
 updates:
   - work: "雨夜の月"
     platform: "マガポケ"
@@ -27,6 +27,13 @@ updates:
     provenance: claimed
     url: "https://www.ganganonline.com/title/2349"
     listing_tags: ["百合", "ヤンデレ"]
+  - work: "乙女のおかず"
+    platform: "ヤンマガWeb"
+    date: 2026-12-29
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://yanmaga.jp/comics/%E4%B9%99%E5%A5%B3%E3%81%AE%E3%81%8A%E3%81%8B%E3%81%9A"
+    listing_tags: ["エロ", "女子高生", "日常", "ギャグ・コメディ", "百合", "フェチ・性癖"]
   - work: "ファーストペンギン・レクイエム タダノなつ"
     platform: "くらげバンチ"
     date: 2026-12-29
@@ -40,20 +47,20 @@ updates:
     provenance: claimed
     url: "https://kuragebunch.com/episode/12207421983893652478"
     listing_tags: ["最近のコメント数"]
-  - work: "ゆりひめ@ピクシブ"
-    platform: "pixivコミックマガジン"
+  - work: "サタノファニ"
+    platform: "ヤンマガWeb"
     date: 2026-12-29
     source: "webcomics.jp"
     provenance: claimed
-    url: "https://comic.pixiv.net/magazines/206"
-    listing_tags: ["百合"]
+    url: "https://yanmaga.jp/comics/%E3%82%B5%E3%82%BF%E3%83%8E%E3%83%95%E3%82%A1%E3%83%8B"
+    listing_tags: ["最近のコメント数"]
   - work: "ふたりの距離の測りかた"
     platform: "カドコミ"
     date: 2026-12-29
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_021734_S"
-    listing_tags: ["百合"]
+    listing_tags: ["最近のコメント数"]
   - work: "私のブルーガーネット"
     platform: "マンガPark"
     date: 2026-12-28
@@ -67,7 +74,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_020389_S"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["ゲーム世界", "転生", "ファンタジー", "百合", "チート", "スキル制"]
   - work: "機動戦士ガンダム EXVS. ガールズonエクストリーム"
     platform: "カドコミ"
     date: 2026-12-28
@@ -101,7 +108,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_006778_S"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合", "女子高生", "学園"]
   - work: "君のせいなんだから、責任とってよね。"
     platform: "pixivコミック"
     date: 2026-12-28
@@ -130,6 +137,13 @@ updates:
     provenance: claimed
     url: "https://hanayume.com/series/f3ce082d639de"
     listing_tags: ["百合", "女子高生", "うぶ恋・ピュア恋"]
+  - work: "ゆりひめ@ピクシブ"
+    platform: "pixivコミックマガジン"
+    date: 2026-12-28
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic.pixiv.net/magazines/206"
+    listing_tags: ["百合"]
   - work: "ひなちゃんが生きてるなら"
     platform: "pixivコミック"
     date: 2026-12-28
@@ -898,13 +912,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "乙女のおかず"
-    platform: "ヤンマガWeb"
-    date: 2026-12-22
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://yanmaga.jp/comics/%E4%B9%99%E5%A5%B3%E3%81%AE%E3%81%8A%E3%81%8B%E3%81%9A"
-    listing_tags: ["エロ", "女子高生", "日常", "ギャグ・コメディ", "百合", "フェチ・性癖"]
   - work: "ヒモお姉さん、餌付け中。"
     platform: "くらげバンチ"
     date: 2026-12-22
@@ -960,7 +967,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://flowercomics.jp/title/6162"
-    listing_tags: ["百合"]
+    listing_tags: ["最近のコメント数"]
   - work: "百合神さまの言うとおり!"
     platform: "竹コミ‎‏‎"
     date: 2026-12-21
@@ -1464,13 +1471,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "サタノファニ"
-    platform: "ヤンマガWeb"
-    date: 2026-12-16
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://yanmaga.jp/comics/%E3%82%B5%E3%82%BF%E3%83%8E%E3%83%95%E3%82%A1%E3%83%8B"
-    listing_tags: ["エロ", "バトル", "裏社会", "雑学・豆知識", "偉人・歴史上の人物", "百合"]
   - work: "ガールズ×ヴァンパイア みかみてれん/千種みのり"
     platform: "チャンピオン"
     date: 2026-12-16
@@ -3033,38 +3033,3 @@ updates:
     provenance: claimed
     url: "https://takecomic.jp/series/b3efcd5f3a6a7"
     listing_tags: ["百合", "スポーツ"]
-  - work: "負けませんからと言い張る顔のいい女の子を、全力で屈服させる百合のお話"
-    platform: "ニコニコ漫画"
-    date: 2026-10-30
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga.nicovideo.jp/comic/73060"
-    listing_tags: ["百合", "学園", "ラブコメ", "お色気・微エロ", "糖度高め"]
-  - work: "聖騎士様のお気に入り"
-    platform: "comicブースト"
-    date: 2026-10-30
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-boost.com/content/01840001"
-    listing_tags: ["読み切り", "百合"]
-  - work: "人妻とJK"
-    platform: "ニコニコ漫画"
-    date: 2026-10-30
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://manga.nicovideo.jp/comic/51899"
-    listing_tags: ["百合"]
-  - work: "ひとりみです"
-    platform: "カドコミ"
-    date: 2026-10-30
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-walker.com/detail/KC_006607_S"
-    listing_tags: ["百合", "ヒューマンドラマ", "おばあちゃん"]
-  - work: "APPLE"
-    platform: "一迅プラス"
-    date: 2026-10-30
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ichicomi.com/episode/12207421984387218979"
-    listing_tags: ["読み切り", "百合"]

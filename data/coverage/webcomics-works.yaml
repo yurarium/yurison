@@ -7,7 +7,7 @@
 # Distinct from webcomics-gap.yaml, which lists only what is NOT yet reachable.
 source: webcomics.jp
 role: discovery-only
-retrieved: 2026-12-29
+retrieved: 2026-12-30
 record_type: candidate_works
 works: 315
 candidates:
@@ -3815,7 +3815,7 @@ candidates:
   - title: "盗賊少女に転生したけど、周回ボーナスで楽勝です! 100%盗む&逃げるでラクラク冒険者生活"
     platforms: ["カドコミ"]
     urls: ["https://comic-walker.com/detail/KC_020389_S"]
-    tags: ["ゲーム世界", "チート", "ファンタジー", "最近のコメント数", "百合", "転生"]
+    tags: ["ゲーム世界", "スキル制", "チート", "ファンタジー", "最近のコメント数", "百合", "転生"]
   - title: "目には目を"
     platforms: ["ビッコミ"]
     urls: ["https://bigcomics.jp/series/003c4bf48a97f"]
@@ -3939,7 +3939,7 @@ candidates:
   - title: "私の焦がれる彼女"
     platforms: ["フラコミlike!", "マンガワン"]
     urls: ["https://flowercomics.jp/title/6162", "https://manga-one.com/manga/27454/chapter/316774"]
-    tags: ["百合"]
+    tags: ["最近のコメント数", "百合"]
   - title: "私の百合はお仕事です!"
     platforms: ["pixivコミック", "コミックDAYS", "ニコニコ漫画", "マガポケ", "一迅プラス"]
     urls: ["https://comic-days.com/episode/3269754496323200170", "https://comic.pixiv.net/works/4015", "https://ichicomi.com/episode/2550912965923203016", "https://manga.nicovideo.jp/comic/56014", "https://pocket.shonenmagazine.com/title/01050"]

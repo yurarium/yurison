@@ -12,10 +12,66 @@
 source: webpages
 platform: backfill
 platform_name: ""
-retrieved: 2026-12-29
+retrieved: 2026-12-30
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "アイドラトリィ"
+    author: "原作/大鷹シン 漫画/ホマレ"
+    url: "https://pocket.shonenmagazine.com/title/02901/episode/442798"
+    platform_name: "マガポケ"
+    route: "magapoke-episode"
+    chapter_count: 11
+    chapters:
+      - title: "【#51】princess"
+        updated: 2026-08-26
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/442798"
+      - title: "【#52】Midnight"
+        updated: 2026-09-09
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/443443"
+      - title: "【単行本宣伝話】"
+        updated: 2026-09-16
+        access_modes: ["free"]
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/444080"
+      - title: "【#53】Cuteness"
+        updated: 2026-09-23
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/444087"
+      - title: "【#54】ニセモノ　ト　ホンモノ"
+        updated: 2026-09-30
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/444543"
+      - title: "【#55】dodger"
+        updated: 2026-10-14
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/445008"
+      - title: "【#56】ドロップアウト"
+        updated: 2026-10-21
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/445512"
+      - title: "【#57】Shoes"
+        updated: 2026-10-28
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/445733"
+      - title: "【#58】lgnite"
+        updated: 2026-11-04
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/446072"
+      - title: "【#60】Blossom"
+        updated: 2026-11-18
+        access_modes: ["free-timed"]
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/446734"
+      - title: "【#64】Melody"
+        updated: 2026-12-16
+        access_modes: ["free"]
+        url: "https://pocket.shonenmagazine.com/title/02901/episode/447952"
+  - work_title: "獄門撫子此処ニ在リ"
+    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
+    url: "https://www.corocoro.jp/title/773"
+    platform_name: "コロコロオンライン"
+    route: "author-link"
   - work_title: "ファーストペンギン・レクイエム"
     author: "タダノなつ"
     url: "https://kuragebunch.com/episode/12207421984241210602"
@@ -47,11 +103,6 @@ works:
       - title: "第1話 命の保証のない仕事"
         updated: 2026-06-30
         access_modes: ["free"]
-  - work_title: "獄門撫子此処ニ在リ"
-    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
-    url: "https://www.corocoro.jp/title/773"
-    platform_name: "コロコロオンライン"
-    route: "author-link"
   - work_title: "瑠夏と杏珠の逃避行"
     author: "清水幸"
     url: "https://pocket.shonenmagazine.com/title/03368/episode/446346"
@@ -3495,25 +3546,25 @@ works:
         access_modes: ["free"]
       - title: "[第7話] バカ女26時"
         updated: 2024-12-30
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "[第6話] バカ女26時"
         updated: 2024-12-30
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "[第5話] バカ女26時"
         updated: 2024-12-30
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "[年賀イラスト] バカ女26時"
         updated: 2024-01-01
         access_modes: ["free"]
       - title: "[第4話] バカ女26時"
         updated: 2024-12-30
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "[第3話] バカ女26時"
         updated: 2024-12-30
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "[第2話②] バカ女26時"
         updated: 2024-12-30
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "[第2話①] バカ女26時"
         updated: 2023-11-29
         access_modes: ["free"]
@@ -3542,60 +3593,16 @@ works:
       - title: "第1話　月見うどんとふたりの秘密"
         updated: 2026-11-10
         access_modes: ["free"]
-  - work_title: "アイドラトリィ"
-    author: "原作/大鷹シン 漫画/ホマレ"
-    url: "https://pocket.shonenmagazine.com/title/02901/episode/442798"
-    platform_name: "マガポケ"
-    route: "magapoke-episode"
-    chapter_count: 10
-    chapters:
-      - title: "【#51】princess"
-        updated: 2026-08-26
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02901/episode/442798"
-      - title: "【#52】Midnight"
-        updated: 2026-09-09
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02901/episode/443443"
-      - title: "【単行本宣伝話】"
-        updated: 2026-09-16
-        access_modes: ["free"]
-        url: "https://pocket.shonenmagazine.com/title/02901/episode/444080"
-      - title: "【#53】Cuteness"
-        updated: 2026-09-23
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02901/episode/444087"
-      - title: "【#54】ニセモノ　ト　ホンモノ"
-        updated: 2026-09-30
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02901/episode/444543"
-      - title: "【#55】dodger"
-        updated: 2026-10-14
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02901/episode/445008"
-      - title: "【#56】ドロップアウト"
-        updated: 2026-10-21
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02901/episode/445512"
-      - title: "【#57】Shoes"
-        updated: 2026-10-28
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02901/episode/445733"
-      - title: "【#58】lgnite"
-        updated: 2026-11-04
-        access_modes: ["free-timed"]
-        url: "https://pocket.shonenmagazine.com/title/02901/episode/446072"
-      - title: "【#64】Melody"
-        updated: 2026-12-16
-        access_modes: ["purchase"]
-        url: "https://pocket.shonenmagazine.com/title/02901/episode/447952"
   - work_title: "サタノファニ"
     author: "山田恵庸"
     url: "https://comic-days.com/episode/12207421983566481784"
     platform_name: "コミックDAYS"
     route: "gigaviewer-feed"
-    chapter_count: 350
+    chapter_count: 351
     chapters:
+      - title: "第３４８話①　「やり直し」"
+        updated: 2026-12-30
+        access_modes: ["purchase"]
       - title: "第３４７話　「混乱」"
         updated: 2026-12-16
         access_modes: ["purchase"]
@@ -3604,13 +3611,13 @@ works:
         access_modes: ["purchase"]
       - title: "第３４５話　「戦争」"
         updated: 2026-11-11
-        access_modes: ["purchase"]
+        access_modes: ["free"]
       - title: "第３４４話　「大義のために」"
         updated: 2026-11-04
         access_modes: ["free"]
       - title: "第３４３話②　「可哀想な人」"
         updated: 2026-10-28
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "第３４３話①　「可哀想な人」"
         updated: 2026-10-21
         access_modes: ["purchase"]

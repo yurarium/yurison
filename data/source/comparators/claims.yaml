@@ -8,11 +8,25 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2026-12-30
+retrieved: 2026-12-31
 record_type: update_claims
 window_days: 60
 claims: 451
 updates:
+  - work: "英雄少女と呪われの銀姫"
+    platform: "ヤンジャン+"
+    date: 2026-12-30
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://ynjn.jp/title/27600"
+    listing_tags: ["百合", "ファンタジー"]
+  - work: "私がモテないのはどう考えてもお前らが悪い!"
+    platform: "ガンガンONLINE"
+    date: 2026-12-30
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://www.ganganonline.com/title/29"
+    listing_tags: ["最近のコメント数"]
   - work: "怨霊日和"
     platform: "マガポケ"
     date: 2026-12-30
@@ -27,13 +41,6 @@ updates:
     provenance: claimed
     url: "https://comic-walker.com/detail/KC_006662_S"
     listing_tags: ["百合", "おねロリ", "女子高生", "女子小学生", "年の差"]
-  - work: "乙女のおかず"
-    platform: "ヤンマガWeb"
-    date: 2026-12-30
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://yanmaga.jp/comics/%E4%B9%99%E5%A5%B3%E3%81%AE%E3%81%8A%E3%81%8B%E3%81%9A"
-    listing_tags: ["エロ", "女子高生", "日常", "ギャグ・コメディ", "百合", "フェチ・性癖"]
   - work: "ドリーム☆ジャンボ☆ガール"
     platform: "マガポケ"
     date: 2026-12-30
@@ -41,6 +48,13 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/02758"
     listing_tags: ["ギャグ・コメディ", "マネー", "百合"]
+  - work: "スカベンジャーズアナザースカイ"
+    platform: "ヤンチャンWeb"
+    date: 2026-12-30
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://youngchampion.jp/series/81d9b296d7bc7"
+    listing_tags: ["最近のコメント数"]
   - work: "サタノファニ"
     platform: "ヤンマガWeb"
     date: 2026-12-30
@@ -62,6 +76,13 @@ updates:
     provenance: claimed
     url: "https://pocket.shonenmagazine.com/title/02901"
     listing_tags: ["百合", "アイドル", "推し活"]
+  - work: "IDOL×IDOL STORY!"
+    platform: "COMIC FUZ"
+    date: 2026-12-30
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-fuz.com/manga/3140"
+    listing_tags: ["百合", "アイドル"]
   - work: "雨夜の月"
     platform: "マガポケ"
     date: 2026-12-29
@@ -76,6 +97,13 @@ updates:
     provenance: claimed
     url: "https://www.ganganonline.com/title/2349"
     listing_tags: ["百合", "ヤンデレ"]
+  - work: "乙女のおかず"
+    platform: "ヤンマガWeb"
+    date: 2026-12-29
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://yanmaga.jp/comics/%E4%B9%99%E5%A5%B3%E3%81%AE%E3%81%8A%E3%81%8B%E3%81%9A"
+    listing_tags: ["エロ", "女子高生", "日常", "ギャグ・コメディ", "百合", "フェチ・性癖"]
   - work: "ファーストペンギン・レクイエム タダノなつ"
     platform: "くらげバンチ"
     date: 2026-12-29
@@ -88,7 +116,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://kuragebunch.com/episode/12207421983893652478"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["ホラー", "異能・超能力", "現代ファンタジー", "百合", "残酷・グロテスク", "バディ"]
   - work: "ふたりの距離の測りかた"
     platform: "カドコミ"
     date: 2026-12-29
@@ -851,13 +879,6 @@ updates:
     provenance: claimed
     url: "https://comicride.jp/series/7b86cbca64ebe"
     listing_tags: ["ファンタジー", "追放", "コミカライズ", "魔王", "勇者", "バトル", "ホラー", "残酷・グロテスク", "百合", "アニメ化"]
-  - work: "IDOL×IDOL STORY!"
-    platform: "COMIC FUZ"
-    date: 2026-12-24
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-fuz.com/manga/3140"
-    listing_tags: ["百合", "アイドル"]
   - work: "週に一度クラスメイトを買う話 ～ふたりの時間、言い訳の五千円～"
     platform: "ヤンチャンWeb"
     date: 2026-12-23
@@ -988,7 +1009,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://flowercomics.jp/title/6162"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["百合"]
   - work: "百合神さまの言うとおり!"
     platform: "竹コミ‎‏‎"
     date: 2026-12-21
@@ -1427,13 +1448,6 @@ updates:
     provenance: claimed
     url: "https://ichicomi.com/episode/12207421984548802842"
     listing_tags: ["百合", "フィギュア・ドール"]
-  - work: "スカベンジャーズアナザースカイ"
-    platform: "ヤンチャンWeb"
-    date: 2026-12-17
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://youngchampion.jp/series/81d9b296d7bc7"
-    listing_tags: ["最近のコメント数"]
   - work: "アフタヌーンティーはいかがですか？ 私と先輩の、不純で一途なふたり暮らし 文尾文/桃田ロウ"
     platform: "カドコミ"
     date: 2026-12-17
@@ -1672,13 +1686,6 @@ updates:
     provenance: claimed
     url: "https://www.ganganonline.com/title/38"
     listing_tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
-  - work: "英雄少女と呪われの銀姫"
-    platform: "ヤンジャン+"
-    date: 2026-12-12
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://ynjn.jp/title/27600"
-    listing_tags: ["百合", "ファンタジー"]
   - work: "笑顔のたえない職場です。 くずしろ"
     platform: "コミックDAYS"
     date: 2026-12-12
@@ -1833,13 +1840,6 @@ updates:
     source: "yurinavi"
     provenance: claimed
     raw_cell: true   # title and author unsplit
-  - work: "私がモテないのはどう考えてもお前らが悪い!"
-    platform: "ガンガンONLINE"
-    date: 2026-12-10
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://www.ganganonline.com/title/29"
-    listing_tags: ["アニメ化", "女子高生", "日常", "学園", "百合", "ギャグ・コメディ", "現代", "ボーイミーツガール", "同性愛・LGBTQ+"]
   - work: "海のみちるごはん 花宮みぃ"
     platform: "きららベース"
     date: 2026-12-10

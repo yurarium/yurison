@@ -10,7 +10,7 @@ source: webpages
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-30
+retrieved: 2026-12-31
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
@@ -115,6 +115,55 @@ works:
         date_basis: rendered
       - title: "【第1話】7億円☆当たる☆ガール"
         updated: 2025-05-28
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "ぎるてぃらいぶらり"
+    author: "閉伊川広輔"
+    url: "https://pocket.shonenmagazine.com/title/03349"
+    stated_schedule:
+      cadence: "毎週木曜"
+      next_update: "2027-01-07"
+    chapter_count: 10
+    chapters:
+      - title: "【単行本宣伝話】"
+        updated: 2026-12-31
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第13話】体験入店"
+        updated: 2026-12-24
+        access_modes: ["purchase"]
+        access_note: "point price 70"
+        date_basis: rendered
+      - title: "【第12話】ぐちゃぐちゃ"
+        updated: 2026-12-17
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第11話】耳をすませば"
+        updated: 2026-12-10
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第10話】誘い方"
+        updated: 2026-12-03
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第5話】漫画じゃないんだから"
+        updated: 2026-10-29
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第4話】言いなり"
+        updated: 2026-10-22
+        access_modes: ["free-timed"]
+        date_basis: rendered
+      - title: "【第3話】一緒に入ろっか"
+        updated: 2026-10-15
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第2話】キスマークってなんですか？／君のナカ"
+        updated: 2026-10-08
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "【第1話】フィニッシュの定義／パンツの色／窒息するなら"
+        updated: 2026-10-08
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "怨霊日和"
@@ -1744,55 +1793,6 @@ works:
         date_basis: rendered
       - title: "【第1話】ハザマ学園怪奇新聞部"
         updated: 2026-06-30
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "ぎるてぃらいぶらり"
-    author: "閉伊川広輔"
-    url: "https://pocket.shonenmagazine.com/title/03349"
-    stated_schedule:
-      cadence: "毎週木曜"
-      next_update: "2027-01-07"
-    chapter_count: 10
-    chapters:
-      - title: "【第13話】体験入店"
-        updated: 2026-12-24
-        access_modes: ["purchase"]
-        access_note: "point price 70"
-        date_basis: rendered
-      - title: "【第12話】ぐちゃぐちゃ"
-        updated: 2026-12-17
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第11話】耳をすませば"
-        updated: 2026-12-10
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第10話】誘い方"
-        updated: 2026-12-03
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第9話】エロい目で"
-        updated: 2026-11-26
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第5話】漫画じゃないんだから"
-        updated: 2026-10-29
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第4話】言いなり"
-        updated: 2026-10-22
-        access_modes: ["free-timed"]
-        date_basis: rendered
-      - title: "【第3話】一緒に入ろっか"
-        updated: 2026-10-15
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第2話】キスマークってなんですか？／君のナカ"
-        updated: 2026-10-08
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "【第1話】フィニッシュの定義／パンツの色／窒息するなら"
-        updated: 2026-10-08
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "姫野姫子の奴隷みてえな彼氏"

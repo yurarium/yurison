@@ -23,7 +23,7 @@ source: magapoke
 platform: magapoke
 platform_name: "マガポケ"
 publisher: "講談社"
-retrieved: 2026-12-30
+retrieved: 2026-12-31
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: platform-stated
@@ -1041,8 +1041,12 @@ works:
     title_id: "3349"
     url: "https://pocket.shonenmagazine.com/title/03349"
     feed: "https://mgpk-cdn.magazinepocket.com/static/rss/3349/feed.xml"
-    chapter_count: 13
+    chapter_count: 14
     chapters:
+      - title: "【単行本宣伝話】"
+        updated: 2026-12-31
+        author: "閉伊川広輔"
+        url: "https://pocket.shonenmagazine.com/title/03349/episode/449387"
       - title: "【第13話】体験入店"
         updated: 2026-12-24
         author: "閉伊川広輔"

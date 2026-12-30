@@ -10,23 +10,27 @@ source: webpages
 platform: pixivcomic
 platform_name: "pixivコミック"
 publisher: "ピクシブ"
-retrieved: 2026-12-30
+retrieved: 2026-12-31
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
 date_confidence: reported
 works:
-  - work_title: "骨に願いを、星に呪いを"
-    author: "いくたはな"
-    url: "https://comic.pixiv.net/works/13345"
-    chapter_count: 2
+  - work_title: "腹割るウチらの秘密ごと!"
+    author: "夏村東和"
+    url: "https://comic.pixiv.net/works/11664"
+    chapter_count: 3
     chapters:
-      - title: "第2片"
-        updated: 2026-07-28
+      - title: "第１９話"
+        updated: 2026-09-17
         access_modes: ["free"]
         date_basis: rendered
-      - title: "第1片"
-        updated: 2026-06-28
+      - title: "第２話"
+        updated: 2025-05-08
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第１話"
+        updated: 2025-04-24
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "作りたい女と食べたい女"
@@ -60,32 +64,6 @@ works:
         date_basis: rendered
       - title: "第1話 二人の女"
         updated: 2021-01-20
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "今日はカノジョがいないから"
-    author: "岩見樹代子"
-    url: "https://comic.pixiv.net/works/9018"
-    chapter_count: 2
-    chapters:
-      - title: "第2話 「懐柔」"
-        updated: 2023-02-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第1話 「接触」"
-        updated: 2023-01-28
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "ぜんぶ壊して地獄で愛して"
-    author: "くわばらたもつ"
-    url: "https://comic.pixiv.net/works/9628"
-    chapter_count: 2
-    chapters:
-      - title: "第2話 逃げ場なんてない"
-        updated: 2023-09-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第1話 悪い子だね"
-        updated: 2023-08-28
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "バカ女26時"
@@ -731,23 +709,6 @@ works:
         updated: 2025-04-05
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "腹割るウチらの秘密ごと!"
-    author: "夏村東和"
-    url: "https://comic.pixiv.net/works/11664"
-    chapter_count: 3
-    chapters:
-      - title: "第１９話"
-        updated: 2026-09-17
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第２話"
-        updated: 2025-05-08
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第１話"
-        updated: 2025-04-24
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "冷たくて 柔らか"
     author: "ウオズミアミ"
     url: "https://comic.pixiv.net/works/11800"
@@ -974,6 +935,19 @@ works:
         date_basis: rendered
       - title: "第1話 垂涎に反吐"
         updated: 2026-06-13
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "骨に願いを、星に呪いを"
+    author: "いくたはな"
+    url: "https://comic.pixiv.net/works/13345"
+    chapter_count: 2
+    chapters:
+      - title: "第2片"
+        updated: 2026-07-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1片"
+        updated: 2026-06-28
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "晴れた日のドレスコード"
@@ -2017,6 +1991,19 @@ works:
         updated: 2023-02-15
         access_modes: ["free"]
         date_basis: rendered
+  - work_title: "今日はカノジョがいないから"
+    author: "岩見樹代子"
+    url: "https://comic.pixiv.net/works/9018"
+    chapter_count: 2
+    chapters:
+      - title: "第2話 「懐柔」"
+        updated: 2023-02-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1話 「接触」"
+        updated: 2023-01-28
+        access_modes: ["free"]
+        date_basis: rendered
   - work_title: "君としらない夏になる"
     author: "きぃやん"
     url: "https://comic.pixiv.net/works/9019"
@@ -2149,6 +2136,19 @@ works:
         date_basis: rendered
       - title: "第1話"
         updated: 2023-08-02
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "ぜんぶ壊して地獄で愛して"
+    author: "くわばらたもつ"
+    url: "https://comic.pixiv.net/works/9628"
+    chapter_count: 2
+    chapters:
+      - title: "第2話 逃げ場なんてない"
+        updated: 2023-09-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1話 悪い子だね"
+        updated: 2023-08-28
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "フツーと化け物"

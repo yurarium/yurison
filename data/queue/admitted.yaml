@@ -9,9 +9,9 @@
 #
 # Still data/queue/: these are candidates. Admission into data/source/ needs the joins
 # and the volume histories that give a work its dates.
-retrieved: 2026-12-24
-admitted: 4722
-by_shop: {"bookwalker.jp": 2728, "cmoa.jp": 1994}
+retrieved: 2026-12-31
+admitted: 4727
+by_shop: {"bookwalker.jp": 2731, "cmoa.jp": 1996}
 excluded: {"published on ヤングアンリアルコミックス, an adult imprint": 5, "published on 秋水社ORIGINAL, an adult imprint": 16}
 works:
   - title: "#ふれない"
@@ -5299,6 +5299,17 @@ works:
     doujin: false
     explicit_content: false
     age_gated: {"shop": "bookwalker.jp", "state": "open"}
+  - title: "きょうもバレずに過ごせた!"
+    authors: ["はづき"]
+    publisher: null
+    imprint: "サンデーうぇぶりコミックス"
+    url: "https://bookwalker.jp/series/599551/"
+    shop: "bookwalker.jp"
+    shop_id: "599551"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "bookwalker.jp", "state": "open"}
   - title: "きょうもバレずに過ごせた!(1)"
     authors: ["はづき"]
     publisher: null
@@ -7292,7 +7303,7 @@ works:
     explicit_content: false
     age_gated: {"shop": "bookwalker.jp", "state": "open"}
   - title: "なとりとしずは"
-    authors: []
+    authors: ["鮎川あお"]
     publisher: null
     imprint: "サンデーうぇぶりコミックス"
     url: "https://bookwalker.jp/series/624978/"
@@ -10872,6 +10883,17 @@ works:
     url: "https://bookwalker.jp/series/640268/"
     shop: "bookwalker.jp"
     shop_id: "640268"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "bookwalker.jp", "state": "open"}
+  - title: "キコ先生のあるむな異世界観光旅行~仕事を休んで成長した生徒に会いに行きます~ 1巻"
+    authors: ["勇魚とり"]
+    publisher: null
+    imprint: "花とゆめ+"
+    url: "https://bookwalker.jp/de81a51dbb-e2f2-4256-9a35-721da73f6872/"
+    shop: "bookwalker.jp"
+    shop_id: "81a51dbb-e2f2-4256-9a35-721da73f6872"
     completed: false
     doujin: false
     explicit_content: false
@@ -22513,6 +22535,17 @@ works:
     doujin: false
     explicit_content: false
     age_gated: {"shop": "bookwalker.jp", "state": "open"}
+  - title: "旧地獄シリーズ"
+    authors: ["桜庭友紀"]
+    publisher: null
+    imprint: "PERSONAL COLOR"
+    url: "https://bookwalker.jp/series/647163/"
+    shop: "bookwalker.jp"
+    shop_id: "647163"
+    completed: false
+    doujin: true
+    explicit_content: false
+    age_gated: {"shop": "bookwalker.jp", "state": "open"}
   - title: "旧約マザーグール"
     authors: ["菅原キク"]
     publisher: null
@@ -26239,13 +26272,13 @@ works:
     explicit_content: false
     age_gated: {"shop": "bookwalker.jp", "state": "open"}
   - title: "私だけが宮地美雪を愛している"
-    authors: []
+    authors: ["スズオ"]
     publisher: null
     imprint: "バンブーコミックス"
     url: "https://bookwalker.jp/series/487938/"
     shop: "bookwalker.jp"
     shop_id: "487938"
-    completed: false
+    completed: true
     doujin: false
     explicit_content: false
     age_gated: {"shop": "bookwalker.jp", "state": "open"}
@@ -30421,6 +30454,17 @@ works:
     doujin: false
     explicit_content: false
     age_gated: {"shop": "cmoa.jp", "state": "open"}
+  - title: "B&B"
+    authors: ["箕田海道"]
+    publisher: "リイド社"
+    imprint: "蒼天コミックス"
+    url: "https://www.cmoa.jp/title/385037/"
+    shop: "cmoa.jp"
+    shop_id: "385037"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "cmoa.jp", "state": "open"}
   - title: "BAD THINKING DIARY:バット・シンキング・ダイアリー【タテヨミ】"
     authors: ["ホダン", "ランラリー"]
     publisher: "レジンエンターテインメント"
@@ -31825,6 +31869,17 @@ works:
     url: "https://www.cmoa.jp/title/360361/"
     shop: "cmoa.jp"
     shop_id: "360361"
+    completed: false
+    doujin: false
+    explicit_content: false
+    age_gated: {"shop": "cmoa.jp", "state": "open"}
+  - title: "TVアニメ きみが死ぬまで恋をしたい 公式設定資料集"
+    authors: ["百合姫編集部"]
+    publisher: "一迅社"
+    imprint: null
+    url: "https://www.cmoa.jp/title/386188/"
+    shop: "cmoa.jp"
+    shop_id: "386188"
     completed: false
     doujin: false
     explicit_content: false
@@ -50514,7 +50569,7 @@ works:
     url: "https://www.cmoa.jp/title/319630/"
     shop: "cmoa.jp"
     shop_id: "319630"
-    completed: false
+    completed: true
     doujin: false
     explicit_content: false
     age_gated: {"shop": "cmoa.jp", "state": "open"}
@@ -51196,7 +51251,7 @@ works:
     url: "https://www.cmoa.jp/title/348288/"
     shop: "cmoa.jp"
     shop_id: "348288"
-    completed: false
+    completed: true
     doujin: false
     explicit_content: false
     age_gated: {"shop": "cmoa.jp", "state": "open"}

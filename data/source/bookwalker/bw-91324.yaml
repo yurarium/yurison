@@ -4,7 +4,7 @@
 # shop says is all there is. Joined presumptively on its title, and a title that
 # already names a work we hold went to data/queue/bw-review.yaml instead of here.
 source: bookwalker
-retrieved: 2026-11-05
+retrieved: 2027-01-01
 work_id: "bw-91324"
 record_type: retailer_work_record
 shop_id: "91324"
@@ -14,7 +14,7 @@ title:
 creator: "なもり / 源久也 / 大沢やよい / サブロウタ / コダマナオコ / くずしろ / 広瀬まどか / 椋木ななつ / こるり / 片倉アコ / 未幡 / めの / 伊藤ハチ / あおと響 / merryhachi / tMnR / 竹嶋えく / みかん氏 / 西あすか / Hitoto* / 梅原うめ / 沼地どろまる / 黄井ぴかち / 野中友 / 後藤悠希 / 山田あこ / 玉崎たま / べにしゃけ / 雪尾ゆき / つつい / くうねりん / 土室圭 / コキリン / ナナセミオリ / みもと / タツノコッソ / 中村ユキチ / 竹宮ジン / なこ / 藤松盟 / vice / 寝路 / せきはら / ロクロイチ / 南崎いく / 三国ハヂメ / トクヲツム / ひそな / 岩見樹代子 / 長代ルージュ / 武川慎 / 大宮宮美 / くもすずめ / 七坂なな / たねこ / 伊予嶺つく / 雨水汐 / ななつ藤 / フライ / 桐山はるか / 織生あや / 真田ハイジ / かやこ / Nacht / ヒロアキ / もけ / 飴野 / しろし / 久川はる / 田中琳 / 澄谷ゼニコ / 柏木 ツキコ / さかなや / あおのなち / はにみ / 結野ちり / ゆあま / きぃやん / 白身魚 / 樺山 / 蓮城 はに / のちむゆ / ＥＤ / くわばら たもつ / 辻 柚那 / 彼川 春生 / FLOWERCHILD / 遠山えま / ハヅキ / 嶋水えけ / ゆん / まにお / はづき / みんたろう / 金田一蓮十郎 / 篠 ヒロフミ / 樫風 / もくはち / ろるあ / 荻野純 / tsuke / かし / さかさな / 桜野いつき / 純玲 / しーめ / 阿東 里枝 / 日野アラシ / TNSK / もずくず / 青乃下 / いのり。 / 花ヶ田 / 煮汁 / 志水 はつみ / SukeraSparo / ヨウハ / 伊月クロ / 田口囁一 / 毒田ペパ子 / うたたね游 / 焔すばる / 冬木 / 伴名練 / けーしん / 和泉 キリフ / 洲央 / kurimo. / こるせ / 白玉もち / タカハシマコ / 尾野 凛 / 金子ある / 岡 ぱや / U-temo / 織日ちひろ / 結川カズノ / 日本一ソフトウェア / 春夏冬ゆう / 犬井あゆ / 寺山電 / 焼肉定食 / カボちゃ / ぱいしぇん / 王月 よう / 檜原フキ / 水鳥なや / あぐ / にむ / ヨドカワ / 一色 / ゆでぱん / いちご イチエ / 散葉 ちんみ / 梅咲 しゃきこ / 春花 あや / 蔵王大志 / 影木栄貴 / 宮原　都 / Ru / 甘崎水菓 / 紬 めめ / なにもわからん / サスケ / 七路ゆうき / ひあるろん＆達磨 / 戸崎映 / 一丸煮 / ウルシノ / 星埜 かなた / あまね / めばち / シクシク / かしわぎつきこ / 東金 桜 / 甘咲 イロハ / 狼 / 青椿 トト / 仁科 / Mark / あげはる / しらいぬ / 乙川灯 / アシダカヲズ / 棘尾どろしー / んみ / フカヒレ / 鍵穴 / 住咲 ゆづな / 仲藤ぬい / 古賀　由人 / 4kaえんぴつ / 巻舌ひっち / いなば　みね / そめちめ / とりい しづく / 坂本 しぐま / しぼりかすこ / 土屋 うさぎ / 夜の羊雲 / 遠井音 / sheepD / 神戸 いちご / 薬缶 / ろここ / LYCORIS / 柴田　康平 / 友藤 みる / へちま / 坂城 / コミック百合姫編集部"
 publisher: "一迅社"
 imprint: "コミック百合姫"
-volume_count: 122
+volume_count: 124
 periodical: true
 date_basis: "no-print-edition"
 venue: "一迅社"
@@ -386,10 +386,16 @@ volumes:
   - title: "【最新刊】コミック百合姫 2026年12月号[雑誌]"
     designation: "2026年12月号"
     delivered: "2026-10-16"
+  - title: "コミック百合姫 2027年1月号[雑誌]"
+    designation: "2027年1月号"
+    delivered: "2026-11-18"
+  - title: "【最新刊】コミック百合姫 2027年2月号[雑誌]"
+    designation: "2027年2月号"
+    delivered: "2026-12-17"
 admitted_by:
   - comparator: "bookwalker.jp"
     shelf: "tag 14 (百合)"
-    retrieved: 2026-11-05
+    retrieved: 2027-01-01
     note: >-
       A licensed retailer's yuri shelf is a comparator (DEFINITIONS §2). Presumptive and
       rebuttable, and never a marketing_label (§4).
@@ -397,7 +403,7 @@ marketing_label: none
 marketing_label_basis:
   source: bookwalker
   url: "https://bookwalker.jp/series/91324/"
-  retrieved: 2026-11-05
+  retrieved: 2027-01-01
   note: >-
     Admitted on BOOK☆WALKER's yuri shelf. A shop's shelf is never publisher-side
     labelling (§4), so this axis stays `none`, which says nothing about content.

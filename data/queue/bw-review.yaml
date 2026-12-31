@@ -4,8 +4,8 @@
 # two records are one work. One with `gathers` is a series whose listed books are works we
 # hold already, or one book of a series we hold: each is `bw-` and the id given, and which
 # of the two is the work is the question.
-retrieved: 2026-12-25
-pending: 581
+retrieved: 2027-01-01
+pending: 584
 works:
   - title: "2DK、Gペン、アフタータイム。　大沢やよい短編集"
     shop_id: "84acaca0-eb92-4488-94c7-e6c7ce3a0d23"
@@ -376,6 +376,14 @@ works:
     publisher: "KADOKAWA"
     volume_count: 1
     first_published: "2026-09-27"
+  - title: "きょうもバレずに過ごせた！"
+    shop_id: "599551"
+    url: "https://bookwalker.jp/series/599551/"
+    creator: "はづき"
+    publisher: "小学館"
+    volume_count: 2
+    first_published: "2026-06-16"
+    gathers: ["f1f1b471-a99b-4c85-a16f-599110b5e048"]
   - title: "きれいなあのこ"
     shop_id: "2b1db3dc-3bc0-434b-a213-9fb932c74e08"
     url: "https://bookwalker.jp/de2b1db3dc-3bc0-434b-a213-9fb932c74e08/"
@@ -1240,6 +1248,13 @@ works:
     publisher: "芳文社"
     volume_count: 1
     gathers: ["d0e2a002-87a2-43b3-a775-38be3271316f"]
+  - title: "キコ先生のあるむな異世界観光旅行～仕事を休んで成長した生徒に会いに行きます～"
+    shop_id: "81a51dbb-e2f2-4256-9a35-721da73f6872"
+    url: "https://bookwalker.jp/de81a51dbb-e2f2-4256-9a35-721da73f6872/"
+    creator: "勇魚とり"
+    publisher: "白泉社"
+    volume_count: 1
+    gathers: ["640268"]
   - title: "キミが吠えるための歌を、"
     shop_id: "504176"
     url: "https://bookwalker.jp/series/504176/"
@@ -1579,7 +1594,7 @@ works:
     url: "https://bookwalker.jp/dec8120dd9-dd0b-4ab8-ab40-a8d447d73eb1/"
     creator: "矢坂しゅう"
     publisher: "KADOKAWA"
-    volume_count: 1
+    volume_count: 3
     first_published: "2025-11-07"
   - title: "バカに告白"
     shop_id: "560339"
@@ -1796,7 +1811,7 @@ works:
     url: "https://bookwalker.jp/de9be902f5-399a-4abc-9b65-0e7f5e1bdb11/"
     creator: "永田　さんずい"
     publisher: "KADOKAWA"
-    volume_count: 1
+    volume_count: 2
     first_published: "2026-06-07"
   - title: "ライバルアライバル"
     shop_id: "599874"
@@ -2963,6 +2978,13 @@ works:
     publisher: "幻冬舎コミックス"
     volume_count: 1
     first_published: "2024-11-24"
+  - title: "旧地獄シリーズ"
+    shop_id: "647163"
+    url: "https://bookwalker.jp/series/647163/"
+    creator: "桜庭友紀"
+    publisher: "PERSONAL COLOR"
+    volume_count: 4
+    gathers: ["5bf17664-467d-494f-b3dc-de43f68ff1d1", "c236d797-32ca-4196-8e69-8269b2eebb91"]
   - title: "旧約マザーグール"
     shop_id: "102535"
     url: "https://bookwalker.jp/series/102535/"
@@ -3438,17 +3460,17 @@ works:
     volume_count: 5
     first_published: "2011-08-18"
   - title: "百合神さまの言うとおり！"
+    shop_id: "cb14b2db-eb4c-40c4-aa0b-1c2120192699"
+    url: "https://bookwalker.jp/decb14b2db-eb4c-40c4-aa0b-1c2120192699/"
+    creator: "橘まなり"
+    publisher: "竹書房"
+    volume_count: 3
+  - title: "百合神さまの言うとおり！"
     shop_id: "563248"
     url: "https://bookwalker.jp/series/563248/"
     creator: "橘まなり"
     publisher: "竹書房"
     volume_count: 2
-  - title: "百合神さまの言うとおり！"
-    shop_id: "cb14b2db-eb4c-40c4-aa0b-1c2120192699"
-    url: "https://bookwalker.jp/decb14b2db-eb4c-40c4-aa0b-1c2120192699/"
-    creator: "橘まなり"
-    publisher: "竹書房"
-    volume_count: 1
   - title: "百合＋カノジョ"
     shop_id: "182287"
     url: "https://bookwalker.jp/series/182287/"
@@ -3755,7 +3777,7 @@ works:
     url: "https://bookwalker.jp/dea6c7192f-efc3-435e-a0ca-4903301ca3d3/"
     creator: "米田タロウ / スタジオクロマト・スタジオコロリド"
     publisher: "KADOKAWA"
-    volume_count: 1
+    volume_count: 2
     first_published: "2026-02-10"
   - title: "超深宇宙より愛をこめて"
     shop_id: "543199"
@@ -3804,7 +3826,8 @@ works:
     url: "https://bookwalker.jp/de8b47672c-2e0e-49a0-b4c8-093078d34607/"
     creator: "おにぎりパクパク"
     publisher: "芳文社"
-    volume_count: 1
+    volume_count: 2
+    first_published: "2027-01-07"
   - title: "遠山えま百合集　センセイとの時間。"
     shop_id: "e2e16c84-5847-45c0-8319-e933dd32d461"
     url: "https://bookwalker.jp/dee2e16c84-5847-45c0-8319-e933dd32d461/"

@@ -9,12 +9,12 @@
 source: webpages
 platform: nicovideo
 platform_name: ニコニコ漫画
-retrieved: 2026-12-31
+retrieved: 2027-01-01
 record_type: work_update_dates
 identification_mode: discovery-candidate
 granularity: work
-works_resolved: 501
-works_carried: 2
+works_resolved: 499
+works_carried: 4
 works:
   - work_title: "タイムトラベル少女 ～ミライのサキ～"
     author: "ぱぺっときゃすと！"
@@ -772,18 +772,6 @@ works:
     channel_slug: "comic-valkyrie"
     latest_episode: "第38話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1179654"
-  - work_title: "アイドルビーバック！"
-    author: "はんざわかおり"
-    url: "https://manga.nicovideo.jp/comic/64462"
-    comic_id: "64462"
-    updated: "2026-12-10"
-    started: "2023-10-12"
-    episode_count: 6
-    free_episodes: 6
-    channel: "きららベース"
-    channel_slug: "kirara"
-    latest_episode: "第23話（前編）"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181915"
   - work_title: "アルバート家の令嬢は没落をご所望です"
     author: "彩月つかさ(著者) さき(原作) 双葉はづき(キャラクター原案)"
     url: "https://manga.nicovideo.jp/comic/34789"
@@ -808,6 +796,19 @@ works:
     channel_slug: "kirara"
     latest_episode: "第20話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181909"
+  - work_title: "アイドルビーバック！"
+    author: "はんざわかおり"
+    url: "https://manga.nicovideo.jp/comic/64462"
+    comic_id: "64462"
+    updated: "2026-12-10"
+    started: "2023-10-12"
+    episode_count: 6
+    free_episodes: 6
+    channel: "きららベース"
+    channel_slug: "kirara"
+    latest_episode: "第23話（前編）"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181915"
+    read: "2026-12-31"
   - work_title: "陰キャギャルでもイキがりたい！"
     author: "かしわぎつきこ"
     url: "https://manga.nicovideo.jp/comic/65853"
@@ -856,18 +857,6 @@ works:
     channel_slug: "maoh"
     latest_episode: "わたたべっ！⑧"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181928"
-  - work_title: "AMOR -恋するキューピッドアモル-"
-    author: "錆々"
-    url: "https://manga.nicovideo.jp/comic/85068"
-    comic_id: "85068"
-    updated: "2026-12-05"
-    started: "2026-11-07"
-    episode_count: 4
-    free_episodes: 4
-    channel: "きららベース"
-    channel_slug: "kirara"
-    latest_episode: "第4話"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181786"
   - work_title: "リコリス・リコイル"
     author: "備前やすのり(作画) Spider Lily(原作)"
     url: "https://manga.nicovideo.jp/comic/61397"
@@ -880,6 +869,19 @@ works:
     channel_slug: "flapper"
     latest_episode: "#50"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1175287"
+  - work_title: "AMOR -恋するキューピッドアモル-"
+    author: "錆々"
+    url: "https://manga.nicovideo.jp/comic/85068"
+    comic_id: "85068"
+    updated: "2026-12-05"
+    started: "2026-11-07"
+    episode_count: 4
+    free_episodes: 4
+    channel: "きららベース"
+    channel_slug: "kirara"
+    latest_episode: "第4話"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181786"
+    read: "2026-12-31"
   - work_title: "夢でフラれてはじまる百合"
     author: "ヒジキ"
     url: "https://manga.nicovideo.jp/comic/58368"

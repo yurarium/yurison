@@ -622,9 +622,9 @@ sources:
   stale:stage-a:gigaviewer-platform-feeds:
     stage: freshness
     last_ok: '2026-12-26'
-    consecutive: 9
+    consecutive: 10
     last_failed: '2026-12-31'
-    last_run: https://github.com/yurarium/yurison/actions/runs/52798998954
+    last_run: https://github.com/yurarium/yurison/actions/runs/52917303504
     failing_since: '2026-12-27'
     error: 2 file(s) past their age, e.g. data/source/gigaviewer/ourfeel-series.yaml dated 2026-12-23
   stale:stage-a:gigaviewer-series-feeds*:
@@ -680,11 +680,11 @@ sources:
   stale:stage-c:render-releases:
     stage: freshness
     last_ok: '2026-12-30'
-    consecutive: 1
+    consecutive: 2
     last_failed: '2026-12-31'
     failing_since: '2026-12-31'
     error: 1 file(s) past their age, e.g. data/source/webpages/rendered-zerosumonline.yaml dated 2026-12-27
-    last_run: https://github.com/yurarium/yurison/actions/runs/52798998954
+    last_run: https://github.com/yurarium/yurison/actions/runs/52917303504
   stale:stage-c:render-targets:
     stage: freshness
     last_ok: '2026-12-01'
@@ -803,17 +803,13 @@ sources:
     consecutive: 0
   yurinavi-discover:
     stage: stage-0
-    last_ok: '2026-12-30'
-    consecutive: 1
+    last_ok: '2026-12-31'
+    consecutive: 0
     last_failed: '2026-12-31'
     last_run: https://github.com/yurarium/yurison/actions/runs/52798998954
-    failing_since: '2026-12-31'
-    error: 'urllib.error.URLError: <urlopen error timed out>'
   yurinavi-webyuri:
     stage: stage-0
-    last_ok: '2026-12-30'
-    consecutive: 1
+    last_ok: '2026-12-31'
+    consecutive: 0
     last_failed: '2026-12-31'
     last_run: https://github.com/yurarium/yurison/actions/runs/52798998954
-    failing_since: '2026-12-31'
-    error: 'urllib.error.URLError: <urlopen error timed out>'

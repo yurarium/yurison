@@ -16076,14 +16076,16 @@ works:
       retrieved: "2026-12-31"
       note: "Publisher applies the tag 百合 on カドコミ."
     stated_schedule:
-      next_update: "2026-12-30"
-    chapter_count: 31
+      next_update_undecided: true
+    chapter_count: 32
     chapters:
+      - code: "KC_0066620001700021_E"
+        title: "第16話-2"
+        updated: "2026-12-30"
+        access_modes: ["free"]
       - code: "KC_0066620001700011_E"
         title: "第16話-1"
         updated: "2026-12-16"
-        access_modes: ["free"]
-        free_until: "2026-12-30"
       - code: "KC_0066620001600021_E"
         title: "第15話-2"
         updated: "2026-12-02"
@@ -20274,9 +20276,13 @@ works:
       retrieved: "2026-12-31"
       note: "Publisher applies the tag 百合 on カドコミ."
     stated_schedule:
-      next_update: "2026-12-30"
-    chapter_count: 12
+      next_update: "2027-01-06"
+    chapter_count: 13
     chapters:
+      - code: "KC_0214880001400011_E"
+        title: "第13話"
+        updated: "2026-12-30"
+        access_modes: ["free"]
       - code: "KC_0214880001300011_E"
         title: "第12話"
         updated: "2026-12-23"
@@ -20285,8 +20291,6 @@ works:
       - code: "KC_0214880001200011_E"
         title: "第11話"
         updated: "2026-12-16"
-        access_modes: ["free"]
-        free_until: "2026-12-30"
       - code: "KC_0214880001100011_E"
         title: "第10話"
         updated: "2026-12-09"
@@ -20499,14 +20503,17 @@ works:
       retrieved: "2026-12-31"
       note: "Publisher applies the tag 百合 on カドコミ."
     stated_schedule:
-      next_update: "2026-12-31"
-    chapter_count: 6
+      next_update: "2027-01-07"
+    chapter_count: 7
     chapters:
+      - code: "KC_0216380000800011_E"
+        title: "第7話"
+        updated: "2026-12-31"
+        access_modes: ["free"]
+        free_until: "2027-01-07"
       - code: "KC_0216380000700011_E"
         title: "第6話"
         updated: "2026-12-24"
-        access_modes: ["free"]
-        free_until: "2026-12-31"
       - code: "KC_0216380000600011_E"
         title: "第5話"
         updated: "2026-12-17"

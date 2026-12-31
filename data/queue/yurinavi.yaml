@@ -6,9 +6,17 @@
 # and require a human content_tier call — that is the whole reason the queue exists.
 source: yurinavi
 role: discovery-only
-retrieved: 2026-12-30
+retrieved: 2026-12-31
 record_type: discovery_queue
 candidates:
+  - work_title: "隣の花は固い"
+    signal: "oneshot"
+    announced: "Wed, 30 Dec 2026 10:13:08 +0000"
+    url: "https://yurinavi.com/2026/12/30/tonarinohanaha-yomikiri/"
+    platform: "bigcomics"
+    work_url: "https://bigcomics.jp/episodes/f47311c0ceb50"
+    headline: "心も身体もほぐす教師ふたりのピュアな読み切り漫画「隣の花は固い」WEBで公開"
+    status: unconfirmed
   - work_title: "お局様は甘やかし上手"
     signal: "new-serial"
     announced: "Thu, 24 Dec 2026 11:00:52 +0000"

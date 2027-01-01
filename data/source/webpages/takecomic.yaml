@@ -15,7 +15,7 @@ works:
     author: "くずしろ"
     url: "https://takecomic.jp/series/4ad31024142fd"
     read: "2027-01-01"
-    chapter_count: 13
+    chapter_count: 14
     chapters:
       - title: "1話"
         updated: "2025-12-06"
@@ -37,7 +37,7 @@ works:
         access_modes: ["free-timed"]
       - title: "7話"
         updated: "2026-06-06"
-        access_modes: ["purchase"]
+        access_modes: ["free-timed"]
       - title: "8話"
         updated: "2026-07-03"
         access_modes: ["purchase"]
@@ -52,9 +52,12 @@ works:
         access_modes: ["purchase"]
       - title: "11話"
         updated: "2026-11-06"
-        access_modes: ["free"]
+        access_modes: ["purchase"]
       - title: "12話"
         updated: "2026-12-04"
+        access_modes: ["free"]
+      - title: "13話"
+        updated: "2027-01-01"
         access_modes: ["purchase"]
   - work_title: "OL Vtuberと推しJKちゃん"
     status: "完結"

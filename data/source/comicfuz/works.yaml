@@ -9,7 +9,7 @@ works:
   - work_title: "うさぎはかく語りき"
     yomi: "うさぎはかくかたりき"
     url: "https://comic-fuz.com/manga/3572"
-    latest_updated: "2026-12-18"
+    latest_updated: "2027-01-01"
     is_original: true
     authors: ["鴻巣覚"]
     tags: ["金曜日", "オリジナル", "男性向け", "SF・ファンタジー", "お仕事・趣味", "バトル・アクション", "FUZコミックス", "オリジナル作品の最新話が無料化！", "異世界"]
@@ -41,10 +41,11 @@ works:
         access_note: "pointConsumption type=1 amount=15 badge=2 — 先行, free from its stated date"
       - chapter_id: 81688
         title: "第23話(2)"
-        advance_paid: true   # published and paid; free from free_from
-        free_from: 2027-01-01
-        access_modes: ["purchase"]
-        access_note: "pointConsumption type=1 amount=60 badge=2 — 先行, free from its stated date"
+        updated: 2027-01-01
+        access_modes: ["free"]
+        access_changed: "purchase -> free"
+        access_changed_on: "2027-01-01"
+        became_free: true
       - chapter_id: 81685
         title: "第23話(1)"
         updated: 2026-12-18
@@ -66,7 +67,10 @@ works:
       - chapter_id: 80707
         title: "第22話(1)"
         updated: 2026-11-06
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
+        access_changed: "free -> free-timed"
+        access_changed_on: "2027-01-01"
+        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
       - chapter_id: 80011
         title: "第21.5話"
         updated: 2026-10-23
@@ -185,17 +189,17 @@ works:
         title: "第13話(3)"
         updated: 2025-12-19
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 71588
         title: "第13話(2)"
         updated: 2025-12-05
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 71585
         title: "第13話(1)"
         updated: 2025-11-21
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 70907
         title: "第12.5話"
         updated: 2025-11-14
@@ -204,17 +208,17 @@ works:
         title: "第12話(3)"
         updated: 2025-11-07
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 70679
         title: "第12話(2)"
         updated: 2025-10-24
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 70676
         title: "第12話(1)"
         updated: 2025-10-10
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 70262
         title: "第11.5話"
         updated: 2025-09-26
@@ -223,12 +227,12 @@ works:
         title: "第11話(2)"
         updated: 2025-09-19
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 69776
         title: "第11話(1)"
         updated: 2025-09-05
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 69407
         title: "第10.5話"
         updated: 2025-09-05
@@ -237,12 +241,12 @@ works:
         title: "第10話(2)"
         updated: 2025-08-22
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 69254
         title: "第10話(1)"
         updated: 2025-08-08
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 68312
         title: "第9.5話"
         updated: 2025-07-25
@@ -251,12 +255,12 @@ works:
         title: "第9話(2)"
         updated: 2025-07-11
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 68162
         title: "第9話(1)"
         updated: 2025-06-27
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 66306
         title: "第8.5話"
         updated: 2025-06-13
@@ -265,12 +269,12 @@ works:
         title: "第8話(2)"
         updated: 2025-05-30
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 65850
         title: "第8話(1)"
         updated: 2025-05-16
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 65181
         title: "第7.5話"
         updated: 2025-04-18
@@ -279,22 +283,24 @@ works:
         title: "第7話(2)"
         updated: 2025-04-04
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 64140
         title: "第7話(1)"
         updated: 2025-03-21
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 62620
         title: "第6話(2)"
         updated: 2025-03-07
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 62617
         title: "第6話(1)"
         updated: 2025-02-21
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 64098
         title: "第1巻 書店フェア"
         updated: 2025-02-21
@@ -306,13 +312,15 @@ works:
       - chapter_id: 61171
         title: "第5話(2)"
         updated: 2025-01-24
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 61168
         title: "第5話(1)"
         updated: 2025-01-10
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 60516
         title: "第4.5話"
         updated: 2024-12-27
@@ -320,18 +328,21 @@ works:
       - chapter_id: 59928
         title: "第4話(3)"
         updated: 2024-12-13
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 59925
         title: "第4話(2)"
         updated: 2024-11-29
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 59922
         title: "第4話(1)"
         updated: 2024-11-15
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 59022
         title: "第3.5話"
         updated: 2024-11-01
@@ -339,18 +350,21 @@ works:
       - chapter_id: 58536
         title: "第3話(3)"
         updated: 2024-10-18
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 58533
         title: "第3話(2)"
         updated: 2024-10-04
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 58530
         title: "第3話(1)"
         updated: 2024-09-20
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 57548
         title: "第2.5話"
         updated: 2024-09-06
@@ -370,7 +384,7 @@ works:
   - work_title: "球詠"
     yomi: "たまよみ"
     url: "https://comic-fuz.com/manga/441"
-    latest_updated: "2026-12-25"
+    latest_updated: "2027-01-01"
     authors: ["マウンテンプクイチ"]
     tags: ["金曜日", "男性向け", "学園", "メディア化", "まんがタイムきららフォワード", "まんがタイムKRコミックス", "スポーツ"]
     chapter_count: 240
@@ -617,10 +631,9 @@ works:
         access_note: "pointConsumption type=2 amount=60 badge=2 — coin"
       - chapter_id: 53783
         title: "１５巻 第９０球 「示すしかなかろ」（２）"
-        advance_paid: true   # published and paid; free from free_from
-        free_from: 2027-01-01
+        updated: 2027-01-01
         access_modes: ["purchase"]
-        access_note: "pointConsumption type=1 amount=60 badge=2 — 先行, free from its stated date"
+        access_note: "pointConsumption type=None amount=30 badge=1 — coin"
       - chapter_id: 53780
         title: "１５巻 第９０球 「示すしかなかろ」（１）"
         updated: 2026-12-25
@@ -1112,407 +1125,440 @@ works:
         title: "７巻 第４２球 「ライバル」（２）"
         updated: 2025-02-28
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 22749
         title: "７巻 第４２球 「ライバル」（１）"
         updated: 2025-02-21
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 22748
         title: "７巻 第４１球 「100％の…」（２）"
         updated: 2025-02-14
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 22747
         title: "７巻 第４１球 「100％の…」（１）"
         updated: 2025-02-07
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 22746
         title: "７巻 第４０球 「再戦」（２）"
         updated: 2025-01-31
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 22745
         title: "７巻 第４０球 「再戦」（１）"
         updated: 2025-01-24
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 22744
         title: "７巻 第３９球 「終わらせた夏の先へ」（２）"
         updated: 2025-01-17
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 22743
         title: "７巻 第３９球 「終わらせた夏の先へ」（１）"
         updated: 2025-01-10
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 22742
         title: "７巻 第３８球 「ターニングポイント」（２）"
         updated: 2025-01-03
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 22741
         title: "７巻 第３８球 「ターニングポイント」（１）"
         updated: 2024-12-27
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 22740
         title: "７巻 第３７球 「県内最速投手」（２）"
         updated: 2024-12-20
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 22739
         title: "７巻 第３７球 「県内最速投手」（１）"
         updated: 2024-12-13
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21514
         title: "６巻 第３６球 「マグレじゃない」（２）"
         updated: 2024-12-06
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21513
         title: "６巻 第３６球 「マグレじゃない」（１）"
         updated: 2024-11-29
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21512
         title: "６巻 第３５球 「みんなの勝利」（２）"
         updated: 2024-11-22
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21511
         title: "６巻 第３５球 「みんなの勝利」（１）"
         updated: 2024-11-15
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21510
         title: "６巻 第３４球 「一瞬でも早く」（２）"
         updated: 2024-11-08
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21509
         title: "６巻 第３４球 「一瞬でも早く」（１）"
         updated: 2024-11-01
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21508
         title: "６巻 第３３球 「ないばっち」（２）"
         updated: 2024-10-25
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21507
         title: "６巻 第３３球 「ないばっち」（１）"
         updated: 2024-10-18
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21506
         title: "６巻 第３２球 「希」（２）"
         updated: 2024-10-11
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21505
         title: "６巻 第３２球 「希」（１）"
         updated: 2024-10-04
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21504
         title: "６巻 第３１球 「悔いなく投げよう」（２）"
         updated: 2024-09-27
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 21503
         title: "６巻 第３１球 「悔いなく投げよう」（１）"
         updated: 2024-09-20
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8692
         title: "５巻 第３０球 「なんでさっき敬遠したん？」（２）"
         updated: 2024-09-13
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8691
         title: "５巻 第３０球 「なんでさっき敬遠したん？」（１）"
         updated: 2024-09-06
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8690
         title: "５巻 第２９球 「どうよ私の投球は」（２）"
         updated: 2024-08-30
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8689
         title: "５巻 第２９球 「どうよ私の投球は」（１）"
         updated: 2024-08-23
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8688
         title: "５巻 第２８球 「本来の直球」（２）"
         updated: 2024-08-16
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8687
         title: "５巻 第２８球 「本来の直球」（１）"
         updated: 2024-08-09
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8686
         title: "５巻 第２７球 「勝負の綾」（２）"
         updated: 2024-08-02
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8685
         title: "５巻 第２７球 「勝負の綾」（１）"
         updated: 2024-07-26
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8684
         title: "５巻 第２６球 「いい流れだね」（２）"
         updated: 2024-07-19
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8683
         title: "５巻 第２６球 「いい流れだね」（１）"
         updated: 2024-07-12
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8682
         title: "５巻 第２５球 「私が好きなのは」（２）"
         updated: 2024-07-05
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8681
         title: "５巻 第２５球 「私が好きなのは」（１）"
         updated: 2024-06-28
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8680
         title: "４巻 第２４球 「見せつけてやろう」（２）"
         updated: 2024-06-21
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8679
         title: "４巻 第２４球 「見せつけてやろう」（１）"
         updated: 2024-06-14
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8678
         title: "４巻 第２３球 「走れ！カワサキ」（２）"
         updated: 2024-06-07
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8677
         title: "４巻 第２３球 「走れ！カワサキ」（１）"
         updated: 2024-05-31
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8676
         title: "４巻 第２２球 「この打順でいくからね」（２）"
         updated: 2024-05-24
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8675
         title: "４巻 第２２球 「この打順でいくからね」（１）"
         updated: 2024-05-17
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8674
         title: "４巻 第２１球 「シミュレーション」（２）"
         updated: 2024-05-10
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8673
         title: "４巻 第２１球 「シミュレーション」（１）"
         updated: 2024-05-03
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8672
         title: "４巻 第２０球 「流れの作り方」（２）"
         updated: 2024-04-26
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8671
         title: "４巻 第２０球 「流れの作り方」（１）"
         updated: 2024-04-19
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8670
         title: "４巻 第１９球 「影からの視線」（２）"
         updated: 2024-04-12
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8669
         title: "４巻 第１９球 「影からの視線」（１）"
         updated: 2024-04-05
         access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_note: "pointConsumption type=None amount=10 badge=None — チャージ, one per series per day"
       - chapter_id: 8668
         title: "３巻 第１８球 「私なりに・・・」（２）"
         updated: 2024-03-29
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 8667
         title: "３巻 第１８球 「私なりに・・・」（１）"
         updated: 2024-03-22
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 8666
         title: "３巻 第１７球 「イレギュラー」（２）"
         updated: 2024-03-15
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 8665
         title: "３巻 第１７球 「イレギュラー」（１）"
         updated: 2024-03-08
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 8664
         title: "３巻 第１６球 「静かなはじまり」（２）"
         updated: 2024-03-01
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 8663
         title: "３巻 第１６球 「静かなはじまり」（１）"
         updated: 2024-02-23
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 8662
         title: "３巻 第１５球 「夏の幕開け」（２）"
         updated: 2024-02-16
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 8661
         title: "３巻 第１５球 「夏の幕開け」（１）"
         updated: 2024-02-09
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 8660
         title: "３巻 第１４球 「雨あがりの夜空に」（２）"
         updated: 2024-02-02
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 8659
         title: "３巻 第１４球 「雨あがりの夜空に」（１）"
         updated: 2024-01-26
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 8658
         title: "３巻 第１３球 「頼みますよ主将」（２）"
         updated: 2024-01-19
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 8657
         title: "３巻 第１３球 「頼みますよ主将」（１）"
         updated: 2024-01-12
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6537
         title: "２巻 第１２球 「希望を胸に・・・」（２）"
         updated: 2024-01-05
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6536
         title: "２巻 第１２球 「希望を胸に・・・」（１）"
         updated: 2023-12-29
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6535
         title: "２巻 第１１球 「ススメ!!泥沼連敗街道」（２）"
         updated: 2023-12-22
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6534
         title: "２巻 第１１球 「ススメ!!泥沼連敗街道」（１）"
         updated: 2023-12-15
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6533
         title: "２巻 第１０球 「親睦・・・ですか」（２）"
         updated: 2023-12-08
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6532
         title: "２巻 第１０球 「親睦・・・ですか」（１）"
         updated: 2023-12-01
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6531
         title: "２巻 第９球 「埼玉の空に笑え！」（２）"
         updated: 2023-11-24
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6530
         title: "２巻 第９球 「埼玉の空に笑え！」（１）"
         updated: 2023-11-17
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6529
         title: "２巻 第８球 「朝の・・・釣りの人」（２）"
         updated: 2023-11-10
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6528
         title: "２巻 第８球 「朝の・・・釣りの人」（１）"
         updated: 2023-11-03
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6527
         title: "２巻 第７球 「エースの誇り」（２）"
         updated: 2023-10-27
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 6526
         title: "２巻 第７球 「エースの誇り」（１）"
         updated: 2023-10-20
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 2942
         title: "１巻 第６球 「誓いのあの球」（２）"
         updated: 2023-10-13
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 2941
         title: "１巻 第６球 「誓いのあの球」（１）"
         updated: 2023-10-06
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 2940
         title: "１巻 第５球 「頑張れ！新越谷」（２）"
         updated: 2023-09-29
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 2939
         title: "１巻 第５球 「頑張れ！新越谷」（１）"
         updated: 2023-09-22
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 2938
         title: "１巻 第４球 「湖畔の野球部」（２）"
         updated: 2023-09-15
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 2937
         title: "１巻 第４球 「湖畔の野球部」（１）"
         updated: 2023-09-08
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 2936
         title: "１巻 第３球 「野球部はいかがですかぁ」（２）"
         updated: 2023-09-01
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 2935
         title: "１巻 第３球 「野球部はいかがですかぁ」（１）"
         updated: 2023-08-25
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 2934
         title: "１巻 第２球 「黒い霧を抜けて」（２）"
         updated: 2023-08-18
-        access_modes: ["free-timed"]
-        access_note: "pointConsumption type=None amount=30 badge=None — チャージ, one per series per day"
+        access_modes: ["free"]
+        access_changed: "free-timed -> free"
+        access_changed_on: "2027-01-01"
       - chapter_id: 2933
         title: "１巻 第２球 「黒い霧を抜けて」（１）"
         updated: 2023-08-11
@@ -1531,7 +1577,7 @@ works:
     latest_updated: "2026-12-31"
     is_original: true
     authors: ["得能正太郎"]
-    tags: ["木曜日", "オリジナル", "ヒューマンドラマ", "バトル・アクション", "FUZコミックス", "広告で人気の作品", "オリジナル作品の最新話が無料化！", "12/1発売  FUZオリジナル作品新刊"]
+    tags: ["木曜日", "オリジナル", "ヒューマンドラマ", "バトル・アクション", "FUZコミックス", "広告で人気の作品", "オリジナル作品の最新話が無料化！"]
     chapter_count: 247
     chapters:
       - chapter_id: 82703

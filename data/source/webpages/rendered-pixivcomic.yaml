@@ -747,19 +747,6 @@ works:
         updated: 2025-10-15
         access_modes: ["free"]
         date_basis: rendered
-  - work_title: "バクガタリzzZ"
-    author: "鰤尾みちる"
-    url: "https://comic.pixiv.net/works/12795"
-    chapter_count: 2
-    chapters:
-      - title: "第8話"
-        updated: 2026-11-24
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第1話"
-        updated: 2026-02-17
-        access_modes: ["free"]
-        date_basis: rendered
   - work_title: "私だって青春したいですよ、本当は。"
     author: "尾野凛"
     url: "https://comic.pixiv.net/works/12809"
@@ -2278,6 +2265,20 @@ works:
         date_basis: rendered
       - title: "第1話（1）"
         updated: 2026-11-01
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "バクガタリzzZ"
+    author: "鰤尾みちる"
+    url: "https://comic.pixiv.net/works/12795"
+    read: "2027-01-01"
+    chapter_count: 2
+    chapters:
+      - title: "第8話"
+        updated: 2026-11-24
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1話"
+        updated: 2026-02-17
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "彼氏の女友達がぐいぐい来る(私に)"

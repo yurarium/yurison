@@ -6,12 +6,29 @@ source: gigaviewer
 platform: mangatime-square
 platform_name: "まんがタイムSquare"
 publisher: ""
-retrieved: 2026-12-31
+retrieved: 2027-01-01
 record_type: web_releases
 identification_mode: known-works
 yuri_series_count: 0
 releases:
+  - release_id: "mangatime:episode:12207421983715352440"
+    work_title: "腹割るウチらの秘密ごと！"
+    web_status: "serialised"
+    identified_via: "discovery-candidate"
+    episode_title: "第11話"
+    release_type: "chapter"
+    date: "2027-01-01"
+    date_basis: "observed"
+    first_seen: "2027-01-01"
+    first_reported: "2027-01-01T03:00:00Z"
+    platform_updated: "2027-01-01T03:00:00Z"
+    date_confidence: "reported"
+    url: "https://mangatime-square.com/episode/12207421983715352440"
+    author: "夏村東和"
+    free_term_start: "2027-01-01T03:00:00Z"
+    advances_narrative: true
   - release_id: "mangatime:episode:12207421983715352419"
+    in_current_window: false
     work_title: "腹割るウチらの秘密ごと！"
     web_status: "serialised"
     identified_via: "discovery-candidate"
@@ -30,6 +47,7 @@ releases:
     free_term_start: "2026-12-25T03:00:00Z"
     advances_narrative: true
   - release_id: "mangatime:episode:12207421983715352414"
+    in_current_window: false
     work_title: "腹割るウチらの秘密ごと！"
     web_status: "serialised"
     identified_via: "discovery-candidate"
@@ -48,6 +66,7 @@ releases:
     free_term_start: "2026-12-25T03:00:00Z"
     advances_narrative: true
   - release_id: "mangatime:episode:12207421983656607521"
+    in_current_window: false
     work_title: "腹割るウチらの秘密ごと！"
     web_status: "serialised"
     identified_via: "discovery-candidate"
@@ -66,6 +85,7 @@ releases:
     free_term_start: "2026-12-25T03:00:00Z"
     advances_narrative: true
   - release_id: "mangatime:episode:12207421983656607518"
+    in_current_window: false
     work_title: "腹割るウチらの秘密ごと！"
     web_status: "serialised"
     identified_via: "discovery-candidate"
@@ -83,6 +103,7 @@ releases:
     free_term_start: "2026-12-25T03:00:00Z"
     advances_narrative: true
   - release_id: "mangatime:episode:12207421983656607515"
+    in_current_window: false
     work_title: "腹割るウチらの秘密ごと！"
     web_status: "serialised"
     identified_via: "discovery-candidate"
@@ -100,6 +121,7 @@ releases:
     free_term_start: "2026-12-25T03:00:00Z"
     advances_narrative: true
   - release_id: "mangatime:episode:12207421984001577969"
+    in_current_window: false
     work_title: "ニセアイホンアイ"
     web_status: "serialised"
     identified_via: "discovery-candidate"

@@ -678,11 +678,11 @@ sources:
   stale:stage-c:render-releases:
     stage: freshness
     last_ok: '2026-12-30'
-    consecutive: 3
+    consecutive: 4
     last_failed: '2027-01-01'
     failing_since: '2026-12-31'
     error: 1 file(s) past their age, e.g. data/source/webpages/rendered-zerosumonline.yaml dated 2026-12-27
-    last_run: https://github.com/yurarium/yurison/actions/runs/53007335500
+    last_run: https://github.com/yurarium/yurison/actions/runs/53104656324
   stale:stage-c:render-targets:
     stage: freshness
     last_ok: '2026-12-01'

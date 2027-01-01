@@ -16,6 +16,11 @@ retrieved: 2027-01-01
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 works:
+  - work_title: "獄門撫子此処ニ在リ"
+    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
+    url: "https://www.corocoro.jp/title/773"
+    platform_name: "コロコロオンライン"
+    route: "author-link"
   - work_title: "てくのぱにっくゆにばーす"
     author: "伏見ダイキ"
     url: "https://www.sunday-webry.com/episode/12207421984701725056"
@@ -342,11 +347,6 @@ works:
       - title: "[第1打]春雷卓球"
         updated: 2025-12-26
         access_modes: ["free"]
-  - work_title: "獄門撫子此処ニ在リ"
-    author: "【漫画】銃爺 / 【原作】伏見七尾 / 【キャラクター原案】おしおしお"
-    url: "https://www.corocoro.jp/title/773"
-    platform_name: "コロコロオンライン"
-    route: "author-link"
   - work_title: "ぎるてぃらいぶらり"
     author: "閉伊川広輔"
     url: "https://pocket.shonenmagazine.com/title/03349/episode/445525"
@@ -3559,8 +3559,11 @@ works:
     url: "https://tonarinoyj.jp/episode/12207421984638295895"
     platform_name: "となりのヤングジャンプ"
     route: "gigaviewer-feed"
-    chapter_count: 14
+    chapter_count: 15
     chapters:
+      - title: "[年賀イラスト] バカ女26時"
+        updated: 2027-01-01
+        access_modes: ["free"]
       - title: "[第35話] バカ女26時"
         updated: 2026-12-16
         access_modes: ["free"]
@@ -4964,8 +4967,11 @@ works:
     url: "https://mangatime-square.com/episode/12207421983715352435"
     platform_name: "まんがタイムSquare"
     route: "gigaviewer-feed"
-    chapter_count: 10
+    chapter_count: 11
     chapters:
+      - title: "第11話"
+        updated: 2027-01-01
+        access_modes: ["free"]
       - title: "第10話"
         updated: 2026-12-04
         access_modes: ["free"]

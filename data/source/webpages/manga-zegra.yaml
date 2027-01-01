@@ -15,7 +15,7 @@ works:
     author: "佐藤36,煮豆シューター"
     url: "https://manga-zegra.com/series/f34aa93530b90"
     read: "2027-01-01"
-    chapter_count: 72
+    chapter_count: 73
     chapters:
       - title: "1"
         updated: "2025-07-07"
@@ -229,7 +229,10 @@ works:
         access_modes: ["free-timed"]
       - title: "25(1)"
         updated: "2026-12-04"
-        access_modes: ["free"]
+        access_modes: ["free-timed"]
       - title: "25(2)"
         updated: "2026-12-11"
+        access_modes: ["free"]
+      - title: "25(3)"
+        updated: "2027-01-01"
         access_modes: ["purchase"]

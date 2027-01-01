@@ -95,7 +95,7 @@ record_type: retailer_volume_capture
 from_queue: data/queue/admitted.yaml
 key: shop_id
 retrieved: 2026-12-26
-admitted_rows: 1994
+admitted_rows: 1996
 works_captured: 1980
 counts:
   with_first_publication_date: 1977

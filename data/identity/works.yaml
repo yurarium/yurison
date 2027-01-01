@@ -23777,6 +23777,10 @@ works:
       - anchor: "web:https://tonarinoyj.jp/series/12207421984693445650/first_episode"
         basis: "the chapter page at https://tonarinoyj.jp/episode/12207421984693449844 links its own series feed at https://tonarinoyj.jp/atom/series/12207421984693445650, so the platform places this chapter in series 12207421984693445650, and the og:title there names the work: 月のほどける雨の日に - あいおいあおい | となりのヤングジャンプ. https://tonarinoyj.jp/series/12207421984693445650/first_episode returns a page naming the same series, which is the platform's own reader address for the work"
         retrieved: 2026-12-31
+  - id: w03613
+    title: "ゆめとしりせば"
+    anchors:
+      - "web:https://comic-growl.com/series/1a07180179792"
 
 # Related works. A relation and not a merge: whether a one-shot beside a
 # serialisation is a distinct work, an instalment the run absorbed, or a story a

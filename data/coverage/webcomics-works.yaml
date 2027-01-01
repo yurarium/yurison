@@ -7,7 +7,7 @@
 # Distinct from webcomics-gap.yaml, which lists only what is NOT yet reachable.
 source: webcomics.jp
 role: discovery-only
-retrieved: 2027-01-01
+retrieved: 2027-01-02
 record_type: candidate_works
 works: 315
 candidates:
@@ -1007,6 +1007,10 @@ candidates:
   - title: "ゆめぐりゆりめぐり"
     platforms: ["pixivコミック"]
     urls: ["https://comic.pixiv.net/works/6510"]
+  - title: "ゆめとしりせば"
+    platforms: ["コミックグロウル"]
+    urls: ["https://comic-growl.com/series/1a07180179792"]
+    tags: ["百合", "読み切り"]
   - title: "ゆめみるがらくた"
     platforms: ["コミックDAYS"]
     urls: ["https://comic-days.com/episode/4856001361024877756"]

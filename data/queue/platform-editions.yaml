@@ -21,12 +21,12 @@
 source: platform-retail-links
 role: print-edition-discovery
 record_type: platform_retail_capture
-retrieved: 2026-12-03
+retrieved: 2027-01-02
 key: platform_url
 counts:
-  isbns: 455
-  works: 992
-  works_with_a_printed_volume: 312
+  isbns: 459
+  works: 1027
+  works_with_a_printed_volume: 319
 works:
   - platform_url: "https://comic-ogyaaa.com/episode/12207421983939282905"
     id: "w00188"
@@ -91,7 +91,7 @@ works:
     platform: "COMIC OGYAAA!!"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -126,6 +126,17 @@ works:
       - isbn: "9784834233636"
         stated_title: "壊していいよ、すいかちゃん 1 (集英社ホームコミックス)"
         via: "https://comic-ogyaaa.com/episode/12207421984571693526"
+  - platform_url: "https://comic-ogyaaa.com/episode/12207421984660803821"
+    id: "w00108"
+    work: "壊していいよ、すいかちゃん"
+    platform: "COMIC OGYAAA!!"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes:
+      - isbn: "9784834233636"
+        stated_title: "壊していいよ、すいかちゃん 1 (集英社ホームコミックス)"
+        via: "https://comic-ogyaaa.com/episode/12207421984660803821"
   - platform_url: "https://comic-ogyaaa.com/episode/2550689798327509028"
     id: "w00731"
     work: "きみと観たいレースがある"
@@ -149,7 +160,7 @@ works:
     platform: "COMIC OGYAAA!!"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -159,7 +170,7 @@ works:
     platform: "COMIC OGYAAA!!"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -185,7 +196,7 @@ works:
     platform: "COMIC OGYAAA!!"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -205,7 +216,7 @@ works:
     platform: "COMIC OGYAAA!!"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -215,7 +226,7 @@ works:
     platform: "COMIC Y-OURS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -225,7 +236,7 @@ works:
     platform: "COMIC Y-OURS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -331,6 +342,19 @@ works:
     volumes: []
     notes:
       - "no 単行本情報 block; the platform lists no volume for this series"
+  - platform_url: "https://g-comi.jp/series/33937152e5a14"
+    id: "w03610"
+    work: "旧友と不倫してみた"
+    platform: "Gコミ"
+    engine: "comici"
+    steps: "page -> store item"
+    retrieved: "2027-01-02"
+    volumes:
+      - isbn: "9784823610936"
+        via: "https://g-comi.jp/store_items/20143"
+    notes:
+      - "store item 19273 offers no printed edition"
+      - "the platform states 2 volume(s)"
   - platform_url: "https://g-comi.jp/series/3f172ce77f966"
     id: "w03305"
     work: "八尺様とコロポックル-215cmと135cmの女子高生-"
@@ -458,7 +482,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -468,7 +492,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -488,7 +512,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -498,7 +522,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -552,13 +576,33 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://magcomi.com/episode/12207421984576526822"
+    id: "w03451"
+    work: "君とは一緒に死ねない～警視庁怪異調査室～"
+    platform: "MAGCOMI"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://magcomi.com/episode/12207421984603042365"
+    id: "w03579"
+    work: "【今日の10ページ】わるい子ぐるぐる"
+    platform: "MAGCOMI"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://magcomi.com/episode/2550689798372256224"
     id: "w00717"
     work: "【今日の10ページ】世界の終わりにエロ本と先生と。"
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -568,7 +612,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -578,7 +622,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -588,7 +632,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -598,7 +642,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -608,7 +652,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -632,7 +676,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -642,7 +686,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -652,7 +696,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -662,7 +706,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -672,7 +716,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -682,7 +726,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -692,7 +736,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -702,7 +746,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -712,7 +756,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -722,7 +766,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -742,7 +786,7 @@ works:
     platform: "MAGCOMI"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -752,7 +796,7 @@ works:
     platform: "OUR FEEL"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -762,7 +806,7 @@ works:
     platform: "Seasons"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -786,7 +830,7 @@ works:
     platform: "Seasons"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -796,7 +840,7 @@ works:
     platform: "comicブースト"
     engine: "comicboost"
     steps: "page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス block; the platform lists no volume for this series"
@@ -818,7 +862,7 @@ works:
     platform: "comicブースト"
     engine: "comicboost"
     steps: "page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス block; the platform lists no volume for this series"
@@ -850,7 +894,7 @@ works:
     platform: "comicブースト"
     engine: "comicboost"
     steps: "page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス block; the platform lists no volume for this series"
@@ -860,7 +904,7 @@ works:
     platform: "comicブースト"
     engine: "comicboost"
     steps: "page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス block; the platform lists no volume for this series"
@@ -880,7 +924,7 @@ works:
     platform: "comicブースト"
     engine: "comicboost"
     steps: "page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス block; the platform lists no volume for this series"
@@ -910,7 +954,7 @@ works:
     platform: "comicブースト"
     engine: "comicboost"
     steps: "page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス block; the platform lists no volume for this series"
@@ -920,7 +964,7 @@ works:
     platform: "comicブースト"
     engine: "comicboost"
     steps: "page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス block; the platform lists no volume for this series"
@@ -930,7 +974,7 @@ works:
     platform: "comicブースト"
     engine: "comicboost"
     steps: "page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス block; the platform lists no volume for this series"
@@ -1004,20 +1048,20 @@ works:
     platform: "pixivコミック"
     engine: "pixiv"
     steps: "api"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "pixivコミック lists no printed book for this work"
+      - "ad_books not fetched"
   - platform_url: "https://comic.pixiv.net/works/10693"
     id: "w00513"
     work: "私と彼女のかわいい恋のはじめ方"
     platform: "pixivコミック"
     engine: "pixiv"
     steps: "api"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "pixivコミック lists no printed book for this work"
+      - "ad_books not fetched"
   - platform_url: "https://comic.pixiv.net/works/10782"
     id: "w00292"
     work: "さきゅりふぁいす!"
@@ -1282,10 +1326,10 @@ works:
     platform: "pixivコミック"
     engine: "pixiv"
     steps: "api"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "pixivコミック lists no printed book for this work"
+      - "ad_books not fetched"
   - platform_url: "https://comic.pixiv.net/works/13425"
     id: "w00161"
     work: "晴れた日のドレスコード"
@@ -1701,10 +1745,10 @@ works:
     platform: "pixivコミック"
     engine: "pixiv"
     steps: "api"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "pixivコミック lists no printed book for this work"
+      - "ad_books not fetched"
   - platform_url: "https://comic.pixiv.net/works/7623"
     id: "w00683"
     work: "毎月庭つき大家つき"
@@ -1800,10 +1844,10 @@ works:
     platform: "pixivコミック"
     engine: "pixiv"
     steps: "api"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "pixivコミック lists no printed book for this work"
+      - "ad_books not fetched"
   - platform_url: "https://comic.pixiv.net/works/8412"
     id: "w00928"
     work: "少女たちの痕にくちづけを"
@@ -1901,10 +1945,10 @@ works:
     platform: "pixivコミック"
     engine: "pixiv"
     steps: "api"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "pixivコミック lists no printed book for this work"
+      - "ad_books not fetched"
   - platform_url: "https://comic.pixiv.net/works/9237"
     id: "w00765"
     work: "蝶と帝国"
@@ -1950,10 +1994,10 @@ works:
     platform: "pixivコミック"
     engine: "pixiv"
     steps: "api"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "pixivコミック lists no printed book for this work"
+      - "ad_books not fetched"
   - platform_url: "https://comic.pixiv.net/works/9826"
     id: "w00436"
     work: "雪解けとアガパンサス"
@@ -2011,7 +2055,7 @@ works:
     platform: "webアクション"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2097,7 +2141,7 @@ works:
     platform: "webアクション"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2151,7 +2195,7 @@ works:
     platform: "webアクション"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2172,7 +2216,7 @@ works:
     platform: "webアクション"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2204,7 +2248,7 @@ works:
     platform: "webアクション"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2214,7 +2258,7 @@ works:
     platform: "webアクション"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2234,7 +2278,7 @@ works:
     platform: "くらげバンチ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2244,7 +2288,7 @@ works:
     platform: "くらげバンチ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2264,7 +2308,7 @@ works:
     platform: "くらげバンチ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2278,6 +2322,17 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://kuragebunch.com/episode/12207421984241210602"
+    id: "w00073"
+    work: "ファーストペンギン・レクイエム"
+    platform: "くらげバンチ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes:
+      - isbn: "9784107730213"
+        stated_title: "ファーストペンギン・レクイエム　１巻"
+        via: "https://amzn.asia/d/0gMptchF"
   - platform_url: "https://kuragebunch.com/episode/12207421984447442950"
     id: "w00073"
     work: "ファーストペンギン・レクイエム"
@@ -2319,13 +2374,23 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://kuragebunch.com/episode/12207421984634152679"
+    id: "w03537"
+    work: "ヒモお姉さん、餌付け中。"
+    platform: "くらげバンチ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://kuragebunch.com/episode/14079602755430095088"
     id: "w00786"
     work: "スウィングが無ければ意味が無い"
     platform: "くらげバンチ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2335,7 +2400,7 @@ works:
     platform: "くらげバンチ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2345,7 +2410,7 @@ works:
     platform: "くらげバンチ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2355,7 +2420,7 @@ works:
     platform: "くらげバンチ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2365,7 +2430,7 @@ works:
     platform: "くらげバンチ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2375,7 +2440,7 @@ works:
     platform: "くらげバンチ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2402,7 +2467,7 @@ works:
     platform: "くらげバンチ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2412,7 +2477,7 @@ works:
     platform: "くらげバンチ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2422,7 +2487,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2432,7 +2497,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2442,7 +2507,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2452,7 +2517,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2462,7 +2527,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2472,7 +2537,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2482,7 +2547,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2492,7 +2557,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2502,7 +2567,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2536,7 +2601,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2546,7 +2611,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2556,7 +2621,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2566,7 +2631,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2586,7 +2651,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2596,7 +2661,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2680,6 +2745,16 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984544056532"
+    id: "w03578"
+    work: "陽菜ちゃんとチィ"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://tonarinoyj.jp/episode/12207421984570878731"
     id: "w00130"
     work: "英雄少女と呪われの銀姫"
@@ -2690,6 +2765,26 @@ works:
     volumes: []
     notes:
       - "block '英雄少女と呪われの銀姫 1 (ヤングジャンプコミックスDIG' states no number"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984570878736"
+    id: "w00130"
+    work: "英雄少女と呪われの銀姫"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "block '英雄少女と呪われの銀姫 1 (ヤングジャンプコミックスDIG' states no number"
+  - platform_url: "https://tonarinoyj.jp/episode/12207421984693449844"
+    id: "w03612"
+    work: "月のほどける雨の日に"
+    platform: "となりのヤングジャンプ"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://tonarinoyj.jp/episode/13933686331772859580"
     id: "w00982"
     work: "ストライク・オア・ガター"
@@ -2706,7 +2801,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2716,7 +2811,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2726,7 +2821,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2736,7 +2831,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2757,7 +2852,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2767,7 +2862,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2777,7 +2872,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2798,7 +2893,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2830,7 +2925,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2840,7 +2935,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2850,7 +2945,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2860,7 +2955,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2870,7 +2965,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2880,7 +2975,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2890,7 +2985,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2900,7 +2995,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2910,7 +3005,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2920,7 +3015,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2930,7 +3025,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2940,7 +3035,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2950,7 +3045,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2960,7 +3055,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2970,7 +3065,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -2980,7 +3075,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3001,7 +3096,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3011,7 +3106,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3021,7 +3116,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3031,7 +3126,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3041,7 +3136,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3062,7 +3157,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3072,7 +3167,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3082,7 +3177,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3092,7 +3187,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3102,7 +3197,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3112,7 +3207,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3122,7 +3217,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3132,7 +3227,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3142,7 +3237,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3152,7 +3247,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3162,7 +3257,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3172,7 +3267,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3182,7 +3277,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3192,7 +3287,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3202,7 +3297,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3212,7 +3307,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3233,7 +3328,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3243,7 +3338,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3253,7 +3348,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3263,7 +3358,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3273,7 +3368,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3283,7 +3378,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3293,7 +3388,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3303,7 +3398,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3313,7 +3408,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3334,7 +3429,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3344,7 +3439,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3365,7 +3460,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3375,7 +3470,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3385,7 +3480,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3395,7 +3490,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3405,7 +3500,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3415,7 +3510,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3425,7 +3520,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3435,7 +3530,7 @@ works:
     platform: "となりのヤングジャンプ"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -3598,7 +3693,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -3608,7 +3703,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -3654,7 +3749,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -3748,7 +3843,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-12-03"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "cmoa title 310870 not fetched"
@@ -3842,7 +3937,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "5 volume(s) listed and no shop link identifies an edition"
@@ -3924,7 +4019,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4030,7 +4125,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4136,7 +4231,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4170,7 +4265,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4180,7 +4275,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4274,7 +4369,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4320,7 +4415,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4342,7 +4437,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4364,7 +4459,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4386,7 +4481,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4444,7 +4539,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4466,7 +4561,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4476,7 +4571,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4498,7 +4593,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4628,7 +4723,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4638,7 +4733,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4648,7 +4743,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4682,7 +4777,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4704,7 +4799,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "1 volume(s) listed and no shop link identifies an edition"
@@ -4714,7 +4809,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "1 volume(s) listed and no shop link identifies an edition"
@@ -4724,7 +4819,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4782,7 +4877,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4828,7 +4923,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4838,7 +4933,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4884,7 +4979,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4894,7 +4989,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4916,7 +5011,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4962,7 +5057,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -4996,7 +5091,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5006,7 +5101,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5028,7 +5123,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5050,10 +5145,10 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "2 volume(s) listed and no shop link identifies an edition"
+      - "cmoa title 379874 not fetched"
   - platform_url: "https://comic-walker.com/detail/KC_006608_S"
     id: "w00268"
     work: "オンニって呼んでもいいですか？"
@@ -5180,7 +5275,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5298,7 +5393,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5308,7 +5403,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5330,7 +5425,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-12-03"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "cmoa title 372908 not fetched"
@@ -5352,7 +5447,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5374,7 +5469,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5384,7 +5479,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5418,7 +5513,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-12-03"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "cmoa title 367835 not fetched"
@@ -5488,7 +5583,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5546,7 +5641,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-12-03"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "cmoa title 373741 not fetched"
@@ -5568,7 +5663,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5578,7 +5673,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5588,7 +5683,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5598,7 +5693,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5608,7 +5703,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-12-03"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "cmoa title 375468 not fetched"
@@ -5618,7 +5713,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-12-03"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "cmoa title 371164 not fetched"
@@ -5628,7 +5723,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-12-03"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "cmoa title 375611 not fetched"
@@ -5638,7 +5733,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5648,7 +5743,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5658,7 +5753,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5668,7 +5763,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-12-03"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "cmoa title 375609 not fetched"
@@ -5678,7 +5773,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5688,10 +5783,10 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "1 volume(s) listed and no shop link identifies an edition"
+      - "cmoa title 374565 not fetched"
   - platform_url: "https://comic-walker.com/detail/KC_009434_S"
     id: "w00053"
     work: "あきらかに年齢を詐称している女子高生VTuber"
@@ -5710,7 +5805,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-12-03"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "cmoa title 376551 not fetched"
@@ -5730,7 +5825,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-12-03"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "cmoa title 375469 not fetched"
@@ -5740,17 +5835,17 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "1 volume(s) listed and no shop link identifies an edition"
+      - "cmoa title 378037 not fetched"
   - platform_url: "https://comic-walker.com/detail/KC_014260_S"
     id: "w00220"
     work: "その手紙代行します！"
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5760,7 +5855,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5782,7 +5877,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5804,7 +5899,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5814,7 +5909,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5824,17 +5919,17 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "カドコミ lists no collected volume for this work"
+      - "cmoa title 380323 not fetched"
   - platform_url: "https://comic-walker.com/detail/KC_018163_S"
     id: "w00088"
     work: "今夜は夜雀の屋台で"
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5844,17 +5939,17 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "カドコミ lists no collected volume for this work"
+      - "cmoa title 382549 not fetched"
   - platform_url: "https://comic-walker.com/detail/KC_019393_S"
     id: "w00173"
     work: "ムショカノジョ"
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5864,7 +5959,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5874,7 +5969,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5884,7 +5979,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5894,7 +5989,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5904,7 +5999,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5914,7 +6009,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5924,17 +6019,17 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
-      - "カドコミ lists no collected volume for this work"
+      - "cmoa title 381757 not fetched"
   - platform_url: "https://comic-walker.com/detail/KC_019660_S"
     id: "w03272"
     work: "悪役令嬢覇王伝　転生したら身長245cm体重210kgの恵体でした。だから無双します"
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-12-03"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "cmoa title 372750 not fetched"
@@ -5944,7 +6039,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5954,7 +6049,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5964,7 +6059,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5974,7 +6069,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5984,7 +6079,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -5994,7 +6089,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6004,7 +6099,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6014,7 +6109,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6024,7 +6119,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6034,7 +6129,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6044,7 +6139,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6054,7 +6149,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6064,7 +6159,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6074,7 +6169,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6084,7 +6179,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6094,7 +6189,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6104,7 +6199,7 @@ works:
     platform: "カドコミ"
     engine: "kadokomi"
     steps: "page -> shop title page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
@@ -6198,6 +6293,16 @@ works:
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021669_S"
+    id: "w03593"
+    work: "私の彼女はボディビルダー"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
   - platform_url: "https://comic-walker.com/detail/KC_021699_S"
     id: "w03560"
     work: "けもみみ巫女の異世界神社再興記 神様がくれた奇跡の力のせいで祀られすぎて困ってます。"
@@ -6218,13 +6323,63 @@ works:
     volumes: []
     notes:
       - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021755_S"
+    id: "w03585"
+    work: "朝食は8時のカフェで"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021828_S"
+    id: "w03589"
+    work: "トロワ・フルールは嘘をつく"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021854_S"
+    id: "w03607"
+    work: "だって、可愛い"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021882_S"
+    id: "w03608"
+    work: "フェイクロア-FAKELORE-"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
+  - platform_url: "https://comic-walker.com/detail/KC_021886_S"
+    id: "w03609"
+    work: "犬と虎と香水と"
+    platform: "カドコミ"
+    engine: "kadokomi"
+    steps: "page -> shop title page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "カドコミ lists no collected volume for this work"
   - platform_url: "https://www.ganganonline.com/title/1222"
     id: "w03437"
     work: "春綴る、桜咲くこの部屋で"
     platform: "ガンガンONLINE"
     engine: "gangan"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no 単行本 section on the page"
@@ -6234,7 +6389,7 @@ works:
     platform: "ガンガンONLINE"
     engine: "gangan"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no 単行本 section on the page"
@@ -6244,7 +6399,7 @@ works:
     platform: "ガンガンONLINE"
     engine: "gangan"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no 単行本 section on the page"
@@ -6254,7 +6409,7 @@ works:
     platform: "ガンガンONLINE"
     engine: "gangan"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no 単行本 section on the page"
@@ -6269,6 +6424,16 @@ works:
       - isbn: "9784301001720"
         stated_title: "限界社会人さんを救えるのはクソデカ感情ストーカーちゃんだけでした 1巻"
         via: "https://www.ganganonline.com/title/2349"
+  - platform_url: "https://www.ganganonline.com/title/2768"
+    id: "w03577"
+    work: "エデンの塔 ルルチカクーニャと塔の迷宮"
+    platform: "ガンガンONLINE"
+    engine: "gangan"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no 単行本 section on the page"
   - platform_url: "https://www.ganganonline.com/title/29"
     id: "w00197"
     work: "私がモテないのはどう考えてもお前らが悪い!"
@@ -6417,7 +6582,7 @@ works:
     platform: "コミック アース・スター"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6427,7 +6592,7 @@ works:
     platform: "コミック アース・スター"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6451,7 +6616,7 @@ works:
     platform: "コミック アース・スター"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6461,7 +6626,7 @@ works:
     platform: "コミック アース・スター"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6471,7 +6636,7 @@ works:
     platform: "コミック アース・スター"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6481,7 +6646,7 @@ works:
     platform: "コミック アース・スター"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6505,7 +6670,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6515,7 +6680,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6525,7 +6690,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6535,7 +6700,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6545,7 +6710,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6598,7 +6763,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6608,7 +6773,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6628,7 +6793,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6638,7 +6803,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6648,7 +6813,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6678,7 +6843,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6688,7 +6853,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6712,13 +6877,23 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://comic-days.com/episode/12207421984027110800"
+    id: "w03606"
+    work: "放課後死体クラブ（仮題）"
+    platform: "コミックDAYS"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://comic-days.com/episode/12207421984094554382"
     id: "w03286"
     work: "ゆあとさき"
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6759,6 +6934,26 @@ works:
     engine: "giga"
     steps: "page"
     retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://comic-days.com/episode/12207421984607035953"
+    id: "w03314"
+    work: "怨霊日和"
+    platform: "コミックDAYS"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://comic-days.com/episode/12207421984607042057"
+    id: "w03314"
+    work: "怨霊日和"
+    platform: "コミックDAYS"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6809,7 +7004,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6819,7 +7014,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6829,7 +7024,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6839,7 +7034,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6849,7 +7044,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6859,7 +7054,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6869,7 +7064,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6889,7 +7084,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6899,7 +7094,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6909,7 +7104,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6919,7 +7114,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6929,7 +7124,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6949,7 +7144,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6970,7 +7165,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6980,7 +7175,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -6990,7 +7185,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7010,7 +7205,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7020,7 +7215,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7040,7 +7235,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7050,7 +7245,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7060,7 +7255,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7070,7 +7265,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7090,7 +7285,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7100,7 +7295,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7123,7 +7318,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7143,7 +7338,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7153,7 +7348,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7163,7 +7358,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7173,7 +7368,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7183,7 +7378,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7193,7 +7388,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7203,7 +7398,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7213,7 +7408,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7246,7 +7441,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7256,7 +7451,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7266,7 +7461,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7320,7 +7515,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7340,7 +7535,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7350,7 +7545,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7360,7 +7555,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7370,7 +7565,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7393,7 +7588,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7403,7 +7598,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7413,7 +7608,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7423,7 +7618,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7433,7 +7628,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7443,7 +7638,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7453,7 +7648,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7463,7 +7658,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7473,7 +7668,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7483,7 +7678,7 @@ works:
     platform: "コミックDAYS"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7537,6 +7732,26 @@ works:
     volumes: []
     notes:
       - "block '最新2巻8月20日発売！' states no number"
+  - platform_url: "https://comic-gardo.com/episode/12207421984669472167"
+    id: "w03270"
+    work: "優等生がアダルトグッズを買いに来た"
+    platform: "コミックガルド"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "block '最新1巻11月20日発売！' states no number"
+  - platform_url: "https://comic-gardo.com/episode/12207421984669472226"
+    id: "w00059"
+    work: "病弱少女、転生して健康な肉体（最強）を手に入れる　～友達が欲しくて魔境から旅立ったのですが、どうやら私の魔法は少しおかしいようです！？～"
+    platform: "コミックガルド"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "block '最新2巻8月20日発売！' states no number"
   - platform_url: "https://comic-zenon.com/episode/11341664176573766903"
     id: "w00750"
     work: "紅茶の魔女の優雅なる宮廷生活 チートをひた隠す最弱魔導師の窓際ライフ"
@@ -7563,7 +7778,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7573,7 +7788,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7583,7 +7798,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7593,7 +7808,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7603,7 +7818,17 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://comic-zenon.com/episode/12207421984576569436"
+    id: "w03581"
+    work: "うちら世界救ったじゃん、覚えてる?"
+    platform: "コミックゼノン"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7613,7 +7838,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7623,7 +7848,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7633,7 +7858,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7643,7 +7868,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7653,7 +7878,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7683,7 +7908,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7693,7 +7918,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7703,7 +7928,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7713,7 +7938,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7723,7 +7948,7 @@ works:
     platform: "コミックゼノン"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7761,6 +7986,16 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://comicborder.com/episode/12207421984669763509"
+    id: "w00162"
+    work: "侵略のプリマステラ!"
+    platform: "コミックボーダー"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://comicborder.com/episode/316112896941774091"
     id: "w00888"
     work: "ハナちゃん匂いかがせて"
@@ -7777,7 +8012,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7787,7 +8022,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7797,7 +8032,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7807,7 +8042,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7817,7 +8052,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7827,7 +8062,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7837,7 +8072,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7847,7 +8082,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7889,7 +8124,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7909,7 +8144,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7919,7 +8154,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7983,13 +8218,23 @@ works:
       - isbn: "9784098543892"
         stated_title: "#ギャルとギャルの百合 (1) (サンデーうぇぶり)"
         via: "https://www.shogakukan.co.jp/books/09854389"
+  - platform_url: "https://www.sunday-webry.com/episode/12207421984598766189"
+    id: "w03582"
+    work: "放課後刺激倶楽部"
+    platform: "サンデーうぇぶり"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://www.sunday-webry.com/episode/14079602755180542200"
     id: "w00815"
     work: "君に惹かれた理由"
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -7999,7 +8244,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8009,7 +8254,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8019,7 +8264,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8039,7 +8284,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8049,7 +8294,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8059,7 +8304,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8069,7 +8314,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8079,7 +8324,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8089,7 +8334,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8099,7 +8344,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8109,7 +8354,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8119,7 +8364,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8129,7 +8374,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8139,7 +8384,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8149,7 +8394,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8159,7 +8404,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8169,7 +8414,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8179,7 +8424,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8189,7 +8434,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8199,7 +8444,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8209,7 +8454,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8219,7 +8464,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8229,7 +8474,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8239,7 +8484,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8249,7 +8494,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8259,7 +8504,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8269,7 +8514,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8279,7 +8524,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8289,7 +8534,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8299,7 +8544,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8365,7 +8610,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8375,7 +8620,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8385,7 +8630,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8395,7 +8640,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8405,7 +8650,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8415,7 +8660,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8425,7 +8670,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8449,7 +8694,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8459,7 +8704,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8469,7 +8714,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8479,7 +8724,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8489,7 +8734,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8499,7 +8744,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8509,7 +8754,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8519,7 +8764,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8529,7 +8774,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8539,7 +8784,7 @@ works:
     platform: "サンデーうぇぶり"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -8808,6 +9053,16 @@ works:
     volumes: []
     notes:
       - "no 単行本情報 block; the platform lists no volume for this series"
+  - platform_url: "https://bigcomics.jp/series/23dd7174ec764"
+    id: "w03590"
+    work: "隣の花は固い"
+    platform: "ビッコミ"
+    engine: "comici"
+    steps: "page -> store item"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no 単行本情報 block; the platform lists no volume for this series"
   - platform_url: "https://bigcomics.jp/series/2c1db177ce231"
     id: "w00282"
     work: "セイ少女黙示録 ですぺあ"
@@ -8952,6 +9207,16 @@ works:
     engine: "comici"
     steps: "page -> store item"
     retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no 単行本情報 block; the platform lists no volume for this series"
+  - platform_url: "https://bigcomics.jp/series/b46e587e87ec6"
+    id: "w03611"
+    work: "オニ★ダチ"
+    platform: "ビッコミ"
+    engine: "comici"
+    steps: "page -> store item"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no 単行本情報 block; the platform lists no volume for this series"
@@ -9103,7 +9368,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9113,7 +9378,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9123,7 +9388,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9143,7 +9408,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9153,7 +9418,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9173,7 +9438,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9213,7 +9478,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9223,7 +9488,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9233,7 +9498,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9243,7 +9508,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9253,7 +9518,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9263,17 +9528,27 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
+  - platform_url: "https://yanmaga.jp/comics/%E9%AD%94%E5%A5%B3%E3%81%A8JK/e2d607b4fe4dd5a4915c58d0c03de012"
+    id: "w03580"
+    work: "魔女とJK"
+    platform: "ヤンマガWeb"
+    engine: "yanmaga"
+    steps: "series page -> publisher book page"
+    retrieved: "2027-01-02"
+    volumes:
+      - isbn: "9784065469385"
+        via: "https://www.kodansha.co.jp/comic/products/0000436999"
   - platform_url: "https://yanmaga.jp/comics/Never_boring_Map/b2d002bf222e62d5b35e298b84f560b4"
     id: "w00631"
     work: "Never boring Map"
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9283,7 +9558,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9293,7 +9568,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9303,7 +9578,7 @@ works:
     platform: "ヤンマガWeb"
     engine: "yanmaga"
     steps: "series page -> publisher book page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no コミックス banner; the platform lists no volume for this series"
@@ -9372,7 +9647,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9382,7 +9657,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9392,7 +9667,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9402,7 +9677,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9423,7 +9698,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9443,7 +9718,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9475,7 +9750,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9505,7 +9780,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9561,7 +9836,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9582,7 +9857,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9592,7 +9867,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9612,7 +9887,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "block 'コミック百合姫2026年12月号' states no number"
@@ -9662,7 +9937,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9717,13 +9992,76 @@ works:
       - isbn: "9784825101210"
         stated_title: "残骸少女、きらきらな世界の底（1） (百合姫コミックス)"
         via: "https://ichicomi.com/episode/12207421984514053296"
+  - platform_url: "https://ichicomi.com/episode/12207421984643181524"
+    id: "w03587"
+    work: "ドール喫茶のメイドたち"
+    platform: "一迅プラス"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://ichicomi.com/episode/12207421984643181528"
+    id: "w03276"
+    work: "いじめてくれる君がすき"
+    platform: "一迅プラス"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://ichicomi.com/episode/12207421984643181532"
+    id: "w03440"
+    work: "だって恋は月夜に灯るから"
+    platform: "一迅プラス"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://ichicomi.com/episode/12207421984643181538"
+    id: "w03275"
+    work: "聖なる姫のかくしごと"
+    platform: "一迅プラス"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes:
+      - isbn: "9784825103313"
+        stated_title: "聖なる姫のかくしごと(1) (百合姫コミックス)"
+        via: "https://ichicomi.com/episode/12207421984643181538"
+  - platform_url: "https://ichicomi.com/episode/12207421984643181542"
+    id: "w03252"
+    work: "バリキャリJKモネ先輩"
+    platform: "一迅プラス"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes:
+      - isbn: "9784825102873"
+        stated_title: "バリキャリJKモネ先輩（1） (百合姫コミックス)"
+        via: "https://ichicomi.com/episode/12207421984643181542"
+  - platform_url: "https://ichicomi.com/episode/12207421984643181546"
+    id: "w00171"
+    work: "残骸少女、きらきらな世界の底"
+    platform: "一迅プラス"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes:
+      - isbn: "9784825101210"
+        stated_title: "残骸少女、きらきらな世界の底（1） (百合姫コミックス)"
+        via: "https://ichicomi.com/episode/12207421984643181546"
   - platform_url: "https://ichicomi.com/episode/2550912965913104445"
     id: "w00481"
     work: "今宵、悪役令嬢の手をとれたら"
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9733,7 +10071,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9743,7 +10081,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9753,7 +10091,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9763,7 +10101,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9773,7 +10111,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9783,7 +10121,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9793,7 +10131,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9803,7 +10141,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9813,7 +10151,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9823,7 +10161,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9833,7 +10171,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9843,7 +10181,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9853,7 +10191,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9863,7 +10201,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9873,7 +10211,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9914,7 +10252,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9934,7 +10272,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9944,7 +10282,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9954,7 +10292,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9964,7 +10302,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9974,7 +10312,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9984,7 +10322,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -9994,7 +10332,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10004,7 +10342,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10014,7 +10352,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10024,7 +10362,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10034,7 +10372,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10069,7 +10407,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10079,7 +10417,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10089,7 +10427,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10099,7 +10437,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10109,7 +10447,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10119,7 +10457,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10129,7 +10467,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10139,7 +10477,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10149,7 +10487,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10159,7 +10497,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10169,7 +10507,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10193,7 +10531,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10203,7 +10541,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10213,7 +10551,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10223,7 +10561,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10233,7 +10571,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10243,7 +10581,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10267,7 +10605,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10277,7 +10615,7 @@ works:
     platform: "一迅プラス"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10287,7 +10625,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10297,7 +10635,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10307,7 +10645,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10317,7 +10655,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10327,7 +10665,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10337,7 +10675,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10347,7 +10685,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10357,7 +10695,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10367,7 +10705,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10377,7 +10715,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10387,7 +10725,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10397,7 +10735,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10407,7 +10745,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10417,7 +10755,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10437,7 +10775,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10447,7 +10785,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10457,7 +10795,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10467,7 +10805,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10477,7 +10815,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10487,7 +10825,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10497,7 +10835,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10507,7 +10845,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10527,7 +10865,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10537,7 +10875,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10547,7 +10885,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10557,7 +10895,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10567,7 +10905,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10577,7 +10915,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10597,7 +10935,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10607,7 +10945,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10617,7 +10955,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10627,7 +10965,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10637,7 +10975,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10647,7 +10985,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10657,7 +10995,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10667,7 +11005,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10677,7 +11015,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10687,7 +11025,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10697,7 +11035,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10707,7 +11045,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10717,7 +11055,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10727,7 +11065,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10751,13 +11089,23 @@ works:
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
+  - platform_url: "https://shonenjumpplus.com/episode/9253191258425837529"
+    id: "w03592"
+    work: "時を止めるギャル"
+    platform: "少年ジャンプ+"
+    engine: "giga"
+    steps: "page"
+    retrieved: "2027-01-02"
+    volumes: []
+    notes:
+      - "no series-book-details block; the platform lists no volume for this series"
   - platform_url: "https://shonenjumpplus.com/episode/9324074615352868474"
     id: "w00746"
     work: "友達100人できるかな"
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10767,7 +11115,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10777,7 +11125,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10797,7 +11145,7 @@ works:
     platform: "少年ジャンプ+"
     engine: "giga"
     steps: "page"
-    retrieved: "2026-11-02"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no series-book-details block; the platform lists no volume for this series"
@@ -10986,6 +11334,16 @@ works:
     engine: "comici"
     steps: "page -> store item"
     retrieved: "2026-12-03"
+    volumes: []
+    notes:
+      - "no 単行本情報 block; the platform lists no volume for this series"
+  - platform_url: "https://hanayume.com/series/991142318f415"
+    id: "w03586"
+    work: "おつかれ☆魔法少女"
+    platform: "花とゆめ+"
+    engine: "comici"
+    steps: "page -> store item"
+    retrieved: "2027-01-02"
     volumes: []
     notes:
       - "no 単行本情報 block; the platform lists no volume for this series"

@@ -8,7 +8,7 @@
 # provenance: attested, and the two are never merged.
 source: comparators
 role: provisional-claims
-retrieved: 2027-01-01
+retrieved: 2027-01-02
 record_type: update_claims
 window_days: 60
 claims: 422
@@ -90,6 +90,13 @@ updates:
     provenance: claimed
     url: "https://manga.nicovideo.jp/comic/83472"
     listing_tags: ["百合", "ラブコメ", "お色気・微エロ", "変態", "フェチ・性癖"]
+  - work: "ゆめとしりせば"
+    platform: "コミックグロウル"
+    date: 2027-01-01
+    source: "webcomics.jp"
+    provenance: claimed
+    url: "https://comic-growl.com/series/1a07180179792"
+    listing_tags: ["百合", "読み切り"]
   - work: "はぐれアイドル地獄変"
     platform: "ゴラクエッグ"
     date: 2027-01-01
@@ -207,7 +214,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://yanmaga.jp/comics/%E3%82%B5%E3%82%BF%E3%83%8E%E3%83%95%E3%82%A1%E3%83%8B"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["エロ", "バトル", "裏社会", "雑学・豆知識", "偉人・歴史上の人物", "百合"]
   - work: "アウトサイダーパラダイス"
     platform: "カドコミ"
     date: 2026-12-30
@@ -255,7 +262,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://kuragebunch.com/episode/12207421983893652478"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["ホラー", "異能・超能力", "現代ファンタジー", "百合", "残酷・グロテスク", "バディ"]
   - work: "ふたりの距離の測りかた"
     platform: "カドコミ"
     date: 2026-12-29
@@ -992,7 +999,7 @@ updates:
     source: "webcomics.jp"
     provenance: claimed
     url: "https://comicride.jp/series/7b86cbca64ebe"
-    listing_tags: ["最近のコメント数"]
+    listing_tags: ["ファンタジー", "追放", "コミカライズ", "魔王", "勇者", "バトル", "ホラー", "残酷・グロテスク", "百合", "アニメ化"]
   - work: "魔女とくゅらす 柴田康平"
     platform: "コミプレ"
     date: 2026-12-23
@@ -2850,10 +2857,3 @@ updates:
     provenance: claimed
     url: "https://kuragebunch.com/episode/12207421984452460688"
     listing_tags: ["百合", "読み切り"]
-  - work: "オタクには人生を積むことしかできない"
-    platform: "コミックDAYS"
-    date: 2026-11-02
-    source: "webcomics.jp"
-    provenance: claimed
-    url: "https://comic-days.com/episode/2550689798616042670"
-    listing_tags: ["推し活", "やり直し", "百合", "タイムループ"]

@@ -10,12 +10,29 @@ source: webpages
 platform: pixivcomic
 platform_name: "pixivコミック"
 publisher: "ピクシブ"
-retrieved: 2027-01-01
+retrieved: 2027-01-02
 record_type: web_work_chapters
 identification_mode: discovery-candidate
 date_basis: rendered
 date_confidence: reported
 works:
+  - work_title: "ゆりゆりぱにっく～尊すぎる事案が発生しています!～"
+    author: "中村カンコ"
+    url: "https://comic.pixiv.net/works/11081"
+    chapter_count: 3
+    chapters:
+      - title: "第3話"
+        updated: 2025-01-04
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第2話"
+        updated: 2024-12-07
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "第1話"
+        updated: 2024-11-02
+        access_modes: ["free"]
+        date_basis: rendered
   - work_title: "腹割るウチらの秘密ごと!"
     author: "夏村東和"
     url: "https://comic.pixiv.net/works/11664"
@@ -31,27 +48,6 @@ works:
         date_basis: rendered
       - title: "第１話"
         updated: 2025-04-24
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "バカ女26時"
-    author: "原作：遠野めざ, 作画：彩乃浦助"
-    url: "https://comic.pixiv.net/works/9913"
-    chapter_count: 4
-    chapters:
-      - title: "EPISODE 34"
-        updated: 2026-11-25
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "EPISODE 33"
-        updated: 2026-10-28
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "EPISODE 02①"
-        updated: 2023-11-22
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "EPISODE 01"
-        updated: 2023-11-15
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "酒と鬼は二合まで"
@@ -465,23 +461,6 @@ works:
         date_basis: rendered
       - title: "第1話 田村七夕"
         updated: 2024-11-08
-        access_modes: ["free"]
-        date_basis: rendered
-  - work_title: "ゆりゆりぱにっく～尊すぎる事案が発生しています!～"
-    author: "中村カンコ"
-    url: "https://comic.pixiv.net/works/11081"
-    chapter_count: 3
-    chapters:
-      - title: "第3話"
-        updated: 2025-01-04
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第2話"
-        updated: 2024-12-07
-        access_modes: ["free"]
-        date_basis: rendered
-      - title: "第1話"
-        updated: 2024-11-02
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "カナリアは綺羅星の夢をみる"
@@ -2194,6 +2173,27 @@ works:
         date_basis: rendered
       - title: "♥1 「映画オタクはめんどくさい」"
         updated: 2023-11-08
+        access_modes: ["free"]
+        date_basis: rendered
+  - work_title: "バカ女26時"
+    author: "原作：遠野めざ, 作画：彩乃浦助"
+    url: "https://comic.pixiv.net/works/9913"
+    chapter_count: 4
+    chapters:
+      - title: "EPISODE 34"
+        updated: 2026-11-25
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "EPISODE 33"
+        updated: 2026-10-28
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "EPISODE 02①"
+        updated: 2023-11-22
+        access_modes: ["free"]
+        date_basis: rendered
+      - title: "EPISODE 01"
+        updated: 2023-11-15
         access_modes: ["free"]
         date_basis: rendered
   - work_title: "嫌われ魔女令嬢と男装皇子の婚約"

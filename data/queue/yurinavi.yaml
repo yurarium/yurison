@@ -6,7 +6,7 @@
 # and require a human content_tier call — that is the whole reason the queue exists.
 source: yurinavi
 role: discovery-only
-retrieved: 2027-01-01
+retrieved: 2027-01-02
 record_type: discovery_queue
 candidates:
   - work_title: "隣の花は固い"
@@ -50,6 +50,15 @@ candidates:
     platform_code: "KC_021755_S"
     work_url: "https://comic-walker.com/detail/KC_021755_S"
     headline: "毎週金曜日に会える憧れのお兄さんは女の子。百合漫画「朝食は8時のカフェで」WEBで連載開始"
+    status: unconfirmed
+  - work_title: "トロワ・フルールは嘘をつく"
+    signal: "new-serial"
+    announced: "Fri, 01 Jan 2027 09:52:23 +0000"
+    url: "https://yurinavi.com/2027/01/01/torowa-start/"
+    platform: "kadokomi"
+    platform_code: "KC_021828_S"
+    work_url: "https://comic-walker.com/detail/KC_021828_S"
+    headline: "本当の恋人を見つけ出す、サスペンス百合漫画「トロワ・フルールは嘘をつく」WEBで連載開始"
     status: unconfirmed
   - work_title: "SRG!!"
     signal: "oneshot"

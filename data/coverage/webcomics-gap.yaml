@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2027-01-01
+retrieved: 2027-01-02
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -686,6 +686,11 @@ works_missing:
     url: "https://comic-gardo.com/episode/2550912966011803878"
     antenna_id: "191960"
     tags: ["異世界", "転生", "無自覚チート", "学園", "百合"]
+  - title: "ゆめとしりせば"
+    platform: "コミックグロウル"
+    url: "https://comic-growl.com/series/1a07180179792"
+    antenna_id: "220641"
+    tags: ["百合", "読み切り"]
   - title: "DOUBLE HELIX BLOSSOM"
     platform: "コロコロオンライン"
     url: "https://www.corocoro.jp/title/65"
@@ -1065,7 +1070,7 @@ works_missing:
     platform: "ライコミ"
     url: "https://comicride.jp/series/7b86cbca64ebe"
     antenna_id: "84661"
-    tags: ["最近のコメント数"]
+    tags: ["ファンタジー", "追放", "コミカライズ", "魔王", "勇者", "バトル", "ホラー", "残酷・グロテスク", "百合", "アニメ化"]
   - title: "『人斬り』少女、公爵令嬢の護衛になる"
     platform: "ライコミ"
     url: "https://comicride.jp/series/b95a6b1493469"
@@ -1076,11 +1081,6 @@ works_missing:
     url: "https://ichicomi.com/episode/12207421983584564641"
     antenna_id: "200994"
     tags: ["百合", "女子高生"]
-  - title: "バトル・ウィッチーズ"
-    platform: "新都社"
-    url: "http://neetsha.jp/inside/comic.php?id=24919"
-    antenna_id: "161864"
-    tags: ["魔法少女", "エロ", "百合"]
   - title: "30まで独りだったら一緒に暮らそうって言ったよね?"
     platform: "竹コミ‎‏‎"
     url: "https://takecomic.jp/series/4ad31024142fd"

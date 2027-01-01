@@ -26038,15 +26038,24 @@ names:
     reading_source: surface
     verified: true
   ゆめとしりせば:
-    basis: romaji
-    reading: ユメトシリセバ
+    basis: translated
+    en: Had I Known It Was a Dream
+    en_at: '2027-01-01'
+    en_reviewed: '2027-01-01'
+    en_source: yurarium
+    en_source_kind: derived
+    note: The title quotes a poem by Ono no Komachi, 夢と知りせば覚めざらましを, meaning that had she known it was
+      a dream she would not have woken. The English keeps that classical conditional. The work's page
+      at https://comic-growl.com/series/1a07180179792 shows no English title.
+    reading: ユメ ト シリセバ
     reading_at: '2027-01-01'
     reading_basis: surface
-    reading_note: reading guessed by a morphological analyser, not stated by any source; analysers are
-      weakest on pen names and coinages
-    reading_pass: 1
-    reading_source: surface
-    reading_source_kind: analyser
+    reading_boundary: a reviewer's reading of the title's words, argued in reading_note
+    reading_note: The words are 夢 (ゆめ), the quoting particle と and the classical conditional 知りせば, as
+      in the well-known line 夢と知りせば.
+    reading_reviewed: '2027-01-01'
+    reading_source: yurarium
+    reading_source_kind: derived
     verified: true
   ゆめのかよいじ【雑誌掲載版】:
     basis: translated

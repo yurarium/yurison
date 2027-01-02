@@ -23760,6 +23760,11 @@ works:
     title: "旧友と不倫してみた"
     anchors:
       - "web:https://g-comi.jp/series/33937152e5a14"
+      - "madb:madb-t-5619f485e53c"
+    attached:
+      - anchor: "madb:madb-t-5619f485e53c"
+        basis: "the serialisation's own page at https://g-comi.jp/series/33937152e5a14 links the shop selling its volumes, the shop states their ISBN, and the national bibliography's record holding that ISBN is this one"
+        retrieved: 2026-12-19
   - id: w03611
     title: "オニ★ダチ"
     anchors:

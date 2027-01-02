@@ -1,0 +1,48 @@
+# Source-layer record. Stored as fetched; never hand-edited (REQUIREMENTS §5).
+# Curation and content classification belong in the overlay layer.
+source: madb
+source_version: "1.2.23"
+retrieved: 2026-12-19
+work_id: madb-t-5619f485e53c
+route: isbn-from-platform
+grouping: title-only
+# No cm104 series record; volumes grouped by normalised title. Verify before
+# treating as one work — see docs/MADB.md.
+madb_id: null
+record_type: manga_book_series
+title:
+  ja: "旧友と不倫してみた"
+  yomi: "キュウユウ ト フリン シテ ミタ"
+creator: "岸虎次郎"
+publisher: "ジーオーティー"
+imprint: "NOiPA COMiCS"
+volume_count: 2
+first_published: 2026-06-22
+last_published: 2026-07-06
+volumes:
+  - madb_id: M1113925
+    number: "1"
+    isbn: "9784823610745"
+    published: 2026-06-22
+  - madb_id: M1114795
+    number: "2"
+    isbn: "9784823610936"
+    published: 2026-07-06
+identified_by:
+  route: isbn-from-platform
+  platform: "Gコミ"
+  url: "https://g-comi.jp/series/33937152e5a14"
+  retrieved: 2026-12-19
+  note: >-
+    The work's own platform page links the shops selling its collected volumes, and
+    the ISBN was read off that page's links. A shop is discovery only (REQUIREMENTS
+    §1); this record is the national bibliography's answer to the ISBN.
+marketing_label: none
+marketing_label_basis:
+  source: madb
+  url: 
+  retrieved: 2026-12-19
+  note: >-
+    Identified from the work's own platform page, which links the shops selling
+    its collected volumes. A link to a shop is not publisher-side labelling
+    (§4), so this axis stays `none`, which says nothing about content.

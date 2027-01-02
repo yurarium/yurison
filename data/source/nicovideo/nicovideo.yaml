@@ -9,13 +9,61 @@
 source: webpages
 platform: nicovideo
 platform_name: ニコニコ漫画
-retrieved: 2027-01-02
+retrieved: 2027-01-03
 record_type: work_update_dates
 identification_mode: discovery-candidate
 granularity: work
 works_resolved: 499
 works_carried: 4
 works:
+  - work_title: "私を喰べたい、ひとでなし"
+    author: "苗川采(著者)"
+    url: "https://manga.nicovideo.jp/comic/49677"
+    comic_id: "49677"
+    updated: "2027-01-02"
+    started: "2020-09-26"
+    episode_count: 25
+    free_episodes: 25
+    channel: "電撃マオウ"
+    channel_slug: "maoh"
+    latest_episode: "第62話①"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1190029"
+  - work_title: "のだ"
+    author: "沢田かに(漫画) 真野真央(ストーリー) Oda Kogane(キャラクター原案)"
+    url: "https://manga.nicovideo.jp/comic/83809"
+    comic_id: "83809"
+    updated: "2027-01-02"
+    started: "2026-07-23"
+    episode_count: 3
+    free_episodes: 3
+    channel: "コンプエース"
+    channel_slug: "compace"
+    latest_episode: "#03-1"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1184462"
+  - work_title: "男子高校生だけどギャルにTSしました"
+    author: "太陽まりい(著者)"
+    url: "https://manga.nicovideo.jp/comic/67976"
+    comic_id: "67976"
+    updated: "2027-01-02"
+    started: "2024-03-23"
+    episode_count: 14
+    free_episodes: 14
+    channel: "ドラドラしゃーぷ#"
+    channel_slug: "dradrasharp"
+    latest_episode: "新春イラスト"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1187839"
+  - work_title: "アクアリウムは踊らない"
+    author: "冬眠結(漫画) 橙々(原作)"
+    url: "https://manga.nicovideo.jp/comic/71182"
+    comic_id: "71182"
+    updated: "2027-01-02"
+    started: "2024-12-28"
+    episode_count: 11
+    free_episodes: 11
+    channel: "電撃マオウ"
+    channel_slug: "maoh"
+    latest_episode: "第１９話①"
+    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1190049"
   - work_title: "イジめてイジられて"
     author: "千田大輔(著者)"
     url: "https://manga.nicovideo.jp/comic/83472"
@@ -52,18 +100,6 @@ works:
     channel_slug: "apanta"
     latest_episode: "お正月特別編2027年"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1191051"
-  - work_title: "のだ"
-    author: "沢田かに(漫画) 真野真央(ストーリー) Oda Kogane(キャラクター原案)"
-    url: "https://manga.nicovideo.jp/comic/83809"
-    comic_id: "83809"
-    updated: "2027-01-01"
-    started: "2026-07-23"
-    episode_count: 3
-    free_episodes: 3
-    channel: "コンプエース"
-    channel_slug: "compace"
-    latest_episode: "#02-2"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1184453"
   - work_title: "魔法科高校の優等生 2nd Season"
     author: "おだまさる(作画) 佐島勤(原作) 石田可奈(キャラクターデザイン) 森夕(構成協力)"
     url: "https://manga.nicovideo.jp/comic/54840"
@@ -244,18 +280,6 @@ works:
     channel_slug: "kirara"
     latest_episode: "第59話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182023"
-  - work_title: "アクアリウムは踊らない"
-    author: "冬眠結(漫画) 橙々(原作)"
-    url: "https://manga.nicovideo.jp/comic/71182"
-    comic_id: "71182"
-    updated: "2026-12-26"
-    started: "2024-12-28"
-    episode_count: 10
-    free_episodes: 10
-    channel: "電撃マオウ"
-    channel_slug: "maoh"
-    latest_episode: "第１８話④"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1182257"
   - work_title: "ニニンがシノブ伝ぷらす"
     author: "古賀亮一(著者)"
     url: "https://manga.nicovideo.jp/comic/49574"
@@ -590,18 +614,6 @@ works:
     channel_slug: "kirara"
     latest_episode: "第22話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181973"
-  - work_title: "男子高校生だけどギャルにTSしました"
-    author: "太陽まりい(著者)"
-    url: "https://manga.nicovideo.jp/comic/67976"
-    comic_id: "67976"
-    updated: "2026-12-19"
-    started: "2024-03-23"
-    episode_count: 13
-    free_episodes: 13
-    channel: "ドラドラしゃーぷ#"
-    channel_slug: "dradrasharp"
-    latest_episode: "第32話前編"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1187405"
   - work_title: "魔法少女にあこがれて"
     author: "小野中彰大"
     url: "https://manga.nicovideo.jp/comic/40675"
@@ -889,18 +901,6 @@ works:
     channel_slug: "kirara"
     latest_episode: "第17話"
     latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181898"
-  - work_title: "私を喰べたい、ひとでなし"
-    author: "苗川采(著者)"
-    url: "https://manga.nicovideo.jp/comic/49677"
-    comic_id: "49677"
-    updated: "2026-12-05"
-    started: "2020-09-26"
-    episode_count: 27
-    free_episodes: 27
-    channel: "電撃マオウ"
-    channel_slug: "maoh"
-    latest_episode: "わたたべっ！⑧"
-    latest_episode_url: "https://manga.nicovideo.jp/watch/mg1181928"
   - work_title: "リコリス・リコイル"
     author: "備前やすのり(作画) Spider Lily(原作)"
     url: "https://manga.nicovideo.jp/comic/61397"

@@ -5,7 +5,7 @@
 # acceptance criterion in §5 — every listed update eventually appearing in our feed.
 source: webcomics.jp
 role: coverage-yardstick
-retrieved: 2027-01-02
+retrieved: 2027-01-03
 pages_sampled: 8
 record_type: coverage_gap
 listings: 400
@@ -36,6 +36,16 @@ platforms_missing:
   - platform: "COMIC ポルタ"
     works: 1
 works_missing:
+  - title: "君が一等星に光るまで"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/4133"
+    antenna_id: "212772"
+    tags: ["百合"]
+  - title: "6億年の博物旅"
+    platform: "COMIC FUZ"
+    url: "https://comic-fuz.com/manga/3818"
+    antenna_id: "194415"
+    tags: ["自然科学・科学技術", "学問・研究", "大学生", "百合", "タイムスリップ"]
   - title: "うさぎはかく語りき"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3572"
@@ -51,11 +61,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/3140"
     antenna_id: "138856"
     tags: ["百合", "アイドル"]
-  - title: "君が一等星に光るまで"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/4133"
-    antenna_id: "212772"
-    tags: ["百合"]
   - title: "江口さんちの純情サキュバス"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3776"
@@ -76,11 +81,6 @@ works_missing:
     url: "https://comic-fuz.com/manga/3108"
     antenna_id: "166358"
     tags: ["百合", "学園", "料理・グルメ", "女子高生"]
-  - title: "6億年の博物旅"
-    platform: "COMIC FUZ"
-    url: "https://comic-fuz.com/manga/3818"
-    antenna_id: "194415"
-    tags: ["自然科学・科学技術", "学問・研究", "大学生", "百合", "タイムスリップ"]
   - title: "好都合セミフレンド"
     platform: "COMIC FUZ"
     url: "https://comic-fuz.com/manga/3397"
@@ -616,6 +616,11 @@ works_missing:
     url: "https://comic-walker.com/detail/KC_006299_S"
     antenna_id: "183083"
     tags: ["百合", "女子高生", "コミカライズ", "エロ"]
+  - title: "裏世界ピクニック"
+    platform: "ガンガンONLINE"
+    url: "https://www.ganganonline.com/title/38"
+    antenna_id: "77857"
+    tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
   - title: "香り屋さんの纏さん"
     platform: "ガンガンONLINE"
     url: "https://www.ganganonline.com/title/2286"
@@ -631,11 +636,6 @@ works_missing:
     url: "https://www.ganganonline.com/title/2349"
     antenna_id: "194497"
     tags: ["百合", "ヤンデレ"]
-  - title: "裏世界ピクニック"
-    platform: "ガンガンONLINE"
-    url: "https://www.ganganonline.com/title/38"
-    antenna_id: "77857"
-    tags: ["ホラー", "コミカライズ", "アニメ化", "オカルト", "百合", "恋愛", "同性愛・LGBTQ+", "現代ファンタジー"]
   - title: "見えてますよ! 愛沢さん"
     platform: "キミコミ"
     url: "https://kimicomi.com/series/330f3ad1270c8"
@@ -966,16 +966,16 @@ works_missing:
     url: "https://pocket.shonenmagazine.com/title/01147"
     antenna_id: "105649"
     tags: ["お色気・微エロ", "百合", "異種族・人外", "ギャグ・コメディ", "吸血鬼・ヴァンパイア", "完結"]
-  - title: "私のブルーガーネット"
-    platform: "マンガPark"
-    url: "https://manga-park.com/title/98459"
-    antenna_id: "197977"
-    tags: ["百合", "エロ"]
   - title: "ロックは淑女の嗜みでして"
     platform: "マンガPark"
     url: "https://manga-park.com/title/67724"
     antenna_id: "148272"
     tags: ["百合", "音楽", "女子高生", "青春", "アニメ化"]
+  - title: "私のブルーガーネット"
+    platform: "マンガPark"
+    url: "https://manga-park.com/title/98459"
+    antenna_id: "197977"
+    tags: ["百合", "エロ"]
   - title: "鬼売れアイドルが今日も私を推してくる"
     platform: "マンガよもんが"
     url: "https://www.yomonga.com/titles/2514/"
@@ -1060,7 +1060,7 @@ works_missing:
     platform: "ライコミ"
     url: "https://comicride.jp/series/0ff97eb531021"
     antenna_id: "215346"
-    tags: ["TS", "お色気・微エロ", "百合"]
+    tags: ["最近のコメント数"]
   - title: "「お前ごときが魔王に勝てると思うな」と勇者パーティを追放されたので、王都で気ままに暮らしたい"
     platform: "ライコミ"
     url: "https://comicride.jp/series/7b86cbca64ebe"

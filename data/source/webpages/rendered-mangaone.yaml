@@ -101,14 +101,18 @@ works:
     url: "https://manga-one.com/manga/28129/chapter/355684"
     chapter_count: 10
     chapters:
-      - title: "Memory9(後編)"
-        updated: 2026-12-26
+      - title: "Memory10(前編)"
+        updated: 2027-01-09
         access_modes: ["purchase"]
         access_note: "released early to paying readers (先読)"
         date_basis: rendered
+      - title: "Memory9(後編)"
+        updated: 2026-12-26
+        access_modes: ["free"]
+        date_basis: rendered
       - title: "Memory9(前編)"
         updated: 2026-12-12
-        access_modes: ["free"]
+        access_modes: ["purchase"]
         date_basis: rendered
       - title: "Memory8(後編)"
         updated: 2026-11-28
@@ -137,10 +141,6 @@ works:
       - title: "単行本第1集発売PR!!"
         updated: 2026-08-15
         access_modes: ["free"]
-        date_basis: rendered
-      - title: "Memory5(後編)"
-        updated: 2026-08-29
-        access_modes: ["purchase"]
         date_basis: rendered
   - work_title: "妖怪殲滅のサイコリリー"
     url: "https://manga-one.com/viewer/225633"
@@ -206,6 +206,10 @@ works:
     url: "https://manga-one.com/viewer/290902"
     chapter_count: 10
     chapters:
+      - title: "おまけ"
+        updated: 2027-01-01
+        access_modes: ["free"]
+        date_basis: rendered
       - title: "第26話"
         updated: 2027-01-15
         access_modes: ["purchase"]
@@ -242,10 +246,6 @@ works:
       - title: "第20話"
         updated: 2026-04-10
         access_modes: ["purchase"]
-        date_basis: rendered
-      - title: "おまけ"
-        updated: 2026-03-13
-        access_modes: ["free"]
         date_basis: rendered
   - work_title: "付き合ってあげてもいいかな"
     url: "https://manga-one.com/viewer/70173"

@@ -43,7 +43,7 @@ counts:
   hits_agreeing_on_a_creator: 281
   hits_on_the_title_alone: 116
   hits_stating_a_print_edition_date: 226
-  works_asked: 1042
+  works_asked: 1043
   works_with_a_hit: 302
 works:
   - work_url: "http://neetsha.jp/inside/comic.php?id=24919"
@@ -2664,6 +2664,16 @@ works:
         agreement: "creator"
         volumes_stated: 2
         completed_marker: false
+  - work_url: "https://comic-growl.com/series/1a07180179792"
+    id: "w03613"
+    work: "ゆめとしりせば"
+    author: "石ト悠良"
+    platform: "コミックグロウル"
+    retrieved: "2027-01-02"
+    hits: []
+    notes:
+      - "author query returned no title this database recognises"
+      - "title query returned no title this database recognises"
   - work_url: "https://comic-growl.com/series/3b60fbd61d3f8"
     id: "w03419"
     work: "一目溺れ"
